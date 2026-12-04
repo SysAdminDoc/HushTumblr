@@ -435,6 +435,14 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_notifications_tab", FALSE, true);
 
     /**
+     * Tumblr's new header with the side menu button stays off, so the dashboard keeps its classic
+     * header ({@link app.hushtumblr.extension.tumblr.flags.FeatureSwitches}). Tumblr reads the flag
+     * once a run, so it needs a restart. Off to start.
+     */
+    public static final BooleanSetting HIDE_SIDE_MENU =
+            new BooleanSetting("hushtumblr_hide_side_menu", FALSE, true);
+
+    /**
      * Tumblr's tab list, and so the bottom bar, goes in the order saved in
      * {@link TextSettings#TAB_ORDER} ({@link app.hushtumblr.extension.tumblr.ui.BottomBarTabs}).
      * Off to start.

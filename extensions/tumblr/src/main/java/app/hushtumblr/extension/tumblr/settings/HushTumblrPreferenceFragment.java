@@ -800,6 +800,11 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Hide the Explore tab"), L10n.t("Takes the Explore and search button off the bottom bar."), SettingsIcons.BLOCK);
             patchToggle(ui, context, build, PatchFamily.HIDE_NOTIFICATIONS_TAB, Settings.HIDE_NOTIFICATIONS_TAB,
                     L10n.t("Hide the Notifications tab"), L10n.t("Takes the Notifications button off the bottom bar."), SettingsIcons.BLOCK);
+            // Flag-backed, and the menu's rows are built with the header, so both show after a restart.
+            patchToggle(ui, context, build, PatchFamily.HIDE_SIDE_MENU, Settings.HIDE_SIDE_MENU,
+                    L10n.t("Hide the side menu"), L10n.t("Keeps the dashboard's classic header in place of the new one "
+                        + "with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden."),
+                    SettingsIcons.BLOCK);
             patchToggle(ui, context, build, PatchFamily.REORDER_TABS, Settings.REORDER_TABS,
                     L10n.t("Reorder the bottom bar"), L10n.t("Puts the bottom bar's tabs in the order set below."), SettingsIcons.INTERFACE);
             if (build.contains(PatchFamily.REORDER_TABS)) ui.addPreference(mark(tabOrderRow(context), SettingsIcons.INTERFACE));

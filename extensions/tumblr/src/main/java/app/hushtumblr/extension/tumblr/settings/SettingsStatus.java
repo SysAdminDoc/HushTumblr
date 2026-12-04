@@ -167,6 +167,9 @@ public final class SettingsStatus {
     public static boolean exploreTab() { return false; }
     public static boolean hideNotificationsTab() { return false; }
     public static boolean notificationsTab() { return false; }
+    public static boolean hideSideMenu() { return false; }
+    public static boolean sideMenuFlags() { return false; }
+    public static boolean sideMenuRows() { return false; }
     public static boolean reorderTabs() { return false; }
     public static boolean tabOrder() { return false; }
     public static boolean fixPushNotifications() { return false; }

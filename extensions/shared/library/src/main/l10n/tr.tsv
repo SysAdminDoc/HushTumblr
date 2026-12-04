@@ -585,3 +585,6 @@ The word filter would keep this post. None of the words to hide are in the selec
 Other filters can still hide it.	Diğer filtreler yine de onu gizleyebilir.
 Hide posts with these words is off, so the word filter hides nothing yet.	“Bu kelimeleri içeren gönderileri gizle” kapalı, bu yüzden kelime filtresi henüz hiçbir şeyi gizlemiyor.
 HushTumblr is paused, so the word filter hides nothing right now.	HushTumblr duraklatıldı, bu yüzden kelime filtresi şu anda hiçbir şeyi gizlemiyor.
+Hide the side menu	Yan menüyü gizle
+the side menu's rows	yan menünün satırları
+Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.	Panoda menü düğmeli yeni başlık yerine klasik başlığı korur. Menü kaldığı sürece gizlediğin sekmeleri ve TumblrMart'ı içinde göstermez.

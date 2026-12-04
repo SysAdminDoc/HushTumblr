@@ -570,6 +570,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_dark_background_wallpaper": return L10n.t("Match my wallpaper");
             case "hushtumblr_hide_explore_tab": return L10n.t("Hide the Explore tab");
             case "hushtumblr_hide_notifications_tab": return L10n.t("Hide the Notifications tab");
+            case "hushtumblr_hide_side_menu": return L10n.t("Hide the side menu");
             case "hushtumblr_reorder_tabs": return L10n.t("Reorder the bottom bar");
             case "hushtumblr_fix_push_notifications": return L10n.t("Fix push notifications");
             default: throw new IllegalArgumentException("Unlisted backup switch");

@@ -585,3 +585,6 @@ The word filter would keep this post. None of the words to hide are in the selec
 Other filters can still hide it.	Andere Filter können ihn trotzdem ausblenden.
 Hide posts with these words is off, so the word filter hides nothing yet.	„Beiträge mit diesen Wörtern ausblenden“ ist aus, deshalb blendet der Wortfilter noch nichts aus.
 HushTumblr is paused, so the word filter hides nothing right now.	HushTumblr ist pausiert, deshalb blendet der Wortfilter gerade nichts aus.
+Hide the side menu	Seitenmenü ausblenden
+the side menu's rows	die Zeilen des Seitenmenüs
+Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.	Behält den klassischen Kopfbereich des Dashboards statt des neuen mit Menütaste. Solange das Menü bleibt, fehlen darin die Tabs und TumblrMart, die du ausgeblendet hast.

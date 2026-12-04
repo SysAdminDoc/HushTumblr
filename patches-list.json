@@ -1694,6 +1694,45 @@
       "options": []
     },
     {
+      "name": "Hide the side menu",
+      "description": "Keeps the dashboard's classic header instead of Tumblr's new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+      "category": "Navigation",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushTumblr settings"
+      ],
+      "compatiblePackages": {
+        "com.tumblr": [
+          "47.3.0.110"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Tumblr",
+          "packageName": "com.tumblr",
+          "description": null,
+          "appIconColor": 6453,
+          "signatures": [
+            "39ac9c821ad2d605e4849f066e8aad3cca27d5e13eb03ad8755be234a2985dfd"
+          ],
+          "targets": [
+            {
+              "version": "47.3.0.110",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 1470300110,
+                "ARMEABI_V7A": 1470300110,
+                "X86": 1470300110,
+                "X86_64": 1470300110
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide unread dots",
       "description": "Hides the unread dots and counts on the bottom bar's Dashboard, Communities and Notifications tabs, with a switch for each tab. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
       "category": "Navigation",

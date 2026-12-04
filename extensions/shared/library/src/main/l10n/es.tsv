@@ -585,3 +585,6 @@ The word filter would keep this post. None of the words to hide are in the selec
 Other filters can still hide it.	Otros filtros aún pueden ocultarla.
 Hide posts with these words is off, so the word filter hides nothing yet.	“Ocultar publicaciones con estas palabras” está desactivado, así que el filtro de palabras todavía no oculta nada.
 HushTumblr is paused, so the word filter hides nothing right now.	HushTumblr está en pausa, así que el filtro de palabras no oculta nada por ahora.
+Hide the side menu	Ocultar el menú lateral
+the side menu's rows	las filas del menú lateral
+Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.	Mantiene la cabecera clásica del panel en lugar de la nueva con botón de menú. Mientras el menú siga, deja fuera las pestañas y TumblrMart que hayas ocultado.

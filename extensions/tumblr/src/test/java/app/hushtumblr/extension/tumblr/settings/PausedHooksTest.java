@@ -111,6 +111,7 @@ import app.hushtumblr.extension.tumblr.ui.OptionalNudges;
 import app.hushtumblr.extension.tumblr.ui.AppFontForTests;
 import app.hushtumblr.extension.tumblr.ui.PostLines;
 import app.hushtumblr.extension.tumblr.ui.StoreButtons;
+import app.hushtumblr.extension.tumblr.ui.SideMenu;
 import app.hushtumblr.extension.tumblr.ui.MoreImages;
 import app.hushtumblr.extension.tumblr.ui.DarkControls;
 import app.hushtumblr.extension.tumblr.ui.ReadableText;
@@ -222,7 +223,8 @@ public class PausedHooksTest {
         // tips flag answers off. The tab's own flag is left to Tumblr (FeatureSwitches).
         probes.put(Settings.HIDE_COMMUNITIES_TAB, Arrays.asList(
                 BottomBarTabsForTests::hidesTheCommunitiesTab,
-                () -> !FeatureSwitches.isEnabled(FeatureSwitchesTest.flag("COMMUNITIES_TOOLTIPS"), true)));
+                () -> !FeatureSwitches.isEnabled(FeatureSwitchesTest.flag("COMMUNITIES_TOOLTIPS"), true),
+                () -> !SideMenu.communities(new ArrayList<>(), "Communities")));
         // The Blaze button in your blog's header answers off, and so do the Blaze buttons on posts:
         // the flame under your own post, Blaze in a post's menu and the share sheet, and a community
         // post menu's Promote row.
@@ -247,6 +249,9 @@ public class PausedHooksTest {
         // Tumblr's in-app update check answers off.
         probes.put(Settings.DISABLE_UPDATE_PROMPTS, Collections.singletonList(
                 () -> !FeatureSwitches.isEnabled(FeatureSwitchesTest.flag("IN_APP_UPDATE"), true)));
+        // The flag behind Tumblr's new header and its side menu answers off.
+        probes.put(Settings.HIDE_SIDE_MENU, Collections.singletonList(
+                () -> !FeatureSwitches.isEnabled(FeatureSwitchesTest.flag("SIDE_NAVIGATION_DRAWER"), true)));
         // A page with a suggested blog card comes back without it.
         probes.put(Settings.HIDE_SUGGESTED_BLOGS, Collections.singletonList(TimelineItems::aPageLosesItsBlogCard));
         // A page with a suggested community card comes back without it.
@@ -267,7 +272,9 @@ public class PausedHooksTest {
         probes.put(Settings.TAG_BLOG_SEARCH, Collections.singletonList(
                 () -> BlogTags.blogScreen(0, (HushTagBlog) () -> "staff")));
         // The Premium diamond is hidden.
-        probes.put(Settings.HIDE_TUMBLRMART, Collections.singletonList(() -> StoreButtons.hideDiamond(null, null)));
+        probes.put(Settings.HIDE_TUMBLRMART, Arrays.asList(() -> StoreButtons.hideDiamond(null, null),
+                () -> !SideMenu.tumblrMart(new ArrayList<>(), "TumblrMart"),
+                () -> !SideMenu.premium(new ArrayList<>(), "Go Premium")));
         // The like, reblog and comment counts under a post are blank, a community reaction keeps its
         // emoji without its count, and a comment in a post's notes loses its own counts, the ones
         // its buttons tell TalkBack included.
@@ -324,9 +331,11 @@ public class PausedHooksTest {
                 DarkBackgroundForTests::paintsATheme, DarkBackgroundForTests::paintsTheDesignColors));
         probes.put(Settings.DARK_BACKGROUND_WALLPAPER, Collections.singletonList(DarkBackgroundForTests::choosesTheWallpaper));
         // The Explore tab's button goes when the bar is built.
-        probes.put(Settings.HIDE_EXPLORE_TAB, Collections.singletonList(BottomBarTabsForTests::hidesTheExploreTab));
-        // The Notifications tab's button goes when the bar is built.
-        probes.put(Settings.HIDE_NOTIFICATIONS_TAB, Collections.singletonList(BottomBarTabsForTests::hidesTheNotificationsTab));
+        probes.put(Settings.HIDE_EXPLORE_TAB, Arrays.asList(BottomBarTabsForTests::hidesTheExploreTab,
+                () -> !SideMenu.explore(new ArrayList<>(), "Explore")));
+        // The Notifications tab's button goes when the bar is built, and the side menu's Activity row with it.
+        probes.put(Settings.HIDE_NOTIFICATIONS_TAB, Arrays.asList(BottomBarTabsForTests::hidesTheNotificationsTab,
+                () -> !SideMenu.activity(new ArrayList<>(), "Activity")));
         // The tab list puts the saved first tab first. The order is saved here like the words above;
         // paused, it answers empty and Tumblr's order stays.
         TextSettings.TAB_ORDER.save(BottomBarTabsForTests.PROBE_ORDER);

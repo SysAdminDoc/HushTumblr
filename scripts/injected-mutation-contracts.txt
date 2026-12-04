@@ -85,6 +85,7 @@ family|hideSaveButton|Hide the Save button|saveButton
 family|hideUnreadDots|Hide unread dots|unreadDots
 family|hideExploreTab|Hide the Explore tab|exploreTab
 family|hideNotificationsTab|Hide the Notifications tab|notificationsTab
+family|hideSideMenu|Hide the side menu|sideMenuFlags,sideMenuRows
 family|reorderTabs|Reorder the bottom bar|tabOrder
 family|darkBackground|Dark background color|themeBackground
 family|showMutualMarkers|Show mutual markers|primaryBlogMutuals
@@ -116,7 +117,7 @@ mutation|photoAltTextCaptions,galleryAltTextCaptions|imageDescriptions|Lapp/hush
 # The feature check's answer, with the feature: the hook, the text only the feature enum's
 # <clinit> holds, the text only the check's companion holds, and the families that ask the hook
 # without owning one of these capabilities (Hide ads, whose own capability is its timeline rule).
-mutation|analyticsFlags,adFreeBannerFlags,tumblrTvFlags,communitiesTabFlags,blazePromptFlags,screenshotSharingFlags,updatePromptFlags|featureSwitch|Lapp/hushtumblr/extension/tumblr/flags/FeatureSwitches;->isEnabled(Ljava/lang/Enum;Z)Z|Whether or not we should show the Tumblr Blaze landing page banner|You're checking for Feature.isEnabled() with a non-boolean bucket!|hideAds
+mutation|analyticsFlags,adFreeBannerFlags,tumblrTvFlags,communitiesTabFlags,blazePromptFlags,screenshotSharingFlags,updatePromptFlags,sideMenuFlags|featureSwitch|Lapp/hushtumblr/extension/tumblr/flags/FeatureSwitches;->isEnabled(Ljava/lang/Enum;Z)Z|Whether or not we should show the Tumblr Blaze landing page banner|You're checking for Feature.isEnabled() with a non-boolean bucket!|hideAds
 # Each timeline page's items, first thing in both constructors, the copy the blog posts, likes and
 # blog search subclasses keep, and the card and post families that need the hook for the
 # capability their own bridge backs.
@@ -200,6 +201,10 @@ mutation|longTrailRows|longTrailRows|Lapp/hushtumblr/extension/tumblr/timeline/L
 # the Tumblr TV card's taps and the reply preview), then the post row composer, the post it reads,
 # the post card binder, a timeline item, the description view, the Tumblr TV card and the reply preview.
 mutation|longText|longText|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->authorCut(Z)Z|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->opened(Z)Z|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->description(Landroid/widget/TextView;)V|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->tvCaption(Landroid/view/View;)V|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->notePreview(Landroid/widget/TextView;)V|Llkf;|Ldm2;|Lgm2;|Lf3g;|Lcom/tumblr/ui/widget/ExpandableTextView;|Lcom/tumblr/videohub/view/VideoHubPostCardText;|Lcom/tumblr/ui/widget/TruncatingTextView;
+# Hide the side menu's five row hooks (Explore, Communities, Activity, TumblrMart, Go Premium), then
+# Home's label, which only the menu's builder reads, the four rows' labels and Go Premium's label,
+# which the builder's own row maker reads.
+mutation|sideMenuRows|sideMenuRows|Lapp/hushtumblr/extension/tumblr/ui/SideMenu;->explore(Ljava/util/List;Ljava/lang/Object;)Z|Lapp/hushtumblr/extension/tumblr/ui/SideMenu;->communities(Ljava/util/List;Ljava/lang/Object;)Z|Lapp/hushtumblr/extension/tumblr/ui/SideMenu;->activity(Ljava/util/List;Ljava/lang/Object;)Z|Lapp/hushtumblr/extension/tumblr/ui/SideMenu;->tumblrMart(Ljava/util/List;Ljava/lang/Object;)Z|Lapp/hushtumblr/extension/tumblr/ui/SideMenu;->premium(Ljava/util/List;Ljava/lang/Object;)Z|Lcom/tumblr/core/ui/R$string;->side_nav_row_home|Lcom/tumblr/R$string;->explore|Lcom/tumblr/core/ui/R$string;->communities_title|Lcom/tumblr/R$string;->activity|Lcom/tumblr/R$string;->tumblrmart|Lcom/tumblr/core/ui/R$string;->side_nav_row_go_premium
 # The Read more row's bind hook and the tap's question, the post's own Read more binder, the screen
 # it hands taps to, the row, a timeline item and its base class, the timeline screen, its adapter and
 # the two adapters above it, then the binder's, the item's and the timeline's bridges, then the

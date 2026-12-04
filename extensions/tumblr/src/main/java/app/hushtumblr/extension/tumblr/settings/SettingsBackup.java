@@ -178,6 +178,7 @@ public final class SettingsBackup {
             Settings.DARK_BACKGROUND_WALLPAPER,
             Settings.HIDE_EXPLORE_TAB,
             Settings.HIDE_NOTIFICATIONS_TAB,
+            Settings.HIDE_SIDE_MENU,
             Settings.REORDER_TABS,
             Settings.FIX_PUSH_NOTIFICATIONS));
 

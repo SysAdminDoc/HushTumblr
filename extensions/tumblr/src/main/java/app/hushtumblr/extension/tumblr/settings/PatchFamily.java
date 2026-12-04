@@ -118,6 +118,7 @@ public enum PatchFamily {
     DARK_BACKGROUND(FamilyNames.DARK_BACKGROUND, "darkBackground", null, Settings.DARK_BACKGROUND, Settings.DARK_BACKGROUND_WALLPAPER),
     HIDE_EXPLORE_TAB(FamilyNames.HIDE_EXPLORE_TAB, "hideExploreTab", null, Settings.HIDE_EXPLORE_TAB),
     HIDE_NOTIFICATIONS_TAB(FamilyNames.HIDE_NOTIFICATIONS_TAB, "hideNotificationsTab", null, Settings.HIDE_NOTIFICATIONS_TAB),
+    HIDE_SIDE_MENU(FamilyNames.HIDE_SIDE_MENU, "hideSideMenu", null, Settings.HIDE_SIDE_MENU),
     REORDER_TABS(FamilyNames.REORDER_TABS, "reorderTabs", null, Settings.REORDER_TABS),
     FIX_PUSH_NOTIFICATIONS(FamilyNames.FIX_PUSH_NOTIFICATIONS, "fixPushNotifications", null, Settings.FIX_PUSH_NOTIFICATIONS),
     FILTER_ACTIVITY_NOTIFICATIONS(FamilyNames.FILTER_ACTIVITY_NOTIFICATIONS, "filterActivityNotifications", null,
@@ -199,7 +200,7 @@ public enum PatchFamily {
 
     /** The families the Interface page holds. The page and its home row both read this. */
     static final Set<PatchFamily> INTERFACE_PAGE = Collections.unmodifiableSet(EnumSet.of(REORDER_TABS,
-            HIDE_NOTIFICATIONS_TAB, HIDE_EXPLORE_TAB, DARK_BACKGROUND, HIDE_UNREAD_DOTS, HIDE_TUMBLRMART,
+            HIDE_NOTIFICATIONS_TAB, HIDE_EXPLORE_TAB, HIDE_SIDE_MENU, DARK_BACKGROUND, HIDE_UNREAD_DOTS, HIDE_TUMBLRMART,
             TURN_OFF_SCREENSHOT_SHARING, SKIP_REVIEW_PROMPTS, HIDE_BLOG_NOTIFICATION_REMINDERS,
             HIDE_GIFT_MESSAGE_POPUPS, HIDE_BLAZE_PROMPTS, HIDE_COMMUNITIES_TAB, HIDE_TUMBLR_TV, LINE_BETWEEN_POSTS, APP_FONT,
             FIT_FULL_SCREEN_VIDEOS, TAP_TO_PLAY_FEED_VIDEOS, HIDE_MORE_POSTS_LIKE_THIS, TEXT_SIZE, MORE_IMAGES_PER_POST,
@@ -291,6 +292,9 @@ public enum PatchFamily {
         THEME_BACKGROUND(DARK_BACKGROUND, "themeBackground", "Dark background color"),
         EXPLORE_TAB(HIDE_EXPLORE_TAB, "exploreTab", "Hide the Explore tab"),
         NOTIFICATIONS_TAB(HIDE_NOTIFICATIONS_TAB, "notificationsTab", "Hide the Notifications tab"),
+        // Two parts: the flag that brings the new header, and the menu's rows while it's kept.
+        SIDE_MENU_FLAGS(HIDE_SIDE_MENU, "sideMenuFlags", "Hide the side menu"),
+        SIDE_MENU_ROWS(HIDE_SIDE_MENU, "sideMenuRows", "the side menu's rows"),
         TAB_ORDER(REORDER_TABS, "tabOrder", "Reorder the bottom bar"),
         FIREBASE_CERTIFICATE(FIX_PUSH_NOTIFICATIONS, "firebaseCertificate", "Fix push notifications");
 

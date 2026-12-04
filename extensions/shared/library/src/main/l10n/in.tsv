@@ -585,3 +585,6 @@ The word filter would keep this post. None of the words to hide are in the selec
 Other filters can still hide it.	Filter lain masih bisa menyembunyikannya.
 Hide posts with these words is off, so the word filter hides nothing yet.	“Sembunyikan postingan dengan kata ini” nonaktif, jadi filter kata belum menyembunyikan apa pun.
 HushTumblr is paused, so the word filter hides nothing right now.	HushTumblr dijeda, jadi filter kata tidak menyembunyikan apa pun untuk saat ini.
+Hide the side menu	Sembunyikan menu samping
+the side menu's rows	baris menu samping
+Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.	Mempertahankan header klasik dasbor, bukan header baru dengan tombol menu. Selama menu masih ada, tab dan TumblrMart yang kamu sembunyikan tidak ditampilkan di dalamnya.

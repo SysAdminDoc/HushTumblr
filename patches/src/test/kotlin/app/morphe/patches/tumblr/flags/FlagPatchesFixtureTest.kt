@@ -78,6 +78,12 @@ class FlagPatchesFixtureTest {
     fun `Disable update prompts claims a flag Tumblr has and turns its switch on`() =
         check(disableUpdatePromptsPatch, "disableUpdatePrompts", "updatePromptFlags", "IN_APP_UPDATE")
 
+    /** Its row hooks need Tumblr's side menu builder, so HideSideMenuFixtureTest runs the patch itself. */
+    @Test
+    fun `Hide the side menu claims a flag Tumblr has`() {
+        for (build in Fixtures.declaredBuilds()) checkClaims(build, "SIDE_NAVIGATION_DRAWER")
+    }
+
     /**
      * Hide ads stops the full-screen ad Tumblr shows on opening a blog through two flags it claims in
      * the extension's table. In each declared build, Tumblr's interstitial manager hands each flag to
@@ -160,14 +166,8 @@ class FlagPatchesFixtureTest {
      * claim table.
      */
     private fun check(patch: BytecodePatch, status: String, capability: String, vararg flags: String) {
-        val claimed = claimedFlags()
         for (build in Fixtures.declaredBuilds()) {
-            val feature = featureEnum(build)
-            val constants = feature.staticFields.filter { it.type == feature.type }.map { it.name }.toSet()
-            for (flag in flags) {
-                assertTrue("${build.name}: $flag isn't a constant of Tumblr's feature enum", flag in constants)
-                assertTrue("$flag isn't claimed in the extension's table", flag in claimed)
-            }
+            checkClaims(build, *flags)
             val context = PatchContexts.of(ExtensionDex.classes())
             patch.execute(context)
             for (flag in listOf(status, capability)) {
@@ -175,6 +175,17 @@ class FlagPatchesFixtureTest {
                     .implementation!!.instructions.first()
                 assertEquals("${build.name}: $flag", 1, (first as NarrowLiteralInstruction).narrowLiteral)
             }
+        }
+    }
+
+    /** Each of [flags] is a constant of [build]'s feature enum and is claimed in the extension's table. */
+    private fun checkClaims(build: File, vararg flags: String) {
+        val claimed = claimedFlags()
+        val feature = featureEnum(build)
+        val constants = feature.staticFields.filter { it.type == feature.type }.map { it.name }.toSet()
+        for (flag in flags) {
+            assertTrue("${build.name}: $flag isn't a constant of Tumblr's feature enum", flag in constants)
+            assertTrue("$flag isn't claimed in the extension's table", flag in claimed)
         }
     }
 }

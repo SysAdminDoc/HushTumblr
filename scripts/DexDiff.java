@@ -308,7 +308,7 @@ public class DexDiff {
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 3), Map.entry("textScale", 4),
-            Map.entry("readableText", 6), Map.entry("darkControls", 5), Map.entry("longText", 12));
+            Map.entry("readableText", 6), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11));
 
     /**
      * A start-call, next-call, sole-call or once-call line: its method reference, the next-call's
@@ -5911,6 +5911,63 @@ public class DexDiff {
         }
 
         /**
+         * Hide the side menu's row hooks. The side menu's builder is the one no-argument instance
+         * method returning a List that reads Home's label (s5). Explore, Communities, Activity and
+         * TumblrMart (s6 to s9) each read their label and add the row made from it with the next
+         * List.add; Go Premium is the last add, of the row a maker of the builder's own class hands
+         * back, and that maker reads s10. Each of those five adds becomes its hook (s0 to s4) in
+         * place, on the same list and row, and every other add stays Tumblr's.
+         */
+        void sideMenuRows(Contract c) {
+            List<String> s = c.strings;
+            String add = "Ljava/util/List;->add(Ljava/lang/Object;)Z";
+            List<Method> builders = new ArrayList<>();
+            for (ClassDef owner : clean.classes.values()) {
+                if (owner.getType().startsWith(OWN)) continue;
+                for (Method m : owner.getMethods()) if (m.getImplementation() != null && !isStatic(m) && descriptor(m).equals("()Ljava/util/List;")
+                        && instructions(m).stream().anyMatch(i -> i.getOpcode() == Opcode.SGET && names(field(i), s.get(5)))) builders.add(m);
+            }
+            Method old = unique(builders, "the side menu's builder");
+            if (old == null) { capability(c.callee, false); return; }
+            List<Instruction> was = instructions(old);
+            List<Integer> adds = callSites(was, add);
+            List<Integer> sites = new ArrayList<>();
+            for (int n = 0; n < 4; n++) {
+                String label = s.get(6 + n);
+                int read = firstIndex(was, 0, i -> i.getOpcode() == Opcode.SGET && names(field(i), label));
+                int at = read < 0 ? -1 : adds.stream().filter(a -> a > read).findFirst().orElse(-1);
+                if (at < 0) fail("the side menu's builder " + old + " no longer adds a row made from " + label);
+                sites.add(at);
+            }
+            int last = adds.isEmpty() ? -1 : adds.get(adds.size() - 1);
+            MethodReference maker = last >= 2 && was.get(last - 2).getOpcode() == Opcode.INVOKE_DIRECT ? called(was.get(last - 2)) : null;
+            Method made = maker != null && maker.getDefiningClass().equals(old.getDefiningClass()) ? clean.methods.get(maker.toString()) : null;
+            boolean premium = made != null && made.getImplementation() != null
+                    && instructions(made).stream().anyMatch(i -> i.getOpcode() == Opcode.SGET && names(field(i), s.get(10)));
+            if (!premium) fail("the side menu's builder " + old + " no longer adds its Go Premium row last");
+            sites.add(premium ? last : -1);
+            Method m = actual(old);
+            boolean found = m != null && !sites.contains(-1);
+            for (int n = 0; n < 5 && found; n++) {
+                List<Integer> hooked = calls(m, s.get(n), 1);
+                int at = sites.get(n);
+                Instruction before = was.get(at);
+                List<Integer> registers = arguments(before);
+                boolean shaped = hooked.size() == 1 && hooked.get(0) == at && registers.size() == 2
+                        && movesTo(get(was, at - 1), registers.get(1), Opcode.MOVE_RESULT_OBJECT)
+                        && arguments(instructions(m).get(at)).equals(registers);
+                if (!shaped) { fail(s.get(n) + " doesn't take over the add of its own row, on the same list and row, in " + m); found = false; break; }
+                vouch(m, at, registers);
+                edits.computeIfAbsent(m.toString(), k -> new FeatureEdits()).replacements.put(at, before);
+            }
+            if (found && callSites(instructions(m), add).size() != adds.size() - 5) {
+                fail("the side menu's builder " + m + " lost a row Hide the side menu doesn't hook");
+                found = false;
+            }
+            capability(c.callee, found);
+        }
+
+        /**
          * Text size changes none of Tumblr's code. The settings entry's activity callbacks, which the
          * settings rule holds to Tumblr's application, hand the application and each screen to the
          * extension. Each hook is in the patched APK, static and void, and the entry calls it.
@@ -7864,6 +7921,7 @@ public class DexDiff {
                     case "readableText": readableText(c); break;
                     case "darkControls": darkControls(c); break;
                     case "longText": longText(c); break;
+                    case "sideMenuRows": sideMenuRows(c); break;
                     case "textScale": textScale(c); break;
                     case "feedVideoTap": feedVideoTap(c); break;
                     case "imageSizes": imageSizes(c); break;
