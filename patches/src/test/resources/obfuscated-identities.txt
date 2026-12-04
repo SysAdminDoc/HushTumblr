@@ -117,6 +117,11 @@ patches/src/main/kotlin/app/morphe/patches/tumblr/timeline/CollapseLongPostsPatc
 patches/src/main/kotlin/app/morphe/patches/tumblr/timeline/CollapseLongPostsPatch.kt|Lnj2;
 patches/src/main/kotlin/app/morphe/patches/tumblr/timeline/CollapseLongPostsPatch.kt|Lzvl;
 patches/src/main/kotlin/app/morphe/patches/tumblr/timeline/CollapseLongPostsPatch.kt|Lf3g;
+# Unfold long text. Lgm2 is the post card binder: the method that picks a post card's rows reads the
+# post's opened answer (i2) before Tumblr's height cut, the fade with View post, and the hook answers
+# that one read. The exact-target fixture test binds the descriptor and the read, and refuses a
+# changed shape.
+patches/src/main/kotlin/app/morphe/patches/tumblr/timeline/UnfoldLongTextPatch.kt|Lgm2;
 # Lx6h is the reblog trail entry: its constructor splits the entry's blocks into rows (field l), then
 # reads its author's cut (field j), an index into its blocks (field h). Field o is its ask layout.
 patches/src/main/kotlin/app/morphe/patches/tumblr/timeline/CollapseLongTrails.kt|Lx6h;

@@ -544,6 +544,9 @@ About a screen	Cerca de uma tela
 About two screens	Cerca de duas telas
 %1$s. Tap to change.	%1$s. Toque para mudar.
 Couldn't save the length. Try again.	Não deu para salvar o tamanho. Tente de novo.
+# context: the Unfold long text switch on the Posts page, and its summary. Keep reading and View post are the labels Tumblr puts under a cut post; use the ones Tumblr shows in this language.
+Unfold long text	Expandir textos longos
+Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.	Mostra os posts inteiros em vez de Continuar lendo ou Ver post, e o texto completo das descrições de blogs, das legendas da Tumblr TV e das prévias de respostas.
 # context: the menu a long press on a video in a post opens, its clipboard label and the notes after a pick
 Share video link	Compartilhar link do vídeo
 Copy video link	Copiar link do vídeo

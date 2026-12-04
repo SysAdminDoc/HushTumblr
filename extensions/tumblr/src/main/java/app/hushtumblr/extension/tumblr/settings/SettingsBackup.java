@@ -170,6 +170,7 @@ public final class SettingsBackup {
             Settings.TAP_TO_PLAY_FEED_VIDEOS,
             Settings.SHARPER_IMAGES,
             Settings.COLLAPSE_LONG_POSTS,
+            Settings.UNFOLD_LONG_TEXT,
             Settings.MUTE_ROOT_POSTS,
             Settings.REVEAL_ALLOWED_MATURE_CONTENT,
             Settings.SHOW_MUTUAL_MARKERS,

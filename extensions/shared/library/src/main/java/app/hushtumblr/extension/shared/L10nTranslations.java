@@ -50,7 +50,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildDe() {
-        Map<String, String> table = new HashMap<>(1068);
+        Map<String, String> table = new HashMap<>(1072);
         fillDe0(table);
         fillDe1(table);
         fillDe2(table);
@@ -818,6 +818,8 @@ public final class L10nTranslations {
                 "Zeigt Bildbeschreibungen der Verfasser unter den Bildern.");
         table.put("Shows tall videos whole when you open them full screen, instead of cutting off the sides.",
                 "Zeigt hohe Videos im Vollbild ganz, statt die Seiten abzuschneiden.");
+        table.put("Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.",
+                "Zeigt ganze Beitr\u00e4ge statt Weiterlesen oder Beitrag ansehen und den vollen Text von Blogbeschreibungen, Tumblr-TV-Texten und Antwortvorschauen.");
         table.put("Sign in to your existing account",
                 "Mit deinem bestehenden Konto anmelden");
         table.put("Size",
@@ -920,11 +922,11 @@ public final class L10nTranslations {
                 "Nimmt den Reblog-Button aus der Leiste unter Beitr\u00e4gen.");
         table.put("Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Entfernt die Reblogs, die du gemacht hast, aus deinem Dashboard. Dein Blog und der Rest von Tumblr zeigen sie weiterhin.");
-        table.put("Takes the share button out of the footer under posts.",
-                "Nimmt den Teilen-Button aus der Leiste unter Beitr\u00e4gen.");
     }
 
     private static void fillDe7(Map<String, String> table) {
+        table.put("Takes the share button out of the footer under posts.",
+                "Nimmt den Teilen-Button aus der Leiste unter Beitr\u00e4gen.");
         table.put("Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Entfernt die Tags, denen du laut Tumblr folgen sollst, samt ihren \u00dcberschriften aus deinem Dashboard und anderen Feeds.");
         table.put("Takes the tags off the bottom of posts in your dashboard and other feeds, and keeps the source link.",
@@ -1043,11 +1045,11 @@ public final class L10nTranslations {
                 "Der Datenexport von Tumblr ist unabh\u00e4ngig von \u201eEinstellungen exportieren\u201c. F\u00fcr eine Kopie deiner pers\u00f6nlichen Daten meldest du dich auf der Tumblr-Website mit dem Konto an, das du bereits verwendest, und forderst sie in den Einstellungen unter \u201eDatenschutz\u201c an. In den Tumblr-Apps geht das nicht. Der Export der Posts eines Blogs ist eine andere Tumblr-Funktion mit eigenem Hilfeartikel.");
         table.put("Tumblr's order",
                 "Reihenfolge von Tumblr");
-        table.put("Tumblr's original signature is added to the app",
-                "Die originale Signatur von Tumblr wurde der App hinzugef\u00fcgt");
     }
 
     private static void fillDe8(Map<String, String> table) {
+        table.put("Tumblr's original signature is added to the app",
+                "Die originale Signatur von Tumblr wurde der App hinzugef\u00fcgt");
         table.put("Tumblr's own settings",
                 "Tumblrs eigene Einstellungen");
         table.put("Tumblr's own switch for hiding the date on every post.",
@@ -1076,6 +1078,8 @@ public final class L10nTranslations {
                 "Import r\u00fcckg\u00e4ngig machen");
         table.put("Undoing import",
                 "Import wird r\u00fcckg\u00e4ngig gemacht");
+        table.put("Unfold long text",
+                "Langen Text aufklappen");
         table.put("Unmute post",
                 "Post wieder anzeigen");
         table.put("Unmute post %1$s",
@@ -1159,7 +1163,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildEs() {
-        Map<String, String> table = new HashMap<>(1068);
+        Map<String, String> table = new HashMap<>(1072);
         fillEs0(table);
         fillEs1(table);
         fillEs2(table);
@@ -1927,6 +1931,8 @@ public final class L10nTranslations {
                 "Muestra debajo de las im\u00e1genes las descripciones proporcionadas por sus autores.");
         table.put("Shows tall videos whole when you open them full screen, instead of cutting off the sides.",
                 "Muestra completos los videos verticales al abrirlos a pantalla completa, sin recortar los lados.");
+        table.put("Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.",
+                "Muestra las publicaciones completas en lugar de Seguir leyendo o Ver publicaci\u00f3n, y el texto completo de las descripciones de blogs, los textos de Tumblr TV y las vistas previas de respuestas.");
         table.put("Sign in to your existing account",
                 "Inicia sesi\u00f3n en tu cuenta actual");
         table.put("Size",
@@ -2029,11 +2035,11 @@ public final class L10nTranslations {
                 "Quita el bot\u00f3n de reblogueo del pie de las publicaciones.");
         table.put("Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Quita los reblogs que hiciste de tu panel. Tu blog y el resto de Tumblr los siguen mostrando.");
-        table.put("Takes the share button out of the footer under posts.",
-                "Quita el bot\u00f3n Compartir del pie de las publicaciones.");
     }
 
     private static void fillEs7(Map<String, String> table) {
+        table.put("Takes the share button out of the footer under posts.",
+                "Quita el bot\u00f3n Compartir del pie de las publicaciones.");
         table.put("Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Quita las etiquetas que Tumblr te sugiere seguir, y sus encabezados, de tu panel y otros feeds.");
         table.put("Takes the tags off the bottom of posts in your dashboard and other feeds, and keeps the source link.",
@@ -2152,11 +2158,11 @@ public final class L10nTranslations {
                 "La exportaci\u00f3n de datos de Tumblr es independiente de Exportar ajustes. Para obtener una copia de tus datos personales, inicia sesi\u00f3n en el sitio web de Tumblr con la cuenta que ya utilizas y solic\u00edtala en Ajustes, en Privacidad. Las apps de Tumblr no pueden hacer esa solicitud. Exportar las publicaciones de un blog es otra funci\u00f3n de Tumblr, con su propio art\u00edculo de ayuda.");
         table.put("Tumblr's order",
                 "Orden de Tumblr");
-        table.put("Tumblr's original signature is added to the app",
-                "La firma original de Tumblr se a\u00f1adi\u00f3 a la app");
     }
 
     private static void fillEs8(Map<String, String> table) {
+        table.put("Tumblr's original signature is added to the app",
+                "La firma original de Tumblr se a\u00f1adi\u00f3 a la app");
         table.put("Tumblr's own settings",
                 "Configuraci\u00f3n propia de Tumblr");
         table.put("Tumblr's own switch for hiding the date on every post.",
@@ -2185,6 +2191,8 @@ public final class L10nTranslations {
                 "Deshacer importaci\u00f3n");
         table.put("Undoing import",
                 "Deshaciendo importaci\u00f3n");
+        table.put("Unfold long text",
+                "Desplegar textos largos");
         table.put("Unmute post",
                 "Dejar de silenciar la publicaci\u00f3n");
         table.put("Unmute post %1$s",
@@ -2268,7 +2276,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildIn() {
-        Map<String, String> table = new HashMap<>(1068);
+        Map<String, String> table = new HashMap<>(1072);
         fillIn0(table);
         fillIn1(table);
         fillIn2(table);
@@ -3036,6 +3044,8 @@ public final class L10nTranslations {
                 "Menampilkan deskripsi gambar dari penulis di bawah gambar.");
         table.put("Shows tall videos whole when you open them full screen, instead of cutting off the sides.",
                 "Menampilkan video tinggi secara utuh saat dibuka di layar penuh, tanpa memotong sisinya.");
+        table.put("Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.",
+                "Menampilkan postingan utuh, bukan Lanjutkan membaca atau Lihat postingan, serta teks lengkap deskripsi blog, keterangan Tumblr TV, dan pratinjau balasan.");
         table.put("Sign in to your existing account",
                 "Masuk ke akun yang sudah ada");
         table.put("Size",
@@ -3138,11 +3148,11 @@ public final class L10nTranslations {
                 "Menghapus tombol reblog dari bagian bawah postingan.");
         table.put("Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Menghapus reblog yang kamu buat dari dasbor. Blogmu dan bagian lain Tumblr tetap menampilkannya.");
-        table.put("Takes the share button out of the footer under posts.",
-                "Menghapus tombol bagikan dari bagian bawah postingan.");
     }
 
     private static void fillIn7(Map<String, String> table) {
+        table.put("Takes the share button out of the footer under posts.",
+                "Menghapus tombol bagikan dari bagian bawah postingan.");
         table.put("Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Menghapus tag yang disarankan Tumblr untuk kamu ikuti, beserta judulnya, dari dasbor dan feed lainnya.");
         table.put("Takes the tags off the bottom of posts in your dashboard and other feeds, and keeps the source link.",
@@ -3261,11 +3271,11 @@ public final class L10nTranslations {
                 "Ekspor data Tumblr terpisah dari Ekspor pengaturan. Untuk mendapatkan salinan data pribadi Anda, masuk di situs web Tumblr dengan akun yang sudah Anda gunakan, lalu minta di Pengaturan, pada bagian Privasi. Aplikasi Tumblr tidak dapat membuat permintaan itu. Mengekspor postingan blog adalah fitur Tumblr yang berbeda dengan artikel bantuannya sendiri.");
         table.put("Tumblr's order",
                 "Urutan Tumblr");
-        table.put("Tumblr's original signature is added to the app",
-                "Tanda tangan asli Tumblr ditambahkan ke aplikasi");
     }
 
     private static void fillIn8(Map<String, String> table) {
+        table.put("Tumblr's original signature is added to the app",
+                "Tanda tangan asli Tumblr ditambahkan ke aplikasi");
         table.put("Tumblr's own settings",
                 "Pengaturan Tumblr sendiri");
         table.put("Tumblr's own switch for hiding the date on every post.",
@@ -3294,6 +3304,8 @@ public final class L10nTranslations {
                 "Urungkan impor");
         table.put("Undoing import",
                 "Mengurungkan impor");
+        table.put("Unfold long text",
+                "Buka teks panjang");
         table.put("Unmute post",
                 "Tampilkan kembali postingan");
         table.put("Unmute post %1$s",
@@ -3377,7 +3389,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildPt_rBR() {
-        Map<String, String> table = new HashMap<>(1068);
+        Map<String, String> table = new HashMap<>(1072);
         fillPt_rBR0(table);
         fillPt_rBR1(table);
         fillPt_rBR2(table);
@@ -4145,6 +4157,8 @@ public final class L10nTranslations {
                 "Mostra abaixo das imagens as descri\u00e7\u00f5es fornecidas por seus autores.");
         table.put("Shows tall videos whole when you open them full screen, instead of cutting off the sides.",
                 "Mostra v\u00eddeos verticais inteiros ao abrir em tela cheia, sem cortar as laterais.");
+        table.put("Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.",
+                "Mostra os posts inteiros em vez de Continuar lendo ou Ver post, e o texto completo das descri\u00e7\u00f5es de blogs, das legendas da Tumblr TV e das pr\u00e9vias de respostas.");
         table.put("Sign in to your existing account",
                 "Entre na sua conta existente");
         table.put("Size",
@@ -4247,11 +4261,11 @@ public final class L10nTranslations {
                 "Tira o bot\u00e3o de reblogue do rodap\u00e9 dos posts.");
         table.put("Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Tira os reblogs que voc\u00ea fez do seu painel. Seu blog e o resto do Tumblr continuam mostrando esses reblogs.");
-        table.put("Takes the share button out of the footer under posts.",
-                "Tira o bot\u00e3o de compartilhar do rodap\u00e9 dos posts.");
     }
 
     private static void fillPt_rBR7(Map<String, String> table) {
+        table.put("Takes the share button out of the footer under posts.",
+                "Tira o bot\u00e3o de compartilhar do rodap\u00e9 dos posts.");
         table.put("Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Tira do seu painel e de outros feeds as tags que o Tumblr sugere que voc\u00ea siga, junto com os t\u00edtulos delas.");
         table.put("Takes the tags off the bottom of posts in your dashboard and other feeds, and keeps the source link.",
@@ -4370,11 +4384,11 @@ public final class L10nTranslations {
                 "A exporta\u00e7\u00e3o de dados do Tumblr \u00e9 separada de Exportar configura\u00e7\u00f5es. Para receber uma c\u00f3pia dos seus dados pessoais, entre no site do Tumblr com a conta que voc\u00ea j\u00e1 usa e fa\u00e7a o pedido em Configura\u00e7\u00f5es, na parte de Privacidade. Os apps do Tumblr n\u00e3o fazem esse pedido. Exportar os posts de um blog \u00e9 outro recurso do Tumblr, com um artigo de ajuda pr\u00f3prio.");
         table.put("Tumblr's order",
                 "Ordem do Tumblr");
-        table.put("Tumblr's original signature is added to the app",
-                "A assinatura original do Tumblr foi adicionada ao app");
     }
 
     private static void fillPt_rBR8(Map<String, String> table) {
+        table.put("Tumblr's original signature is added to the app",
+                "A assinatura original do Tumblr foi adicionada ao app");
         table.put("Tumblr's own settings",
                 "Configura\u00e7\u00f5es do pr\u00f3prio Tumblr");
         table.put("Tumblr's own switch for hiding the date on every post.",
@@ -4403,6 +4417,8 @@ public final class L10nTranslations {
                 "Desfazer importa\u00e7\u00e3o");
         table.put("Undoing import",
                 "Desfazendo importa\u00e7\u00e3o");
+        table.put("Unfold long text",
+                "Expandir textos longos");
         table.put("Unmute post",
                 "Reexibir post");
         table.put("Unmute post %1$s",
@@ -4486,7 +4502,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildTr() {
-        Map<String, String> table = new HashMap<>(1068);
+        Map<String, String> table = new HashMap<>(1072);
         fillTr0(table);
         fillTr1(table);
         fillTr2(table);
@@ -5254,6 +5270,8 @@ public final class L10nTranslations {
                 "Yazar\u0131n sa\u011flad\u0131\u011f\u0131 resim a\u00e7\u0131klamalar\u0131n\u0131 resimlerin alt\u0131nda g\u00f6sterir.");
         table.put("Shows tall videos whole when you open them full screen, instead of cutting off the sides.",
                 "Uzun videolar\u0131 tam ekranda a\u00e7t\u0131\u011f\u0131n\u0131zda kenarlar\u0131n\u0131 kesmeden b\u00fct\u00fcn olarak g\u00f6sterir.");
+        table.put("Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.",
+                "Devam\u0131n\u0131 oku veya G\u00f6nderiyi g\u00f6r\u00fcnt\u00fcle yerine g\u00f6nderilerin tamam\u0131n\u0131, blog a\u00e7\u0131klamalar\u0131n\u0131n, Tumblr TV a\u00e7\u0131klamalar\u0131n\u0131n ve yan\u0131t \u00f6nizlemelerinin tam metnini g\u00f6sterir.");
         table.put("Sign in to your existing account",
                 "Mevcut hesab\u0131n\u0131za giri\u015f yap\u0131n");
         table.put("Size",
@@ -5356,11 +5374,11 @@ public final class L10nTranslations {
                 "G\u00f6nderilerin alt\u0131ndaki RB d\u00fc\u011fmesini kald\u0131r\u0131r.");
         table.put("Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Yapt\u0131\u011f\u0131n yeniden bloglar\u0131 panondan kald\u0131r\u0131r. Blogun ve Tumblr'\u0131n geri kalan\u0131 onlar\u0131 g\u00f6stermeye devam eder.");
-        table.put("Takes the share button out of the footer under posts.",
-                "G\u00f6nderilerin alt\u0131ndaki payla\u015f d\u00fc\u011fmesini kald\u0131r\u0131r.");
     }
 
     private static void fillTr7(Map<String, String> table) {
+        table.put("Takes the share button out of the footer under posts.",
+                "G\u00f6nderilerin alt\u0131ndaki payla\u015f d\u00fc\u011fmesini kald\u0131r\u0131r.");
         table.put("Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Tumblr'\u0131n takip etmeni \u00f6nerdi\u011fi etiketleri ve ba\u015fl\u0131klar\u0131n\u0131 panondan ve di\u011fer ak\u0131\u015flardan kald\u0131r\u0131r.");
         table.put("Takes the tags off the bottom of posts in your dashboard and other feeds, and keeps the source link.",
@@ -5479,11 +5497,11 @@ public final class L10nTranslations {
                 "Tumblr'\u0131n veri d\u0131\u015fa aktar\u0131m\u0131, Ayarlar\u0131 d\u0131\u015fa aktar i\u015fleminden ayr\u0131d\u0131r. Ki\u015fisel verilerinizin bir kopyas\u0131n\u0131 almak i\u00e7in Tumblr'\u0131n web sitesinde zaten kulland\u0131\u011f\u0131n\u0131z hesapla oturum a\u00e7\u0131n ve Ayarlar'da Gizlilik b\u00f6l\u00fcm\u00fcnden isteyin. Tumblr uygulamalar\u0131 bu iste\u011fi yapamaz. Bir blogun g\u00f6nderilerini d\u0131\u015fa aktarmak, kendi yard\u0131m makalesi olan ayr\u0131 bir Tumblr \u00f6zelli\u011fidir.");
         table.put("Tumblr's order",
                 "Tumblr'\u0131n s\u0131ras\u0131");
-        table.put("Tumblr's original signature is added to the app",
-                "Tumblr'\u0131n orijinal imzas\u0131 uygulamaya eklendi");
     }
 
     private static void fillTr8(Map<String, String> table) {
+        table.put("Tumblr's original signature is added to the app",
+                "Tumblr'\u0131n orijinal imzas\u0131 uygulamaya eklendi");
         table.put("Tumblr's own settings",
                 "Tumblr'\u0131n kendi ayarlar\u0131");
         table.put("Tumblr's own switch for hiding the date on every post.",
@@ -5512,6 +5530,8 @@ public final class L10nTranslations {
                 "\u0130\u00e7e aktarmay\u0131 geri al");
         table.put("Undoing import",
                 "\u0130\u00e7e aktarma geri al\u0131n\u0131yor");
+        table.put("Unfold long text",
+                "Uzun metinleri a\u00e7");
         table.put("Unmute post",
                 "G\u00f6nderiyi yeniden g\u00f6ster");
         table.put("Unmute post %1$s",

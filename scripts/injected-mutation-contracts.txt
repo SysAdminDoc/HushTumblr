@@ -93,6 +93,7 @@ family|moreImagesPerPost|More images per post|imageLimit
 family|fixHardToReadText|Fix hard-to-read text|readableText
 family|darkSearchBarAndFollow|Dark search bar and Follow button|darkControls
 family|textSize|Text size|fontScale
+family|unfoldLongText|Unfold long text|longText
 
 mutation|settings|settings|Lcom/tumblr/App;|Lcom/tumblr/ui/activity/JumpoffActivity;|Lapp/hushtumblr/extension/tumblr/settings/SettingsEntry;
 # The HushTumblr row in Tumblr's own Settings screen: its package, the field its first row is
@@ -195,6 +196,10 @@ mutation|exploreHeaderAd|exploreHeaderAd|Lapp/hushtumblr/extension/tumblr/timeli
 mutation|shareLinkTag|shareLinkTag|Lapp/hushtumblr/extension/tumblr/privacy/ShareLinks;->dropShareTag()Z|source|share|Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;|Ljava/net/MalformedURLException;
 # The trail hook, the reblog trail entry, the trail item its constructor takes and the entry's ask layout.
 mutation|longTrailRows|longTrailRows|Lapp/hushtumblr/extension/tumblr/timeline/LongPosts;->trail(Ljava/lang/Integer;Ljava/lang/Object;Ljava/util/List;Ljava/util/List;)Ljava/lang/Integer;|Lx6h;|Lcom/tumblr/rumblr/model/post/ReblogTrail;|Lcom/tumblr/rumblr/model/post/blocks/BlockAskLayout;
+# Unfold long text's five hooks (the author's cut, whether a post was opened, the blog description,
+# the Tumblr TV card's taps and the reply preview), then the post row composer, the post it reads,
+# the post card binder, a timeline item, the description view, the Tumblr TV card and the reply preview.
+mutation|longText|longText|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->authorCut(Z)Z|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->opened(Z)Z|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->description(Landroid/widget/TextView;)V|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->tvCaption(Landroid/view/View;)V|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->notePreview(Landroid/widget/TextView;)V|Llkf;|Ldm2;|Lgm2;|Lf3g;|Lcom/tumblr/ui/widget/ExpandableTextView;|Lcom/tumblr/videohub/view/VideoHubPostCardText;|Lcom/tumblr/ui/widget/TruncatingTextView;
 # The Read more row's bind hook and the tap's question, the post's own Read more binder, the screen
 # it hands taps to, the row, a timeline item and its base class, the timeline screen, its adapter and
 # the two adapters above it, then the binder's, the item's and the timeline's bridges, then the

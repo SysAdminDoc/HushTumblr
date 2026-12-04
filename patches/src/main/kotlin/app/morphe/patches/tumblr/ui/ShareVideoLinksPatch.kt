@@ -71,7 +71,7 @@ val shareVideoLinksPatch = bytecodePatch(
         " Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
     default = true,
 ) {
-    category("Posts")
+    category("Downloads")
     dependsOn(settingsPatch, tumblrExtensionPatch)
     compatibleWith(*AppCompatibilities.tumblr())
     execute {

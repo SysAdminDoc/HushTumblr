@@ -744,6 +744,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Cuts long posts with a Read more row, at the length below. Tap it to open the whole post."),
                     SettingsIcons.POSTS);
             if (build.contains(PatchFamily.COLLAPSE_LONG_POSTS)) posts.addPreference(mark(longPostSizeRow(context), SettingsIcons.POSTS));
+            patchToggle(posts, context, build, PatchFamily.UNFOLD_LONG_TEXT, Settings.UNFOLD_LONG_TEXT,
+                    L10n.t("Unfold long text"),
+                    L10n.t("Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews."),
+                    SettingsIcons.POSTS);
             patchToggle(posts, context, build, PatchFamily.REVEAL_ALLOWED_MATURE_CONTENT,
                     Settings.REVEAL_ALLOWED_MATURE_CONTENT, L10n.t("Reveal allowed mature content"),
                     L10n.t("Removes the tap-to-reveal blur only when Tumblr confirms this account may view the content."),

@@ -92,6 +92,7 @@ import app.hushtumblr.extension.tumblr.timeline.HushPost;
 import app.hushtumblr.extension.tumblr.timeline.HushRootPost;
 import app.hushtumblr.extension.tumblr.timeline.HushTrail;
 import app.hushtumblr.extension.tumblr.timeline.LongPosts;
+import app.hushtumblr.extension.tumblr.timeline.LongText;
 import app.hushtumblr.extension.tumblr.timeline.TimelineFilter;
 import app.hushtumblr.extension.tumblr.timeline.TimelineItems;
 import app.hushtumblr.extension.tumblr.ui.AltTextCaptions;
@@ -351,6 +352,8 @@ public class PausedHooksTest {
         probes.put(Settings.TEXT_SIZE, Collections.singletonList(TextSizeForTests::aStartScales));
         // The post editor's image limit is the website's 30.
         probes.put(Settings.MORE_IMAGES_PER_POST, Collections.singletonList(() -> MoreImages.imageBlocks(10) != 10));
+        // An author's Keep reading cut and Tumblr's height cut both come off.
+        probes.put(Settings.UNFOLD_LONG_TEXT, Arrays.asList(() -> !LongText.authorCut(true), () -> LongText.opened(false)));
         // A related tag grows to fit its text, and a blog's search box gets a shade behind what's typed.
         probes.put(Settings.FIX_HARD_TO_READ_TEXT, Arrays.asList(
                 () -> ReadableText.relatedTagHeight(new android.widget.TextView(context), 47) != 47,

@@ -557,6 +557,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_tap_to_play_feed_videos": return L10n.t("Tap to play feed videos");
             case "hushtumblr_sharper_images": return L10n.t("Sharper images");
             case "hushtumblr_collapse_long_posts": return L10n.t("Collapse long posts");
+            case "hushtumblr_unfold_long_text": return L10n.t("Unfold long text");
             case "hushtumblr_mute_root_posts": return L10n.t("Mute posts locally");
             case "hushtumblr_reveal_allowed_mature_content": return L10n.t("Reveal allowed mature content");
             case "hushtumblr_show_mutual_markers": return L10n.t("Show mutual markers");

@@ -2126,7 +2126,7 @@
     {
       "name": "Share video links",
       "description": "Long-press a video in a post to share or copy its direct link, or save the video to your phone. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
-      "category": "Posts",
+      "category": "Downloads",
       "use": true,
       "dependencies": [
         "BytecodePatch",
@@ -2482,6 +2482,46 @@
       "use": true,
       "dependencies": [
         "BytecodePatch",
+        "HushTumblr settings"
+      ],
+      "compatiblePackages": {
+        "com.tumblr": [
+          "47.3.0.110"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Tumblr",
+          "packageName": "com.tumblr",
+          "description": null,
+          "appIconColor": 6453,
+          "signatures": [
+            "39ac9c821ad2d605e4849f066e8aad3cca27d5e13eb03ad8755be234a2985dfd"
+          ],
+          "targets": [
+            {
+              "version": "47.3.0.110",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 1470300110,
+                "ARMEABI_V7A": 1470300110,
+                "X86": 1470300110,
+                "X86_64": 1470300110
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unfold long text",
+      "description": "Shows long posts whole in your timelines and on blogs, without Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
+      "category": "Posts",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "Collapse long posts",
         "HushTumblr settings"
       ],
       "compatiblePackages": {

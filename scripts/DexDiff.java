@@ -308,7 +308,7 @@ public class DexDiff {
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 3), Map.entry("textScale", 4),
-            Map.entry("readableText", 6), Map.entry("darkControls", 5));
+            Map.entry("readableText", 6), Map.entry("darkControls", 5), Map.entry("longText", 12));
 
     /**
      * A start-call, next-call, sole-call or once-call line: its method reference, the next-call's
@@ -5812,6 +5812,105 @@ public class DexDiff {
         }
 
         /**
+         * The one call in [old] to the post's [name] answer, its move-result and then [test] on it:
+         * the hook takes that answer right after it lands and gives its own back in the same register.
+         */
+        boolean answerHook(Method old, String post, String name, Opcode test, String hook) {
+            if (old == null) return false;
+            List<Instruction> was = instructions(old);
+            List<Integer> reads = new ArrayList<>();
+            for (int k = 0; k < was.size(); k++) if (isCall(was.get(k), post, name, "()Z")) reads.add(k);
+            int read = reads.size() == 1 ? reads.get(0) : -1;
+            Instruction moved = read < 0 ? null : get(was, read + 1), branch = read < 0 ? null : get(was, read + 2);
+            int answer = moved != null && moved.getOpcode() == Opcode.MOVE_RESULT ? firstRegister(moved) : -1;
+            if (answer < 0 || answer >= 16 || branch == null || branch.getOpcode() != test || firstRegister(branch) != answer) {
+                fail(hook + ": " + post + "->" + name + " no longer decides the branch right after it in " + old);
+                return false;
+            }
+            return hookAt(old, actual(old), read + 2, hook, List.of(answer), answer, List.of(answer));
+        }
+
+        /**
+         * Unfold long text. The post row composer's read of the author's cut and the post card
+         * binder's read of whether a post was opened each go through their hook right after Tumblr
+         * reads them. The blog description hands itself to its hook right after its text is set,
+         * when its one flag is the one its height runnable returns on. The Tumblr TV card's tap method
+         * and the reply preview's setText hand theirs over first thing. The patch refuses a build
+         * where any of these changed, so the shape here is every check it makes.
+         */
+        void longText(Contract c) {
+            List<String> s = c.strings;
+            String post = s.get(6), item = s.get(8), expandable = s.get(9), text = "Landroid/widget/TextView;";
+            String setText = "(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V";
+            List<Method> builders = new ArrayList<>(), checks = new ArrayList<>();
+            ClassDef composer = clean.classes.get(s.get(5)), binder = clean.classes.get(s.get(7));
+            if (composer != null) for (Method m : composer.getMethods()) if (m.getImplementation() != null && !isStatic(m)
+                    && instructions(m).stream().anyMatch(i -> isCall(i, post, "d2", "()Z"))) builders.add(m);
+            if (binder != null) for (Method m : binder.getMethods()) if (m.getImplementation() != null && !isStatic(m)
+                    && descriptor(m).equals("(" + item + ")Z") && instructions(m).stream().anyMatch(i -> isCall(i, post, "i2", "()Z"))) checks.add(m);
+            boolean found = answerHook(unique(builders, "the post row composer's read of the author's cut"), post, "d2", Opcode.IF_EQZ, s.get(0));
+            found &= answerHook(unique(checks, "the post card binder's height cut check"), post, "i2", Opcode.IF_NEZ, s.get(1));
+
+            ClassDef view = clean.classes.get(expandable);
+            List<Method> described = new ArrayList<>();
+            List<String> flags = new ArrayList<>();
+            if (view != null) {
+                for (Field f : view.getFields()) if (!AccessFlags.STATIC.isSet(f.getAccessFlags()) && f.getType().equals("Z")) flags.add(f.getName());
+                for (Method m : view.getMethods()) if (m.getImplementation() != null && !isStatic(m) && m.getName().equals("setText")
+                        && descriptor(m).equals(setText)) described.add(m);
+            }
+            Method description = unique(described, "the blog description's setText");
+            boolean shaped = false;
+            if (description != null && flags.size() == 1) {
+                List<Instruction> was = instructions(description);
+                int self = parameter(description, -1);
+                Instruction made = get(was, 1);
+                ClassDef runnable = made != null && made.getOpcode() == Opcode.NEW_INSTANCE ? clean.classes.get(String.valueOf(reference(made))) : null;
+                Method run = null;
+                if (runnable != null) for (Method m : runnable.getMethods()) if (m.getName().equals("run") && descriptor(m).equals("()V") && m.getImplementation() != null) run = m;
+                MethodReference asked = run == null ? null : instructions(run).stream().filter(i -> i.getOpcode() == Opcode.INVOKE_STATIC)
+                        .findFirst().map(FeatureCheck::called).orElse(null);
+                Method accessor = null;
+                if (asked != null && asked.getDefiningClass().equals(expandable) && descriptor(asked).equals("(" + expandable + ")Z"))
+                    for (Method m : view.getMethods()) if (m.getName().equals(asked.getName()) && descriptor(m).equals(descriptor(asked)) && isStatic(m)) accessor = m;
+                List<Instruction> reads = accessor == null || accessor.getImplementation() == null ? List.of() : instructions(accessor);
+                shaped = isCall(get(was, 0), text, "setText", setText) && get(was, 0).getOpcode() == Opcode.INVOKE_SUPER
+                        && arguments(get(was, 0)).get(0) == self
+                        && reads.size() == 2 && reads.get(0).getOpcode() == Opcode.IGET_BOOLEAN && field(reads.get(0)) != null
+                        && field(reads.get(0)).getName().equals(flags.get(0)) && reads.get(1).getOpcode() == Opcode.RETURN
+                        && firstRegister(reads.get(1)) == firstRegister(reads.get(0));
+                if (shaped) found &= hookAt(description, actual(description), 1, s.get(2), List.of(self), -1, List.of(self));
+            }
+            if (!shaped) { fail(s.get(2) + ": the blog description no longer sets its text and then a height its one flag skips"); found = false; }
+
+            ClassDef card = clean.classes.get(s.get(10));
+            Set<String> texts = new HashSet<>();
+            List<Method> taps = new ArrayList<>();
+            if (card != null) {
+                for (Field f : card.getFields()) if (!AccessFlags.STATIC.isSet(f.getAccessFlags()) && f.getType().equals(text)) texts.add(f.getName());
+                for (Method m : card.getMethods()) {
+                    if (m.getImplementation() == null || isStatic(m) || !m.getReturnType().equals("V") || m.getParameterTypes().size() != 1) continue;
+                    List<Instruction> was = instructions(m);
+                    Set<String> read = new HashSet<>();
+                    for (Instruction i : was) { FieldReference f = field(i); if (f != null && f.getDefiningClass().equals(s.get(10)) && f.getType().equals(text)) read.add(f.getName()); }
+                    if (texts.size() == 2 && read.equals(texts) && was.stream().filter(i -> isCall(i, "Landroid/view/View;", "setOnClickListener",
+                            "(Landroid/view/View$OnClickListener;)V")).count() == 2) taps.add(m);
+                }
+            }
+            Method tap = unique(taps, "the Tumblr TV card's taps on its caption and more link");
+            found &= tap != null && hookAt(tap, actual(tap), 0, s.get(3), List.of(parameter(tap, -1)), -1, List.of(parameter(tap, -1)));
+
+            ClassDef preview = clean.classes.get(s.get(11));
+            List<Method> previews = new ArrayList<>();
+            if (preview != null) for (Method m : preview.getMethods()) if (m.getImplementation() != null && !isStatic(m)
+                    && m.getName().equals("setText") && descriptor(m).equals(setText)
+                    && instructions(m).stream().anyMatch(i -> i.getOpcode() == Opcode.INVOKE_SUPER && isCall(i, text, "setText", setText))) previews.add(m);
+            Method note = unique(previews, "the reply preview's setText");
+            found &= note != null && hookAt(note, actual(note), 0, s.get(4), List.of(parameter(note, -1)), -1, List.of(parameter(note, -1)));
+            capability(c.callee, found);
+        }
+
+        /**
          * Text size changes none of Tumblr's code. The settings entry's activity callbacks, which the
          * settings rule holds to Tumblr's application, hand the application and each screen to the
          * extension. Each hook is in the patched APK, static and void, and the entry calls it.
@@ -7764,6 +7863,7 @@ public class DexDiff {
                     case "imageLimit": imageLimit(c); break;
                     case "readableText": readableText(c); break;
                     case "darkControls": darkControls(c); break;
+                    case "longText": longText(c); break;
                     case "textScale": textScale(c); break;
                     case "feedVideoTap": feedVideoTap(c); break;
                     case "imageSizes": imageSizes(c); break;
