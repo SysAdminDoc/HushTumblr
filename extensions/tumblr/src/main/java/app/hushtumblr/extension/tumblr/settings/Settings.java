@@ -437,10 +437,11 @@ public class Settings extends BaseSettings {
     /**
      * Tumblr's new header with the side menu button stays off, so the dashboard keeps its classic
      * header ({@link app.hushtumblr.extension.tumblr.flags.FeatureSwitches}). Tumblr reads the flag
-     * once a run, so it needs a restart. Off to start.
+     * once a run, so it needs a restart. Off to start. The key says drawer, not side: the
+     * diagnostics redactor hides the value of any name holding "sid", so a report would hide this one.
      */
     public static final BooleanSetting HIDE_SIDE_MENU =
-            new BooleanSetting("hushtumblr_hide_side_menu", FALSE, true);
+            new BooleanSetting("hushtumblr_hide_menu_drawer", FALSE, true);
 
     /**
      * Tumblr's tab list, and so the bottom bar, goes in the order saved in
