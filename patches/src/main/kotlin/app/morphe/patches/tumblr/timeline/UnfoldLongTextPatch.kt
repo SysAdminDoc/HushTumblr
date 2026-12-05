@@ -46,16 +46,16 @@ internal const val TV_CAPTION_HOOK = "$LONG_TEXT->tvCaption(Landroid/view/View;)
 internal const val NOTE_PREVIEW_HOOK = "$LONG_TEXT->notePreview(Landroid/widget/TextView;)V"
 
 /** A post's answer to whether its author cut it, `truncate_after` set on its own blocks. */
-internal const val AUTHOR_CUT = "d2"
+internal const val AUTHOR_CUT = "f2"
 
 /**
  * The post card binder: it picks the rows a post card draws, and with [HEIGHT_CUT_CHECK] whether
  * Tumblr's height cut (the fade with View post or Expand post) applies.
  */
-internal const val POST_CARD_BINDER = "Lgm2;"
+internal const val POST_CARD_BINDER = "Lhm2;"
 
 /** A post's answer to whether it was opened, which spares it the height cut. */
-private const val OPENED = "i2"
+private const val OPENED = "k2"
 
 /** A blog's description under its avatar. Named in Tumblr's layouts, so R8 keeps its name. */
 internal const val EXPANDABLE_TEXT = "Lcom/tumblr/ui/widget/ExpandableTextView;"

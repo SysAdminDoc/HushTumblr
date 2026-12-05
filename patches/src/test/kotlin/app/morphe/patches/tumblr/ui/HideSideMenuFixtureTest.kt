@@ -45,7 +45,7 @@ class HideSideMenuFixtureTest {
             val key = "${method.definingClass}->${method.name}"
             val before = method.instructionList()
             val adds = before.indices.filter { before[it].isAdd() }
-            assertEquals("$key: ten rows, five of them hooked", 10, adds.size)
+            assertEquals("$key: eleven rows, five of them hooked", 11, adds.size)
 
             hideSideMenuPatch.execute(context)
 
@@ -63,7 +63,7 @@ class HideSideMenuFixtureTest {
                 assertEquals("$key@$at: Tumblr's own code", before[at].opcode, after[at].opcode)
                 assertEquals("$key@$at: Tumblr's own call", before[at].methodRef()?.toString(), after[at].methodRef()?.toString())
             }
-            assertEquals("$key: Home, Messages, Inbox, You and Settings keep Tumblr's add", 5, after.count { it.isAdd() })
+            assertEquals("$key: Home, Saved, Messages, Inbox, You and Settings keep Tumblr's add", 6, after.count { it.isAdd() })
             for (flag in listOf("hideSideMenu", "sideMenuFlags", "sideMenuRows")) {
                 val first = context.mutableClassDefBy(SETTINGS_STATUS).methods.single { it.name == flag }
                     .implementation!!.instructions.first()

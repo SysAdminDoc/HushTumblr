@@ -115,7 +115,7 @@ class FlagPatchesFixtureTest {
                 assertTrue("${build.name}: \"$skipped\" isn't logged after a read of $flag", read in 0 until log - 3)
                 // The flag goes into a check that answers a boolean, the answer stays in its register
                 // until the last branch before the log, and that test's true side jumps past the log and
-                // the return that follows it. 47.3.0.110 reads the Nimbus flag before the activity
+                // the return that follows it. 47.4.1.100 reads the Nimbus flag before the activity
                 // checks and tests it after them, so the test needn't follow the read at once, and the
                 // blog route loads the log tag between its test and the log.
                 val check = body[read + 1]

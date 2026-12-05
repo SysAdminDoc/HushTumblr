@@ -56,12 +56,12 @@ class PostFiltersFixtureTest {
             assertEquals(listOf(Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT_OBJECT, Opcode.IF_EQZ,
                 Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT_OBJECT, Opcode.RETURN_OBJECT, Opcode.CONST_4, Opcode.RETURN_OBJECT),
                 body.map { it.opcode })
-            assertEquals("$POST->d0()$POST_HEADER_CONTEXT", body[0].methodRef().toString())
+            assertEquals("$POST->e0()$POST_HEADER_CONTEXT", body[0].methodRef().toString())
             assertEquals("$POST_HEADER_CONTEXT->c()Ljava/lang/String;", body[3].methodRef().toString())
             assertEquals(body.take(6).sumOf { it.codeUnits }, body.take(2).sumOf { it.codeUnits } +
                 (body[2] as OffsetInstruction).codeOffset)
             assertEquals(0, (body[6] as NarrowLiteralInstruction).narrowLiteral)
-            for ((name, target) in mapOf("hushFollowed" to "z1", "hushCanEdit" to "P")) {
+            for ((name, target) in mapOf("hushFollowed" to "B1", "hushCanEdit" to "Q")) {
                 val direct = post.methods.single { it.name == name }.instructionList()
                 assertEquals(listOf(Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT, Opcode.RETURN), direct.map { it.opcode })
                 assertEquals("$POST->$target()Z", direct[0].methodRef().toString())
@@ -95,7 +95,7 @@ class PostFiltersFixtureTest {
             val tagKey = postWriter.indexOfFirst { it.stringRef() == "tags" }
             assertTrue("${build.name}: current-post tags key", tagKey >= 0)
             val getter = postWriter.drop(tagKey + 1).first { it.methodRef()?.definingClass == POST }.methodRef()!!
-            assertEquals("$POST->l1()Ljava/util/List;", getter.toString())
+            assertEquals("$POST->n1()Ljava/util/List;", getter.toString())
             val tagField = classes.getValue(POST).methods.single { it.name == getter.name && it.parameterTypes.isEmpty() }
                 .instructionList().first().fieldRef()!!
             assertEquals(POST, tagField.definingClass)
@@ -167,7 +167,7 @@ class PostFiltersFixtureTest {
             assertTrue("${build.name}: Post is a HushPaidPost", HUSH_PAID_POST in post.interfaces)
             val canEdit = post.methods.single { it.name == "hushCanEdit" }.instructionList()
             assertEquals(listOf(Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT, Opcode.RETURN), canEdit.map { it.opcode })
-            assertEquals("$POST->P()Z", canEdit[0].methodRef().toString())
+            assertEquals("$POST->Q()Z", canEdit[0].methodRef().toString())
             for ((flag, on) in mapOf("hideOwnReblogs" to 1, "ownReblogPosts" to 1, "hideAds" to 0, "paidPostHeader" to 0)) {
                 val first = context.mutableClassDefBy(SETTINGS_STATUS).methods.single { it.name == flag }
                     .implementation!!.instructions.first()
@@ -205,7 +205,7 @@ class PostFiltersFixtureTest {
 
             // The getters each adapter writes under "filtered", "tags" and "content".
             val calls = mapOf(
-                "hushFiltered" to "$POST->c0()$FILTERED",
+                "hushFiltered" to "$POST->d0()$FILTERED",
                 "hushFilteredTags" to "$FILTERED->b()Ljava/util/List;",
                 "hushFilteredContent" to "$FILTERED->a()Ljava/util/List;",
             )
@@ -250,7 +250,7 @@ class PostFiltersFixtureTest {
             assertTrue("${build.name}: hushCommunity is public", AccessFlags.PUBLIC.isSet(community.accessFlags))
             val body = community.instructionList()
             assertEquals(listOf(Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT_OBJECT, Opcode.RETURN_OBJECT), body.map { it.opcode })
-            assertEquals("${build.name}: the community getter", "$POST->W0()$SHORT_COMMUNITY_INFO", body[0].methodRef().toString())
+            assertEquals("${build.name}: the community getter", "$POST->Y0()$SHORT_COMMUNITY_INFO", body[0].methodRef().toString())
         }
     }
 
@@ -273,7 +273,7 @@ class PostFiltersFixtureTest {
             assertTrue("${build.name}: hushLiked is public", AccessFlags.PUBLIC.isSet(liked.accessFlags))
             val body = liked.instructionList()
             assertEquals(listOf(Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT, Opcode.RETURN), body.map { it.opcode })
-            assertEquals("${build.name}: the liked getter", "$POST->A1()Z", body[0].methodRef().toString())
+            assertEquals("${build.name}: the liked getter", "$POST->C1()Z", body[0].methodRef().toString())
             for (flag in listOf("hideLikedPosts", "likedPosts")) {
                 val first = context.mutableClassDefBy(SETTINGS_STATUS).methods.single { it.name == flag }
                     .implementation!!.instructions.first()

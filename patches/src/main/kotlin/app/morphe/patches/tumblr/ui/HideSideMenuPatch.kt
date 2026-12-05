@@ -68,7 +68,7 @@ internal class SideMenuSite(val method: MutableMethod, val at: Int, val hook: St
  *
  * The flag goes in the extension's claim table, so the feature switch hook answers off while the
  * switch is on and the dashboard keeps its classic header. While the menu stays, its builder
- * (`uqj.a` in 47.3.0.110) adds each row with `List.add`; the adds of those five rows go through
+ * (`g0k.a` in 47.4.1.100) adds each row with `List.add`; the adds of those five rows go through
  * `SideMenu`, which leaves a row out when the switch that hides that place elsewhere is on.
  */
 @Suppress("unused")
@@ -137,7 +137,8 @@ internal fun BytecodePatchContext.resolveSideMenuRows(): List<SideMenuSite> {
     val last = adds.lastOrNull()
     requireShape(PATCH, last != null && last >= 2, "$where adds no row")
     val maker = body[last!! - 2].methodRef()
-    requireShape(PATCH, body[last - 2].opcode == Opcode.INVOKE_DIRECT && maker != null &&
+    // 47.4.1.100's builder holds 20 registers, so it calls the maker through invoke-direct/range.
+    requireShape(PATCH, body[last - 2].opcode in setOf(Opcode.INVOKE_DIRECT, Opcode.INVOKE_DIRECT_RANGE) && maker != null &&
         maker.definingClass == builder.definingClass && maker.parameterTypes.isEmpty(),
         "$where's last row doesn't come from a maker of its own")
     val premiumMaker = owner.methods.singleOrNull { it.name == maker!!.name && it.parameterTypes.isEmpty() && it.returnType == maker!!.returnType }

@@ -3663,7 +3663,7 @@ public class DexDiff {
             for (String type : List.of(user, request, service, credentials, logout)) preserveClass(type);
             String uuidName = uuid.substring(uuid.indexOf("->") + 2, uuid.lastIndexOf(':'));
             if (!immutableBridge(user, face, "hushAccountId", STRING_TYPE, uuidName, Opcode.IGET_OBJECT)) fail(fresh + ": immutable fresh field");
-            Method persist = nativeMethod(user + "->M()V", lifecycle);
+            Method persist = nativeMethod(user + "->N()V", lifecycle);
             if (persist != null) {
                 List<Instruction> b = instructions(persist);
                 int read = firstIndex(b, 0, i -> fieldIs(i, Opcode.IGET_OBJECT, uuid, 0, parameter(persist, -1)));
@@ -3671,7 +3671,7 @@ public class DexDiff {
                         && !b.isEmpty() && b.get(b.size() - 1).getOpcode() == Opcode.RETURN_VOID
                         && b.stream().filter(i -> i.getOpcode() == Opcode.RETURN_VOID).count() == 1
                         && b.stream().noneMatch(i -> i instanceof OffsetInstruction) && persist.getImplementation().getTryBlocks().isEmpty()
-                        && read >= 0 && callIs(get(b, read + 1), Opcode.INVOKE_STATIC, user + "->y0(" + STRING_TYPE + ")V", 0);
+                        && read >= 0 && callIs(get(b, read + 1), Opcode.INVOKE_STATIC, user + "->A0(" + STRING_TYPE + ")V", 0);
                 if (!shape) fail(fresh + ": native UUID persistence");
                 hookAt(persist, actual(persist), 0, hooks + "->beginAccountChange(Ljava/lang/Object;)V", List.of(parameter(persist, -1)), -1, List.of());
                 hookAtLabel(persist, actual(persist), b.size() - 1, hooks + "->commitAccount()V", List.of(), -1, List.of());
@@ -3685,7 +3685,7 @@ public class DexDiff {
                         && uuid.equals(String.valueOf(reference(b.get(k + 2)))) && firstRegister(b.get(k + 1)) == firstRegister(b.get(k + 2))) bindings++;
                 if (bindings != 1) fail(fresh + ": native constructor UUID binding");
             }
-            Method writer = nativeMethod(user + "->y0(" + STRING_TYPE + ")V", fresh);
+            Method writer = nativeMethod(user + "->A0(" + STRING_TYPE + ")V", fresh);
             if (writer != null && (!isStatic(writer) || !clean.texts.get(writer.toString()).contains("user_uuid")
                     || callSites(instructions(writer), "Lcom/tumblr/Remember;->o(" + STRING_TYPE + STRING_TYPE + ")Lcom/tumblr/Remember;").size() != 1)) fail(fresh + ": UUID writer");
 
@@ -3735,15 +3735,15 @@ public class DexDiff {
                 List<Instruction> b = instructions(parse);
                 boolean binds = false;
                 for (int k = 0; k + 2 < b.size(); k++) if (b.get(k).getOpcode() == Opcode.NEW_INSTANCE && user.equals(String.valueOf(reference(b.get(k))))
-                        && isCall(b.get(k + 1), user, "<init>", "(" + response + ")V") && isCall(b.get(k + 2), user, "M", "()V")
+                        && isCall(b.get(k + 1), user, "<init>", "(" + response + ")V") && isCall(b.get(k + 2), user, "N", "()V")
                         && arguments(b.get(k + 1)).get(0).equals(arguments(b.get(k + 2)).get(0))) binds = true;
                 if (!binds) fail(lifecycle + ": fresh account parser");
             }
-            Method fetch = nativeMethod(service + "->f()Lao4;", lifecycle);
+            Method fetch = nativeMethod(service + "->f()Ler4;", lifecycle);
             if (fetch != null) {
                 List<Instruction> b = instructions(fetch);
                 int at = firstIndex(b, 0, i -> isCall(i, request, "<init>", "(" + service + ")V"));
-                if (at < 0 || firstIndex(b, at + 1, i -> isCall(i, "Lbxj;", "t", "()Lao4;")) < 0) fail(lifecycle + ": callback constructed after subscription");
+                if (at < 0 || firstIndex(b, at + 1, i -> isCall(i, "Ln6k;", "t", "()Ler4;")) < 0) fail(lifecycle + ": callback constructed after subscription");
             }
             Method replace = nativeMethod(credentials + "->r(" + STRING_TYPE + STRING_TYPE + ")V", lifecycle);
             if (replace != null) {
@@ -3760,13 +3760,13 @@ public class DexDiff {
                     hookAtLabel(replace, actual(replace), ends.get(0) - 1, hooks + "->credentialsChanged()V", List.of(), -1, List.of());
                 }
             }
-            Method reset = nativeMethod(credentials + "->p(Lt0n;)V", lifecycle);
+            Method reset = nativeMethod(credentials + "->p(Lran;)V", lifecycle);
             if (reset != null) {
                 List<Instruction> b = instructions(reset);
                 if (b.isEmpty() || b.get(0).getOpcode() != Opcode.MONITOR_ENTER || callSites(b, credentials + "->a()V").isEmpty()) fail(lifecycle + ": credential reset monitor");
                 hookAtLabel(reset, actual(reset), 1, hooks + "->logout()V", List.of(), -1, List.of());
             }
-            Method out = nativeMethod(logout + "->m(Landroid/content/Context;ZLhz5;)Ljava/lang/Object;", lifecycle);
+            Method out = nativeMethod(logout + "->m(Landroid/content/Context;ZLc36;)Ljava/lang/Object;", lifecycle);
             if (out != null) {
                 if (callSites(instructions(out), "Lcom/tumblr/Remember;->b()V").size() != 1) fail(lifecycle + ": native logout Remember clear");
                 hookAt(out, actual(out), 0, hooks + "->logout()V", List.of(), -1, List.of());
@@ -3783,7 +3783,7 @@ public class DexDiff {
                     requestReason = "mature permission requester changed", continuationReason = "mature continuation bridge changed";
             for (String type : List.of(gate, age, permission, response, metadata, repository, user, "Lcom/tumblr/rumblr/model/UserInfo;")) preserveClass(type);
             boolean found = true;
-            Method old = nativeMethod(gate + "->k(Lf3g;)Z", coverReason);
+            Method old = nativeMethod(gate + "->k(Lgcg;)Z", coverReason);
             if (old == null) found = false;
             else {
                 List<Instruction> b = instructions(old);
@@ -3793,8 +3793,8 @@ public class DexDiff {
                 List<Integer> places = List.of(12, 13, 16, 17), registers = List.of(2, 1, 2, 1);
                 boolean good = old.getImplementation().getRegisterCount() == 4 && old.getImplementation().getTryBlocks().isEmpty()
                         && b.stream().map(Instruction::getOpcode).toList().equals(shape)
-                        && isCall(get(b, 1), gate, "l", "(Lf3g;)Z") && isCall(get(b, 5), gate, "f", "(Lf3g;)Z")
-                        && isCall(get(b, 8), gate, "j", "(Lf3g;)Z") && isCall(get(b, 14), gate, "j", "(Lf3g;)Z");
+                        && isCall(get(b, 1), gate, "l", "(Lgcg;)Z") && isCall(get(b, 5), gate, "f", "(Lgcg;)Z")
+                        && isCall(get(b, 8), gate, "j", "(Lgcg;)Z") && isCall(get(b, 14), gate, "j", "(Lgcg;)Z");
                 for (int k = 0; good && k < places.size(); k++) good &= firstRegister(b.get(places.get(k))) == registers.get(k);
                 Method m = actual(old);
                 List<Integer> sites = calls(m, coverHook, 4);
@@ -3814,31 +3814,31 @@ public class DexDiff {
             if (nsfw == null) found = false;
             else {
                 List<Instruction> b = instructions(nsfw);
-                int at = firstIndex(b, 0, i -> isCall(i, "Lze1;", "W0", "()Z"));
+                int at = firstIndex(b, 0, i -> isCall(i, "Laf1;", "Y0", "()Z"));
                 Method after = actual(nsfw);
-                if (at < 0 || at > 8 || !isCall(get(b, 10), gate, "k", "(Lf3g;)Z") || after == null
+                if (at < 0 || at > 8 || !isCall(get(b, 10), gate, "k", "(Lgcg;)Z") || after == null
                         || !normalized(nsfw, null).equals(normalized(after, null))) { fail("native NSFW restriction changed"); found = false; }
             }
             String accountFace = BASE + "mature/HushMatureAccount;";
-            boolean account = immutableBridge(user, accountFace, "hushAge", "I", "C", Opcode.IGET)
-                    & immutableBridge(user, accountFace, "hushCanModifySafeMode", "Z", "l", Opcode.IGET_BOOLEAN)
-                    & immutableBridge(user, accountFace, "hushAgeVerification", object, "J", age, Opcode.IGET_OBJECT);
+            boolean account = immutableBridge(user, accountFace, "hushAge", "I", "D", Opcode.IGET)
+                    & immutableBridge(user, accountFace, "hushCanModifySafeMode", "Z", "m", Opcode.IGET_BOOLEAN)
+                    & immutableBridge(user, accountFace, "hushAgeVerification", object, "K", age, Opcode.IGET_OBJECT);
             Method fresh = nativeMethod(user + "-><init>(Lcom/tumblr/rumblr/response/UserInfoResponse;)V", accountReason);
             List<Instruction> freshBody = fresh == null ? List.of() : instructions(fresh);
-            account &= freshBody.size() == 127 && isCall(get(freshBody, 42), "Lcom/tumblr/rumblr/model/UserInfo;", "getCanModifySafeMode", "()Z")
-                    && isCall(get(freshBody, 87), "Lcom/tumblr/rumblr/model/UserInfo;", "getAge", "()Ljava/lang/Integer;")
-                    && isCall(get(freshBody, 123), "Lcom/tumblr/rumblr/model/UserInfo;", "getAgeVerification", "()" + age)
-                    && (user + "->l:Z").equals(String.valueOf(reference(get(freshBody, 44))))
-                    && (user + "->C:I").equals(String.valueOf(reference(get(freshBody, 96))))
-                    && (user + "->J:" + age).equals(String.valueOf(reference(get(freshBody, 125))));
+            account &= freshBody.size() == 130 && isCall(get(freshBody, 45), "Lcom/tumblr/rumblr/model/UserInfo;", "getCanModifySafeMode", "()Z")
+                    && isCall(get(freshBody, 90), "Lcom/tumblr/rumblr/model/UserInfo;", "getAge", "()Ljava/lang/Integer;")
+                    && isCall(get(freshBody, 126), "Lcom/tumblr/rumblr/model/UserInfo;", "getAgeVerification", "()" + age)
+                    && (user + "->m:Z").equals(String.valueOf(reference(get(freshBody, 47))))
+                    && (user + "->D:I").equals(String.valueOf(reference(get(freshBody, 99))))
+                    && (user + "->K:" + age).equals(String.valueOf(reference(get(freshBody, 128))));
             ClassDef raw = clean.classes.get("Lcom/tumblr/rumblr/model/UserInfo;");
             List<Method> defaults = new ArrayList<>();
             if (raw != null) for (Method m : raw.getMethods()) if (m.getName().equals("<init>") && AccessFlags.SYNTHETIC.isSet(m.getAccessFlags())) defaults.add(m);
             List<Instruction> fallback = defaults.size() == 1 ? instructions(defaults.get(0)) : List.of();
-            account &= fallback.size() == 224 && literalIs(get(fallback, 3), Opcode.CONST_4, 3, 0)
+            account &= fallback.size() == 229 && literalIs(get(fallback, 3), Opcode.CONST_4, 3, 0)
                     && get(fallback, 23) instanceof NarrowLiteralInstruction n && n.getNarrowLiteral() == 0x400
                     && get(fallback, 25) instanceof TwoRegisterInstruction t && t.getOpcode() == Opcode.MOVE && t.getRegisterA() == 15 && t.getRegisterB() == 3
-                    && get(fallback, 222) instanceof RegisterRangeInstruction r && r.getOpcode() == Opcode.INVOKE_DIRECT_RANGE && r.getStartRegister() == 4;
+                    && get(fallback, 227) instanceof RegisterRangeInstruction r && r.getOpcode() == Opcode.INVOKE_DIRECT_RANGE && r.getStartRegister() == 4;
             if (!account) fail(accountReason);
             found &= account;
 
@@ -3866,7 +3866,7 @@ public class DexDiff {
 
             String parserType = age.substring(0, age.length() - 1) + "JsonAdapter;", parsedHook = hooks + "->ageGateParsed(" + object + "I)V";
             preserveClass(parserType);
-            Method parser = nativeMethod(parserType + "->fromJson(Lkcb;)" + object, ageReason);
+            Method parser = nativeMethod(parserType + "->fromJson(Lqhb;)" + object, ageReason);
             if (parser == null) found = false;
             else {
                 List<Instruction> b = instructions(parser);
@@ -3875,7 +3875,7 @@ public class DexDiff {
                         && get(b, 11) instanceof TwoRegisterInstruction t && t.getOpcode() == Opcode.MOVE && t.getRegisterA() == 9 && t.getRegisterB() == 3
                         && literalIs(get(b, 65), Opcode.AND_INT_LIT8, 9, -2) && ((TwoRegisterInstruction) b.get(65)).getRegisterB() == 9
                         && isCall(get(b, 77), age, "<init>", "(ZLjava/lang/String;Ljava/lang/String;Lcom/tumblr/rumblr/model/AgeGroup;)V")
-                        && isCall(get(b, 81), age, "<init>", "(ZLjava/lang/String;Ljava/lang/String;Lcom/tumblr/rumblr/model/AgeGroup;ILc47;)V")
+                        && isCall(get(b, 81), age, "<init>", "(ZLjava/lang/String;Ljava/lang/String;Lcom/tumblr/rumblr/model/AgeGroup;ILw77;)V")
                         && b.get(81) instanceof RegisterRangeInstruction r && r.getStartRegister() == 4 && r.getRegisterCount() == 7
                         && movesTo(get(b, 78), 14, Opcode.RETURN_OBJECT) && movesTo(get(b, 82), 4, Opcode.RETURN_OBJECT) && movesTo(get(b, 96), 2, Opcode.RETURN_OBJECT);
                 Method m = actual(parser);
@@ -3894,7 +3894,7 @@ public class DexDiff {
             String permissionParserType = permission.substring(0, permission.length() - 1) + "JsonAdapter;",
                     permissionHook = hooks + "->permissionParsed(" + object + "I)V", permissionReason = "mature permission presence hook changed";
             preserveClass(permissionParserType);
-            Method permissionParser = nativeMethod(permissionParserType + "->fromJson(Lkcb;)" + object, permissionReason);
+            Method permissionParser = nativeMethod(permissionParserType + "->fromJson(Lqhb;)" + object, permissionReason);
             if (permissionParser == null) found = false;
             else {
                 List<Instruction> p = instructions(permissionParser);
@@ -3922,7 +3922,7 @@ public class DexDiff {
                 found &= good;
             }
             String serviceHook = hooks + "->service(" + object + ")V";
-            Method ctor = nativeMethod(repository + "-><init>(Ltj7;" + service + ")V", requestReason);
+            Method ctor = nativeMethod(repository + "-><init>(Ltn7;" + service + ")V", requestReason);
             if (ctor == null) found = false;
             else {
                 List<Instruction> b = instructions(ctor);
@@ -3946,7 +3946,7 @@ public class DexDiff {
                 if (!good) fail(requestReason + ": existing service capture");
                 found &= good;
             }
-            Method getPermission = patched.methods.get(service + "->getCommunityLabelUserConfig(Lhz5;)" + object);
+            Method getPermission = patched.methods.get(service + "->getCommunityLabelUserConfig(Lc36;)" + object);
             ClassDef nativeService = patched.classes.get(service);
             boolean get = nativeService != null && AccessFlags.INTERFACE.isSet(nativeService.getAccessFlags()) && getPermission != null
                     && AccessFlags.PUBLIC.isSet(getPermission.getAccessFlags()) && AccessFlags.ABSTRACT.isSet(getPermission.getAccessFlags())
@@ -3961,25 +3961,25 @@ public class DexDiff {
                     && movesTo(fb.get(2), 1, Opcode.NEW_INSTANCE) && continuation.equals(String.valueOf(reference(fb.get(2))))
                     && callIs(fb.get(3), Opcode.INVOKE_DIRECT, continuation + "-><init>(" + object + ")V", 1, 5)
                     && callIs(fb.get(4), Opcode.INVOKE_INTERFACE, getPermission.toString(), 0, 1) && movesTo(fb.get(5), 2, Opcode.MOVE_RESULT_OBJECT)
-                    && callIs(fb.get(6), Opcode.INVOKE_STATIC, "Ld7b;->g()" + object) && movesTo(fb.get(7), 3, Opcode.MOVE_RESULT_OBJECT)
+                    && callIs(fb.get(6), Opcode.INVOKE_STATIC, "Ljcb;->g()" + object) && movesTo(fb.get(7), 3, Opcode.MOVE_RESULT_OBJECT)
                     && fb.get(8).getOpcode() == Opcode.IF_EQ && ((TwoRegisterInstruction) fb.get(8)).getRegisterA() == 2 && ((TwoRegisterInstruction) fb.get(8)).getRegisterB() == 3 && target(fetch, 8) == 10
                     && callIs(fb.get(9), Opcode.INVOKE_STATIC, hooks + "->received(" + object + object + ")V", 5, 2) && fb.get(10).getOpcode() == Opcode.RETURN_VOID;
             if (!request) fail(requestReason);
             found &= request;
-            ClassDef nativeContinuation = clean.classes.get("Lhz5;"), context = clean.classes.get("Ll88;"), suspended = clean.classes.get("Ld7b;"), afterContinuation = patched.classes.get(continuation);
-            Method getContext = actual(continuation + "->getContext()Lea6;");
+            ClassDef nativeContinuation = clean.classes.get("Lc36;"), context = clean.classes.get("Llc8;"), suspended = clean.classes.get("Ljcb;"), afterContinuation = patched.classes.get(continuation);
+            Method getContext = actual(continuation + "->getContext()Lzd6;");
             List<Instruction> cb = getContext == null ? List.of() : instructions(getContext);
-            Method contextName = nativeMethod("Ll88;->toString()" + STRING_TYPE, continuationReason), marker = nativeMethod("Lf7b;->g()" + object, continuationReason);
+            Method contextName = nativeMethod("Llc8;->toString()" + STRING_TYPE, continuationReason), marker = nativeMethod("Llcb;->g()" + object, continuationReason);
             Method resume = actual(continuation + "->resumeWith(" + object + ")V");
             boolean resumes = false;
             if (resume != null) for (Instruction i : instructions(resume)) if (isCall(i, hooks, "received", "(" + object + object + ")V")) resumes = true;
             boolean continuationGood = nativeContinuation != null && AccessFlags.INTERFACE.isSet(nativeContinuation.getAccessFlags())
-                    && clean.methods.containsKey("Lhz5;->getContext()Lea6;") && clean.methods.containsKey("Lhz5;->resumeWith(" + object + ")V")
-                    && context != null && context.getInterfaces().contains("Lea6;") && hasField(clean, "Ll88;", "a", "Ll88;", AccessFlags.PUBLIC.getValue() | AccessFlags.STATIC.getValue() | AccessFlags.FINAL.getValue(), 0)
+                    && clean.methods.containsKey("Lc36;->getContext()Lzd6;") && clean.methods.containsKey("Lc36;->resumeWith(" + object + ")V")
+                    && context != null && context.getInterfaces().contains("Lzd6;") && hasField(clean, "Llc8;", "a", "Llc8;", AccessFlags.PUBLIC.getValue() | AccessFlags.STATIC.getValue() | AccessFlags.FINAL.getValue(), 0)
                     && contextName != null && reference(get(instructions(contextName), 0)) instanceof StringReference s && s.getString().equals("EmptyCoroutineContext")
-                    && suspended != null && "Lf7b;".equals(suspended.getSuperclass()) && marker != null && "Lva6;->COROUTINE_SUSPENDED:Lva6;".equals(String.valueOf(reference(get(instructions(marker), 0))))
-                    && afterContinuation != null && afterContinuation.getInterfaces().contains("Lhz5;") && getContext != null && !isStatic(getContext) && AccessFlags.PUBLIC.isSet(getContext.getAccessFlags())
-                    && cb.size() == 2 && fieldIs(cb.get(0), Opcode.SGET_OBJECT, "Ll88;->a:Ll88;", 0, -1) && movesTo(cb.get(1), 0, Opcode.RETURN_OBJECT) && resumes;
+                    && suspended != null && "Llcb;".equals(suspended.getSuperclass()) && marker != null && "Lqe6;->COROUTINE_SUSPENDED:Lqe6;".equals(String.valueOf(reference(get(instructions(marker), 0))))
+                    && afterContinuation != null && afterContinuation.getInterfaces().contains("Lc36;") && getContext != null && !isStatic(getContext) && AccessFlags.PUBLIC.isSet(getContext.getAccessFlags())
+                    && cb.size() == 2 && fieldIs(cb.get(0), Opcode.SGET_OBJECT, "Llc8;->a:Llc8;", 0, -1) && movesTo(cb.get(1), 0, Opcode.RETURN_OBJECT) && resumes;
             if (!continuationGood) fail(continuationReason);
             found &= continuationGood;
             controls(actual(hooks + "->received(" + object + object + ")V"), true);
@@ -4015,7 +4015,7 @@ public class DexDiff {
             List<Instruction> set = setter == null ? List.of() : instructions(setter);
             boolean good = !clean.methods.containsKey(setterKey) && setter != null && !isStatic(setter)
                     && AccessFlags.PUBLIC.isSet(setter.getAccessFlags()) && AccessFlags.SYNTHETIC.isSet(setter.getAccessFlags())
-                    && setter.getImplementation().getRegisterCount() == 4 && set.size() == 11;
+                    && setter.getImplementation().getRegisterCount() == 4 && set.size() == 12;
             for (String name : List.of("hushPaidContextKnown", "hushRootTrailPresent")) good &=
                     hasField(patched, post, name, "Z", AccessFlags.PRIVATE.getValue(), AccessFlags.STATIC.getValue()) && !hasField(clean, post, name, "Z", 0, 0);
             if (good) good = literalIs(set.get(0), Opcode.CONST, 0, 0x4080000)
@@ -4023,10 +4023,11 @@ public class DexDiff {
                     && movesTo(set.get(2), 2, Opcode.IF_NEZ) && target(setter, 2) == 5
                     && literalIs(set.get(3), Opcode.CONST_4, 0, 1) && set.get(4).getOpcode() == Opcode.GOTO && target(setter, 4) == 6
                     && literalIs(set.get(5), Opcode.CONST_4, 0, 0) && fieldIs(set.get(6), Opcode.IPUT_BOOLEAN, paidField, 0, 1)
-                    && literalIs(set.get(7), Opcode.AND_INT_LIT8, 0, 1) && ((TwoRegisterInstruction) set.get(7)).getRegisterB() == 3
-                    && literalIs(set.get(8), Opcode.XOR_INT_LIT8, 0, 1) && ((TwoRegisterInstruction) set.get(8)).getRegisterB() == 0
-                    && fieldIs(set.get(9), Opcode.IPUT_BOOLEAN, trailField, 0, 1) && set.get(10).getOpcode() == Opcode.RETURN_VOID;
-            Method reader = nativeMethod(adapter + "->fromJson(Lkcb;)Ljava/lang/Object;", reason);
+                    && literalIs(set.get(7), Opcode.SHR_INT_LIT8, 0, 2) && ((TwoRegisterInstruction) set.get(7)).getRegisterB() == 3
+                    && literalIs(set.get(8), Opcode.AND_INT_LIT8, 0, 1) && ((TwoRegisterInstruction) set.get(8)).getRegisterB() == 0
+                    && literalIs(set.get(9), Opcode.XOR_INT_LIT8, 0, 1) && ((TwoRegisterInstruction) set.get(9)).getRegisterB() == 0
+                    && fieldIs(set.get(10), Opcode.IPUT_BOOLEAN, trailField, 0, 1) && set.get(11).getOpcode() == Opcode.RETURN_VOID;
+            Method reader = nativeMethod(adapter + "->fromJson(Lqhb;)Ljava/lang/Object;", reason);
             if (reader == null) good = false;
             else {
                 List<Instruction> before = instructions(reader);
@@ -4037,30 +4038,30 @@ public class DexDiff {
                     if (r != null && r.getDefiningClass().equals(post) && r.getName().equals("<init>")) constructors.add(k);
                     if (i.getOpcode() == Opcode.RETURN_OBJECT) returns.add(k);
                 }
-                MethodReference ctor = called(get(before, 2184));
-                boolean nativeProof = reader.getImplementation().getRegisterCount() == 180 && before.size() == 2202
+                MethodReference ctor = called(get(before, 2205));
+                boolean nativeProof = reader.getImplementation().getRegisterCount() == 182 && before.size() == 2223
                         && literalIs(get(before, 10), Opcode.CONST_4, 10, -1) && movePair(get(before, 66), Opcode.MOVE, 4, 10)
                         && movePair(get(before, 67), Opcode.MOVE, 5, 4) && movePair(get(before, 68), Opcode.MOVE, 6, 5) && movePair(get(before, 69), Opcode.MOVE, 7, 6)
-                        && literalIs(get(before, 168), Opcode.CONST, 161, ~0x80000) && literalIs(get(before, 175), Opcode.CONST, 168, ~0x4000000)
-                        && threeRegisters(get(before, 1748), Opcode.AND_INT, 3, 10, 168) && threeRegisters(get(before, 1881), Opcode.AND_INT, 3, 10, 161)
-                        && movePair(get(before, 1729), Opcode.MOVE, 10, 3)
-                        && literalIs(get(before, 410), Opcode.AND_INT_LIT8, 3, -2) && ((TwoRegisterInstruction) before.get(410)).getRegisterB() == 7
-                        && movePair(get(before, 227), Opcode.MOVE, 7, 3)
-                        && movePair(get(before, 2142), Opcode.MOVE_FROM16, 156, 10) && movePair(get(before, 2154), Opcode.MOVE_FROM16, 160, 7)
-                        && !writtenBetween(before, 2143, 2185, 156) && !writtenBetween(before, 2155, 2185, 160)
-                        && allocations.equals(List.of(2115)) && movesTo(get(before, 2115), 4, Opcode.NEW_INSTANCE) && constructors.equals(List.of(2184))
-                        && get(before, 2184) instanceof RegisterRangeInstruction r && r.getOpcode() == Opcode.INVOKE_DIRECT_RANGE && r.getStartRegister() == 4 && r.getRegisterCount() == 158
+                        && literalIs(get(before, 185), Opcode.CONST, 178, ~0x80000) && literalIs(get(before, 175), Opcode.CONST, 168, ~0x4000000)
+                        && threeRegisters(get(before, 1766), Opcode.AND_INT, 3, 10, 168) && threeRegisters(get(before, 1899), Opcode.AND_INT, 3, 10, 178)
+                        && movePair(get(before, 1747), Opcode.MOVE, 10, 3)
+                        && literalIs(get(before, 412), Opcode.AND_INT_LIT8, 3, -5) && ((TwoRegisterInstruction) before.get(412)).getRegisterB() == 7
+                        && movePair(get(before, 229), Opcode.MOVE, 7, 3)
+                        && movePair(get(before, 2147), Opcode.MOVE_FROM16, 158, 10) && movePair(get(before, 2133), Opcode.MOVE_FROM16, 162, 7)
+                        && !writtenBetween(before, 2148, 2206, 158) && !writtenBetween(before, 2134, 2206, 162)
+                        && allocations.equals(List.of(2132)) && movesTo(get(before, 2132), 4, Opcode.NEW_INSTANCE) && constructors.equals(List.of(2205))
+                        && get(before, 2205) instanceof RegisterRangeInstruction r && r.getOpcode() == Opcode.INVOKE_DIRECT_RANGE && r.getStartRegister() == 4 && r.getRegisterCount() == 160
                         && ctor != null && ctor.getParameterTypes().size() >= 6 && ctor.getParameterTypes().subList(ctor.getParameterTypes().size() - 6, ctor.getParameterTypes().size())
-                            .stream().map(Object::toString).toList().equals(List.of("I", "I", "I", "I", "I", "Lc47;"))
-                        && returns.equals(List.of(2185, 2200)) && movesTo(get(before, 2185), 4, Opcode.RETURN_OBJECT)
-                        && literalIs(get(before, 2081), Opcode.CONST_16, 159, 0) && movesTo(get(before, 2085), 0, Opcode.IF_NEZ)
-                        && movePair(get(before, 2186), Opcode.MOVE_OBJECT_FROM16, 0, 159) && movesTo(get(before, 2200), 0, Opcode.RETURN_OBJECT)
-                        && !writtenBetween(before, 2082, 2086, 159) && !writtenBetween(before, 2187, 2201, 0)
-                        && callIs(get(before, 2199), Opcode.INVOKE_STATIC, "Llab;->a(Ljava/lang/String;)V", 1);
+                            .stream().map(Object::toString).toList().equals(List.of("I", "I", "I", "I", "I", "Lw77;"))
+                        && returns.equals(List.of(2206, 2220)) && movesTo(get(before, 2206), 4, Opcode.RETURN_OBJECT)
+                        && literalIs(get(before, 2099), Opcode.CONST_16, 161, 0) && movesTo(get(before, 2103), 0, Opcode.IF_NEZ)
+                        && movesTo(get(before, 2220), 161, Opcode.RETURN_OBJECT)
+                        && !writtenBetween(before, 2100, 2104, 161) && !writtenBetween(before, 2207, 2221, 161)
+                        && callIs(get(before, 2219), Opcode.INVOKE_STATIC, "Lrfb;->a(Ljava/lang/String;)V", 0);
                 if (nativeProof) {
                     FeatureFlow graph = flow(reader);
-                    nativeProof = predecessors(graph, 2185).equals(List.of(2184)) && graph.normal.get(2085).contains(2186);
-                    for (int k = 2186; k <= 2200; k++) nativeProof &= predecessors(graph, k).equals(List.of(k == 2186 ? 2085 : k - 1));
+                    nativeProof = predecessors(graph, 2206).equals(List.of(2205)) && graph.normal.get(2103).contains(2207);
+                    for (int k = 2207; k <= 2220; k++) nativeProof &= predecessors(graph, k).equals(List.of(k == 2207 ? 2103 : k - 1));
                 }
                 Method m = actual(reader); List<Instruction> body = m == null ? List.of() : instructions(m);
                 List<Integer> sites = callSites(body, setterKey); boolean injected = sites.size() == 1;
@@ -4068,11 +4069,11 @@ public class DexDiff {
                     int at = sites.get(0), first = at - 3;
                     int vp = firstRegister(get(body, first)), vf = firstRegister(get(body, first + 1)), vt = firstRegister(get(body, first + 2));
                     injected = first >= 0 && movePair(get(body, first), Opcode.MOVE_OBJECT_FROM16, vp, 4)
-                            && movePair(get(body, first + 1), Opcode.MOVE_FROM16, vf, 156) && movePair(get(body, first + 2), Opcode.MOVE_FROM16, vt, 160)
+                            && movePair(get(body, first + 1), Opcode.MOVE_FROM16, vf, 158) && movePair(get(body, first + 2), Opcode.MOVE_FROM16, vt, 162)
                             && vp >= 0 && vp < 16 && vf >= 0 && vf < 16 && vt >= 0 && vt < 16 && new HashSet<>(List.of(vp, vf, vt, 4)).size() == 4
                             && callIs(body.get(at), Opcode.INVOKE_VIRTUAL, setterKey, vp, vf, vt)
-                            && deadAt(reader, 2185, vp) && deadAt(reader, 2185, vf) && deadAt(reader, 2185, vt);
-                    if (injected) { remove(m, first, at + 1); anchor(m, first, 2185, reason); labelAnchors.add(new Anchor(m, first, 2185, reason)); }
+                            && deadAt(reader, 2206, vp) && deadAt(reader, 2206, vf) && deadAt(reader, 2206, vt);
+                    if (injected) { remove(m, first, at + 1); anchor(m, first, 2206, reason); labelAnchors.add(new Anchor(m, first, 2206, reason)); }
                 }
                 good &= nativeProof && injected;
                 if (m != null && injected) good &= normalized(reader, null).equals(normalized(m, edits.get(m.toString())));
@@ -4107,27 +4108,27 @@ public class DexDiff {
             String headerReason = "mutual header hook changed", accountReason = "mutual account bridge changed", blogReason = "mutual blog bridge changed",
                     pageReason = "mutual follower page bridge changed", requestReason = "mutual native requester changed", responseReason = "mutual response bridge changed";
             for (String type : List.of(header, user, primary, shortBlog, blog, follower, page, pagination, link, response, service, metadata)) preserveClass(type);
-            Method bind = nativeMethod(header + "->t2(Lf3g;Lwzn;Z" + blog + "Z)V", headerReason);
+            Method bind = nativeMethod(header + "->t2(Lgcg;Lpao;Z" + blog + "Z)V", headerReason);
             boolean shown = bind != null;
             if (bind != null) {
                 List<Instruction> b = instructions(bind);
                 shown = bind.getImplementation().getRegisterCount() == 21 && b.size() == 128 && bind.getImplementation().getTryBlocks().isEmpty()
                         && movePair(get(b, 1), Opcode.MOVE_OBJECT_FROM16, 5, 19)
-                        && callIs(get(b, 14), Opcode.INVOKE_DIRECT, header + "->Z0(Lf3g;" + blog + ")" + STRING_TYPE, 15, 2, 5)
+                        && callIs(get(b, 14), Opcode.INVOKE_DIRECT, header + "->Z0(Lgcg;" + blog + ")" + STRING_TYPE, 15, 2, 5)
                         && movesTo(get(b, 15), 13, Opcode.MOVE_RESULT_OBJECT) && !writtenBetween(b, 2, 106, 5) && !writtenBetween(b, 16, 106, 13)
                         && fieldIs(get(b, 104), Opcode.IGET_OBJECT, header + "->K:" + text, 0, 15)
                         && callIs(get(b, 105), Opcode.INVOKE_VIRTUAL, text + "->setText(Ljava/lang/CharSequence;)V", 0, 8)
                         && hookAtLabel(bind, actual(bind), 106, hooks + "->bind(" + object + object + STRING_TYPE + ")V", List.of(0, 5, 13), -1, List.of(0, 5, 13));
                 if (shown) labelAnchors.add(new Anchor(actual(bind), 106, 106, headerReason));
             }
-            Method name = nativeMethod(header + "->Z0(Lf3g;" + blog + ")" + STRING_TYPE, headerReason);
+            Method name = nativeMethod(header + "->Z0(Lgcg;" + blog + ")" + STRING_TYPE, headerReason);
             shown &= name != null && instructions(name).size() == 17 && isCall(get(instructions(name), 4), blog, "P", "()" + STRING_TYPE);
             List<Method> fulls = new ArrayList<>(); ClassDef oldHeader = clean.classes.get(header);
             if (oldHeader != null) for (Method m : oldHeader.getMethods()) if (m.getName().equals("S0") && m.getReturnType().equals("V")) fulls.add(m);
             Method full = fulls.size() == 1 ? fulls.get(0) : null, detach = nativeMethod(header + "->onDetachedFromWindow()V", headerReason);
             featureControls = false; // Clearing a recycled view must run while paused or switched off too.
             shown &= full != null && full.getImplementation().getRegisterCount() == 35 && full.getParameterTypes().size() == 18
-                    && full.getParameterTypes().get(0).equals("Lf3g;") && instructions(full).size() == 297
+                    && full.getParameterTypes().get(0).equals("Lgcg;") && instructions(full).size() == 297
                     && isCall(get(instructions(full), 7), header, "X1", "()V")
                     && hookAtLabel(full, actual(full), 0, hooks + "->clear(" + object + ")V", List.of(16), -1, List.of(16));
             shown &= detach != null && detach.getImplementation().getRegisterCount() == 1 && instructions(detach).size() == 4
@@ -4140,14 +4141,14 @@ public class DexDiff {
                     && fieldIs(vb.get(0), Opcode.IGET_OBJECT, header + "->K:" + text, 0, parameter(view, -1)) && movesTo(vb.get(1), 0, Opcode.RETURN_OBJECT);
             if (!shown) fail(headerReason);
 
-            boolean account = immutableBridge(user, base + "HushMutualAccount;", "hushMutualBlogs", list, "k", Opcode.IGET_OBJECT);
+            boolean account = immutableBridge(user, base + "HushMutualAccount;", "hushMutualBlogs", list, "l", Opcode.IGET_OBJECT);
             Method fresh = nativeMethod(user + "-><init>(Lcom/tumblr/rumblr/response/UserInfoResponse;)V", accountReason);
             if (fresh == null) account = false;
             else {
                 List<Instruction> b = instructions(fresh);
-                account &= b.size() == 127 && isCall(get(b, 39), "Lcom/tumblr/rumblr/model/UserInfo;", "getBlogs", "()" + list)
-                        && get(b, 40) != null && b.get(40).getOpcode() == Opcode.MOVE_RESULT_OBJECT
-                        && fieldIs(get(b, 41), Opcode.IPUT_OBJECT, user + "->k:" + list, firstRegister(b.get(40)), parameter(fresh, -1));
+                account &= b.size() == 130 && isCall(get(b, 42), "Lcom/tumblr/rumblr/model/UserInfo;", "getBlogs", "()" + list)
+                        && get(b, 43) != null && b.get(43).getOpcode() == Opcode.MOVE_RESULT_OBJECT
+                        && fieldIs(get(b, 44), Opcode.IPUT_OBJECT, user + "->l:" + list, firstRegister(b.get(43)), parameter(fresh, -1));
             }
             if (!account) fail(accountReason);
 
@@ -4235,7 +4236,7 @@ public class DexDiff {
             List<Instruction> b = instructions(defaults), p = instructions(constructor);
             return defaults.getImplementation().getRegisterCount() == 129 && b.size() == 283 && constructor.getImplementation().getRegisterCount() == 111 && p.size() == 84
                     && constructor.getParameterTypes().stream().mapToInt(v -> v.equals("J") || v.equals("D") ? 2 : 1).sum() == 60
-                    && parameters.subList(parameters.size() - 3, parameters.size()).stream().map(Object::toString).toList().equals(List.of("I", "I", "Lc47;"))
+                    && parameters.subList(parameters.size() - 3, parameters.size()).stream().map(Object::toString).toList().equals(List.of("I", "I", "Lw77;"))
                     && movePair(get(p, 12), Opcode.MOVE_OBJECT_FROM16, 0, 50) && !writtenBetween(p, 13, 61, 0)
                     && movePair(get(p, 59), Opcode.MOVE_FROM16, 1, 95) && fieldIs(get(p, 60), Opcode.IPUT_BOOLEAN, type + "->Y:Z", 1, 0)
                     && movePair(get(b, 1), Opcode.MOVE_FROM16, 1, 127) && literalIs(get(b, 19), Opcode.CONST_4, 3, 0) && !writtenBetween(b, 20, 202, 3)
@@ -4250,7 +4251,7 @@ public class DexDiff {
             if (defaults == null || constructor == null) return false;
             List<Instruction> b = instructions(defaults), p = instructions(constructor);
             return defaults.getImplementation().getRegisterCount() == 10 && b.size() == 18 && constructor.getImplementation().getRegisterCount() == 7 && p.size() == 7
-                    && descriptor(defaults).equals("(" + String.join("", constructor.getParameterTypes()) + "ILc47;)V")
+                    && descriptor(defaults).equals("(" + String.join("", constructor.getParameterTypes()) + "ILw77;)V")
                     && fieldIs(get(p, 4), Opcode.IPUT_BOOLEAN, type + "->isFollowing:Z", 5, 0)
                     && literalIs(get(b, 10), Opcode.AND_INT_LIT8, 9, 8) && ((TwoRegisterInstruction) b.get(10)).getRegisterB() == 8
                     && movesTo(get(b, 11), 9, Opcode.IF_EQZ) && target(defaults, 11) == 13 && literalIs(get(b, 12), Opcode.CONST_4, 6, 0)
@@ -4282,15 +4283,15 @@ public class DexDiff {
                     && annotationString(next.getParameters().get(1).getAnnotations(), "Lretrofit2/http/Query;", "fields[blogs]");
             for (Method m : Arrays.asList(first, next)) good &= m != null && AccessFlags.PUBLIC.isSet(m.getAccessFlags()) && AccessFlags.ABSTRACT.isSet(m.getAccessFlags())
                     && m.getAnnotations().stream().noneMatch(a -> Set.of("Lretrofit2/http/POST;", "Lretrofit2/http/PUT;", "Lretrofit2/http/PATCH;", "Lretrofit2/http/DELETE;").contains(a.getType()));
-            Method nativeRead = nativeMethod("Lcom/tumblr/ui/fragment/FollowerFragment;->e5()" + call, reason), core = nativeMethod("Lcom/tumblr/CoreApp;->X()" + service, reason);
+            Method nativeRead = nativeMethod("Lcom/tumblr/ui/fragment/FollowerFragment;->f5()" + call, reason), core = nativeMethod("Lcom/tumblr/CoreApp;->X()" + service, reason);
             String fields = nativeRead == null ? null : literal(get(instructions(nativeRead), 13));
             good &= nativeRead != null && instructions(nativeRead).size() == 18 && ".tumblr.com".equals(literal(get(instructions(nativeRead), 9)))
                     && first != null && String.valueOf(reference(get(instructions(nativeRead), 14))).equals(first.toString())
                     && fields != null && Arrays.asList(fields.split(",")).contains("uuid") && core != null && isStatic(core);
-            for (String key : List.of(call + "->execute()" + response, call + "->timeout()Li1m;", call + "->cancel()V")) {
+            for (String key : List.of(call + "->execute()" + response, call + "->timeout()Lhbm;", call + "->cancel()V")) {
                 Method method = clean.methods.get(key); good &= method != null && !isStatic(method) && AccessFlags.PUBLIC.isSet(method.getAccessFlags()) && AccessFlags.ABSTRACT.isSet(method.getAccessFlags());
             }
-            good &= clean.methods.containsKey("Li1m;->timeout(J" + time + ")Li1m;") && publicGetter(clean.methods.get(response + "->isSuccessful()Z"), "Z")
+            good &= clean.methods.containsKey("Lhbm;->timeout(J" + time + ")Lhbm;") && publicGetter(clean.methods.get(response + "->isSuccessful()Z"), "Z")
                     && publicGetter(clean.methods.get(response + "->body()" + object), object);
             for (String name : List.of("first", "next")) {
                 Method m = actual(source + "->" + name + "(" + STRING_TYPE + ")" + object); List<Instruction> b = m == null ? List.of() : instructions(m);
@@ -4304,9 +4305,9 @@ public class DexDiff {
             List<Instruction> b = execute == null ? List.of() : instructions(execute), cb = cancel == null ? List.of() : instructions(cancel);
             good &= execute != null && !isStatic(execute) && AccessFlags.PUBLIC.isSet(execute.getAccessFlags()) && execute.getImplementation().getRegisterCount() == 8 && b.size() == 16
                     && movePair(b.get(0), Opcode.MOVE_OBJECT, 0, 5) && fieldIsType(b.get(1), Opcode.CHECK_CAST, call, 0, -1)
-                    && callIs(b.get(2), Opcode.INVOKE_INTERFACE, call + "->timeout()Li1m;", 0) && movesTo(b.get(3), 1, Opcode.MOVE_RESULT_OBJECT)
+                    && callIs(b.get(2), Opcode.INVOKE_INTERFACE, call + "->timeout()Lhbm;", 0) && movesTo(b.get(3), 1, Opcode.MOVE_RESULT_OBJECT)
                     && fieldIs(b.get(4), Opcode.SGET_OBJECT, time + "->MILLISECONDS:" + time, 2, -1)
-                    && callIs(b.get(5), Opcode.INVOKE_VIRTUAL, "Li1m;->timeout(J" + time + ")Li1m;", 1, 6, 7, 2)
+                    && callIs(b.get(5), Opcode.INVOKE_VIRTUAL, "Lhbm;->timeout(J" + time + ")Lhbm;", 1, 6, 7, 2)
                     && callIs(b.get(6), Opcode.INVOKE_INTERFACE, call + "->execute()" + response, 0) && movesTo(b.get(7), 1, Opcode.MOVE_RESULT_OBJECT)
                     && callIs(b.get(8), Opcode.INVOKE_VIRTUAL, response + "->isSuccessful()Z", 1) && movesTo(b.get(9), 2, Opcode.MOVE_RESULT)
                     && movesTo(b.get(10), 2, Opcode.IF_EQZ) && target(execute, 10) == 14
@@ -4322,7 +4323,7 @@ public class DexDiff {
         void rootPostMutes(Contract c) {
             String root = c.strings.get(0), menu = c.strings.get(1), post = c.strings.get(2), wrapper = c.strings.get(3), menuKey = c.strings.get(4),
                     timeline = c.strings.get(5), face = c.strings.get(6), local = c.strings.get(7), action = c.strings.get(8);
-            String object = "Ljava/lang/Object;", list = "Ljava/util/List;", mode = "Lk0m;", callback = "Lyh9;", unit = "Lovm;",
+            String object = "Ljava/lang/Object;", list = "Ljava/util/List;", mode = "Ljam;", callback = "Lzl9;", unit = "Lm5n;",
                     builder = "Lcom/tumblr/components/bottomsheet/b$b;", concrete = "Lcom/tumblr/components/bottomsheet/b$a;";
             String canonical = root + "->canonicalRoot(" + STRING_TYPE + STRING_TYPE + STRING_TYPE + list + "Z)" + STRING_TYPE;
             String presenceField = post + "->hushRootTrailPresent:Z", captureField = wrapper + "->hushCanonicalRoot:" + STRING_TYPE;
@@ -4456,7 +4457,7 @@ public class DexDiff {
             if (callbackClass != null) for (Method m : callbackClass.getMethods()) declarations.add(m);
             Method actionInvoke = actual(action + "->invoke()" + object);
             boolean callbackGood = callbackClass != null && AccessFlags.PUBLIC.isSet(callbackClass.getAccessFlags()) && AccessFlags.INTERFACE.isSet(callbackClass.getAccessFlags())
-                    && callbackClass.getInterfaces().equals(List.of("Lai9;")) && declarations.size() == 1 && declarations.get(0).getName().equals("invoke")
+                    && callbackClass.getInterfaces().equals(List.of("Lbm9;")) && declarations.size() == 1 && declarations.get(0).getName().equals("invoke")
                     && descriptor(declarations.get(0)).equals("()" + object) && AccessFlags.PUBLIC.isSet(declarations.get(0).getAccessFlags()) && AccessFlags.ABSTRACT.isSet(declarations.get(0).getAccessFlags())
                     && actionClass != null && actionClass.getInterfaces().contains(callback) && actionInvoke != null && !isStatic(actionInvoke) && AccessFlags.PUBLIC.isSet(actionInvoke.getAccessFlags())
                     && callSites(instructions(actionInvoke), action + "->run()V").size() == 1 && callSites(instructions(actionInvoke), menu + "->unit()" + object).size() == 1
@@ -4487,7 +4488,7 @@ public class DexDiff {
                     timeline = c.strings.get(4), timelineObject = c.strings.get(5), factsHook = c.strings.get(6), factsFace = c.strings.get(7);
             String list = "Ljava/util/List;", payload = "Lcom/tumblr/rumblr/model/Timelineable;";
             String pageReason = "root dashboard page hook changed", cardReason = "root callback bridge changed", factsReason = "dashboard post facts changed";
-            for (String type : List.of(post, wrapper, timeline, timelineObject, "Lb5k;")) preserveClass(type);
+            for (String type : List.of(post, wrapper, timeline, timelineObject, "Lnek;")) preserveClass(type);
             // A shared rule runs without feature controls, but the page hook decides per switch, so it must read them.
             featureControls = true;
             if (!dashboardPage(timeline, root, list)) fail(pageReason);
@@ -4565,7 +4566,7 @@ public class DexDiff {
             List<Instruction> b = getter == null ? List.of() : instructions(getter);
             List<Method> declarations = new ArrayList<>();
             if (bridge != null) bridge.getMethods().forEach(declarations::add);
-            boolean good = nativeOwner != null && nativeOwner.getInterfaces().contains("Lele;") && implementsBridge(owner, face)
+            boolean good = nativeOwner != null && nativeOwner.getInterfaces().contains("Lcte;") && implementsBridge(owner, face)
                     && hasField(clean, owner, "a", timeline, AccessFlags.FINAL.getValue(), AccessFlags.STATIC.getValue())
                     && hasField(patched, owner, "a", timeline, AccessFlags.FINAL.getValue(), AccessFlags.STATIC.getValue())
                     && bridge != null && declarations.size() == 1 && declaration != null && AccessFlags.PUBLIC.isSet(declaration.getAccessFlags())
@@ -4592,7 +4593,7 @@ public class DexDiff {
         /** Both redesigned post menu inputs and the scratch callback retain their native provenance. */
         boolean rootHeaderMenu(String owner, String hook, String builder, String concrete) {
             String reason = "root redesigned menu hook changed";
-            Method old = nativeMethod(owner + "->H2(Lt0n;Lf3g;Lpvl;Lele;Lbw2;Ls0m;Lizb;Lc22;)V", reason);
+            Method old = nativeMethod(owner + "->H2(Lran;Lgcg;Lo5m;Lcte;Lcw2;Lram;Lu6c;Ld22;)V", reason);
             if (old == null) return false;
             List<Instruction> before = instructions(old);
             boolean good = !isStatic(old) && AccessFlags.PRIVATE.isSet(old.getAccessFlags()) && old.getImplementation().getRegisterCount() == 29 && before.size() == 222
@@ -4622,7 +4623,7 @@ public class DexDiff {
         /** One hook precedes the two native owned-blog finalizers, using that same callback's context. */
         boolean rootOwnedMenu(String owner, String timeline, String hook, String builder, String concrete) {
             String reason = "root owned menu hook changed", field = owner + "->a:" + timeline;
-            Method old = nativeMethod(owner + "->a(Lf3g;ZZZLjava/lang/String;)V", reason);
+            Method old = nativeMethod(owner + "->a(Lgcg;ZZZLjava/lang/String;)V", reason);
             if (old == null) return false;
             List<Instruction> before = instructions(old);
             boolean good = !isStatic(old) && AccessFlags.PUBLIC.isSet(old.getAccessFlags()) && old.getImplementation().getRegisterCount() == 26 && before.size() == 321
@@ -4676,12 +4677,12 @@ public class DexDiff {
 
         /** A card or timeline object hands back its payload. The extension reads the bridges from it. */
         boolean rootCardStub(String menu, String timelineObject, String payload) {
-            Method cardGetter = clean.methods.get("Lb5k;->l()" + payload), timelineGetter = clean.methods.get(timelineObject + "->getData()" + payload);
+            Method cardGetter = clean.methods.get("Lnek;->l()" + payload), timelineGetter = clean.methods.get(timelineObject + "->getData()" + payload);
             Method m = actual(menu + "->cardPayload(Ljava/lang/Object;)Ljava/lang/Object;");
             List<Instruction> b = m == null ? List.of() : instructions(m);
             return publicGetter(cardGetter, payload) & publicGetter(timelineGetter, payload) && m != null && isStatic(m) && b.size() == 14 && m.getImplementation().getRegisterCount() == 2
-                    && fieldIsType(b.get(0), Opcode.INSTANCE_OF, "Lf3g;", 0, 1) && movesTo(b.get(1), 0, Opcode.IF_EQZ) && target(m, 1) == 6
-                    && movesTo(b.get(2), 1, Opcode.CHECK_CAST) && "Lf3g;".equals(String.valueOf(reference(b.get(2))))
+                    && fieldIsType(b.get(0), Opcode.INSTANCE_OF, "Lgcg;", 0, 1) && movesTo(b.get(1), 0, Opcode.IF_EQZ) && target(m, 1) == 6
+                    && movesTo(b.get(2), 1, Opcode.CHECK_CAST) && "Lgcg;".equals(String.valueOf(reference(b.get(2))))
                     && callIs(b.get(3), Opcode.INVOKE_VIRTUAL, cardGetter.toString(), 1) && movesTo(b.get(4), 0, Opcode.MOVE_RESULT_OBJECT) && movesTo(b.get(5), 0, Opcode.RETURN_OBJECT)
                     && fieldIsType(b.get(6), Opcode.INSTANCE_OF, timelineObject, 0, 1) && movesTo(b.get(7), 0, Opcode.IF_EQZ) && target(m, 7) == 12
                     && movesTo(b.get(8), 1, Opcode.CHECK_CAST) && timelineObject.equals(String.valueOf(reference(b.get(8))))
@@ -4703,20 +4704,20 @@ public class DexDiff {
                     && fieldIs(ib.get(1), Opcode.IGET_OBJECT, timeline + "->z:" + list, 1, 2) && callIs(ib.get(2), Opcode.INVOKE_DIRECT, "Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V", 0, 1)
                     && movesTo(ib.get(3), 0, Opcode.RETURN_OBJECT) && apply != null && !isStatic(apply) && AccessFlags.PUBLIC.isSet(apply.getAccessFlags())
                     && ab.size() == 3 && apply.getImplementation().getRegisterCount() == 3 && fieldIs(ab.get(0), Opcode.SGET_OBJECT, mode + "->FROM_CACHE:" + mode, 0, -1)
-                    && callIs(ab.get(1), Opcode.INVOKE_VIRTUAL, timeline + "->r6(" + mode + list + ")V", 1, 0, 2) && ab.get(2).getOpcode() == Opcode.RETURN_VOID;
-            Method rebind = nativeMethod(timeline + "->r6(" + mode + list + ")V", "root local timeline bridge changed"), predicate = nativeMethod(mode + "->j()Z", "root local timeline bridge changed"),
-                    render = nativeMethod(timeline + "->g7(" + mode + list + ")V", "root local timeline bridge changed"), init = nativeMethod(mode + "-><clinit>()V", "root local timeline bridge changed");
+                    && callIs(ab.get(1), Opcode.INVOKE_VIRTUAL, timeline + "->s6(" + mode + list + ")V", 1, 0, 2) && ab.get(2).getOpcode() == Opcode.RETURN_VOID;
+            Method rebind = nativeMethod(timeline + "->s6(" + mode + list + ")V", "root local timeline bridge changed"), predicate = nativeMethod(mode + "->j()Z", "root local timeline bridge changed"),
+                    render = nativeMethod(timeline + "->h7(" + mode + list + ")V", "root local timeline bridge changed"), init = nativeMethod(mode + "-><clinit>()V", "root local timeline bridge changed");
             List<Instruction> rb = rebind == null ? List.of() : instructions(rebind), pb = predicate == null ? List.of() : instructions(predicate), xb = render == null ? List.of() : instructions(render);
             good &= rebind != null && !isStatic(rebind) && AccessFlags.PROTECTED.isSet(rebind.getAccessFlags()) && rebind.getImplementation().getRegisterCount() == 6 && rb.size() == 60
                     && callIs(rb.get(51), Opcode.INVOKE_VIRTUAL, mode + "->j()Z", 4) && movesTo(rb.get(52), 0, Opcode.MOVE_RESULT) && movesTo(rb.get(53), 0, Opcode.IF_NEZ) && ((OffsetInstruction) rb.get(53)).getCodeOffset() == 7
                     && fieldIs(rb.get(54), Opcode.IGET_OBJECT, timeline + "->z:" + list, 0, 3) && callIs(rb.get(55), Opcode.INVOKE_INTERFACE, list + "->clear()V", 0)
                     && fieldIs(rb.get(56), Opcode.IGET_OBJECT, timeline + "->z:" + list, 0, 3) && callIs(rb.get(57), Opcode.INVOKE_INTERFACE, list + "->addAll(Ljava/util/Collection;)Z", 0, 5)
-                    && callIs(rb.get(58), Opcode.INVOKE_DIRECT, timeline + "->g7(" + mode + list + ")V", 3, 4, 5) && rb.get(59).getOpcode() == Opcode.RETURN_VOID;
+                    && callIs(rb.get(58), Opcode.INVOKE_DIRECT, timeline + "->h7(" + mode + list + ")V", 3, 4, 5) && rb.get(59).getOpcode() == Opcode.RETURN_VOID;
             good &= predicate != null && predicate.getImplementation().getRegisterCount() == 2 && pb.size() == 6
                     && fieldIs(pb.get(0), Opcode.SGET_OBJECT, mode + "->PAGINATION:" + mode, 0, -1) && pb.get(1) instanceof TwoRegisterInstruction t && t.getOpcode() == Opcode.IF_NE && t.getRegisterA() == 1 && t.getRegisterB() == 0
                     && ((OffsetInstruction) pb.get(1)).getCodeOffset() == 4 && literalIs(pb.get(2), Opcode.CONST_4, 1, 1) && movesTo(pb.get(3), 1, Opcode.RETURN)
                     && literalIs(pb.get(4), Opcode.CONST_4, 1, 0) && movesTo(pb.get(5), 1, Opcode.RETURN);
-            good &= xb.size() == 46 && callSites(xb, timeline + "->h7(" + list + mode + list + list + "II)V").size() == 1 && callSites(xb, timeline + "->m6()V").size() == 1;
+            good &= xb.size() == 46 && callSites(xb, timeline + "->i7(" + list + mode + list + list + "II)V").size() == 1 && callSites(xb, timeline + "->n6()V").size() == 1;
             for (Instruction i : xb) if (called(i) != null && !Set.of(timeline, "Ljava/util/Collection;", "Ljava/util/Queue;", "Ljava/lang/Integer;", "Lcom/google/common/collect/ImmutableList;").contains(called(i).getDefiningClass())) good = false;
             List<Instruction> eb = init == null ? List.of() : instructions(init);
             for (String name : List.of("FROM_CACHE", "PAGINATION")) {
@@ -5845,11 +5846,11 @@ public class DexDiff {
             List<Method> builders = new ArrayList<>(), checks = new ArrayList<>();
             ClassDef composer = clean.classes.get(s.get(5)), binder = clean.classes.get(s.get(7));
             if (composer != null) for (Method m : composer.getMethods()) if (m.getImplementation() != null && !isStatic(m)
-                    && instructions(m).stream().anyMatch(i -> isCall(i, post, "d2", "()Z"))) builders.add(m);
+                    && instructions(m).stream().anyMatch(i -> isCall(i, post, "f2", "()Z"))) builders.add(m);
             if (binder != null) for (Method m : binder.getMethods()) if (m.getImplementation() != null && !isStatic(m)
-                    && descriptor(m).equals("(" + item + ")Z") && instructions(m).stream().anyMatch(i -> isCall(i, post, "i2", "()Z"))) checks.add(m);
-            boolean found = answerHook(unique(builders, "the post row composer's read of the author's cut"), post, "d2", Opcode.IF_EQZ, s.get(0));
-            found &= answerHook(unique(checks, "the post card binder's height cut check"), post, "i2", Opcode.IF_NEZ, s.get(1));
+                    && descriptor(m).equals("(" + item + ")Z") && instructions(m).stream().anyMatch(i -> isCall(i, post, "k2", "()Z"))) checks.add(m);
+            boolean found = answerHook(unique(builders, "the post row composer's read of the author's cut"), post, "f2", Opcode.IF_EQZ, s.get(0));
+            found &= answerHook(unique(checks, "the post card binder's height cut check"), post, "k2", Opcode.IF_NEZ, s.get(1));
 
             ClassDef view = clean.classes.get(expandable);
             List<Method> described = new ArrayList<>();
@@ -5940,7 +5941,9 @@ public class DexDiff {
                 sites.add(at);
             }
             int last = adds.isEmpty() ? -1 : adds.get(adds.size() - 1);
-            MethodReference maker = last >= 2 && was.get(last - 2).getOpcode() == Opcode.INVOKE_DIRECT ? called(was.get(last - 2)) : null;
+            // 47.4.1.100 hands the maker its arguments as a range.
+            Opcode makerCall = last >= 2 ? was.get(last - 2).getOpcode() : null;
+            MethodReference maker = makerCall == Opcode.INVOKE_DIRECT || makerCall == Opcode.INVOKE_DIRECT_RANGE ? called(was.get(last - 2)) : null;
             Method made = maker != null && maker.getDefiningClass().equals(old.getDefiningClass()) ? clean.methods.get(maker.toString()) : null;
             boolean premium = made != null && made.getImplementation() != null
                     && instructions(made).stream().anyMatch(i -> i.getOpcode() == Opcode.SGET && names(field(i), s.get(10)));
@@ -6216,7 +6219,7 @@ public class DexDiff {
                     && hasPublic(base, "l", "()" + timelineable);
             Method tap = classes ? single(cd, m -> !isStatic(m) && descriptor(m).equals("(" + view + ")V") && m.getImplementation() != null
                     && instructions(m).stream().filter(i -> i.getOpcode() == Opcode.INVOKE_INTERFACE
-                            && isCall(i, screen, "z3", "(" + view + string + ")V")).count() == 1) : null;
+                            && isCall(i, screen, "A3", "(" + view + string + ")V")).count() == 1) : null;
             Method entry = classes ? single(cd, m -> isStatic(m) && descriptor(m).equals("(" + binder + view + ")V")) : null;
             Method bind = classes ? single(cd, m -> !isStatic(m) && descriptor(m).equals("(" + item + holder + list + "I)V")) : null;
             if (tap == null || entry == null || bind == null) { capability(c.callee, false); return; }
@@ -6251,7 +6254,7 @@ public class DexDiff {
 
             // The timeline hands out its list's adapter, a Graywater adapter that takes an item out and back in quietly.
             ClassDef subclass = clean.classes.get(adapter), above = clean.classes.get(graywater), recycled = clean.classes.get(recycler);
-            boolean adapterShaped = single(host, m -> m.getName().equals("B5") && descriptor(m).equals("()" + adapter) && !isStatic(m)
+            boolean adapterShaped = single(host, m -> m.getName().equals("C5") && descriptor(m).equals("()" + adapter) && !isStatic(m)
                             && !AccessFlags.PRIVATE.isSet(m.getAccessFlags()) && !AccessFlags.ABSTRACT.isSet(m.getAccessFlags())) != null
                     && subclass != null && graywater.equals(subclass.getSuperclass()) && above != null && recycler.equals(above.getSuperclass())
                     && hasPublic(above, "f0", "()" + list) && hasPublic(above, "y0", "(IZ)" + object)
@@ -6259,11 +6262,11 @@ public class DexDiff {
 
             // The item's post drops Tumblr's own cut through a plain setter of the flag its cut check reads, the base reads the server's cut, and the capped card is an item.
             ClassDef posted = clean.classes.get(post), based = clean.classes.get(postBase), cappedItem = clean.classes.get(capped);
-            FieldReference lifted = posted == null ? null : movedFlag(posted, "n2", "(Z)V", Opcode.IPUT_BOOLEAN, Opcode.RETURN_VOID);
+            FieldReference lifted = posted == null ? null : movedFlag(posted, "p2", "(Z)V", Opcode.IPUT_BOOLEAN, Opcode.RETURN_VOID);
             boolean cutShaped = based != null && cappedItem != null && lifted != null && postBase.equals(posted.getSuperclass())
                     && item.equals(cappedItem.getSuperclass())
-                    && lifted.equals(movedFlag(posted, "i2", "()Z", Opcode.IGET_BOOLEAN, Opcode.RETURN))
-                    && movedFlag(based, "E1", "()Z", Opcode.IGET_BOOLEAN, Opcode.RETURN) != null;
+                    && lifted.equals(movedFlag(posted, "k2", "()Z", Opcode.IGET_BOOLEAN, Opcode.RETURN))
+                    && movedFlag(based, "G1", "()Z", Opcode.IGET_BOOLEAN, Opcode.RETURN) != null;
             if (!tapShaped || !entryShaped || !bindShaped || !adapterShaped || !cutShaped) { capability(c.callee, false); return; }
 
             boolean shown = hookAt(bind, actual(bind), made, s.get(0), List.of(held, shownItem), -1, List.of(held));
@@ -6310,7 +6313,7 @@ public class DexDiff {
             List<Instruction> b = m == null ? List.of() : instructions(m);
             return m != null && !isStatic(m) && AccessFlags.PUBLIC.isSet(m.getAccessFlags()) && m.getImplementation().getRegisterCount() == 6
                     && m.getImplementation().getTryBlocks().isEmpty() && b.size() == 32 && parameter(m, -1) == 4
-                    && callIs(b.get(0), Opcode.INVOKE_VIRTUAL, timeline + "->B5()" + adapter, 4)
+                    && callIs(b.get(0), Opcode.INVOKE_VIRTUAL, timeline + "->C5()" + adapter, 4)
                     && movesTo(b.get(1), 0, Opcode.MOVE_RESULT_OBJECT) && movesTo(b.get(2), 0, Opcode.IF_EQZ) && target(m, 2) == 30
                     && callIs(b.get(3), Opcode.INVOKE_VIRTUAL, graywater + "->f0()Ljava/util/List;", 0)
                     && movesTo(b.get(4), 1, Opcode.MOVE_RESULT_OBJECT)
@@ -6323,9 +6326,9 @@ public class DexDiff {
                     && movesTo(b.get(15), 2, Opcode.MOVE_RESULT_OBJECT)
                     && fieldIsType(b.get(16), Opcode.INSTANCE_OF, post, 3, 2) && movesTo(b.get(17), 3, Opcode.IF_EQZ) && target(m, 17) == 30
                     && fieldIsType(b.get(18), Opcode.CHECK_CAST, post, 2, -1)
-                    && callIs(b.get(19), Opcode.INVOKE_VIRTUAL, postBase + "->E1()Z", 2)
+                    && callIs(b.get(19), Opcode.INVOKE_VIRTUAL, postBase + "->G1()Z", 2)
                     && movesTo(b.get(20), 3, Opcode.MOVE_RESULT) && movesTo(b.get(21), 3, Opcode.IF_NEZ) && target(m, 21) == 30
-                    && literalIs(b.get(22), Opcode.CONST_4, 3, 1) && callIs(b.get(23), Opcode.INVOKE_VIRTUAL, post + "->n2(Z)V", 2, 3)
+                    && literalIs(b.get(22), Opcode.CONST_4, 3, 1) && callIs(b.get(23), Opcode.INVOKE_VIRTUAL, post + "->p2(Z)V", 2, 3)
                     && literalIs(b.get(24), Opcode.CONST_4, 2, 0)
                     && callIs(b.get(25), Opcode.INVOKE_VIRTUAL, graywater + "->y0(IZ)Ljava/lang/Object;", 0, 1, 2)
                     && callIs(b.get(26), Opcode.INVOKE_VIRTUAL, graywater + "->V(ILjava/lang/Object;Z)V", 0, 1, 5, 2)
@@ -6635,7 +6638,7 @@ public class DexDiff {
          */
         boolean postRows(String hook, String composer, String post, String screen) {
             String list = "Ljava/util/List;";
-            Method old = nativeMethod(composer + "->h(Lf3g;I)" + list, "the post row composer");
+            Method old = nativeMethod(composer + "->h(Lgcg;I)" + list, "the post row composer");
             if (old == null) return false;
             List<Instruction> was = instructions(old);
             List<Integer> reads = callSites(was, post + "->f()" + list);
