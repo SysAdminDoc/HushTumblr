@@ -219,16 +219,18 @@ $out.Result -split "`r?`n" | Where-Object { $_ }
 exit $process.ExitCode
 '@
 
-# The CLI's own merge of a folder of APKs, with the arguments its patch command passes, for the
+# The CLI's own merge of a folder of APKs, with the arguments its patch command passes (desktop
+# 2.6.3 calls ApkMerger.mergeBundle with no target device, which calls merge like this), for the
 # swap cases to hold MergeSplits.java's bytes to.
 $pinnedMergeText = @'
 import app.morphe.patcher.apk.ApkMerger;
+import kotlin.Unit;
 
 import java.io.File;
 
 public final class PinnedMerge {
     public static void main(String[] args) throws Exception {
-        new ApkMerger().merge(new File(args[0]), new File(args[1]), true, null, true, null, false);
+        new ApkMerger().merge(new File(args[0]), new File(args[1]), true, null, false, null, null, step -> Unit.INSTANCE);
     }
 }
 '@

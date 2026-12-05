@@ -19,6 +19,7 @@
 * New **Tap to play feed videos** switch on the Interface page, off by default. Tumblr sends any tap on a feed video to the full-screen player, even with auto-play off and a play button showing. With the switch on, tapping a stopped video plays it right there, and tapping it while it plays opens it full screen. Ads keep working the way they do now.
 * HushTumblr now builds on Morphe patcher 2.8.2, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Update Manager to 2.10.2 or newer before you load the next release.
 * **Tooling:** The GitHub release notes carry the Tumblr bullets under What's new and the update steps now. The Tooling bullets stay here in the changelog, and a hand-written tail with a Validation section is refused.
+* **Tooling:** The device patch script merges a split bundle the way Morphe Desktop 2.6.3 does now. It leaves each resource file where the splits put it, and the resource table check holds its merge to Desktop 2.6.3's bytes again.
 
 ## 0.0.11 (2026-11-14)
 
