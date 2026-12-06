@@ -87,6 +87,7 @@ body:
         - App font
         - Hide hashtags
         - Hide liked posts
+        - Hide More posts like this
         - Hide followed blogs in For you
         - Fix hard-to-read text
         - Dark search bar and Follow button
@@ -110,12 +111,14 @@ body:
         - Hide the reblog button
         - Hide the Save button
         - Hide the share button
+        - Hide the side menu
         - Hide Tumblr TV
         - Hide unread dots
         - Hide video posts
         - Hide Watch it rows
         - Hide your own reblogs
         - HushTumblr settings
+        - More images per post
         - Mute posts locally
         - Remove ad tracking permissions
         - Reorder the bottom bar
@@ -129,7 +132,9 @@ body:
         - Spoof signature for Google sign-in
         - Tags open the blog's tag search
         - Tap to play feed videos
+        - Text size
         - Turn off screenshot sharing
+        - Unfold long text
         - Visible image descriptions
     validations:
       required: true
