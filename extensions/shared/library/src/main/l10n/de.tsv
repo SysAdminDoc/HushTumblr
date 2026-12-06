@@ -593,3 +593,8 @@ Hide community posts	Community-Beiträge ausblenden
 Takes every post shared to a community out of your dashboard. Communities still show their own posts.	Entfernt alle Beiträge, die in einer Community geteilt wurden, aus deinem Dashboard. Communitys zeigen ihre eigenen Beiträge weiterhin.
 Hide posts from communities you haven't joined	Beiträge aus Communitys ausblenden, denen du nicht beigetreten bist
 Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.	Entfernt Beiträge aus Communitys, in denen du nicht bist, aus deinem Dashboard und behält die aus Communitys, denen du beigetreten bist. Bewirkt nichts zusätzlich, solange „Community-Beiträge ausblenden“ an ist.
+# context: two options under Hide text posts on the Feed page, and their summaries. Both act on the dashboard only. Hide text posts in the first summary is that switch's title.
+Text posts only from blogs you follow	Textbeiträge nur von Blogs, denen du folgst
+Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.	Behält Textbeiträge in deinem Dashboard nur von Blogs, denen du folgst, deinen eigenen Blogs und Communitys, in denen du bist. Funktioniert auch ohne „Textbeiträge ausblenden“.
+Hide text posts in communities	Textbeiträge in Communitys ausblenden
+Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.	Entfernt Textbeiträge, die in einer Community geteilt wurden, aus deinem Dashboard und behält die Foto- und Videobeiträge der Community.

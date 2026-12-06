@@ -50,7 +50,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildDe() {
-        Map<String, String> table = new HashMap<>(1086);
+        Map<String, String> table = new HashMap<>(1094);
         fillDe0(table);
         fillDe1(table);
         fillDe2(table);
@@ -440,6 +440,8 @@ public final class L10nTranslations {
                 "Vorgeschlagene Tags ausblenden");
         table.put("Hide text posts",
                 "Textbeitr\u00e4ge ausblenden");
+        table.put("Hide text posts in communities",
+                "Textbeitr\u00e4ge in Communitys ausblenden");
         table.put("Hide the Communities count",
                 "Communities-Z\u00e4hler ausblenden");
         table.put("Hide the Communities tab",
@@ -552,11 +554,13 @@ public final class L10nTranslations {
                 "Reblogs mit eigenem Inhalt behalten");
         table.put("Keep tagged reblogs",
                 "Reblogs mit Tags behalten");
-        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
-                "Beh\u00e4lt den klassischen Kopfbereich des Dashboards statt des neuen mit Men\u00fctaste. Solange das Men\u00fc bleibt, fehlen darin die Tabs und TumblrMart, die du ausgeblendet hast.");
     }
 
     private static void fillDe4(Map<String, String> table) {
+        table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
+                "Beh\u00e4lt Textbeitr\u00e4ge in deinem Dashboard nur von Blogs, denen du folgst, deinen eigenen Blogs und Communitys, in denen du bist. Funktioniert auch ohne \u201eTextbeitr\u00e4ge ausblenden\u201c.");
+        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
+                "Beh\u00e4lt den klassischen Kopfbereich des Dashboards statt des neuen mit Men\u00fctaste. Solange das Men\u00fc bleibt, fehlen darin die Tabs und TumblrMart, die du ausgeblendet hast.");
         table.put("Lets a patched Tumblr sign up for push notifications when Google would turn it away.",
                 "L\u00e4sst ein gepatchtes Tumblr sich f\u00fcr Push-Benachrichtigungen anmelden, wenn Google es sonst abweisen w\u00fcrde.");
         table.put("Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.",
@@ -673,13 +677,13 @@ public final class L10nTranslations {
                 "Andere Filter k\u00f6nnen ihn trotzdem ausblenden.");
         table.put("Pause",
                 "Pausieren");
+    }
+
+    private static void fillDe5(Map<String, String> table) {
         table.put("Pause HushTumblr",
                 "HushTumblr pausieren");
         table.put("Pause, backup and diagnostics",
                 "Pause, Sicherung und Diagnose");
-    }
-
-    private static void fillDe5(Map<String, String> table) {
         table.put("Pause, save and troubleshoot",
                 "Pausieren, sichern und Probleme beheben");
         table.put("Pick the patches in Morphe Manager when you patch the app. The switches here only control patches that are in your build. Changing a switch doesn't add or remove a patch. Pause keeps your saved choices, but anything set while patching stays in the app.",
@@ -796,13 +800,13 @@ public final class L10nTranslations {
                 "Einstellungen exportiert. Die App, in der die Datei liegt, lie\u00df HushTumblr sie nicht zur\u00fccklesen, daher wurde sie nicht gepr\u00fcft.");
         table.put("Settings imported.",
                 "Einstellungen importiert.");
+    }
+
+    private static void fillDe6(Map<String, String> table) {
         table.put("Settings imported. %1$d setting changed.",
                 "Einstellungen importiert. %1$d Einstellung wurde ge\u00e4ndert.");
         table.put("Settings imported. %1$d settings changed.",
                 "Einstellungen importiert. %1$d Einstellungen wurden ge\u00e4ndert.");
-    }
-
-    private static void fillDe6(Map<String, String> table) {
         table.put("Setup and backup guide",
                 "Hilfe zur Einrichtung und Sicherung");
         table.put("Share video link",
@@ -897,6 +901,8 @@ public final class L10nTranslations {
                 "Entfernt Beitr\u00e4ge mit Bildern und ohne Video, auch im rebloggten Teil, aus deinem Dashboard und anderen Feeds.");
         table.put("Takes reblogs out of your dashboard and other feeds, and keeps the posts people made themselves.",
                 "Entfernt Reblogs aus deinem Dashboard und anderen Feeds und l\u00e4sst Beitr\u00e4ge stehen, die Leute selbst erstellt haben.");
+        table.put("Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.",
+                "Entfernt Textbeitr\u00e4ge, die in einer Community geteilt wurden, aus deinem Dashboard und beh\u00e4lt die Foto- und Videobeitr\u00e4ge der Community.");
         table.put("Takes the Communities tab out of the bottom bar and stops Communities tips in the post editor.",
                 "Entfernt den Communities-Tab aus der unteren Leiste und beendet die Communities-Tipps im Beitragseditor.");
         table.put("Takes the Explore and search button off the bottom bar.",
@@ -917,15 +923,15 @@ public final class L10nTranslations {
                 "Entfernt die Blogs, denen du laut Tumblr folgen sollst, samt ihren \u00dcberschriften aus deinem Dashboard und anderen Feeds.");
         table.put("Takes the comment button out of the footer under posts.",
                 "Nimmt den Kommentar-Button aus der Leiste unter Beitr\u00e4gen.");
+    }
+
+    private static void fillDe7(Map<String, String> table) {
         table.put("Takes the communities Tumblr suggests you join, and their headings, out of your dashboard and other feeds.",
                 "Entfernt die Communitys, denen du laut Tumblr beitreten sollst, samt ihren \u00dcberschriften aus deinem Dashboard und anderen Feeds.");
         table.put("Takes the dark background from your wallpaper's colors in place of the one picked when patching. Needs Android 12 or newer and Dark background color on. A new wallpaper shows after Tumblr restarts.",
                 "Nimmt den dunklen Hintergrund aus den Farben deines Hintergrundbilds statt der beim Patchen gew\u00e4hlten Farbe. Braucht Android 12 oder neuer und eingeschaltete Dunkle Hintergrundfarbe. Ein neues Hintergrundbild erscheint, wenn Tumblr neu startet.");
         table.put("Takes the like button out of the footer under posts, and the reactions off community posts.",
                 "Nimmt den Like-Button aus der Leiste unter Beitr\u00e4gen und die Reaktionen von Community-Beitr\u00e4gen.");
-    }
-
-    private static void fillDe7(Map<String, String> table) {
         table.put("Takes the like, reblog and comment counts off the footer under posts and off a post's notes, and keeps the buttons.",
                 "Nimmt die Zahlen f\u00fcr Likes, Reblogs und Kommentare aus der Leiste unter Beitr\u00e4gen und aus den Anmerkungen eines Beitrags. Die Buttons bleiben.");
         table.put("Takes the posts Tumblr covers for your filtered tags and words out of your feeds.",
@@ -956,6 +962,8 @@ public final class L10nTranslations {
                 "Ein Tipp auf einen Tag unter einem Beitrag durchsucht die Beitr\u00e4ge dieses Blogs nach dem Tag, im Dashboard, in anderen Feeds und in einem einzeln ge\u00f6ffneten Beitrag.");
         table.put("Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.",
                 "Sagt Android, dass dies das originale Tumblr ist, damit die Google-Anmeldung mit microG-RE oder dem XSpoofSignatures-Modul funktionieren kann. Das normale Google Play Services ignoriert es. Das wurde beim Patchen festgelegt. Patche erneut ohne diesen Patch, um es zu entfernen.");
+        table.put("Text posts only from blogs you follow",
+                "Textbeitr\u00e4ge nur von Blogs, denen du folgst");
         table.put("Text size",
                 "Textgr\u00f6\u00dfe");
         table.put("Text size percentage",
@@ -1038,6 +1046,9 @@ public final class L10nTranslations {
                 "An einem Beitrag ausprobieren");
         table.put("Tumblr TV",
                 "Tumblr TV");
+    }
+
+    private static void fillDe8(Map<String, String> table) {
         table.put("Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.",
                 "Tumblr und die Werbefirmen darin sehen eine leere Werbe-ID mit eingeschr\u00e4nktem Werbe-Tracking, so als h\u00e4ttest du deine Werbe-ID in den Android-Einstellungen gel\u00f6scht.");
         table.put("Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.",
@@ -1046,9 +1057,6 @@ public final class L10nTranslations {
                 "Tumblr schlie\u00dft sich und \u00f6ffnet sich wieder auf dieser Seite.");
         table.put("Tumblr crashed or froze within a minute of starting three times in a row, so HushTumblr paused itself.",
                 "Tumblr ist dreimal hintereinander innerhalb einer Minute nach dem Start abgest\u00fcrzt oder h\u00e4ngen geblieben, deshalb hat sich HushTumblr selbst pausiert.");
-    }
-
-    private static void fillDe8(Map<String, String> table) {
         table.put("Tumblr data export help",
                 "Tumblr-Hilfe zum Datenexport");
         table.put("Tumblr password help",
@@ -1161,6 +1169,9 @@ public final class L10nTranslations {
                 "Deine Einstellungen entsprechen bereits dieser Datei, es \u00e4ndert sich also nichts.");
         table.put("Your switches are working.",
                 "Deine Schalter sind aktiv.");
+    }
+
+    private static void fillDe9(Map<String, String> table) {
         table.put("ad networks at launch",
                 "Werbenetzwerke beim Start");
         table.put("gallery image descriptions",
@@ -1169,9 +1180,6 @@ public final class L10nTranslations {
                 "lange Eintr\u00e4ge in Reblog-Ketten");
         table.put("opening a cut post in place",
                 "das \u00d6ffnen gek\u00fcrzter Beitr\u00e4ge an Ort und Stelle");
-    }
-
-    private static void fillDe9(Map<String, String> table) {
         table.put("photo image descriptions",
                 "Bildbeschreibungen von Fotos");
         table.put("the Premium diamond",
@@ -1181,7 +1189,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildEs() {
-        Map<String, String> table = new HashMap<>(1086);
+        Map<String, String> table = new HashMap<>(1094);
         fillEs0(table);
         fillEs1(table);
         fillEs2(table);
@@ -1571,6 +1579,8 @@ public final class L10nTranslations {
                 "Ocultar etiquetas sugeridas");
         table.put("Hide text posts",
                 "Ocultar publicaciones de texto");
+        table.put("Hide text posts in communities",
+                "Ocultar publicaciones de texto en comunidades");
         table.put("Hide the Communities count",
                 "Ocultar el contador de Comunidades");
         table.put("Hide the Communities tab",
@@ -1683,11 +1693,13 @@ public final class L10nTranslations {
                 "Conservar reblogs con contenido a\u00f1adido");
         table.put("Keep tagged reblogs",
                 "Conservar reblogs con etiquetas");
-        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
-                "Mantiene la cabecera cl\u00e1sica del panel en lugar de la nueva con bot\u00f3n de men\u00fa. Mientras el men\u00fa siga, deja fuera las pesta\u00f1as y TumblrMart que hayas ocultado.");
     }
 
     private static void fillEs4(Map<String, String> table) {
+        table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
+                "Conserva en tu panel las publicaciones de texto solo de blogs que sigues, de tus propios blogs y de comunidades en las que est\u00e1s. Funciona sin Ocultar publicaciones de texto.");
+        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
+                "Mantiene la cabecera cl\u00e1sica del panel en lugar de la nueva con bot\u00f3n de men\u00fa. Mientras el men\u00fa siga, deja fuera las pesta\u00f1as y TumblrMart que hayas ocultado.");
         table.put("Lets a patched Tumblr sign up for push notifications when Google would turn it away.",
                 "Permite que un Tumblr parcheado se registre para recibir notificaciones push cuando Google lo rechazar\u00eda.");
         table.put("Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.",
@@ -1804,13 +1816,13 @@ public final class L10nTranslations {
                 "Otros filtros a\u00fan pueden ocultarla.");
         table.put("Pause",
                 "Pausar");
+    }
+
+    private static void fillEs5(Map<String, String> table) {
         table.put("Pause HushTumblr",
                 "Pausar HushTumblr");
         table.put("Pause, backup and diagnostics",
                 "Pausa, copia de seguridad y diagn\u00f3stico");
-    }
-
-    private static void fillEs5(Map<String, String> table) {
         table.put("Pause, save and troubleshoot",
                 "Pausar, guardar y resolver problemas");
         table.put("Pick the patches in Morphe Manager when you patch the app. The switches here only control patches that are in your build. Changing a switch doesn't add or remove a patch. Pause keeps your saved choices, but anything set while patching stays in the app.",
@@ -1927,13 +1939,13 @@ public final class L10nTranslations {
                 "Configuraci\u00f3n exportada. La app que guarda el archivo no dej\u00f3 que HushTumblr lo volviera a leer, as\u00ed que no se comprob\u00f3.");
         table.put("Settings imported.",
                 "Configuraci\u00f3n importada.");
+    }
+
+    private static void fillEs6(Map<String, String> table) {
         table.put("Settings imported. %1$d setting changed.",
                 "Configuraci\u00f3n importada. Cambi\u00f3 %1$d ajuste.");
         table.put("Settings imported. %1$d settings changed.",
                 "Configuraci\u00f3n importada. Cambiaron %1$d ajustes.");
-    }
-
-    private static void fillEs6(Map<String, String> table) {
         table.put("Setup and backup guide",
                 "Gu\u00eda de configuraci\u00f3n y copias de seguridad");
         table.put("Share video link",
@@ -2028,6 +2040,8 @@ public final class L10nTranslations {
                 "Quita de tu panel y otros feeds las publicaciones con im\u00e1genes y sin video, incluida la parte rebloggeada.");
         table.put("Takes reblogs out of your dashboard and other feeds, and keeps the posts people made themselves.",
                 "Quita los reblogs de tu panel y otros feeds, y deja las publicaciones que la gente hizo por su cuenta.");
+        table.put("Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.",
+                "Quita de tu panel las publicaciones de texto compartidas en una comunidad y conserva sus publicaciones con fotos y videos.");
         table.put("Takes the Communities tab out of the bottom bar and stops Communities tips in the post editor.",
                 "Quita la pesta\u00f1a Comunidades de la barra inferior y detiene los consejos sobre comunidades en el editor de publicaciones.");
         table.put("Takes the Explore and search button off the bottom bar.",
@@ -2048,15 +2062,15 @@ public final class L10nTranslations {
                 "Quita los blogs que Tumblr te sugiere seguir, y sus encabezados, de tu panel y otros feeds.");
         table.put("Takes the comment button out of the footer under posts.",
                 "Quita el bot\u00f3n de comentarios del pie de las publicaciones.");
+    }
+
+    private static void fillEs7(Map<String, String> table) {
         table.put("Takes the communities Tumblr suggests you join, and their headings, out of your dashboard and other feeds.",
                 "Quita las comunidades a las que Tumblr te sugiere unirte, y sus encabezados, de tu panel y otros feeds.");
         table.put("Takes the dark background from your wallpaper's colors in place of the one picked when patching. Needs Android 12 or newer and Dark background color on. A new wallpaper shows after Tumblr restarts.",
                 "Toma el fondo oscuro de los colores de tu fondo de pantalla en lugar del elegido al parchear. Necesita Android 12 o posterior y Color de fondo oscuro activado. Un fondo de pantalla nuevo se ve cuando Tumblr se reinicia.");
         table.put("Takes the like button out of the footer under posts, and the reactions off community posts.",
                 "Quita el bot\u00f3n Me gusta del pie de las publicaciones y las reacciones de las publicaciones de comunidades.");
-    }
-
-    private static void fillEs7(Map<String, String> table) {
         table.put("Takes the like, reblog and comment counts off the footer under posts and off a post's notes, and keeps the buttons.",
                 "Quita los n\u00fameros de Me gusta, reblogueos y comentarios del pie de las publicaciones y de sus notas, y deja los botones.");
         table.put("Takes the posts Tumblr covers for your filtered tags and words out of your feeds.",
@@ -2087,6 +2101,8 @@ public final class L10nTranslations {
                 "Al tocar una etiqueta debajo de una publicaci\u00f3n se buscan las publicaciones de ese blog con esa etiqueta, en el panel, en otros feeds y en una publicaci\u00f3n abierta por s\u00ed sola.");
         table.put("Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.",
                 "Le dice a Android que esta es la app original de Tumblr, para que el inicio de sesi\u00f3n con Google pueda funcionar con microG-RE o el m\u00f3dulo XSpoofSignatures. Google Play Services normal lo ignora. Esto se defini\u00f3 al parchear. Vuelve a parchear sin \u00e9l para quitarlo.");
+        table.put("Text posts only from blogs you follow",
+                "Publicaciones de texto solo de blogs que sigues");
         table.put("Text size",
                 "Tama\u00f1o del texto");
         table.put("Text size percentage",
@@ -2169,6 +2185,9 @@ public final class L10nTranslations {
                 "Pru\u00e9balo con una publicaci\u00f3n");
         table.put("Tumblr TV",
                 "Tumblr TV");
+    }
+
+    private static void fillEs8(Map<String, String> table) {
         table.put("Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.",
                 "Tumblr y las empresas de publicidad que lleva dentro ven un ID de publicidad vac\u00edo con el seguimiento de anuncios limitado, como si hubieras borrado tu ID de publicidad en los ajustes de Android.");
         table.put("Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.",
@@ -2177,9 +2196,6 @@ public final class L10nTranslations {
                 "Tumblr se cierra y se vuelve a abrir en esta p\u00e1gina.");
         table.put("Tumblr crashed or froze within a minute of starting three times in a row, so HushTumblr paused itself.",
                 "Tres veces seguidas, Tumblr fall\u00f3 o se congel\u00f3 durante el primer minuto tras iniciarse, as\u00ed que HushTumblr se paus\u00f3 solo.");
-    }
-
-    private static void fillEs8(Map<String, String> table) {
         table.put("Tumblr data export help",
                 "Ayuda de Tumblr para exportar datos");
         table.put("Tumblr password help",
@@ -2292,6 +2308,9 @@ public final class L10nTranslations {
                 "Tus ajustes ya coinciden con ese archivo, as\u00ed que no cambiar\u00e1 nada.");
         table.put("Your switches are working.",
                 "Tus interruptores est\u00e1n funcionando.");
+    }
+
+    private static void fillEs9(Map<String, String> table) {
         table.put("ad networks at launch",
                 "las redes de anuncios al abrir");
         table.put("gallery image descriptions",
@@ -2300,9 +2319,6 @@ public final class L10nTranslations {
                 "las entradas largas de la cadena de reblogs");
         table.put("opening a cut post in place",
                 "la apertura en su sitio de publicaciones recortadas");
-    }
-
-    private static void fillEs9(Map<String, String> table) {
         table.put("photo image descriptions",
                 "descripciones de fotos");
         table.put("the Premium diamond",
@@ -2312,7 +2328,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildIn() {
-        Map<String, String> table = new HashMap<>(1086);
+        Map<String, String> table = new HashMap<>(1094);
         fillIn0(table);
         fillIn1(table);
         fillIn2(table);
@@ -2702,6 +2718,8 @@ public final class L10nTranslations {
                 "Sembunyikan tag yang disarankan");
         table.put("Hide text posts",
                 "Sembunyikan postingan teks");
+        table.put("Hide text posts in communities",
+                "Sembunyikan postingan teks di komunitas");
         table.put("Hide the Communities count",
                 "Sembunyikan hitungan Komunitas");
         table.put("Hide the Communities tab",
@@ -2814,11 +2832,13 @@ public final class L10nTranslations {
                 "Pertahankan reblog dengan konten tambahan");
         table.put("Keep tagged reblogs",
                 "Pertahankan reblog bertag");
-        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
-                "Mempertahankan header klasik dasbor, bukan header baru dengan tombol menu. Selama menu masih ada, tab dan TumblrMart yang kamu sembunyikan tidak ditampilkan di dalamnya.");
     }
 
     private static void fillIn4(Map<String, String> table) {
+        table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
+                "Mempertahankan postingan teks di dasbor hanya dari blog yang kamu ikuti, blogmu sendiri, dan komunitas tempat kamu bergabung. Berfungsi tanpa Sembunyikan postingan teks.");
+        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
+                "Mempertahankan header klasik dasbor, bukan header baru dengan tombol menu. Selama menu masih ada, tab dan TumblrMart yang kamu sembunyikan tidak ditampilkan di dalamnya.");
         table.put("Lets a patched Tumblr sign up for push notifications when Google would turn it away.",
                 "Memungkinkan Tumblr yang ditambal mendaftar untuk notifikasi push saat Google akan menolaknya.");
         table.put("Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.",
@@ -2935,13 +2955,13 @@ public final class L10nTranslations {
                 "Filter lain masih bisa menyembunyikannya.");
         table.put("Pause",
                 "Jeda");
+    }
+
+    private static void fillIn5(Map<String, String> table) {
         table.put("Pause HushTumblr",
                 "Jeda HushTumblr");
         table.put("Pause, backup and diagnostics",
                 "Jeda, cadangan, dan diagnostik");
-    }
-
-    private static void fillIn5(Map<String, String> table) {
         table.put("Pause, save and troubleshoot",
                 "Jeda, simpan, dan atasi masalah");
         table.put("Pick the patches in Morphe Manager when you patch the app. The switches here only control patches that are in your build. Changing a switch doesn't add or remove a patch. Pause keeps your saved choices, but anything set while patching stays in the app.",
@@ -3058,13 +3078,13 @@ public final class L10nTranslations {
                 "Pengaturan diekspor. Aplikasi yang menyimpan file itu tidak mengizinkan HushTumblr membacanya kembali, jadi file itu tidak diperiksa.");
         table.put("Settings imported.",
                 "Pengaturan diimpor.");
+    }
+
+    private static void fillIn6(Map<String, String> table) {
         table.put("Settings imported. %1$d setting changed.",
                 "Pengaturan diimpor. %1$d pengaturan berubah.");
         table.put("Settings imported. %1$d settings changed.",
                 "Pengaturan diimpor. %1$d pengaturan berubah.");
-    }
-
-    private static void fillIn6(Map<String, String> table) {
         table.put("Setup and backup guide",
                 "Panduan penyiapan dan pencadangan");
         table.put("Share video link",
@@ -3159,6 +3179,8 @@ public final class L10nTranslations {
                 "Menghapus postingan dengan gambar dan tanpa video, termasuk bagian yang di-reblog, dari dasbor dan feed lainnya.");
         table.put("Takes reblogs out of your dashboard and other feeds, and keeps the posts people made themselves.",
                 "Menghapus reblog dari dasbor dan feed lainnya, dan tetap menampilkan postingan yang dibuat orang sendiri.");
+        table.put("Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.",
+                "Menghapus postingan teks yang dibagikan ke komunitas dari dasbor, dan mempertahankan postingan foto dan video komunitas itu.");
         table.put("Takes the Communities tab out of the bottom bar and stops Communities tips in the post editor.",
                 "Menghapus tab Komunitas dari bilah bawah dan menghentikan tips Komunitas di editor postingan.");
         table.put("Takes the Explore and search button off the bottom bar.",
@@ -3179,15 +3201,15 @@ public final class L10nTranslations {
                 "Menghapus blog yang disarankan Tumblr untuk kamu ikuti, beserta judulnya, dari dasbor dan feed lainnya.");
         table.put("Takes the comment button out of the footer under posts.",
                 "Menghapus tombol komentar dari bagian bawah postingan.");
+    }
+
+    private static void fillIn7(Map<String, String> table) {
         table.put("Takes the communities Tumblr suggests you join, and their headings, out of your dashboard and other feeds.",
                 "Menghapus komunitas yang disarankan Tumblr untuk kamu ikuti, beserta judulnya, dari dasbor dan feed lainnya.");
         table.put("Takes the dark background from your wallpaper's colors in place of the one picked when patching. Needs Android 12 or newer and Dark background color on. A new wallpaper shows after Tumblr restarts.",
                 "Mengambil latar gelap dari warna wallpaper Anda, bukan warna yang dipilih saat patch. Perlu Android 12 atau lebih baru dan Warna latar gelap aktif. Wallpaper baru tampil setelah Tumblr dimulai ulang.");
         table.put("Takes the like button out of the footer under posts, and the reactions off community posts.",
                 "Menghapus tombol suka dari bagian bawah postingan, dan reaksi dari postingan komunitas.");
-    }
-
-    private static void fillIn7(Map<String, String> table) {
         table.put("Takes the like, reblog and comment counts off the footer under posts and off a post's notes, and keeps the buttons.",
                 "Menghapus jumlah suka, reblog, dan komentar dari bagian bawah postingan dan dari nota postingan, tapi tombolnya tetap ada.");
         table.put("Takes the posts Tumblr covers for your filtered tags and words out of your feeds.",
@@ -3218,6 +3240,8 @@ public final class L10nTranslations {
                 "Mengetuk tag di bawah postingan akan mencari postingan blog itu dengan tag tersebut, di dasbor, feed lainnya, dan postingan yang dibuka tersendiri.");
         table.put("Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.",
                 "Memberi tahu Android bahwa ini Tumblr asli, agar masuk dengan Google bisa berfungsi dengan microG-RE atau modul XSpoofSignatures. Google Play services biasa mengabaikannya. Ini diatur saat Anda menambal. Tambal ulang tanpanya untuk menghapusnya.");
+        table.put("Text posts only from blogs you follow",
+                "Postingan teks hanya dari blog yang kamu ikuti");
         table.put("Text size",
                 "Ukuran teks");
         table.put("Text size percentage",
@@ -3300,6 +3324,9 @@ public final class L10nTranslations {
                 "Coba pada sebuah postingan");
         table.put("Tumblr TV",
                 "Tumblr TV");
+    }
+
+    private static void fillIn8(Map<String, String> table) {
         table.put("Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.",
                 "Tumblr dan perusahaan iklan di dalamnya melihat ID iklan kosong dengan pelacakan iklan dibatasi, seolah Anda menghapus ID iklan di setelan Android.");
         table.put("Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.",
@@ -3308,9 +3335,6 @@ public final class L10nTranslations {
                 "Tumblr ditutup lalu dibuka lagi di halaman ini.");
         table.put("Tumblr crashed or froze within a minute of starting three times in a row, so HushTumblr paused itself.",
                 "Tumblr berhenti mendadak atau macet dalam satu menit setelah dibuka, tiga kali berturut-turut, jadi HushTumblr menjeda dirinya sendiri.");
-    }
-
-    private static void fillIn8(Map<String, String> table) {
         table.put("Tumblr data export help",
                 "Bantuan ekspor data Tumblr");
         table.put("Tumblr password help",
@@ -3423,6 +3447,9 @@ public final class L10nTranslations {
                 "Pengaturan Anda sudah sesuai dengan file itu, jadi tidak ada yang akan berubah.");
         table.put("Your switches are working.",
                 "Sakelar Anda aktif.");
+    }
+
+    private static void fillIn9(Map<String, String> table) {
         table.put("ad networks at launch",
                 "jaringan iklan saat dibuka");
         table.put("gallery image descriptions",
@@ -3431,9 +3458,6 @@ public final class L10nTranslations {
                 "entri panjang dalam rantai reblog");
         table.put("opening a cut post in place",
                 "membuka postingan yang dipotong di tempatnya");
-    }
-
-    private static void fillIn9(Map<String, String> table) {
         table.put("photo image descriptions",
                 "deskripsi foto");
         table.put("the Premium diamond",
@@ -3443,7 +3467,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildPt_rBR() {
-        Map<String, String> table = new HashMap<>(1086);
+        Map<String, String> table = new HashMap<>(1094);
         fillPt_rBR0(table);
         fillPt_rBR1(table);
         fillPt_rBR2(table);
@@ -3833,6 +3857,8 @@ public final class L10nTranslations {
                 "Ocultar tags sugeridas");
         table.put("Hide text posts",
                 "Ocultar posts de texto");
+        table.put("Hide text posts in communities",
+                "Ocultar posts de texto em comunidades");
         table.put("Hide the Communities count",
                 "Ocultar a contagem de Comunidades");
         table.put("Hide the Communities tab",
@@ -3945,11 +3971,13 @@ public final class L10nTranslations {
                 "Manter reblogs com conte\u00fado adicionado");
         table.put("Keep tagged reblogs",
                 "Manter reblogs com tags");
-        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
-                "Mant\u00e9m o cabe\u00e7alho cl\u00e1ssico do painel no lugar do novo com bot\u00e3o de menu. Enquanto o menu ficar, ele deixa de fora as abas e o TumblrMart que voc\u00ea ocultou.");
     }
 
     private static void fillPt_rBR4(Map<String, String> table) {
+        table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
+                "Mant\u00e9m no seu painel s\u00f3 os posts de texto de blogs que voc\u00ea segue, dos seus pr\u00f3prios blogs e das comunidades em que voc\u00ea est\u00e1. Funciona sem Ocultar posts de texto.");
+        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
+                "Mant\u00e9m o cabe\u00e7alho cl\u00e1ssico do painel no lugar do novo com bot\u00e3o de menu. Enquanto o menu ficar, ele deixa de fora as abas e o TumblrMart que voc\u00ea ocultou.");
         table.put("Lets a patched Tumblr sign up for push notifications when Google would turn it away.",
                 "Permite que um Tumblr com patches se cadastre para receber notifica\u00e7\u00f5es push quando o Google o recusaria.");
         table.put("Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.",
@@ -4066,13 +4094,13 @@ public final class L10nTranslations {
                 "Outros filtros ainda podem ocult\u00e1-lo.");
         table.put("Pause",
                 "Pausar");
+    }
+
+    private static void fillPt_rBR5(Map<String, String> table) {
         table.put("Pause HushTumblr",
                 "Pausar o HushTumblr");
         table.put("Pause, backup and diagnostics",
                 "Pausa, backup e diagn\u00f3stico");
-    }
-
-    private static void fillPt_rBR5(Map<String, String> table) {
         table.put("Pause, save and troubleshoot",
                 "Pausar, salvar e resolver problemas");
         table.put("Pick the patches in Morphe Manager when you patch the app. The switches here only control patches that are in your build. Changing a switch doesn't add or remove a patch. Pause keeps your saved choices, but anything set while patching stays in the app.",
@@ -4189,13 +4217,13 @@ public final class L10nTranslations {
                 "Configura\u00e7\u00f5es exportadas. O app que guarda o arquivo n\u00e3o deixou o HushTumblr l\u00ea-lo de volta, ent\u00e3o ele n\u00e3o foi conferido.");
         table.put("Settings imported.",
                 "Configura\u00e7\u00f5es importadas.");
+    }
+
+    private static void fillPt_rBR6(Map<String, String> table) {
         table.put("Settings imported. %1$d setting changed.",
                 "Configura\u00e7\u00f5es importadas. %1$d configura\u00e7\u00e3o foi alterada.");
         table.put("Settings imported. %1$d settings changed.",
                 "Configura\u00e7\u00f5es importadas. %1$d configura\u00e7\u00f5es foram alteradas.");
-    }
-
-    private static void fillPt_rBR6(Map<String, String> table) {
         table.put("Setup and backup guide",
                 "Guia de configura\u00e7\u00e3o e backup");
         table.put("Share video link",
@@ -4290,6 +4318,8 @@ public final class L10nTranslations {
                 "Tira do seu painel e de outros feeds os posts com imagens e sem v\u00eddeo, incluindo a parte reblogada.");
         table.put("Takes reblogs out of your dashboard and other feeds, and keeps the posts people made themselves.",
                 "Tira os reblogs do seu painel e de outros feeds, e mant\u00e9m os posts que as pessoas fizeram.");
+        table.put("Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.",
+                "Tira do seu painel os posts de texto compartilhados em uma comunidade e mant\u00e9m os posts de foto e v\u00eddeo dela.");
         table.put("Takes the Communities tab out of the bottom bar and stops Communities tips in the post editor.",
                 "Tira a aba Comunidades da barra inferior e para as dicas sobre comunidades no editor de posts.");
         table.put("Takes the Explore and search button off the bottom bar.",
@@ -4310,15 +4340,15 @@ public final class L10nTranslations {
                 "Tira do seu painel e de outros feeds os blogs que o Tumblr sugere que voc\u00ea siga, junto com os t\u00edtulos deles.");
         table.put("Takes the comment button out of the footer under posts.",
                 "Tira o bot\u00e3o de comentar do rodap\u00e9 dos posts.");
+    }
+
+    private static void fillPt_rBR7(Map<String, String> table) {
         table.put("Takes the communities Tumblr suggests you join, and their headings, out of your dashboard and other feeds.",
                 "Tira do seu painel e de outros feeds as comunidades em que o Tumblr sugere que voc\u00ea entre, junto com os t\u00edtulos delas.");
         table.put("Takes the dark background from your wallpaper's colors in place of the one picked when patching. Needs Android 12 or newer and Dark background color on. A new wallpaper shows after Tumblr restarts.",
                 "Usa as cores do seu papel de parede no fundo escuro, no lugar da cor escolhida ao aplicar o patch. Precisa do Android 12 ou mais recente e de Cor de fundo escura ligada. Um novo papel de parede aparece quando o Tumblr reinicia.");
         table.put("Takes the like button out of the footer under posts, and the reactions off community posts.",
                 "Tira o bot\u00e3o de curtir do rodap\u00e9 dos posts e as rea\u00e7\u00f5es dos posts de comunidades.");
-    }
-
-    private static void fillPt_rBR7(Map<String, String> table) {
         table.put("Takes the like, reblog and comment counts off the footer under posts and off a post's notes, and keeps the buttons.",
                 "Tira os n\u00fameros de curtidas, reblogues e coment\u00e1rios do rodap\u00e9 dos posts e das notas de um post, e mant\u00e9m os bot\u00f5es.");
         table.put("Takes the posts Tumblr covers for your filtered tags and words out of your feeds.",
@@ -4349,6 +4379,8 @@ public final class L10nTranslations {
                 "Tocar numa tag embaixo de um post busca os posts daquele blog com a tag, no painel, em outros feeds e num post aberto sozinho.");
         table.put("Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.",
                 "Diz ao Android que este \u00e9 o Tumblr original, para que o login com Google possa funcionar com o microG-RE ou o m\u00f3dulo XSpoofSignatures. O Google Play Services normal o ignora. Isso foi definido ao aplicar os patches. Aplique de novo sem ele para remov\u00ea-lo.");
+        table.put("Text posts only from blogs you follow",
+                "Posts de texto s\u00f3 de blogs que voc\u00ea segue");
         table.put("Text size",
                 "Tamanho do texto");
         table.put("Text size percentage",
@@ -4431,6 +4463,9 @@ public final class L10nTranslations {
                 "Teste em um post");
         table.put("Tumblr TV",
                 "Tumblr TV");
+    }
+
+    private static void fillPt_rBR8(Map<String, String> table) {
         table.put("Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.",
                 "O Tumblr e as empresas de an\u00fancios dentro dele veem um ID de publicidade vazio, com o rastreamento de an\u00fancios limitado, como se voc\u00ea tivesse apagado seu ID de publicidade nas configura\u00e7\u00f5es do Android.");
         table.put("Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.",
@@ -4439,9 +4474,6 @@ public final class L10nTranslations {
                 "O Tumblr fecha e abre de novo nesta p\u00e1gina.");
         table.put("Tumblr crashed or froze within a minute of starting three times in a row, so HushTumblr paused itself.",
                 "O Tumblr fechou com erro ou travou no primeiro minuto ap\u00f3s iniciar, tr\u00eas vezes seguidas, ent\u00e3o o HushTumblr foi pausado automaticamente.");
-    }
-
-    private static void fillPt_rBR8(Map<String, String> table) {
         table.put("Tumblr data export help",
                 "Ajuda do Tumblr para exportar dados");
         table.put("Tumblr password help",
@@ -4554,6 +4586,9 @@ public final class L10nTranslations {
                 "Suas configura\u00e7\u00f5es j\u00e1 correspondem \u00e0s desse arquivo, ent\u00e3o nada ser\u00e1 alterado.");
         table.put("Your switches are working.",
                 "Suas op\u00e7\u00f5es est\u00e3o funcionando.");
+    }
+
+    private static void fillPt_rBR9(Map<String, String> table) {
         table.put("ad networks at launch",
                 "as redes de an\u00fancios ao abrir");
         table.put("gallery image descriptions",
@@ -4562,9 +4597,6 @@ public final class L10nTranslations {
                 "as entradas longas da cadeia de reblogs");
         table.put("opening a cut post in place",
                 "a abertura no lugar de publica\u00e7\u00f5es cortadas");
-    }
-
-    private static void fillPt_rBR9(Map<String, String> table) {
         table.put("photo image descriptions",
                 "descri\u00e7\u00f5es de fotos");
         table.put("the Premium diamond",
@@ -4574,7 +4606,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildTr() {
-        Map<String, String> table = new HashMap<>(1086);
+        Map<String, String> table = new HashMap<>(1094);
         fillTr0(table);
         fillTr1(table);
         fillTr2(table);
@@ -4964,6 +4996,8 @@ public final class L10nTranslations {
                 "\u00d6nerilen etiketleri gizle");
         table.put("Hide text posts",
                 "Metin g\u00f6nderilerini gizle");
+        table.put("Hide text posts in communities",
+                "Topluluklardaki metin g\u00f6nderilerini gizle");
         table.put("Hide the Communities count",
                 "Topluluklar sayac\u0131n\u0131 gizle");
         table.put("Hide the Communities tab",
@@ -5076,11 +5110,13 @@ public final class L10nTranslations {
                 "Eklenen i\u00e7eri\u011fi olan yeniden bloglamalar\u0131 tut");
         table.put("Keep tagged reblogs",
                 "Etiketli yeniden bloglamalar\u0131 tut");
-        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
-                "Panoda men\u00fc d\u00fc\u011fmeli yeni ba\u015fl\u0131k yerine klasik ba\u015fl\u0131\u011f\u0131 korur. Men\u00fc kald\u0131\u011f\u0131 s\u00fcrece gizledi\u011fin sekmeleri ve TumblrMart'\u0131 i\u00e7inde g\u00f6stermez.");
     }
 
     private static void fillTr4(Map<String, String> table) {
+        table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
+                "Panonda metin g\u00f6nderilerini yaln\u0131zca takip etti\u011fin bloglardan, kendi bloglar\u0131ndan ve i\u00e7inde oldu\u011fun topluluklardan tutar. Metin g\u00f6nderilerini gizle olmadan da \u00e7al\u0131\u015f\u0131r.");
+        table.put("Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.",
+                "Panoda men\u00fc d\u00fc\u011fmeli yeni ba\u015fl\u0131k yerine klasik ba\u015fl\u0131\u011f\u0131 korur. Men\u00fc kald\u0131\u011f\u0131 s\u00fcrece gizledi\u011fin sekmeleri ve TumblrMart'\u0131 i\u00e7inde g\u00f6stermez.");
         table.put("Lets a patched Tumblr sign up for push notifications when Google would turn it away.",
                 "Google geri \u00e7evirecekken yamal\u0131 Tumblr'\u0131n anl\u0131k bildirimlere kaydolmas\u0131n\u0131 sa\u011flar.");
         table.put("Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.",
@@ -5197,13 +5233,13 @@ public final class L10nTranslations {
                 "Di\u011fer filtreler yine de onu gizleyebilir.");
         table.put("Pause",
                 "Duraklat");
+    }
+
+    private static void fillTr5(Map<String, String> table) {
         table.put("Pause HushTumblr",
                 "HushTumblr'\u0131 duraklat");
         table.put("Pause, backup and diagnostics",
                 "Duraklatma, yedekleme ve tan\u0131lama");
-    }
-
-    private static void fillTr5(Map<String, String> table) {
         table.put("Pause, save and troubleshoot",
                 "Duraklat, kaydet ve sorunlar\u0131 gider");
         table.put("Pick the patches in Morphe Manager when you patch the app. The switches here only control patches that are in your build. Changing a switch doesn't add or remove a patch. Pause keeps your saved choices, but anything set while patching stays in the app.",
@@ -5320,13 +5356,13 @@ public final class L10nTranslations {
                 "Ayarlar d\u0131\u015fa aktar\u0131ld\u0131. Dosyay\u0131 tutan uygulama HushTumblr'\u0131n onu geri okumas\u0131na izin vermedi, bu y\u00fczden kontrol edilmedi.");
         table.put("Settings imported.",
                 "Ayarlar i\u00e7e aktar\u0131ld\u0131.");
+    }
+
+    private static void fillTr6(Map<String, String> table) {
         table.put("Settings imported. %1$d setting changed.",
                 "Ayarlar i\u00e7e aktar\u0131ld\u0131. %1$d ayar de\u011fi\u015fti.");
         table.put("Settings imported. %1$d settings changed.",
                 "Ayarlar i\u00e7e aktar\u0131ld\u0131. %1$d ayar de\u011fi\u015fti.");
-    }
-
-    private static void fillTr6(Map<String, String> table) {
         table.put("Setup and backup guide",
                 "Kurulum ve yedekleme rehberi");
         table.put("Share video link",
@@ -5421,6 +5457,8 @@ public final class L10nTranslations {
                 "Yeniden bloglanan k\u0131s\u0131m dahil, resim olan ama video olmayan g\u00f6nderileri panondan ve di\u011fer ak\u0131\u015flardan kald\u0131r\u0131r.");
         table.put("Takes reblogs out of your dashboard and other feeds, and keeps the posts people made themselves.",
                 "Yeniden bloglar\u0131 panondan ve di\u011fer ak\u0131\u015flardan kald\u0131r\u0131r, ki\u015filerin kendi yapt\u0131\u011f\u0131 g\u00f6nderileri b\u0131rak\u0131r.");
+        table.put("Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.",
+                "Bir toplulukta payla\u015f\u0131lan metin g\u00f6nderilerini panondan kald\u0131r\u0131r, toplulu\u011fun foto\u011fraf ve video g\u00f6nderilerini tutar.");
         table.put("Takes the Communities tab out of the bottom bar and stops Communities tips in the post editor.",
                 "Topluluklar sekmesini alt \u00e7ubuktan kald\u0131r\u0131r ve g\u00f6nderi d\u00fczenleyicideki Topluluklar ipu\u00e7lar\u0131n\u0131 durdurur.");
         table.put("Takes the Explore and search button off the bottom bar.",
@@ -5441,15 +5479,15 @@ public final class L10nTranslations {
                 "Tumblr'\u0131n takip etmeni \u00f6nerdi\u011fi bloglar\u0131 ve ba\u015fl\u0131klar\u0131n\u0131 panondan ve di\u011fer ak\u0131\u015flardan kald\u0131r\u0131r.");
         table.put("Takes the comment button out of the footer under posts.",
                 "G\u00f6nderilerin alt\u0131ndaki yorum d\u00fc\u011fmesini kald\u0131r\u0131r.");
+    }
+
+    private static void fillTr7(Map<String, String> table) {
         table.put("Takes the communities Tumblr suggests you join, and their headings, out of your dashboard and other feeds.",
                 "Tumblr'\u0131n kat\u0131lman\u0131 \u00f6nerdi\u011fi topluluklar\u0131 ve ba\u015fl\u0131klar\u0131n\u0131 panondan ve di\u011fer ak\u0131\u015flardan kald\u0131r\u0131r.");
         table.put("Takes the dark background from your wallpaper's colors in place of the one picked when patching. Needs Android 12 or newer and Dark background color on. A new wallpaper shows after Tumblr restarts.",
                 "Koyu arka plan\u0131, yama s\u0131ras\u0131nda se\u00e7ilen renk yerine duvar ka\u011f\u0131d\u0131n\u0131z\u0131n renklerinden al\u0131r. Android 12 veya \u00fcst\u00fc ve Koyu arka plan renginin a\u00e7\u0131k olmas\u0131 gerekir. Yeni bir duvar ka\u011f\u0131d\u0131 Tumblr yeniden ba\u015flay\u0131nca g\u00f6r\u00fcn\u00fcr.");
         table.put("Takes the like button out of the footer under posts, and the reactions off community posts.",
                 "G\u00f6nderilerin alt\u0131ndaki be\u011fen d\u00fc\u011fmesini ve topluluk g\u00f6nderilerindeki tepkileri kald\u0131r\u0131r.");
-    }
-
-    private static void fillTr7(Map<String, String> table) {
         table.put("Takes the like, reblog and comment counts off the footer under posts and off a post's notes, and keeps the buttons.",
                 "G\u00f6nderilerin alt\u0131ndaki ve notlar\u0131ndaki be\u011feni, RB ve yorum say\u0131lar\u0131n\u0131 kald\u0131r\u0131r, d\u00fc\u011fmeler kal\u0131r.");
         table.put("Takes the posts Tumblr covers for your filtered tags and words out of your feeds.",
@@ -5480,6 +5518,8 @@ public final class L10nTranslations {
                 "Bir g\u00f6nderinin alt\u0131ndaki etikete dokunmak, o blogun g\u00f6nderilerinde etiketi arar. Panoda, di\u011fer ak\u0131\u015flarda ve tek ba\u015f\u0131na a\u00e7\u0131lan bir g\u00f6nderide \u00e7al\u0131\u015f\u0131r.");
         table.put("Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.",
                 "Android'e bunun orijinal Tumblr oldu\u011funu s\u00f6yler; b\u00f6ylece Google ile giri\u015f microG-RE veya XSpoofSignatures mod\u00fcl\u00fcyle \u00e7al\u0131\u015fabilir. Normal Google Play hizmetleri bunu yok sayar. Bu, yamalarken ayarland\u0131. Kald\u0131rmak i\u00e7in bu yama olmadan yeniden yamala.");
+        table.put("Text posts only from blogs you follow",
+                "Metin g\u00f6nderileri yaln\u0131zca takip etti\u011fin bloglardan");
         table.put("Text size",
                 "Metin boyutu");
         table.put("Text size percentage",
@@ -5562,6 +5602,9 @@ public final class L10nTranslations {
                 "Bir g\u00f6nderide dene");
         table.put("Tumblr TV",
                 "Tumblr TV");
+    }
+
+    private static void fillTr8(Map<String, String> table) {
         table.put("Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.",
                 "Tumblr ve i\u00e7indeki reklam \u015firketleri, reklam takibi s\u0131n\u0131rl\u0131 olarak bo\u015f bir reklam kimli\u011fi g\u00f6r\u00fcr. Reklam kimli\u011fini Android ayarlar\u0131ndan silmi\u015fsin gibi olur.");
         table.put("Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.",
@@ -5570,9 +5613,6 @@ public final class L10nTranslations {
                 "Tumblr kapan\u0131r ve bu sayfada yeniden a\u00e7\u0131l\u0131r.");
         table.put("Tumblr crashed or froze within a minute of starting three times in a row, so HushTumblr paused itself.",
                 "Tumblr a\u00e7\u0131ld\u0131ktan sonraki bir dakika i\u00e7inde \u00fcst \u00fcste \u00fc\u00e7 kez \u00e7\u00f6kt\u00fc veya dondu, bu y\u00fczden HushTumblr kendini duraklatt\u0131.");
-    }
-
-    private static void fillTr8(Map<String, String> table) {
         table.put("Tumblr data export help",
                 "Tumblr veri d\u0131\u015fa aktar\u0131m yard\u0131m\u0131");
         table.put("Tumblr password help",
@@ -5685,6 +5725,9 @@ public final class L10nTranslations {
                 "Ayarlar\u0131n zaten o dosyayla ayn\u0131, bu y\u00fczden hi\u00e7bir \u015fey de\u011fi\u015fmeyecek.");
         table.put("Your switches are working.",
                 "Anahtarlar\u0131n \u00e7al\u0131\u015f\u0131yor.");
+    }
+
+    private static void fillTr9(Map<String, String> table) {
         table.put("ad networks at launch",
                 "a\u00e7\u0131l\u0131\u015fta reklam a\u011flar\u0131");
         table.put("gallery image descriptions",
@@ -5693,9 +5736,6 @@ public final class L10nTranslations {
                 "yeniden bloglama zincirindeki uzun girdiler");
         table.put("opening a cut post in place",
                 "k\u0131salt\u0131lm\u0131\u015f g\u00f6nderileri yerinde a\u00e7ma");
-    }
-
-    private static void fillTr9(Map<String, String> table) {
         table.put("photo image descriptions",
                 "foto\u011fraf a\u00e7\u0131klamalar\u0131");
         table.put("the Premium diamond",

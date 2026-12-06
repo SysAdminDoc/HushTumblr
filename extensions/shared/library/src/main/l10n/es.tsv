@@ -593,3 +593,8 @@ Hide community posts	Ocultar publicaciones de comunidades
 Takes every post shared to a community out of your dashboard. Communities still show their own posts.	Quita de tu panel todas las publicaciones compartidas en una comunidad. Las comunidades siguen mostrando sus propias publicaciones.
 Hide posts from communities you haven't joined	Ocultar publicaciones de comunidades a las que no te uniste
 Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.	Quita de tu panel las publicaciones de comunidades en las que no estás y conserva las de comunidades a las que te uniste. No añade nada mientras Ocultar publicaciones de comunidades esté activado.
+# context: two options under Hide text posts on the Feed page, and their summaries. Both act on the dashboard only. Hide text posts in the first summary is that switch's title.
+Text posts only from blogs you follow	Publicaciones de texto solo de blogs que sigues
+Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.	Conserva en tu panel las publicaciones de texto solo de blogs que sigues, de tus propios blogs y de comunidades en las que estás. Funciona sin Ocultar publicaciones de texto.
+Hide text posts in communities	Ocultar publicaciones de texto en comunidades
+Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.	Quita de tu panel las publicaciones de texto compartidas en una comunidad y conserva sus publicaciones con fotos y videos.

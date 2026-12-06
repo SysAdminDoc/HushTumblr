@@ -566,6 +566,8 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_hide_video_posts": return L10n.t("Hide video posts");
             case "hushtumblr_hide_photo_posts": return L10n.t("Hide photo posts");
             case "hushtumblr_hide_text_posts": return L10n.t("Hide text posts");
+            case "hushtumblr_text_posts_only_followed": return L10n.t("Text posts only from blogs you follow");
+            case "hushtumblr_hide_community_text_posts": return L10n.t("Hide text posts in communities");
             case "hushtumblr_hide_posts_with_words": return L10n.t("Hide posts with these words");
             case "hushtumblr_hide_filtered_posts": return L10n.t("Hide filtered posts");
             case "hushtumblr_dark_background": return L10n.t("Dark background color");

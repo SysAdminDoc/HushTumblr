@@ -593,3 +593,8 @@ Hide community posts	Sembunyikan postingan komunitas
 Takes every post shared to a community out of your dashboard. Communities still show their own posts.	Menghapus semua postingan yang dibagikan ke komunitas dari dasbor. Komunitas tetap menampilkan postingannya sendiri.
 Hide posts from communities you haven't joined	Sembunyikan postingan dari komunitas yang belum kamu masuki
 Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.	Menghapus postingan dari komunitas yang belum kamu masuki dari dasbor, dan mempertahankan postingan dari komunitas tempat kamu bergabung. Tidak menambah apa pun selama Sembunyikan postingan komunitas aktif.
+# context: two options under Hide text posts on the Feed page, and their summaries. Both act on the dashboard only. Hide text posts in the first summary is that switch's title.
+Text posts only from blogs you follow	Postingan teks hanya dari blog yang kamu ikuti
+Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.	Mempertahankan postingan teks di dasbor hanya dari blog yang kamu ikuti, blogmu sendiri, dan komunitas tempat kamu bergabung. Berfungsi tanpa Sembunyikan postingan teks.
+Hide text posts in communities	Sembunyikan postingan teks di komunitas
+Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.	Menghapus postingan teks yang dibagikan ke komunitas dari dasbor, dan mempertahankan postingan foto dan video komunitas itu.

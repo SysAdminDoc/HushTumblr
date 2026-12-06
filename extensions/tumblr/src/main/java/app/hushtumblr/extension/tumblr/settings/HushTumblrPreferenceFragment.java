@@ -707,6 +707,14 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             patchToggle(feed, context, build, PatchFamily.HIDE_TEXT_POSTS, Settings.HIDE_TEXT_POSTS,
                     L10n.t("Hide text posts"), L10n.t("Takes posts with no pictures or video, the reblogged part "
                         + "included, out of your dashboard and other feeds."), SettingsIcons.BLOCK);
+            patchToggle(feed, context, build, PatchFamily.HIDE_TEXT_POSTS, Settings.TEXT_POSTS_ONLY_FOLLOWED,
+                    L10n.t("Text posts only from blogs you follow"),
+                    L10n.t("Keeps text posts on your dashboard only from blogs you follow, your own blogs and "
+                        + "communities you're in. Works without Hide text posts."), SettingsIcons.BLOCK);
+            patchToggle(feed, context, build, PatchFamily.HIDE_TEXT_POSTS, Settings.HIDE_COMMUNITY_TEXT_POSTS,
+                    L10n.t("Hide text posts in communities"),
+                    L10n.t("Takes text posts shared to a community out of your dashboard and keeps the community's "
+                        + "photo and video posts."), SettingsIcons.BLOCK);
             patchToggle(feed, context, build, PatchFamily.HIDE_POSTS_WITH_WORDS, Settings.HIDE_POSTS_WITH_WORDS,
                     L10n.t("Hide posts with these words"), L10n.t("Takes posts out of your feeds when a hidden word "
                         + "matches one of the selected fields below."), SettingsIcons.BLOCK);
