@@ -52,6 +52,7 @@ public final class SelectorDexFixture {
     private static final String ICONS = "Lcom/tumblr/compose/ds/icons/outline/FixtureIcons;";
     private static final String ICON_RECEIVER = "Lcom/tumblr/compose/ds/icons/outline/FixtureReceiver;";
     private static final String ROW_HOOKS = BASE + "settings/SettingsHubRow;";
+    private static final String ENTRY = BASE + "settings/SettingsEntry;";
     private static final String TAGS = "Lcom/tumblr/ui/widget/PostCardWrappedTags;";
     private static final String TV = "Lcom/tumblr/videohub/view/VideoHubPostCardText;";
     private static final String TAG_MODEL = "Lcom/tumblr/rumblr/model/blog/TagV2;";
@@ -204,6 +205,30 @@ public final class SelectorDexFixture {
                 method(ROW_HOOKS, "titleOf", "I", true, 2, body(typed(Opcode.CHECK_CAST, 1, ROW),
                         invoke(Opcode.INVOKE_VIRTUAL, ref(ROW, fault.equals("row-wrong-title") ? "hashCode" : "title", "I"), 1),
                         moved(0, false), returned(0, false)), OBJECT)));
+    }
+
+    /**
+     * The bottom bar's long press: one listener for every tab, whose onLongClick names Explore's
+     * search source. Patched, the settings entry is asked first thing with the pressed view, and
+     * a true answer is returned before Tumblr's own code runs.
+     */
+    private static void homeTab(Map<String, ClassDef> classes, boolean patched, String fault) {
+        String press = FIXTURE + "TabPress;";
+        List<Instruction> click = body(literal(0, "explore_tab_long_press"), staticCall(FIXTURE + "Search;", "open", "V", new String[]{STRING}, 0),
+                constant(0, 1), returned(0, false));
+        if (patched) click.addAll(fault.equals("home-late") ? 2 : 0,
+                guard(ENTRY, "onTabLongPress", new String[]{VIEW}, 0, body(returned(0, false)), fault.equals("home-wrong-view") ? 1 : 2));
+        classes.put(press, new ImmutableClassDef(press, AccessFlags.PUBLIC.getValue(), OBJECT, List.of("Landroid/view/View$OnLongClickListener;"),
+                null, Set.of(), List.of(), List.of(method(press, "onLongClick", "Z", false, 3, click, VIEW))));
+        if (!patched) return;
+        ClassDef entry = classes.get(ENTRY);
+        List<Method> methods = new ArrayList<>();
+        entry.getMethods().forEach(methods::add);
+        methods.add(hook(ENTRY, "onTabLongPress", "Z", -1, VIEW));
+        List<Field> fields = new ArrayList<>();
+        entry.getFields().forEach(fields::add);
+        classes.put(ENTRY, new ImmutableClassDef(ENTRY, entry.getAccessFlags(), entry.getSuperclass(), entry.getInterfaces(),
+                entry.getSourceFile(), entry.getAnnotations(), fields, methods));
     }
 
     private static void postTags(Map<String, ClassDef> classes, boolean patched, String fault) {
@@ -526,6 +551,7 @@ public final class SelectorDexFixture {
         Map<String, ClassDef> classes = new LinkedHashMap<>(FeatureDexFixture.baseClasses(patched));
         List<String> enabled = Arrays.asList(families);
         settingsRow(classes, patched, fault);
+        homeTab(classes, patched, fault);
         postTags(classes, patched && enabled.contains("hideHashtags"), fault);
         noteCounts(classes, patched && enabled.contains("hideNoteCounts"), fault);
         bottomBarTabs(classes, patched && enabled.contains("reorderTabs"), fault);
@@ -557,6 +583,8 @@ public final class SelectorDexFixture {
         fixture(root, "row-wrong-key", "rowKey(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; doesn't take what its rule hands it");
         fixture(root, "row-wrong-click", "onClick(Ljava/lang/Object;)Z isn't asked first thing");
         fixture(root, "row-wrong-title", "titleOf doesn't read a row's title through");
+        fixture(root, "home-wrong-view", "onTabLongPress(Landroid/view/View;)Z isn't asked first thing");
+        fixture(root, "home-late", "onTabLongPress(Landroid/view/View;)Z isn't asked first thing");
         fixture(root, "tags-good", "", "hideHashtags");
         fixture(root, "tags-not-empty", "hideTags()Z isn't asked first thing", "hideHashtags");
         fixture(root, "tags-late-tv", "tvTags(Ljava/lang/String;)Ljava/lang/String; is not where its rule puts it", "hideHashtags");

@@ -99,6 +99,13 @@ The "t" at the top of the dashboard is `com.tumblr.ui.widget.TLogoView`, a `Fram
 - **Listeners:** `TLogoView.setOnClickListener` wraps the listener in `d2l`, which runs the logo's own `d()` first when its flag `a` is set, and the constructor sets one too, so the view always reports a click listener. Nothing sets a long press or touch listener on it, so the settings patch's long press leaves the tap alone.
 - `n6(TLogoView)` only recolors and animates the logo for `HUNGRY_HUNGRY_DASHBOARD`.
 
+## Bottom bar long press
+
+Read on 2026-12-05.
+
+- **Controller:** `z5i` builds the bottom bar. `z5i.s(z5i$i)` looks up `R$id.dashboard_button_wrapper` (the Home tab) and hands it to `J(int, z5i$i)`, which sets the same `z5i$i` as both its click and its long-click listener. The other tabs go through `J` the same way.
+- **The press:** `z5i$i.onLongClick(View)Z` (four registers, no try blocks) opens `SearchActivity` with the source `explore_tab_long_press` only when the pressed view is `topnav_explore_button_img_active`, and answers true for every tab, so a long press on Home is taken and does nothing. The settings patch finds it as the one `onLongClick(View)Z` of a `View$OnLongClickListener` that holds `explore_tab_long_press`, and asks `SettingsEntry.onTabLongPress(View)Z` at index 0, returning its true answer. The extension knows Home by the view's id, not its place in the bar.
+
 ## Blaze buttons on posts
 
 None of these has a feature flag, so Hide Blaze prompts answers each one where Tumblr reads it. Read on 2026-11-13.

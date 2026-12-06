@@ -2867,6 +2867,37 @@ public class DexDiff {
                 replacement(manager + "->" + name + "(" + parameters + ")" + answer, entry + "->" + name + "(" + manager + parameters + ")" + answer, null, true);
             }
             dashboardLogo(entry + "->onDashboardLogo(Landroid/view/View;)V");
+            homeTab(entry + "->onTabLongPress(Landroid/view/View;)Z");
+        }
+
+        static final String EXPLORE_LONG_PRESS = "explore_tab_long_press";
+        static final String LONG_CLICK_LISTENER = "Landroid/view/View$OnLongClickListener;";
+
+        /**
+         * The bottom bar's long press asks the settings entry first thing, with the pressed tab, and
+         * returns the entry's true answer; on false Tumblr's own code runs. That long press is the one
+         * onLongClick(View)Z of a View$OnLongClickListener that names Explore's search source
+         * (47.4.1.100 `z5i$i`). The patch hooks only a single such method with a local for the
+         * answer, no exception ranges and nothing branching onto its start, and leaves a build
+         * without one as it was. Found in the clean target, never from the hook.
+         */
+        void homeTab(String hook) {
+            List<Method> presses = new ArrayList<>();
+            for (ClassDef cd : clean.classes.values()) {
+                if (cd.getType().startsWith(OWN) || !cd.getInterfaces().contains(LONG_CLICK_LISTENER)) continue;
+                for (Method m : cd.getMethods()) {
+                    if (isStatic(m) || !m.getName().equals("onLongClick") || !descriptor(m).equals("(Landroid/view/View;)Z")
+                            || m.getImplementation() == null) continue;
+                    if (instructions(m).stream().anyMatch(i -> reference(i) instanceof StringReference s && s.getString().equals(EXPLORE_LONG_PRESS))) presses.add(m);
+                }
+            }
+            if (presses.size() != 1) return;
+            Method old = presses.get(0);
+            if (old.getImplementation().getRegisterCount() < 3 || old.getImplementation().getTryBlocks().iterator().hasNext()) return;
+            FeatureFlow graph = new FeatureFlow(old);
+            for (int k = 0; k < graph.normal.size(); k++) if (graph.normal.get(k).contains(0) || graph.handlers.get(k).contains(0)) return;
+            Tail answered = (body, from) -> movesTo(get(body, from), firstRegister(get(body, from - 2)), Opcode.RETURN);
+            guardFirst(old, hook, List.of(parameter(old, 0)), 1, answered);
         }
 
         static final String LOGO_VIEW = "Lcom/tumblr/ui/widget/TLogoView;";
