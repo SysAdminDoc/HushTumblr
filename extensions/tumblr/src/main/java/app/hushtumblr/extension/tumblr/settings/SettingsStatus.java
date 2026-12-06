@@ -165,6 +165,7 @@ public final class SettingsStatus {
     public static boolean filteredPosts() { return false; }
     public static boolean darkBackground() { return false; }
     public static boolean themeBackground() { return false; }
+    public static boolean blogHeaderImages() { return false; }
     public static boolean hideExploreTab() { return false; }
     public static boolean exploreTab() { return false; }
     public static boolean hideNotificationsTab() { return false; }

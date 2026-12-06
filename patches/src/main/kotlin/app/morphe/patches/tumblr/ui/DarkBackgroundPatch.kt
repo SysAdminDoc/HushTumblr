@@ -303,7 +303,8 @@ val darkBackgroundPatch = bytecodePatch(
     description = "Makes the background of Tumblr's Dark Mode palette black, which can save battery on OLED screens, or" +
         " another dark color you pick when patching. On Android 12 or newer it can follow your wallpaper's colors instead." +
         " Blog and tag pages take it too, in place of their own colors." +
-        " Other palettes stay as they are. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+        " Other palettes stay as they are. It can also take the picture off the top of blog pages." +
+        " Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
     default = true,
 ) {
     category("Interface")
@@ -331,6 +332,7 @@ val darkBackgroundPatch = bytecodePatch(
     execute {
         requireStatusMethod("darkBackground")
         requireStatusMethod("themeBackground")
+        requireStatusMethod("blogHeaderImages")
         // Everything found and checked before any edit, so a refusal leaves the APK as it was.
         val hooks = resolveThemeHooks()
         val designColors = resolveDesignColors()
@@ -338,6 +340,8 @@ val darkBackgroundPatch = bytecodePatch(
         val panels = designColors?.let { listOfNotNull(resolvePostFooterColor(), resolveAuthorActionsColor()) }.orEmpty()
         val blogColors = resolveBlogColors()
         val tagPages = resolveTagPageColors()
+        // Hide blog header images, a switch of its own: a build without the reads keeps the pictures.
+        val headerReads = resolveBlogHeaderReads()
         hooks.activity.addInstructions(
             hooks.activityIndex,
             "invoke-static/range { v${hooks.activityRegister} .. v${hooks.activityRegister} }, $ACTIVITY_THEME_HOOK",
@@ -378,6 +382,10 @@ val darkBackgroundPatch = bytecodePatch(
                 "invoke-static/range { v${read.register} .. v${read.register} }, ${read.hook}\n" +
                     "move-result-object v${read.register}",
             )
+        }
+        if (headerReads != null) {
+            hookBlogHeaderReads(headerReads)
+            enableCapability("blogHeaderImages")
         }
         enableCapability("themeBackground")
         enableStatus("darkBackground")

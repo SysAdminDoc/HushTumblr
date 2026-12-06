@@ -182,6 +182,7 @@ public final class SettingsBackup {
             Settings.SHOW_MUTUAL_MARKERS,
             Settings.DARK_BACKGROUND,
             Settings.DARK_BACKGROUND_WALLPAPER,
+            Settings.HIDE_BLOG_HEADER_IMAGES,
             Settings.HIDE_EXPLORE_TAB,
             Settings.HIDE_NOTIFICATIONS_TAB,
             Settings.HIDE_SIDE_MENU,

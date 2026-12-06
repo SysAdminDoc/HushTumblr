@@ -460,6 +460,12 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting DARK_BACKGROUND_WALLPAPER =
             new BooleanSetting("hushtumblr_dark_background_wallpaper", FALSE, true,
                     () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.S);
+    /**
+     * A blog's page leaves out the picture at its top, the way Tumblr lays out a blog whose owner
+     * turned it off ({@link app.hushtumblr.extension.tumblr.ui.BlogHeaderImages}). Off to start.
+     */
+    public static final BooleanSetting HIDE_BLOG_HEADER_IMAGES =
+            new BooleanSetting("hushtumblr_hide_blog_header_images", FALSE);
 
     /**
      * The bottom bar doesn't show the Explore tab's button; the tab itself stays in Tumblr's list

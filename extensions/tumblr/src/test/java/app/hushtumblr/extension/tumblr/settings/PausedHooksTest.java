@@ -97,6 +97,7 @@ import app.hushtumblr.extension.tumblr.timeline.TimelineFilter;
 import app.hushtumblr.extension.tumblr.timeline.TimelineItems;
 import app.hushtumblr.extension.tumblr.ui.AltTextCaptions;
 import app.hushtumblr.extension.tumblr.ui.BlazeButtons;
+import app.hushtumblr.extension.tumblr.ui.BlogHeaderImages;
 import app.hushtumblr.extension.tumblr.ui.BlogTags;
 import app.hushtumblr.extension.tumblr.ui.BlogViewerForTests;
 import app.hushtumblr.extension.tumblr.ui.HushTagBlog;
@@ -342,6 +343,8 @@ public class PausedHooksTest {
         probes.put(Settings.DARK_BACKGROUND, Arrays.asList(
                 DarkBackgroundForTests::paintsATheme, DarkBackgroundForTests::paintsTheDesignColors));
         probes.put(Settings.DARK_BACKGROUND_WALLPAPER, Collections.singletonList(DarkBackgroundForTests::choosesTheWallpaper));
+        // A blog whose owner shows a header picture is laid out without it.
+        probes.put(Settings.HIDE_BLOG_HEADER_IMAGES, Collections.singletonList(() -> !BlogHeaderImages.shown(1)));
         // The Explore tab's button goes when the bar is built.
         probes.put(Settings.HIDE_EXPLORE_TAB, Arrays.asList(BottomBarTabsForTests::hidesTheExploreTab,
                 () -> !SideMenu.explore(new ArrayList<>(), "Explore")));

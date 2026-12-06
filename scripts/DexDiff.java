@@ -308,7 +308,8 @@ public class DexDiff {
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("textScale", 4),
-            Map.entry("readableText", 6), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11));
+            Map.entry("readableText", 6), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
+            Map.entry("blogHeaderImages", 1));
 
     /**
      * A start-call, next-call, sole-call or once-call line: its method reference, the next-call's
@@ -7593,6 +7594,126 @@ public class DexDiff {
             }
         }
 
+        static final String SHOW_HEADER_KEY = "show_header_image";
+        static final String BLOG_PAGES_ACTIVITY = "Lcom/tumblr/ui/activity/BlogPagesActivity;";
+        static final String OWN_BLOG_TAB = "Lcom/tumblr/ui/fragment/UserBlogPagesDashboardFragment;";
+        static final String BLOG_LAYOUTS = "Lcom/tumblr/R$layout;";
+        static final String BLOG_DETAILS_LAYOUT = "widget_blog_details";
+
+        record HeaderPlace(Method method, int at, int register) {}
+
+        /**
+         * Hide blog header images: every place a blog's page asks its theme whether to show the header
+         * picture hands the kept answer to [hook], whose answer is moved back over it. The places come
+         * from the clean target the way the patch finds them, never from the hook. A build where the
+         * patch finds none, or one it can't hook, keeps every header: the hook goes uncalled and its
+         * capability stays off. Any other call of the hook is refused as misrouted.
+         */
+        void blogHeaderImages(Contract c) {
+            String hook = c.strings.get(0);
+            List<HeaderPlace> places = headerPlaces();
+            capability(c.callee, places != null);
+            if (places == null) return;
+            Map<Method, List<HeaderPlace>> byMethod = new LinkedHashMap<>();
+            for (HeaderPlace place : places) byMethod.computeIfAbsent(place.method(), k -> new ArrayList<>()).add(place);
+            for (Map.Entry<Method, List<HeaderPlace>> entry : byMethod.entrySet()) {
+                Method m = actual(entry.getKey());
+                if (m == null) { fail(hook + " has no patched copy of " + entry.getKey()); continue; }
+                List<HeaderPlace> wanted = entry.getValue();
+                List<Integer> sites = calls(m, hook, wanted.size());
+                if (sites.size() != wanted.size()) continue;
+                List<Instruction> body = instructions(m);
+                for (int k = 0; k < sites.size(); k++) {
+                    int at = sites.get(k), register = wanted.get(k).register();
+                    if (!arguments(body.get(at)).equals(List.of(register)) || !movesTo(get(body, at + 1), register, Opcode.MOVE_RESULT)) {
+                        fail(hook + " doesn't take the blog's header answer and put its own back where it was in " + m);
+                        continue;
+                    }
+                    remove(m, at, at + 2);
+                    anchor(m, at, wanted.get(k).at(), hook);
+                    vouch(m, at, List.of(register));
+                }
+            }
+        }
+
+        /**
+         * Where the patch hooks a blog page's header question in the clean target, or null where it
+         * leaves the headers. The question is BlogTheme's ()Z getter of the boolean its JSON
+         * constructor stores right after reading [SHOW_HEADER_KEY]. The askers are the one class that
+         * reads [BLOG_DETAILS_LAYOUT], [BLOG_PAGES_ACTIVITY], [OWN_BLOG_TAB] and the class of the one
+         * static comparison of two themes that names the key, in their methods that don't name the key
+         * themselves (those compare or save a theme). Each answer kept by a move-result is a place,
+         * right after it; a branch landing there, or no place in the header class, gives null. In
+         * 47.4.1.100 the getter is q0, asked by ui/widget/c, BlogPagesActivity,
+         * UserBlogPagesDashboardFragment and uz2.
+         */
+        List<HeaderPlace> headerPlaces() {
+            ClassDef theme = clean.classes.get(BLOG_THEME);
+            if (theme == null) return null;
+            Set<String> fields = new HashSet<>();
+            for (Method m : theme.getMethods()) {
+                List<? extends CharSequence> types = m.getParameterTypes();
+                if (!m.getName().equals("<init>") || types.isEmpty() || !types.get(0).toString().equals("Lorg/json/JSONObject;")) continue;
+                List<Instruction> body = instructions(m);
+                int key = firstIndex(body, 0, i -> reference(i) instanceof StringReference text && text.getString().equals(SHOW_HEADER_KEY));
+                if (key < 0) continue;
+                int store = firstIndex(body, key + 1, i -> i.getOpcode() == Opcode.IPUT_BOOLEAN);
+                FieldReference kept = store < 0 ? null : field(body.get(store));
+                if (kept != null && kept.getDefiningClass().equals(BLOG_THEME)) fields.add(kept.getName());
+            }
+            if (fields.size() != 1) return null;
+            String field = fields.iterator().next();
+            List<String> getters = new ArrayList<>();
+            for (Method m : theme.getMethods()) {
+                List<Instruction> body = instructions(m);
+                if (!isStatic(m) && descriptor(m).equals("()Z") && body.size() == 2 && body.get(0).getOpcode() == Opcode.IGET_BOOLEAN
+                        && field(body.get(0)).getName().equals(field) && body.get(1).getOpcode() == Opcode.RETURN) getters.add(m.getName());
+            }
+            if (getters.size() != 1) return null;
+            String getter = getters.get(0);
+            Set<String> headerViews = new HashSet<>(), helpers = new HashSet<>();
+            Map<String, List<Method>> asked = new HashMap<>();
+            for (ClassDef cd : clean.classes.values()) {
+                if (cd.getType().startsWith(OWN)) continue;
+                for (Method m : cd.getMethods()) {
+                    List<Instruction> body = instructions(m);
+                    if (body.stream().anyMatch(i -> i.getOpcode() == Opcode.SGET && field(i).getDefiningClass().equals(BLOG_LAYOUTS)
+                            && field(i).getName().equals(BLOG_DETAILS_LAYOUT))) headerViews.add(cd.getType());
+                    if (isStatic(m) && descriptor(m).startsWith("(" + BLOG_THEME + BLOG_THEME + ")")
+                            && clean.texts.get(m.toString()).contains(SHOW_HEADER_KEY)) helpers.add(cd.getType());
+                    if (body.stream().anyMatch(i -> asksHeader(i, getter))) asked.computeIfAbsent(cd.getType(), k -> new ArrayList<>()).add(m);
+                }
+            }
+            if (headerViews.size() != 1 || helpers.size() != 1) return null;
+            String headerView = headerViews.iterator().next();
+            List<HeaderPlace> places = new ArrayList<>();
+            for (String owner : new java.util.LinkedHashSet<>(List.of(headerView, BLOG_PAGES_ACTIVITY, OWN_BLOG_TAB, helpers.iterator().next()))) {
+                for (Method m : asked.getOrDefault(owner, List.of())) {
+                    if (clean.texts.get(m.toString()).contains(SHOW_HEADER_KEY)) continue;
+                    List<Instruction> body = instructions(m);
+                    for (int at = 0; at < body.size(); at++) {
+                        if (!asksHeader(body.get(at), getter) || get(body, at + 1) == null || body.get(at + 1).getOpcode() != Opcode.MOVE_RESULT) continue;
+                        if (at + 2 >= body.size() || branchesOnto(m, at + 2)) return null;
+                        places.add(new HeaderPlace(m, at + 2, firstRegister(body.get(at + 1))));
+                    }
+                }
+            }
+            return places.stream().anyMatch(place -> place.method().getDefiningClass().equals(headerView)) ? places : null;
+        }
+
+        static boolean asksHeader(Instruction i, String getter) {
+            return i.getOpcode() == Opcode.INVOKE_VIRTUAL && isCall(i, BLOG_THEME, getter, "()Z");
+        }
+
+        /** Whether a branch or a switch case in [m] lands on instruction [index]; a fall-through doesn't count. */
+        boolean branchesOnto(Method m, int index) {
+            FeatureFlow graph = flow(m);
+            for (int from = 0; from < graph.normal.size(); from++) {
+                if (graph.layout.instructions.get(from) instanceof OffsetInstruction && from + 1 != index && graph.normal.get(from).contains(index)) return true;
+            }
+            return false;
+        }
+
         static boolean themeOfWrapper(Instruction i) {
             return i.getOpcode() == Opcode.INVOKE_VIRTUAL && isCall(i, "Landroid/view/ContextThemeWrapper;", "getTheme", "()Landroid/content/res/Resources$Theme;");
         }
@@ -8059,6 +8180,7 @@ public class DexDiff {
                     case "unreadDots": unreadDots(c); break;
                     case "bottomBarTabs": bottomBarTabs(c); break;
                     case "darkBackground": darkBackground(c); break;
+                    case "blogHeaderImages": blogHeaderImages(c); break;
                     case "storeButtons": storeButtons(c); break;
                     case "blazeButtons": blazeButtons(c); break;
                     default: fail("unknown mutation kind " + c.target);

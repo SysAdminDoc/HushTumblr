@@ -84,7 +84,7 @@
     },
     {
       "name": "Dark background color",
-      "description": "Makes the background of Tumblr's Dark Mode palette black, which can save battery on OLED screens, or another dark color you pick when patching. On Android 12 or newer it can follow your wallpaper's colors instead. Blog and tag pages take it too, in place of their own colors. Other palettes stay as they are. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+      "description": "Makes the background of Tumblr's Dark Mode palette black, which can save battery on OLED screens, or another dark color you pick when patching. On Android 12 or newer it can follow your wallpaper's colors instead. Blog and tag pages take it too, in place of their own colors. Other palettes stay as they are. It can also take the picture off the top of blog pages. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
       "category": "Interface",
       "use": true,
       "dependencies": [
