@@ -23,6 +23,7 @@
 * HushTumblr now builds on Morphe patcher 2.8.2, the one that comes with Morphe Manager 2.10.2 and Morphe Desktop 2.6.3. Update Manager to 2.10.2 or newer before you load the next release.
 * **Tooling:** The GitHub release notes carry the Tumblr bullets under What's new and the update steps now. The Tooling bullets stay here in the changelog, and a hand-written tail with a Validation section is refused.
 * **Tooling:** The device patch script merges a split bundle the way Morphe Desktop 2.6.3 does now. It leaves each resource file where the splits put it, and the resource table check holds its merge to Desktop 2.6.3's bytes again.
+* **Tooling:** A release no longer stops on a source census older than 14 days. The census covers other people's Tumblr patch projects, not the bundle, so the release summary names its age and the audit to run afterward.
 
 ## 0.0.11 (2026-11-14)
 
