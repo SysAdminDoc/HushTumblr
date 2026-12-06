@@ -16,9 +16,14 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.view.accessibility.AccessibilityManager;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -34,18 +39,31 @@ import app.hushtumblr.extension.shared.L10n;
 final class DescriptionInfo {
     /** The title's tag while it carries the "?", so a reused row can be put back. */
     static final String TAG = "hushtumblr_description_info";
+    /** The tag of the text under a picture in the sheet, for the tests. */
+    static final String TEXT = "hushtumblr_description_text";
     /** Set while a search is on: a row found by a word of its description shows that word. */
     static volatile boolean searching;
 
     private DescriptionInfo() { }
 
     /** Puts [description] behind the "?" on [row], or the row back as Android drew it. */
-    @SuppressLint("ClickableViewAccessibility") // A screen reader keeps the description shown instead.
     static void bind(View row, @Nullable CharSequence description) {
+        bind(row, description, null);
+    }
+
+    /**
+     * Puts [description] behind the "?" on [row] whose setting is [key], or the row back as Android
+     * drew it. A row with a picture of what it changes keeps its "?" while its text stays in sight
+     * (a save under way, a row of choices with no description of its own), so the picture stays a
+     * tap away.
+     */
+    @SuppressLint("ClickableViewAccessibility") // A screen reader keeps the description shown instead.
+    static void bind(View row, @Nullable CharSequence description, @Nullable String key) {
         TextView title = row.findViewById(android.R.id.title);
         TextView summary = row.findViewById(android.R.id.summary);
         if (title == null || summary == null) return;
-        if (!wanted(row.getContext(), description)) {
+        boolean behind = wanted(row.getContext(), description);
+        if (!behind && !pictured(row.getContext(), key)) {
             if (TAG.equals(title.getTag())) {
                 title.setCompoundDrawablesRelative(null, null, null, null);
                 title.setTag(null);
@@ -55,7 +73,7 @@ final class DescriptionInfo {
         }
         // Android's own bind shows the summary again on the next bind. A switch Tumblr can see keeps
         // its red line in sight.
-        if (!TumblrSees.keepOnlyLine(summary)) summary.setVisibility(View.GONE);
+        if (behind && !TumblrSees.keepOnlyLine(summary)) summary.setVisibility(View.GONE);
         // As tall as the title's letters, so a larger font size grows it along with them.
         int size = Math.max(dp(title, 16), Math.round(title.getTextSize()));
         ScreenColors colors = ScreenColors.DEFAULT;
@@ -66,9 +84,20 @@ final class DescriptionInfo {
         title.setTag(TAG);
         title.setOnTouchListener((view, event) -> {
             if (!onMark((TextView) view, event.getX())) return false;
-            if (event.getActionMasked() == MotionEvent.ACTION_UP) show(view.getContext(), title.getText(), description);
+            if (event.getActionMasked() == MotionEvent.ACTION_UP) show(view.getContext(), title.getText(), description, key);
             return true;
         });
+    }
+
+    /**
+     * Whether a row for [key] shows its "?" for the picture alone. A screen reader exploring by
+     * touch reads the row's text instead, as with the descriptions, and a search shows the rows as
+     * Android drew them.
+     */
+    static boolean pictured(Context context, @Nullable String key) {
+        if (searching || !SettingPictures.has(key)) return false;
+        AccessibilityManager accessibility = context.getSystemService(AccessibilityManager.class);
+        return accessibility == null || !accessibility.isTouchExplorationEnabled();
     }
 
     /** Whether a row with [description] shows it behind the "?" now. */
@@ -89,13 +118,67 @@ final class DescriptionInfo {
 
     /** The description in a dialog in the screen's colours, with one button that closes it. */
     static AlertDialog show(Context context, CharSequence title, CharSequence description) {
-        AlertDialog dialog = new AlertDialog.Builder(HushTumblrPreferenceFragment.themed(context))
+        return show(context, title, description, null);
+    }
+
+    /**
+     * The sheet for the row whose setting is [key]: its picture of what the setting changes, when it
+     * has one, between the title and the text. A row of choices has no text of its own, so its sheet
+     * is the picture.
+     */
+    static AlertDialog show(Context context, CharSequence title, @Nullable CharSequence description,
+                            @Nullable String key) {
+        Context themed = HushTumblrPreferenceFragment.themed(context);
+        AlertDialog.Builder builder = new AlertDialog.Builder(themed)
                 .setTitle(title)
-                .setMessage(description)
-                .setPositiveButton(L10n.t("Got it"), null)
-                .show();
+                .setPositiveButton(L10n.t("Got it"), null);
+        View picture = SettingPictures.view(themed, key, title);
+        if (picture == null) {
+            builder.setMessage(description);
+        } else {
+            builder.setView(pictureColumn(themed, picture, description));
+        }
+        AlertDialog dialog = builder.show();
         ScreenColors.dialog(dialog);
         return dialog;
+    }
+
+    /** [picture] centered over [description] in the message's own colour and size. */
+    private static View pictureColumn(Context context, View picture, @Nullable CharSequence description) {
+        LinearLayout column = new LinearLayout(context);
+        column.setOrientation(LinearLayout.VERTICAL);
+        int side = dp(context, 24);
+        column.setPaddingRelative(side, dp(context, 8), side, 0);
+        LinearLayout.LayoutParams pictureSpace = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        pictureSpace.gravity = Gravity.CENTER_HORIZONTAL;
+        pictureSpace.bottomMargin = dp(context, 12);
+        column.addView(picture, pictureSpace);
+        if (!TextUtils.isEmpty(description)) {
+            TextView text = new TextView(context);
+            text.setTag(TEXT);
+            text.setText(description);
+            text.setTextColor(ScreenColors.DEFAULT.summary);
+            text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            text.setLineSpacing(dp(context, 2), 1);
+            column.addView(text, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        ScrollView scroll = new ScrollView(context);
+        scroll.addView(column);
+        return scroll;
+    }
+
+    /** The picture [dialog] shows, or null with none, for the tests. */
+    @Nullable
+    static View picture(AlertDialog dialog) {
+        Window window = dialog.getWindow();
+        return window == null ? null : window.getDecorView().findViewWithTag(SettingPictures.TAG);
+    }
+
+    private static int dp(Context context, int value) {
+        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
+                context.getResources().getDisplayMetrics()));
     }
 
     private static int dp(View view, int value) {

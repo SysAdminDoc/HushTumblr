@@ -16,11 +16,11 @@ is built on Morphe, which hard forked ReVanced. Some of the files Hushfacebook
 carries are rewritten from Andrew Liang's patches, which credit
 FroggoMorphePatches for some of their ideas and implementations. The Tumblr
 patches themselves are written here, from Tumblr's own code. The settings
-screen's look (category tiles, cards, the ? badges, the green restart button
-and the red ! on switches Tumblr can see) comes from HushGram, the Instagram
-sibling. The notices below are reproduced from those projects. Morphe requires
-its text to be carried in derivative works and shown to the person using the
-software, so it is also
+screen's look (category tiles, cards, the ? badges, the green restart button,
+the drawn Off and On pictures in the help sheets and the red ! on switches
+Tumblr can see) comes from HushGram, the Instagram sibling. The notices below
+are reproduced from those projects. Morphe requires its text to be carried in
+derivative works and shown to the person using the software, so it is also
 reachable in the app itself: open Tumblr's Settings, tap HushTumblr, then
 About (under App) and Licenses.
 

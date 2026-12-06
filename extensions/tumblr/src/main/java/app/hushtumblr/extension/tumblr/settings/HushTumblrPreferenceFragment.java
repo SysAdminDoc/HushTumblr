@@ -2663,6 +2663,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             ScreenColors.row(view, this);
             view.setAccessibilityDelegate(isSelectable() ? new RowSemantics(this, Button.class) : null);
             feedback.bind(view);
+            // A row of choices with a picture (Size, Collapsed post length) gets a "?" for it; its
+            // summary names the saved choice, so it stays in sight. Others are put back as drawn.
+            DescriptionInfo.bind(view, null, getKey());
         }
     }
 
@@ -2786,7 +2789,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             feedback.bind(view);
             // The description waits behind a "?" after the title. A save in progress, and a row
             // that can't be used yet, keep their line in view, since it says what's happening.
-            DescriptionInfo.bind(view, isSaving() || !isEnabled() ? null : getSummary());
+            DescriptionInfo.bind(view, isSaving() || !isEnabled() ? null : getSummary(), getKey());
         }
     }
 

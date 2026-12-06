@@ -273,7 +273,20 @@
       "commit": "ba0a3f1938027af9f1c853da519f8782a820e84e",
       "via": [],
       "license": "GPL-3.0-only",
-      "changes": "The settings look every Hush package shares, ported from HushGram in 2026: package app.hushtumblr.extension.tumblr.settings. CategoryTiles draws the colored category tiles and the list, grid and ! glyphs for Tumblr's categories. DescriptionInfo puts a switch's description behind a ? badge and opens it in the screen's own dialog. The shapes, sizes and colors are unchanged."
+      "changes": "The settings look every Hush package shares, ported from HushGram in 2026: package app.hushtumblr.extension.tumblr.settings. CategoryTiles draws the colored category tiles and the list, grid and ! glyphs for Tumblr's categories. DescriptionInfo puts a switch's description behind a ? badge and opens it in the screen's own dialog; its sheet's picture over the description, and the ? kept on a row of choices with a picture, came later from HushGram at 5641a2a. The shapes, sizes and colors are unchanged."
+    },
+    {
+      "paths": [
+        "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/PicturePair.java",
+        "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/SettingPictures.java",
+        "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/Sketches.java"
+      ],
+      "origin": "ported",
+      "upstream": "https://github.com/SysAdminDoc/HushGram",
+      "commit": "5641a2aeaae11d76075392148a5f43b5ac610783",
+      "via": [],
+      "license": "GPL-3.0-only",
+      "changes": "HushGram's drawn help sheet pictures, ported in 2026: package app.hushtumblr.extension.tumblr.settings, the pictures package folded into it. PicturePair keeps the two phones, labels, right to left mirroring and the failure handling, with Tumblr's header, dashboard posts and six tab bottom bar in place of Instagram's parts and no app drawables. Sketches draws Tumblr's own visual settings. SettingPictures takes the screen's one dark palette."
     },
     {
       "paths": [
