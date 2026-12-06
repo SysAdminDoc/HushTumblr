@@ -28,6 +28,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
+import android.view.View;
 
 import org.junit.After;
 import org.junit.Before;
@@ -418,44 +419,46 @@ public class SettingsL10nTest {
             collect(page.getPreferenceScreen(), rows, shown);
             shown.add(String.valueOf(backOf(dialog).getContentDescription()));
 
-            // The rows only the navigation draws: Quick setups, the Browse settings and More settings
-            // headings, the section links, Report a problem and Support, then the restart row with
-            // one change and two waiting.
+            // The header and the warning card over the main page, then the rows only the navigation
+            // draws: the group names, the category rows, Report a problem, the two view switches,
+            // If your account gets suspended with its steps open, and Support.
+            addTexts(dialog.getView().findViewWithTag(SettingsDialog.HEADER), shown);
+            addTexts(dialog.getView().findViewWithTag(SettingsDialog.RISK_NOTICE), shown);
             addListed(dialog, shown);
+            tapListed(dialog, SettingsNavigation.SUSPENDED);
+            addListed(dialog, shown);
+            tapListed(dialog, SettingsNavigation.SUSPENDED);
+            // The long list and its way back, then the grid and its way back.
+            tapListed(dialog, SettingsNavigation.VIEW_TOGGLE);
+            addListed(dialog, shown);
+            tapListed(dialog, SettingsNavigation.VIEW_TOGGLE);
+            tapListed(dialog, SettingsNavigation.GRID_TOGGLE);
+            addListed(dialog, shown);
+            tapListed(dialog, SettingsNavigation.GRID_TOGGLE);
+
+            // The green button while a change waits.
             app.hushtumblr.extension.shared.settings.preference.AbstractPreferenceFragment.restartPending
                     .add(Settings.HIDE_TUMBLR_TV.key);
             page.navigation.restartChanged();
-            addListed(dialog, shown);
-            app.hushtumblr.extension.shared.settings.preference.AbstractPreferenceFragment.restartPending
-                    .add(Settings.FIX_PUSH_NOTIFICATIONS.key);
-            page.navigation.restartChanged();
-            addListed(dialog, shown);
+            addTexts(dialog.getView().findViewWithTag(SettingsDialog.RESTART_BAR), shown);
             app.hushtumblr.extension.shared.settings.preference.AbstractPreferenceFragment.restartPending.clear();
             page.navigation.restartChanged();
 
-            // Quick setups: each choice is its name and, on the next line, what it does. Then the
-            // toast after a choice, for one change and for none.
-            page.showQuickSetups();
-            ShadowLooper.idleMainLooper();
-            AlertDialog setups = (AlertDialog) ShadowAlertDialog.getLatestDialog();
-            assertNotNull("Quick setups opened no dialog", setups);
-            shown.add(String.valueOf(org.robolectric.Shadows.shadowOf(setups).getTitle()));
-            android.widget.ListAdapter cards = setups.getListView().getAdapter();
-            for (int i = 0; i < cards.getCount(); i++) shown.addAll(Arrays.asList(String.valueOf(cards.getItem(i)).split("\n")));
-            String setupsCancel = String.valueOf(setups.getButton(AlertDialog.BUTTON_NEGATIVE).getText());
-            assertEquals(L10n.t("Cancel"), setupsCancel);
-            shown.add(setupsCancel);
-            setups.dismiss();
-            page.applyQuickSetup(java.util.Collections.singletonMap(Settings.HIDE_SUGGESTED_BLOGS,
-                    !Settings.HIDE_SUGGESTED_BLOGS.savedValue()));
-            ShadowLooper.idleMainLooper();
-            addToast(shown);
-            page.applyQuickSetup(java.util.Collections.singletonMap(Settings.HIDE_SUGGESTED_BLOGS,
-                    Settings.HIDE_SUGGESTED_BLOGS.defaultValue));
-            ShadowLooper.idleMainLooper();
-            page.applyQuickSetup(java.util.Collections.emptyMap());
-            ShadowLooper.idleMainLooper();
-            addToast(shown);
+            // A category's page, Reset to defaults with nothing to change, and the bar with Undo
+            // after a reset that changed something.
+            page.navigation.navigate("Feed");
+            addListed(dialog, shown);
+            tapListed(dialog, SettingsNavigation.RESET);
+            addFeedback(page.navigation.ownRow(SettingsNavigation.RESET), shown);
+            Settings.HIDE_SUGGESTED_BLOGS.save(!Settings.HIDE_SUGGESTED_BLOGS.defaultValue);
+            tapListed(dialog, SettingsNavigation.RESET);
+            View undoBar = dialog.getView().findViewWithTag(SettingsDialog.UNDO_BAR);
+            assertEquals("Reset to defaults offered no Undo", View.VISIBLE, undoBar.getVisibility());
+            addTexts(undoBar, shown);
+            dialog.hideUndo();
+            Settings.HIDE_SUGGESTED_BLOGS.resetToDefault();
+            app.hushtumblr.extension.shared.settings.preference.AbstractPreferenceFragment.restartPending.clear();
+            page.navigation.navigate("");
 
             // The export row's dialog.
             Preference export = find(rows, "action_export_diagnostic_report");
@@ -657,6 +660,32 @@ public class SettingsL10nTest {
             CharSequence summary = ((Preference) item).getSummary();
             if (summary != null) shown.add(String.valueOf(summary));
         }
+    }
+
+    /** Every piece of text [view] and the views inside it show. */
+    private static void addTexts(View view, Set<String> shown) {
+        assertNotNull("a part of the screen is missing", view);
+        if (view instanceof android.widget.TextView) {
+            CharSequence text = ((android.widget.TextView) view).getText();
+            if (text != null && text.length() > 0) shown.add(text.toString());
+        }
+        if (!(view instanceof android.view.ViewGroup)) return;
+        android.view.ViewGroup group = (android.view.ViewGroup) view;
+        for (int i = 0; i < group.getChildCount(); i++) addTexts(group.getChildAt(i), shown);
+    }
+
+    /** Taps the row keyed [key] in the dialog's list, as a finger would. */
+    private static void tapListed(SettingsDialog dialog, String key) {
+        android.widget.ListView list = dialog.getView().findViewById(android.R.id.list);
+        for (int i = 0; i < list.getCount(); i++) {
+            Object item = list.getItemAtPosition(i);
+            if (!(item instanceof Preference) || !key.equals(((Preference) item).getKey())) continue;
+            View row = list.getAdapter().getView(i, null, list);
+            assertTrue(list.performItemClick(row, i, list.getAdapter().getItemId(i)));
+            ShadowLooper.idleMainLooper();
+            return;
+        }
+        throw new AssertionError("no row keyed " + key);
     }
 
     /** The result line under an action's row, cleared after reading so a later read can't pass on it. */
