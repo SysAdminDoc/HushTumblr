@@ -224,8 +224,8 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_unjoined_community_posts", FALSE);
 
     /**
-     * The carousels of tags Tumblr suggests you follow, and their headings, and the prompts to share
-     * a tag between its posts, come out of each page
+     * The carousels and rows of tags Tumblr suggests you follow, and their headings, and the prompts
+     * to share a tag between its posts, come out of each page
      * ({@link app.hushtumblr.extension.tumblr.timeline.TimelineFilter}). Off to start.
      */
     public static final BooleanSetting HIDE_SUGGESTED_TAGS =
