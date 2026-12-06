@@ -30,12 +30,12 @@ method Lapp/hushtumblr/extension/tumblr/settings/SettingsHubRow;->titleOf(Ljava/
 implements Lcom/tumblr/UserInfo; Lapp/hushtumblr/extension/tumblr/rootmute/HushAccountIdentity;
 method Lcom/tumblr/UserInfo;->hushAccountId()Ljava/lang/String; 24340c6ae9fd3fa76cc08d5cde0999e3230f2b10412b40c8304382b9e935c2da
 
-[Hide ads | Hide Featured posts | Hide followed blogs in For you | Hide reblogs of your posts | Hide your own reblogs | Mute posts locally]
+[Hide ads | Hide Featured posts | Hide followed blogs in For you | Hide reblogs of your posts | Hide text posts | Hide your own reblogs | Mute posts locally]
 field Lcom/tumblr/rumblr/model/post/Post;->hushPaidContextKnown:Z 65ff3748645d34f8d3dcdebe39b70efe464ec5875cb9d4e0a0f1e75310cc9884
 field Lcom/tumblr/rumblr/model/post/Post;->hushRootTrailPresent:Z 65ff3748645d34f8d3dcdebe39b70efe464ec5875cb9d4e0a0f1e75310cc9884
 method Lcom/tumblr/rumblr/model/post/Post;->hushSetJsonPresence(II)V 5b390f9da4bef8a68eda984d5f7302468444593be3cf79b1755504b50e09da12
 
-[Hide ads | Hide Featured posts | Hide followed blogs in For you | Hide reblogs of your posts | Hide your own reblogs]
+[Hide ads | Hide Featured posts | Hide followed blogs in For you | Hide reblogs of your posts | Hide text posts | Hide your own reblogs]
 implements Lcom/tumblr/rumblr/model/post/Post; Lapp/hushtumblr/extension/tumblr/timeline/HushPaidPost;
 method Lcom/tumblr/rumblr/model/post/Post;->hushCanEdit()Z 472b5c9095c29dab5a45d78e5dcc5de51a9c7190ba910b07fb5e039fbbfc3581
 method Lcom/tumblr/rumblr/model/post/Post;->hushFollowed()Z 3585e037d5904b97c43be49ab267419b0cecbdc7ddb65a68e5297c77fee449f7
@@ -65,9 +65,13 @@ method Lcom/tumblr/rumblr/model/post/asset/Filtered;->hushFilteredTags()Ljava/ut
 implements Lcom/tumblr/rumblr/model/post/Post; Lapp/hushtumblr/extension/tumblr/timeline/HushLikedPost;
 method Lcom/tumblr/rumblr/model/post/Post;->hushLiked()Z a45033b2d0cec44251f94d1d3082a82b0676dd643130f2c112a2f98ff84aa32d
 
-[Hide reblogs]
+[Hide reblogs | Hide suggested communities | Hide text posts]
 implements Lcom/tumblr/rumblr/model/post/Post; Lapp/hushtumblr/extension/tumblr/timeline/HushCommunityPost;
 method Lcom/tumblr/rumblr/model/post/Post;->hushCommunity()Ljava/lang/Object; bd34f4a0919dfa10e302c28efd8fce040263a4b058d12731c255d7d1c0d87b93
+
+[Hide suggested communities | Hide text posts]
+implements Lcom/tumblr/rumblr/communities/ShortCommunityInfo; Lapp/hushtumblr/extension/tumblr/timeline/HushCommunityInfo;
+method Lcom/tumblr/rumblr/communities/ShortCommunityInfo;->hushCommunityMember()Z ed9624ef1aa2b3da72d2fdfeeb2d6864f8750598bd471d97523a389fc895faae
 
 [Hide reblogs of your posts]
 implements Lcom/tumblr/UserInfo; Lapp/hushtumblr/extension/tumblr/timeline/HushAccountBlogs;
@@ -164,7 +168,7 @@ method Lcom/tumblr/rumblr/response/FollowerResponse;->hushMutualPagination()Ljav
 method Lcom/tumblr/rumblr/response/FollowerResponse;->hushMutualUsers()Ljava/util/List; 9ba8576d3ec242d4813be4215cf54d0fb522d72af7b2b0fe9c2c05af471816a3
 method Lcom/tumblr/ui/widget/PostCardHeader;->hushMutualNameView()Ljava/lang/Object; 80276fbf09a745b64838235d9f03ad6d1b9f255f344addf48bcfe905e5a2011d
 
-[Hide followed blogs in For you | Hide liked posts | Hide reblogs of your posts | Hide your own reblogs | Mute posts locally]
+[Hide followed blogs in For you | Hide liked posts | Hide reblogs of your posts | Hide suggested communities | Hide text posts | Hide your own reblogs | Mute posts locally]
 field Laf1;->hushPostFacts:I 01c2987b059c8dfc765747cac1285e595dd25e11018464cb658a52de0f6134b5
 implements Lcom/tumblr/ui/fragment/GraywaterDashboardFragment; Lapp/hushtumblr/extension/tumblr/rootmute/HushDashboardTimeline;
 implements Lcom/tumblr/tabbeddashboard/fragments/GraywaterTabFragment; Lapp/hushtumblr/extension/tumblr/rootmute/HushDashboardTimeline;

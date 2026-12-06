@@ -206,6 +206,22 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_suggested_communities", FALSE);
 
     /**
+     * Posts shared to a community leave each page of the dashboard; a community's own page and the
+     * Communities tab keep them ({@link app.hushtumblr.extension.tumblr.timeline.DashboardPosts}).
+     * Off to start.
+     */
+    public static final BooleanSetting HIDE_COMMUNITY_POSTS =
+            new BooleanSetting("hushtumblr_hide_community_posts", FALSE);
+
+    /**
+     * Posts shared to a community the account isn't a member of leave each page of the dashboard,
+     * and posts from communities it joined stay. Nothing more while {@link #HIDE_COMMUNITY_POSTS}
+     * is on. Off to start.
+     */
+    public static final BooleanSetting HIDE_UNJOINED_COMMUNITY_POSTS =
+            new BooleanSetting("hushtumblr_hide_unjoined_community_posts", FALSE);
+
+    /**
      * The carousels of tags Tumblr suggests you follow, and their headings, and the prompts to share
      * a tag between its posts, come out of each page
      * ({@link app.hushtumblr.extension.tumblr.timeline.TimelineFilter}). Off to start.
@@ -392,6 +408,21 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting HIDE_TEXT_POSTS =
             new BooleanSetting("hushtumblr_hide_text_posts", FALSE);
+
+    /**
+     * Text posts leave each page of the dashboard unless they're from a blog the account follows,
+     * from one of its own blogs, or shared to a community it joined
+     * ({@link app.hushtumblr.extension.tumblr.timeline.DashboardPosts}). Off to start.
+     */
+    public static final BooleanSetting TEXT_POSTS_ONLY_FOLLOWED =
+            new BooleanSetting("hushtumblr_text_posts_only_followed", FALSE);
+
+    /**
+     * Text posts shared to a community leave each page of the dashboard, and community posts with
+     * pictures or video stay. Off to start.
+     */
+    public static final BooleanSetting HIDE_COMMUNITY_TEXT_POSTS =
+            new BooleanSetting("hushtumblr_hide_community_text_posts", FALSE);
 
     /**
      * Posts holding a word or phrase from {@link TextSettings#HIDDEN_WORDS} in their text, reblog

@@ -20,6 +20,7 @@ import app.morphe.patches.tumblr.ads.hideAdsPatch
 import app.morphe.patches.tumblr.misc.extension.SETTINGS_STATUS
 import app.morphe.patches.tumblr.rootmute.DASHBOARD_TAB
 import app.morphe.patches.tumblr.rootmute.FRAGMENT
+import app.morphe.patches.tumblr.rootmute.dashboardPagePatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
@@ -251,6 +252,38 @@ class PostFiltersFixtureTest {
             val body = community.instructionList()
             assertEquals(listOf(Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT_OBJECT, Opcode.RETURN_OBJECT), body.map { it.opcode })
             assertEquals("${build.name}: the community getter", "$POST->Y0()$SHORT_COMMUNITY_INFO", body[0].methodRef().toString())
+        }
+    }
+
+    /**
+     * #24: the community post switches of Hide suggested communities and Hide text posts tell a
+     * community you joined by the getter ShortCommunityInfo's adapter writes under "is_member", and
+     * act through the dashboard page hook.
+     */
+    @Test
+    fun `The community switches bridge whether you're a member of a post's community`() {
+        for ((name, patch) in listOf("Hide suggested communities" to hideSuggestedCommunitiesPatch,
+            "Hide text posts" to hideTextPostsPatch)) {
+            assertTrue("$name brings the member bridge", communityMemberBridgePatch in patch.dependencies)
+            assertTrue("$name filters the dashboard's pages", dashboardPagePatch in patch.dependencies)
+        }
+        assertTrue("the member bridge brings the community one", communityPostBridgePatch in communityMemberBridgePatch.dependencies)
+        for (build in Fixtures.declaredBuilds()) {
+            val types = setOf(COMMUNITY_INFO_BRIDGE.model, COMMUNITY_INFO_BRIDGE.adapter)
+            val classes = FixtureDex.classes(build, types)
+            assertEquals("${build.name}: ShortCommunityInfo and its adapter", types, classes.keys)
+            val context = PatchContexts.of(ExtensionDex.classes() + classes.values)
+
+            communityMemberBridgePatch.execute(context)
+
+            val community = context.mutableClassDefBy(SHORT_COMMUNITY_INFO)
+            assertTrue("${build.name}: ShortCommunityInfo is a HushCommunityInfo", HUSH_COMMUNITY_INFO in community.interfaces)
+            val member = community.methods.single { it.name == "hushCommunityMember" && it.parameterTypes.isEmpty() }
+            assertEquals("${build.name}: hushCommunityMember returns a boolean", "Z", member.returnType)
+            assertTrue("${build.name}: hushCommunityMember is public", AccessFlags.PUBLIC.isSet(member.accessFlags))
+            val body = member.instructionList()
+            assertEquals(listOf(Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT, Opcode.RETURN), body.map { it.opcode })
+            assertEquals("${build.name}: the is_member getter", "$SHORT_COMMUNITY_INFO->i()Z", body[0].methodRef().toString())
         }
     }
 

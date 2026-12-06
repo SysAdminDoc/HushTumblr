@@ -42,6 +42,7 @@ internal const val HUSH_FILTERED_POST = "$EXTENSION_PACKAGE/timeline/HushFiltere
 internal const val HUSH_FILTERED = "$EXTENSION_PACKAGE/timeline/HushFiltered;"
 internal const val HUSH_LIKED_POST = "$EXTENSION_PACKAGE/timeline/HushLikedPost;"
 internal const val HUSH_COMMUNITY_POST = "$EXTENSION_PACKAGE/timeline/HushCommunityPost;"
+internal const val HUSH_COMMUNITY_INFO = "$EXTENSION_PACKAGE/timeline/HushCommunityInfo;"
 internal const val HUSH_REBLOG_SOURCE = "$EXTENSION_PACKAGE/timeline/HushReblogSource;"
 internal const val HUSH_ACCOUNT_BLOG = "$EXTENSION_PACKAGE/timeline/HushAccountBlog;"
 internal const val HUSH_ACCOUNT_BLOGS = "$EXTENSION_PACKAGE/timeline/HushAccountBlogs;"
@@ -116,6 +117,12 @@ internal val LIKED_POST_BRIDGE = ModelBridge(POST, HUSH_LIKED_POST, listOf(Bridg
 internal val COMMUNITY_POST_BRIDGE = ModelBridge(
     POST, HUSH_COMMUNITY_POST,
     listOf(BridgeGetter("hushCommunity", "community", OBJECT, SHORT_COMMUNITY_INFO)),
+)
+
+/** Whether the signed-in account is a member of a post's community, as Tumblr sent it. */
+internal val COMMUNITY_INFO_BRIDGE = ModelBridge(
+    SHORT_COMMUNITY_INFO, HUSH_COMMUNITY_INFO,
+    listOf(BridgeGetter("hushCommunityMember", "is_member", "Z")),
 )
 
 /** The blogs a post was reblogged from and first made on, and a blog's name, as Tumblr sent them. */
@@ -238,6 +245,21 @@ internal val communityPostBridgePatch = bytecodePatch {
 
     execute {
         resolveBridges(listOf(COMMUNITY_POST_BRIDGE)).forEach { addBridge(it) }
+    }
+}
+
+/**
+ * Makes Tumblr's `ShortCommunityInfo`, the community a post was shared to, implement the
+ * extension's `HushCommunityInfo`, so the community post switches can tell a community the
+ * account joined from one it didn't. It's the server's is_member, the flag Tumblr's own post
+ * header (offering Join) and community footer read. Found by reading Tumblr 47.4.1.100
+ * (2026-12-05), where it's `i()`.
+ */
+internal val communityMemberBridgePatch = bytecodePatch {
+    dependsOn(tumblrExtensionPatch, communityPostBridgePatch)
+
+    execute {
+        resolveBridges(listOf(COMMUNITY_INFO_BRIDGE)).forEach { addBridge(it) }
     }
 }
 

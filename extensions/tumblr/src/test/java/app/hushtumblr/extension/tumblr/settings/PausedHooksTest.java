@@ -256,6 +256,11 @@ public class PausedHooksTest {
         probes.put(Settings.HIDE_SUGGESTED_BLOGS, Collections.singletonList(TimelineItems::aPageLosesItsBlogCard));
         // A page with a suggested community card comes back without it.
         probes.put(Settings.HIDE_SUGGESTED_COMMUNITIES, Collections.singletonList(TimelineItems::aPageLosesItsCommunityCard));
+        // A dashboard page with a community post comes back without it, joined or not.
+        probes.put(Settings.HIDE_COMMUNITY_POSTS, Collections.singletonList(TimelineItems::aDashboardLosesItsCommunityPost));
+        // A dashboard page with a post from a community you haven't joined comes back without it.
+        probes.put(Settings.HIDE_UNJOINED_COMMUNITY_POSTS,
+                Collections.singletonList(TimelineItems::aDashboardLosesAnUnjoinedCommunityPost));
         // A page with a carousel of suggested tags comes back without it.
         probes.put(Settings.HIDE_SUGGESTED_TAGS, Collections.singletonList(TimelineItems::aPageLosesItsTagCarousel));
         // A page with a Watch it row comes back without it.
@@ -318,6 +323,10 @@ public class PausedHooksTest {
         probes.put(Settings.HIDE_PHOTO_POSTS, Collections.singletonList(TimelineItems::aPageLosesItsPhotoPost));
         // A page with a text post comes back without it.
         probes.put(Settings.HIDE_TEXT_POSTS, Collections.singletonList(TimelineItems::aPageLosesItsTextPost));
+        // A dashboard page with a text post from a blog you don't follow comes back without it.
+        probes.put(Settings.TEXT_POSTS_ONLY_FOLLOWED, Collections.singletonList(TimelineItems::aDashboardLosesAnUnfollowedTextPost));
+        // A dashboard page with a text post in a community comes back without it.
+        probes.put(Settings.HIDE_COMMUNITY_TEXT_POSTS, Collections.singletonList(TimelineItems::aDashboardLosesACommunityTextPost));
         // A page with a post holding the saved word comes back without it. The word is saved here,
         // with the context and unpaused; paused, the list answers empty like a switch answers off.
         TextSettings.HIDDEN_WORDS.save(TimelineItems.PROBE_WORD);

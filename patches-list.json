@@ -1149,7 +1149,7 @@
     },
     {
       "name": "Hide suggested communities",
-      "description": "Takes the communities Tumblr suggests you join out of your dashboard and other feeds, along with their headings. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
+      "description": "Takes the communities Tumblr suggests you join out of your dashboard and other feeds, along with their headings. Two more switches take community posts off your dashboard, all of them or only those from communities you haven't joined. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
       "category": "Feed",
       "use": true,
       "dependencies": [
@@ -1227,7 +1227,7 @@
     },
     {
       "name": "Hide text posts",
-      "description": "Takes text posts out of your dashboard and other feeds as each page loads. A post with no pictures or video, its reblog trail included, counts as a text post. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
+      "description": "Takes text posts out of your dashboard and other feeds as each page loads. A post with no pictures or video, its reblog trail included, counts as a text post. Two more switches keep text posts on your dashboard only from blogs you follow and communities you're in, or take text posts in communities off it. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
       "category": "Feed",
       "use": true,
       "dependencies": [
