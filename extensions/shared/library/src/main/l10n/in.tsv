@@ -378,6 +378,7 @@ Match my wallpaper	Sesuaikan dengan wallpaper saya
 Takes the dark background from your wallpaper's colors in place of the one picked when patching. Needs Android 12 or newer and Dark background color on. A new wallpaper shows after Tumblr restarts.	Mengambil latar gelap dari warna wallpaper Anda, bukan warna yang dipilih saat patch. Perlu Android 12 atau lebih baru dan Warna latar gelap aktif. Wallpaper baru tampil setelah Tumblr dimulai ulang.
 # context: Interface page, a switch under Dark background color. A blog's header image is the wide picture a blog sets at the top of its page, above the avatar and name; use Tumblr's own word for it in your language. Dark background color is the switch above, named as it is translated here.
 Hide blog header images	Sembunyikan gambar header blog
+Leaves the picture off the top of a blog's page, yours included, and moves the avatar and name up. The page's color shows there, black with Dark background color on.	Menghilangkan gambar di bagian atas halaman blog, termasuk blogmu, dan menaikkan avatar serta nama. Di sana tampak warna halaman, hitam jika Warna latar gelap aktif.
 # context: the bottom bar's tabs. Hide the Explore tab and Hide the Notifications tab take one tab's button off the bar; Reorder the bottom bar puts the tabs in an order chosen in a list where a tap moves a tab one place up. Use Tumblr's own names for the tabs in your language.
 Hide the Explore tab	Sembunyikan tab Jelajahi
 Takes the Explore and search button off the bottom bar.	Menghapus tombol Jelajahi dan pencarian dari bilah bawah.

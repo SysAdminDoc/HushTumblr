@@ -925,6 +925,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Match my wallpaper"), L10n.t("Takes the dark background from your wallpaper's colors in place of "
                         + "the one picked when patching. Needs Android 12 or newer and Dark background color on. "
                         + "A new wallpaper shows after Tumblr restarts."), SettingsIcons.INTERFACE);
+            patchToggle(ui, context, build, PatchFamily.DARK_BACKGROUND, Settings.HIDE_BLOG_HEADER_IMAGES,
+                    L10n.t("Hide blog header images"), L10n.t("Leaves the picture off the top of a blog's page, yours "
+                        + "included, and moves the avatar and name up. The page's color shows there, black with Dark "
+                        + "background color on."), SettingsIcons.INTERFACE);
         }
 
         if (!Collections.disjoint(build, PatchFamily.PRIVACY_PAGE)) {
