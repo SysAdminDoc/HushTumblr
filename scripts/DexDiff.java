@@ -303,7 +303,7 @@ public class DexDiff {
             Map.entry("settingsRow", 3), Map.entry("featureSwitch", 4), Map.entry("timelineList", 7), Map.entry("timelinePaging", 5),
             Map.entry("timelineCarousel", 3), Map.entry("paidPostBridge", 7), Map.entry("postJsonPresence", 3), Map.entry("imageDescriptions", 10), Map.entry("reviewPrompt", 3),
             Map.entry("crashReports", 3), Map.entry("blogNotificationReminder", 2), Map.entry("giftMessagePopup", 3), Map.entry("postLine", 6), Map.entry("videoLinkPress", 6), Map.entry("feedVideoTap", 4), Map.entry("fullScreenVideoFit", 2), Map.entry("imageSizes", 4), Map.entry("longPostRows", 6), Map.entry("exploreHeaderAd", 4), Map.entry("shareLinkTag", 5), Map.entry("longTrailRows", 4), Map.entry("longPostExpand", 17), Map.entry("fontChoice", 6),
-            Map.entry("followButton", 5), Map.entry("tagBlogLinks", 8), Map.entry("footerButton", 3), Map.entry("postTags", 6),
+            Map.entry("followButton", 7), Map.entry("tagBlogLinks", 8), Map.entry("footerButton", 3), Map.entry("postTags", 6),
             Map.entry("noteCounts", 9), Map.entry("unreadDots", 2), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
@@ -6707,7 +6707,38 @@ public class DexDiff {
                     && body.get(from + 1).getOpcode() == Opcode.RETURN && firstRegister(body.get(from + 1)) == firstRegister(body.get(from));
             boolean found = old != null && guardFirst(old, c.strings.get(0), List.of(), 2, yes);
             found &= trailFollow(c.strings.get(3), c.strings.get(4));
+            found &= joinButton(view, c.strings.get(5), c.strings.get(6));
             capability(c.callee, found);
+        }
+
+        /**
+         * The header's Join action test: the one instance method of [view] answering a boolean that
+         * reads [join] and asks twice whether a community name is joined or pending. [hook] handed
+         * the joined answer, moved back over it, right before the test that branches on it.
+         */
+        boolean joinButton(ClassDef view, String join, String hook) {
+            if (view == null) return false;
+            List<Method> tests = new ArrayList<>();
+            for (Method m : view.getMethods()) if (!isStatic(m) && m.getReturnType().equals("Z") && m.getImplementation() != null
+                    && instructions(m).stream().anyMatch(i -> i.getOpcode() == Opcode.SGET_OBJECT && names(field(i), join))) tests.add(m);
+            Method old = unique(tests, "the header's Join action test");
+            if (old == null) return false;
+            List<Instruction> body = instructions(old);
+            List<Integer> asks = new ArrayList<>();
+            for (int k = 0; k < body.size(); k++) {
+                MethodReference r = body.get(k).getOpcode() == Opcode.INVOKE_INTERFACE ? called(body.get(k)) : null;
+                if (r != null && r.getReturnType().equals("Z") && r.getParameterTypes().size() == 1
+                        && r.getParameterTypes().get(0).toString().equals("Ljava/lang/String;")) asks.add(k);
+            }
+            if (asks.size() != 2) { fail("the header's Join action test asks " + asks.size() + " times whether a community is joined, expected 2"); return false; }
+            int ask = asks.get(0);
+            Instruction move = get(body, ask + 1), test = get(body, ask + 2);
+            if (move == null || move.getOpcode() != Opcode.MOVE_RESULT || test == null || test.getOpcode() != Opcode.IF_NEZ
+                    || firstRegister(test) != firstRegister(move)) {
+                fail("the header's Join action test doesn't branch on its joined answer in " + old); return false;
+            }
+            int answer = firstRegister(move);
+            return hookAt(old, actual(old), ask + 2, hook, List.of(answer), answer, List.of(answer));
         }
 
         /**

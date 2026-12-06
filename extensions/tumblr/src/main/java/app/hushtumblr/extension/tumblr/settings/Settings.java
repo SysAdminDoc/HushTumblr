@@ -260,6 +260,14 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_follow_button", FALSE);
 
     /**
+     * Headers of community posts in feeds don't show the Join button
+     * ({@link app.hushtumblr.extension.tumblr.ui.PostParts#communityJoined}). Works without Hide the
+     * Follow button. Off to start.
+     */
+    public static final BooleanSetting HIDE_JOIN_BUTTONS =
+            new BooleanSetting("hushtumblr_hide_join_buttons", FALSE);
+
+    /**
      * A tag tapped on a post opens the posting blog's own search for that tag, the screen
      * blog.tumblr.com/tagged/tag shows, in place of Tumblr's search of every blog
      * ({@link app.hushtumblr.extension.tumblr.ui.BlogTags}). Off to start.

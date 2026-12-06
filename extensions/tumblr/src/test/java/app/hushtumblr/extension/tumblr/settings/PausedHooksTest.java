@@ -273,6 +273,8 @@ public class PausedHooksTest {
         probes.put(Settings.HIDE_HASHTAGS, Collections.singletonList(PostParts::hideTags));
         // A post header's Follow button is hidden.
         probes.put(Settings.HIDE_FOLLOW_BUTTON, Collections.singletonList(PostParts::hideFollowButton));
+        // A community post header's Join test hears you already joined, so its Join button is hidden.
+        probes.put(Settings.HIDE_JOIN_BUTTONS, Collections.singletonList(() -> PostParts.communityJoined(0) != 0));
         // A tag under a post opens its blog's search.
         probes.put(Settings.TAG_BLOG_SEARCH, Collections.singletonList(
                 () -> BlogTags.blogScreen(0, (HushTagBlog) () -> "staff")));

@@ -1344,7 +1344,7 @@
     },
     {
       "name": "Hide the Follow button",
-      "description": "Takes the Follow button out of the header of posts from blogs you don't follow yet. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
+      "description": "Takes the Follow button out of the header of posts from blogs you don't follow yet. Another switch takes the Join button off community posts in your feeds. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
       "category": "Posts",
       "use": true,
       "dependencies": [

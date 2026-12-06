@@ -584,12 +584,27 @@ public final class FeatureDexFixture {
 
     private static void followButton(Map<String, List<Method>> classes, String variant) {
         List<Method> header = new ArrayList<>(classes.getOrDefault(POST_HEADER, List.of()));
-        header.removeIf(m -> m.getName().startsWith("fixtureFollow"));
+        header.removeIf(m -> m.getName().startsWith("fixtureFollow") || m.getName().startsWith("fixtureJoin"));
         String action = "Lcom/tumblr/rumblr/model/post/PostHeaderAction$ActionType;";
         header.add(method(POST_HEADER, "fixtureFollowTest", "Z", false, 3, List.of(
                 new ImmutableInstruction21c(Opcode.SGET_OBJECT, 0, new ImmutableFieldReference(action, "FOLLOW", action)),
                 invoke(Opcode.INVOKE_DIRECT, ref(POST_HEADER, "fixtureFollowCheck", "Z", OBJECT, OBJECT), 2, 0, 0),
                 new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0), new ImmutableInstruction11x(Opcode.RETURN, 0))));
+        // The Join action test asks whether the community is joined, then whether a join is pending;
+        // unless clean, the joined answer goes through the Join hook first.
+        String communities = "Lfixture/JoinedCommunities;", text = "Ljava/lang/String;";
+        boolean join = !variant.equals("clean") && !variant.equals("missing") && !variant.equals("join-missing");
+        List<Instruction> joins = new ArrayList<>(List.of(
+                new ImmutableInstruction21c(Opcode.SGET_OBJECT, 2, new ImmutableFieldReference(action, "JOIN", action)),
+                invoke(Opcode.INVOKE_INTERFACE, ref(communities, "h", "Z", text), 1, 3), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0)));
+        if (join) joins.addAll(List.of(invoke(Opcode.INVOKE_STATIC, ref(POST_PARTS, "communityJoined", "I", "I"), 0),
+                new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0)));
+        joins.addAll(List.of(new ImmutableInstruction21t(Opcode.IF_NEZ, 0, 8),
+                invoke(Opcode.INVOKE_INTERFACE, ref(communities, "g", "Z", text), 1, 3), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0),
+                new ImmutableInstruction21t(Opcode.IF_EQZ, 0, 4), new ImmutableInstruction11n(Opcode.CONST_4, 0, 1),
+                new ImmutableInstruction11x(Opcode.RETURN, 0), new ImmutableInstruction11n(Opcode.CONST_4, 0, 0),
+                new ImmutableInstruction11x(Opcode.RETURN, 0)));
+        header.add(method(POST_HEADER, "fixtureJoinTest", "Z", false, 4, joins, communities, OBJECT, text));
         List<Instruction> body = guard(POST_PARTS, "hideFollowButton", true, variant);
         body.add(new ImmutableInstruction11n(Opcode.CONST_4, 0, 0));
         body.add(new ImmutableInstruction11x(Opcode.RETURN, 0));
@@ -620,7 +635,9 @@ public final class FeatureDexFixture {
         classes.put(TRAIL_HEADER, List.of(method(TRAIL_HEADER, "u", VOID, true, 5, shows, REBLOG_HEADER, OBJECT, entry)));
         if (!variant.equals("clean")) classes.put(POST_PARTS, List.of(booleanHook(POST_PARTS, "hideFollowButton"),
                 method(POST_PARTS, "trailFollow", OBJECT, true, 2, List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0),
-                        new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 1)), OBJECT)));
+                        new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 1)), OBJECT),
+                method(POST_PARTS, "communityJoined", "I", true, 2, List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0),
+                        new ImmutableInstruction11x(Opcode.RETURN, 1)), "I")));
     }
 
     /**
@@ -1000,12 +1017,13 @@ public final class FeatureDexFixture {
             smallCase(root, "feature-small-carousel-" + variant, classes, "hideSuggestedBlogs", variant.equals("good") ? ""
                     : variant.equals("missing") ? "missing or duplicated compiled method" : "doesn't answer a carousel's items through");
         }
-        for (String variant : List.of("good", "missing", "wrong-answer")) {
+        for (String variant : List.of("good", "missing", "wrong-answer", "join-missing")) {
             reset(); enable("hideFollowButton");
             Map<String, List<Method>> classes = new LinkedHashMap<>(settings);
             followButton(classes, variant);
             smallCase(root, "feature-small-follow-" + variant, classes, "hideFollowButton", variant.equals("good") ? ""
-                    : variant.equals("missing") ? "has 0 calls" : "isn't asked first thing");
+                    : variant.equals("missing") ? "has 0 calls" : variant.equals("join-missing") ? "communityJoined(I)I has 0 calls"
+                    : "isn't asked first thing");
         }
         for (String variant : List.of("good", "missing", "wrong-answer", "missing-bridge", "wrong-null-target")) {
             reset(); enable("tagBlogSearch");
