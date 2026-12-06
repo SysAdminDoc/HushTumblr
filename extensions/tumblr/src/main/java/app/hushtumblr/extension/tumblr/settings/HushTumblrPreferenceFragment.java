@@ -641,6 +641,15 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     Settings.HIDE_SUGGESTED_COMMUNITIES, L10n.t("Hide suggested communities"),
                     L10n.t("Takes the communities Tumblr suggests you join, and their headings, out of your "
                         + "dashboard and other feeds."), SettingsIcons.BLOCK);
+            // The community post switches act on dashboard pages as they arrive (DashboardPosts).
+            patchToggle(feed, context, build, PatchFamily.HIDE_SUGGESTED_COMMUNITIES, Settings.HIDE_COMMUNITY_POSTS,
+                    L10n.t("Hide community posts"),
+                    L10n.t("Takes every post shared to a community out of your dashboard. Communities still show "
+                        + "their own posts."), SettingsIcons.BLOCK);
+            patchToggle(feed, context, build, PatchFamily.HIDE_SUGGESTED_COMMUNITIES,
+                    Settings.HIDE_UNJOINED_COMMUNITY_POSTS, L10n.t("Hide posts from communities you haven't joined"),
+                    L10n.t("Takes posts from communities you aren't in out of your dashboard and keeps the ones you "
+                        + "joined. Adds nothing while Hide community posts is on."), SettingsIcons.BLOCK);
             patchToggle(feed, context, build, PatchFamily.HIDE_SUGGESTED_TAGS, Settings.HIDE_SUGGESTED_TAGS,
                     L10n.t("Hide suggested tags"), L10n.t("Takes the tags Tumblr suggests you follow, and their "
                         + "headings, out of your dashboard and other feeds."), SettingsIcons.BLOCK);

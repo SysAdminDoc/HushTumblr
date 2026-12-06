@@ -588,3 +588,8 @@ HushTumblr is paused, so the word filter hides nothing right now.	HushTumblr dur
 Hide the side menu	Yan menüyü gizle
 the side menu's rows	yan menünün satırları
 Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.	Panoda menü düğmeli yeni başlık yerine klasik başlığı korur. Menü kaldığı sürece gizlediğin sekmeleri ve TumblrMart'ı içinde göstermez.
+# context: two options under Hide suggested communities on the Feed page, and their summaries. Both act on the dashboard only. Hide community posts in the second summary is the first option's title.
+Hide community posts	Topluluk gönderilerini gizle
+Takes every post shared to a community out of your dashboard. Communities still show their own posts.	Bir toplulukta paylaşılan tüm gönderileri panondan kaldırır. Topluluklar kendi gönderilerini göstermeye devam eder.
+Hide posts from communities you haven't joined	Katılmadığın toplulukların gönderilerini gizle
+Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.	İçinde olmadığın toplulukların gönderilerini panondan kaldırır, katıldığın toplulukların gönderilerini tutar. Topluluk gönderilerini gizle açıkken bir şey eklemez.

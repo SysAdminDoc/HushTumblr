@@ -507,6 +507,8 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_disable_update_prompts": return L10n.t("Disable update prompts");
             case "hushtumblr_hide_suggested_blogs": return L10n.t("Hide suggested blogs");
             case "hushtumblr_hide_suggested_communities": return L10n.t("Hide suggested communities");
+            case "hushtumblr_hide_community_posts": return L10n.t("Hide community posts");
+            case "hushtumblr_hide_unjoined_community_posts": return L10n.t("Hide posts from communities you haven't joined");
             case "hushtumblr_hide_suggested_tags": return L10n.t("Hide suggested tags");
             case "hushtumblr_hide_watch_it_rows": return L10n.t("Hide Watch it rows");
             case "hushtumblr_hide_more_posts_like_this": return L10n.t("Hide More posts like this");

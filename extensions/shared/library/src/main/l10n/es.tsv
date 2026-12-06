@@ -588,3 +588,8 @@ HushTumblr is paused, so the word filter hides nothing right now.	HushTumblr est
 Hide the side menu	Ocultar el menú lateral
 the side menu's rows	las filas del menú lateral
 Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.	Mantiene la cabecera clásica del panel en lugar de la nueva con botón de menú. Mientras el menú siga, deja fuera las pestañas y TumblrMart que hayas ocultado.
+# context: two options under Hide suggested communities on the Feed page, and their summaries. Both act on the dashboard only. Hide community posts in the second summary is the first option's title.
+Hide community posts	Ocultar publicaciones de comunidades
+Takes every post shared to a community out of your dashboard. Communities still show their own posts.	Quita de tu panel todas las publicaciones compartidas en una comunidad. Las comunidades siguen mostrando sus propias publicaciones.
+Hide posts from communities you haven't joined	Ocultar publicaciones de comunidades a las que no te uniste
+Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.	Quita de tu panel las publicaciones de comunidades en las que no estás y conserva las de comunidades a las que te uniste. No añade nada mientras Ocultar publicaciones de comunidades esté activado.
