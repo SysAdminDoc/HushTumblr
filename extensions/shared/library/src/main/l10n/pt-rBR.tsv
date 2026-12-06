@@ -595,3 +595,6 @@ Text posts only from blogs you follow	Posts de texto só de blogs que você segu
 Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.	Mantém no seu painel só os posts de texto de blogs que você segue, dos seus próprios blogs e das comunidades em que você está. Funciona sem Ocultar posts de texto.
 Hide text posts in communities	Ocultar posts de texto em comunidades
 Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.	Tira do seu painel os posts de texto compartilhados em uma comunidade e mantém os posts de foto e vídeo dela.
+# context: an option under Hide the Follow button on the Posts page, and its summary. Join is the label Tumblr puts on the button in a community post's header.
+Hide Join buttons	Ocultar botões Participar
+Takes the Join button out of the header of community posts in your feeds.	Tira o botão Participar do topo dos posts de comunidades nos seus feeds.

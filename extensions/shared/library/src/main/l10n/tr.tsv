@@ -598,3 +598,6 @@ Text posts only from blogs you follow	Metin gönderileri yalnızca takip ettiği
 Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.	Panonda metin gönderilerini yalnızca takip ettiğin bloglardan, kendi bloglarından ve içinde olduğun topluluklardan tutar. Metin gönderilerini gizle olmadan da çalışır.
 Hide text posts in communities	Topluluklardaki metin gönderilerini gizle
 Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.	Bir toplulukta paylaşılan metin gönderilerini panondan kaldırır, topluluğun fotoğraf ve video gönderilerini tutar.
+# context: an option under Hide the Follow button on the Posts page, and its summary. Join is the label Tumblr puts on the button in a community post's header.
+Hide Join buttons	Katıl düğmelerini gizle
+Takes the Join button out of the header of community posts in your feeds.	Akışlarındaki topluluk gönderilerinin başlığındaki Katıl düğmesini kaldırır.

@@ -779,6 +779,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             patchToggle(posts, context, build, PatchFamily.HIDE_FOLLOW_BUTTON, Settings.HIDE_FOLLOW_BUTTON,
                     L10n.t("Hide the Follow button"), L10n.t("Takes the Follow button out of the header of "
                         + "posts from blogs you don't follow yet."), SettingsIcons.BLOCK);
+            patchToggle(posts, context, build, PatchFamily.HIDE_FOLLOW_BUTTON, Settings.HIDE_JOIN_BUTTONS,
+                    L10n.t("Hide Join buttons"), L10n.t("Takes the Join button out of the header of community "
+                        + "posts in your feeds."), SettingsIcons.BLOCK);
             patchToggle(posts, context, build, PatchFamily.HIDE_NOTE_COUNTS, Settings.HIDE_NOTE_COUNTS,
                     L10n.t("Hide note counts"), L10n.t("Takes the like, reblog and comment counts off the footer "
                         + "under posts and off a post's notes, and keeps the buttons."), SettingsIcons.BLOCK);

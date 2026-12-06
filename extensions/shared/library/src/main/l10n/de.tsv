@@ -598,3 +598,6 @@ Text posts only from blogs you follow	Textbeiträge nur von Blogs, denen du folg
 Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.	Behält Textbeiträge in deinem Dashboard nur von Blogs, denen du folgst, deinen eigenen Blogs und Communitys, in denen du bist. Funktioniert auch ohne „Textbeiträge ausblenden“.
 Hide text posts in communities	Textbeiträge in Communitys ausblenden
 Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.	Entfernt Textbeiträge, die in einer Community geteilt wurden, aus deinem Dashboard und behält die Foto- und Videobeiträge der Community.
+# context: an option under Hide the Follow button on the Posts page, and its summary. Join is the label Tumblr puts on the button in a community post's header.
+Hide Join buttons	Beitreten-Buttons ausblenden
+Takes the Join button out of the header of community posts in your feeds.	Entfernt den Beitreten-Button aus dem Kopf von Community-Beiträgen in deinen Feeds.
