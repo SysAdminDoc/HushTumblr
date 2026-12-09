@@ -1084,6 +1084,41 @@ public class SettingsNavigationTest {
     }
 
     /**
+     * With animations off, as many screen reader users keep them, no frame comes between the row
+     * that shows the restart note being laid out and the note's turn to be read, so the list's
+     * redraw for the saved change lands after it. The note is still read on the row left on screen,
+     * never on the one the redraw drops. With the switch's thumb animating, the same test could pass
+     * or fail by which came first.
+     */
+    @Test @Config(sdk = {26, 36})
+    public void aRestartNoteIsReadOnTheRowLeftOnScreenWithAnimationsOff() throws Exception {
+        java.lang.reflect.Method durationScale = android.animation.ValueAnimator.class.getMethod("setDurationScale", float.class);
+        float animations = android.animation.ValueAnimator.getDurationScale();
+        android.view.accessibility.AccessibilityManager a11y = controller.get().getSystemService(android.view.accessibility.AccessibilityManager.class);
+        org.robolectric.Shadows.shadowOf(a11y).setEnabled(true);
+        String saved = "Saved. Restart Tumblr to apply this change.";
+        String key = Settings.FIX_PUSH_NOTIFICATIONS.key;
+        durationScale.invoke(null, 0f);
+        try {
+            page.navigation.navigate("Notifications");
+            layout(dialog.getView());
+            tap(key);
+            layout(dialog.getView());
+            ShadowLooper.idleMainLooper();
+            assertEquals(saved, SettingsFeedbackTest.message(row(key)));
+            List<TextView> shown = new ArrayList<>();
+            feedbackTexts(list(), shown);
+            assertEquals(Arrays.asList(saved), texts(shown));
+            assertEquals("the note was read on a row the list then dropped", View.ACCESSIBILITY_LIVE_REGION_POLITE,
+                    shown.get(0).getAccessibilityLiveRegion());
+            assertEquals(0, announcements(a11y));
+        } finally {
+            durationScale.invoke(null, animations);
+            app.hushtumblr.extension.shared.settings.preference.AbstractPreferenceFragment.restartPending.clear();
+        }
+    }
+
+    /**
      * A change the next start makes anyway owes no restart. With safe mode pausing this run and the
      * next, turning Pause off changes nothing a restart would, so no note and no toast says one is
      * owed. A change that does wait still says so.
