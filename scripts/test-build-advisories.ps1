@@ -89,8 +89,8 @@ function Assert-ReviewedBuildGraph($Report) {
     $settingsVersions = @{
         'org.bitbucket.b_c:jose4j' = '0.9.7'; 'org.jdom:jdom2' = '2.0.6.1'
         'org.jetbrains.kotlin:kotlin-gradle-plugin' = '2.4.21'
-        'org.bouncycastle:bcprov-jdk18on' = '1.86'; 'org.bouncycastle:bcpkix-jdk18on' = '1.86'
-        'org.bouncycastle:bcutil-jdk18on' = '1.86'
+        'org.bouncycastle:bcprov-jdk18on' = '1.87'; 'org.bouncycastle:bcpkix-jdk18on' = '1.87'
+        'org.bouncycastle:bcutil-jdk18on' = '1.87'
     }
     foreach ($package in $settingsVersions.Keys) {
         $parts = $package.Split(':')
@@ -104,7 +104,7 @@ function Assert-ReviewedBuildGraph($Report) {
     }
     $reviewed = @{
         'com.google.guava:guava' = '33.8.0-jre'
-        'org.apache.commons:commons-lang3' = '3.21.0'
+        'org.apache.commons:commons-lang3' = '3.22.0'
         'org.apache.httpcomponents:httpclient' = '4.5.14'
     }
     foreach ($package in $reviewed.Keys) {
@@ -133,9 +133,9 @@ function New-ReviewedBuildReport {
     $modules = [ordered]@{
         'com.android.tools.utp:gradle-work-action' = '32.5.3'; 'org.bitbucket.b_c:jose4j' = '0.9.7'
         'org.jdom:jdom2' = '2.0.6.1'; 'org.jetbrains.kotlin:kotlin-gradle-plugin' = '2.4.21'
-        'org.bouncycastle:bcprov-jdk18on' = '1.86'; 'org.bouncycastle:bcpkix-jdk18on' = '1.86'
-        'org.bouncycastle:bcutil-jdk18on' = '1.86'
-        'com.google.guava:guava' = '33.8.0-jre'; 'org.apache.commons:commons-lang3' = '3.21.0'
+        'org.bouncycastle:bcprov-jdk18on' = '1.87'; 'org.bouncycastle:bcpkix-jdk18on' = '1.87'
+        'org.bouncycastle:bcutil-jdk18on' = '1.87'
+        'com.google.guava:guava' = '33.8.0-jre'; 'org.apache.commons:commons-lang3' = '3.22.0'
         'org.apache.httpcomponents:httpclient' = '4.5.14'
     }
     $tooling = @('settings:classpath') + @(':extensions:tumblr', ':extensions:shared', ':extensions:shared:library' | ForEach-Object {

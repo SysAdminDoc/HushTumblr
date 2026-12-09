@@ -49,14 +49,14 @@ pluginManagement {
 // :patches and :extensions:tumblr each force their own graphs to
 // the reviewed release, but neither reaches this one: a force on a project configuration cannot
 // touch the classpath the plugins themselves resolve on, and that classpath is where the
-// signing code actually runs. 1.86 is spelled out here rather than read from
+// signing code actually runs. 1.87 is spelled out here rather than read from
 // gradle/libs.versions.toml because the version catalog does not exist yet at this point in the
 // build; the catalog pins the same value and says why it is that one. Move both together.
 buildscript {
     configurations.all {
         resolutionStrategy.eachDependency {
             if (requested.group == "org.bouncycastle") {
-                useVersion("1.86")
+                useVersion("1.87")
             }
             // The settings classpath resolves before the version catalog exists. Keep these
             // reviewed host-tool pins aligned with gradle/libs.versions.toml.
@@ -64,7 +64,7 @@ buildscript {
                 useVersion("33.8.0-jre")
             }
             if (requested.group == "org.apache.commons" && requested.name == "commons-lang3") {
-                useVersion("3.21.0")
+                useVersion("3.22.0")
             }
             if (requested.group == "org.apache.httpcomponents" && requested.name == "httpclient") {
                 useVersion("4.5.14")
