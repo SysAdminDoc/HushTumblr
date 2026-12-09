@@ -5005,42 +5005,46 @@ public class DexDiff {
                     in = init == null ? List.of() : instructions(init), registration = bind == null ? List.of() : instructions(bind);
             int fields = AccessFlags.PRIVATE.getValue() | AccessFlags.STATIC.getValue() | AccessFlags.FINAL.getValue();
             boolean good = hasField(patched, owner, "CAPTIONS", map, fields, AccessFlags.PUBLIC.getValue() | AccessFlags.PROTECTED.getValue())
-                    && gallery != null && isStatic(gallery) && gallery.getImplementation().getRegisterCount() == 5 && g.size() == 26
-                    && fieldIs(g.get(0), Opcode.INSTANCE_OF, row[1], 0, 4) && movesTo(g.get(1), 0, Opcode.IF_NEZ) && target(gallery, 1) == 3
-                    && g.get(2).getOpcode() == Opcode.GOTO && target(gallery, 2) == 20 && fieldIs(g.get(3), Opcode.CHECK_CAST, row[1], 4, -1)
-                    && callIs(g.get(4), Opcode.INVOKE_INTERFACE, row[1] + "->" + row[2] + "()[" + object, 4)
-                    && movesTo(g.get(5), 4, Opcode.MOVE_RESULT_OBJECT) && movesTo(g.get(6), 4, Opcode.IF_NEZ) && target(gallery, 6) == 8
-                    && g.get(7).getOpcode() == Opcode.GOTO && target(gallery, 7) == 20 && movePair(g.get(8), Opcode.ARRAY_LENGTH, 0, 4)
-                    && literalIs(g.get(9), Opcode.CONST_4, 1, 0) && movePair(g.get(10), Opcode.IF_GE, 1, 0) && target(gallery, 10) == 20
-                    && threeRegisters(g.get(11), Opcode.AGET_OBJECT, 2, 4, 1) && fieldIs(g.get(12), Opcode.INSTANCE_OF, container[1], 3, 2)
-                    && movesTo(g.get(13), 3, Opcode.IF_EQZ) && target(gallery, 13) == 18 && fieldIs(g.get(14), Opcode.CHECK_CAST, container[1], 2, -1)
-                    && callIs(g.get(15), Opcode.INVOKE_INTERFACE, container[1] + "->" + container[2] + "()" + view, 2)
-                    && movesTo(g.get(16), 2, Opcode.MOVE_RESULT_OBJECT) && callIs(g.get(17), Opcode.INVOKE_STATIC, clearKey, 2)
-                    && movePair(g.get(18), Opcode.ADD_INT_LIT8, 1, 1) && ((NarrowLiteralInstruction) g.get(18)).getNarrowLiteral() == 1
-                    && g.get(19).getOpcode() == Opcode.GOTO && target(gallery, 19) == 10 && g.get(20).getOpcode() == Opcode.RETURN_VOID
-                    && movesTo(g.get(21), 4, Opcode.MOVE_EXCEPTION) && "Visible image descriptions".equals(literal(g.get(22))) && firstRegister(g.get(22)) == 0
-                    && "gallery caption cleanup".equals(literal(g.get(23))) && firstRegister(g.get(23)) == 1
-                    && callIs(g.get(24), Opcode.INVOKE_STATIC, "Lapp/hushtumblr/extension/shared/diagnostics/HookStatus;->threw(" + STRING_TYPE + STRING_TYPE + "Ljava/lang/Throwable;)V", 0, 1, 4)
-                    && g.get(25).getOpcode() == Opcode.RETURN_VOID && gallery.getImplementation().getTryBlocks().size() == 1
-                    && captionCleanupTry(gallery, 0, 0, 18, 21);
+                    // The layout D8 writes under Morphe plugin 2.2.0: each null or type check is one if-eqz to the
+                    // return (the older D8 wrote if-nez plus a goto), and a throw in the loop reaches HookStatus.
+                    && gallery != null && isStatic(gallery) && gallery.getImplementation().getRegisterCount() == 5 && g.size() == 24
+                    && fieldIs(g.get(0), Opcode.INSTANCE_OF, row[1], 0, 4) && movesTo(g.get(1), 0, Opcode.IF_EQZ) && target(gallery, 1) == 18
+                    && fieldIs(g.get(2), Opcode.CHECK_CAST, row[1], 4, -1)
+                    && callIs(g.get(3), Opcode.INVOKE_INTERFACE, row[1] + "->" + row[2] + "()[" + object, 4)
+                    && movesTo(g.get(4), 4, Opcode.MOVE_RESULT_OBJECT) && movesTo(g.get(5), 4, Opcode.IF_EQZ) && target(gallery, 5) == 18
+                    && movePair(g.get(6), Opcode.ARRAY_LENGTH, 0, 4)
+                    && literalIs(g.get(7), Opcode.CONST_4, 1, 0) && movePair(g.get(8), Opcode.IF_GE, 1, 0) && target(gallery, 8) == 18
+                    && threeRegisters(g.get(9), Opcode.AGET_OBJECT, 2, 4, 1) && fieldIs(g.get(10), Opcode.INSTANCE_OF, container[1], 3, 2)
+                    && movesTo(g.get(11), 3, Opcode.IF_EQZ) && target(gallery, 11) == 16 && fieldIs(g.get(12), Opcode.CHECK_CAST, container[1], 2, -1)
+                    && callIs(g.get(13), Opcode.INVOKE_INTERFACE, container[1] + "->" + container[2] + "()" + view, 2)
+                    && movesTo(g.get(14), 2, Opcode.MOVE_RESULT_OBJECT) && callIs(g.get(15), Opcode.INVOKE_STATIC, clearKey, 2)
+                    && movePair(g.get(16), Opcode.ADD_INT_LIT8, 1, 1) && ((NarrowLiteralInstruction) g.get(16)).getNarrowLiteral() == 1
+                    && g.get(17).getOpcode() == Opcode.GOTO && target(gallery, 17) == 8 && g.get(18).getOpcode() == Opcode.RETURN_VOID
+                    && movesTo(g.get(19), 4, Opcode.MOVE_EXCEPTION) && "Visible image descriptions".equals(literal(g.get(20))) && firstRegister(g.get(20)) == 0
+                    && "gallery caption cleanup".equals(literal(g.get(21))) && firstRegister(g.get(21)) == 1
+                    && callIs(g.get(22), Opcode.INVOKE_STATIC, "Lapp/hushtumblr/extension/shared/diagnostics/HookStatus;->threw(" + STRING_TYPE + STRING_TYPE + "Ljava/lang/Throwable;)V", 0, 1, 4)
+                    && g.get(23).getOpcode() == Opcode.RETURN_VOID && gallery.getImplementation().getTryBlocks().size() == 1
+                    && captionCleanupTry(gallery, 0, 0, 16, 19);
+            // D8's synchronized-block layout: the handler (move-exception, goto) jumps back to one shared
+            // monitor-exit and rethrow, and that tail sits inside its own catch-all as javac requires.
             good &= clear != null && isStatic(clear) && AccessFlags.PRIVATE.isSet(clear.getAccessFlags())
                     && clear.getImplementation().getRegisterCount() == 2 && b.size() == 27
-                    && movesTo(b.get(0), 1, Opcode.IF_NEZ) && target(clear, 0) == 2 && b.get(1).getOpcode() == Opcode.GOTO && target(clear, 1) == 23
-                    && fieldIs(b.get(2), Opcode.SGET_OBJECT, captions, 0, -1) && movesTo(b.get(3), 0, Opcode.MONITOR_ENTER)
-                    && callIs(b.get(4), Opcode.INVOKE_INTERFACE, map + "->remove(" + object + ")" + object, 0, 1)
-                    && movesTo(b.get(5), 1, Opcode.MOVE_RESULT_OBJECT) && fieldIs(b.get(6), Opcode.CHECK_CAST, weak, 1, -1)
-                    && movesTo(b.get(7), 0, Opcode.MONITOR_EXIT) && movesTo(b.get(8), 1, Opcode.IF_NEZ) && target(clear, 8) == 11
-                    && literalIs(b.get(9), Opcode.CONST_4, 1, 0) && b.get(10).getOpcode() == Opcode.GOTO && target(clear, 10) == 14
-                    && callIs(b.get(11), Opcode.INVOKE_VIRTUAL, "Ljava/lang/ref/Reference;->get()" + object, 1)
-                    && movesTo(b.get(12), 1, Opcode.MOVE_RESULT_OBJECT) && fieldIs(b.get(13), Opcode.CHECK_CAST, text, 1, -1)
-                    && movesTo(b.get(14), 1, Opcode.IF_EQZ) && target(clear, 14) == 23
-                    && callIs(b.get(15), Opcode.INVOKE_VIRTUAL, view + "->getParent()Landroid/view/ViewParent;", 1) && movesTo(b.get(16), 0, Opcode.MOVE_RESULT_OBJECT)
-                    && fieldIs(b.get(17), Opcode.INSTANCE_OF, group, 0, 0) && movesTo(b.get(18), 0, Opcode.IF_EQZ) && target(clear, 18) == 23
-                    && callIs(b.get(19), Opcode.INVOKE_VIRTUAL, view + "->getParent()Landroid/view/ViewParent;", 1) && movesTo(b.get(20), 0, Opcode.MOVE_RESULT_OBJECT)
-                    && fieldIs(b.get(21), Opcode.CHECK_CAST, group, 0, -1) && callIs(b.get(22), Opcode.INVOKE_VIRTUAL, group + "->removeView(" + view + ")V", 0, 1)
-                    && b.get(23).getOpcode() == Opcode.RETURN_VOID && movesTo(b.get(24), 1, Opcode.MOVE_EXCEPTION)
-                    && movesTo(b.get(25), 0, Opcode.MONITOR_EXIT) && movesTo(b.get(26), 1, Opcode.THROW)
-                    && clear.getImplementation().getTryBlocks().size() == 2 && captionCleanupTry(clear, 0, 4, 8, 24) && captionCleanupTry(clear, 1, 25, 26, 24);
+                    && movesTo(b.get(0), 1, Opcode.IF_EQZ) && target(clear, 0) == 22
+                    && fieldIs(b.get(1), Opcode.SGET_OBJECT, captions, 0, -1) && movesTo(b.get(2), 0, Opcode.MONITOR_ENTER)
+                    && callIs(b.get(3), Opcode.INVOKE_INTERFACE, map + "->remove(" + object + ")" + object, 0, 1)
+                    && movesTo(b.get(4), 1, Opcode.MOVE_RESULT_OBJECT) && fieldIs(b.get(5), Opcode.CHECK_CAST, weak, 1, -1)
+                    && movesTo(b.get(6), 0, Opcode.MONITOR_EXIT) && movesTo(b.get(7), 1, Opcode.IF_NEZ) && target(clear, 7) == 10
+                    && literalIs(b.get(8), Opcode.CONST_4, 1, 0) && b.get(9).getOpcode() == Opcode.GOTO && target(clear, 9) == 13
+                    && callIs(b.get(10), Opcode.INVOKE_VIRTUAL, "Ljava/lang/ref/Reference;->get()" + object, 1)
+                    && movesTo(b.get(11), 1, Opcode.MOVE_RESULT_OBJECT) && fieldIs(b.get(12), Opcode.CHECK_CAST, text, 1, -1)
+                    && movesTo(b.get(13), 1, Opcode.IF_EQZ) && target(clear, 13) == 22
+                    && callIs(b.get(14), Opcode.INVOKE_VIRTUAL, view + "->getParent()Landroid/view/ViewParent;", 1) && movesTo(b.get(15), 0, Opcode.MOVE_RESULT_OBJECT)
+                    && fieldIs(b.get(16), Opcode.INSTANCE_OF, group, 0, 0) && movesTo(b.get(17), 0, Opcode.IF_EQZ) && target(clear, 17) == 22
+                    && callIs(b.get(18), Opcode.INVOKE_VIRTUAL, view + "->getParent()Landroid/view/ViewParent;", 1) && movesTo(b.get(19), 0, Opcode.MOVE_RESULT_OBJECT)
+                    && fieldIs(b.get(20), Opcode.CHECK_CAST, group, 0, -1) && callIs(b.get(21), Opcode.INVOKE_VIRTUAL, group + "->removeView(" + view + ")V", 0, 1)
+                    && b.get(22).getOpcode() == Opcode.RETURN_VOID && movesTo(b.get(23), 0, Opcode.MONITOR_EXIT) && movesTo(b.get(24), 1, Opcode.THROW)
+                    && movesTo(b.get(25), 1, Opcode.MOVE_EXCEPTION) && b.get(26).getOpcode() == Opcode.GOTO && target(clear, 26) == 23
+                    && clear.getImplementation().getTryBlocks().size() == 2 && captionCleanupTry(clear, 0, 3, 7, 25) && captionCleanupTry(clear, 1, 23, 24, 25);
             good &= init != null && isStatic(init) && in.size() == 4 && fieldIs(in.get(0), Opcode.NEW_INSTANCE, "Ljava/util/WeakHashMap;", 0, -1)
                     && callIs(in.get(1), Opcode.INVOKE_DIRECT, "Ljava/util/WeakHashMap;-><init>()V", 0)
                     && fieldIs(in.get(2), Opcode.SPUT_OBJECT, captions, 0, -1) && in.get(3).getOpcode() == Opcode.RETURN_VOID && init.getImplementation().getTryBlocks().isEmpty();
