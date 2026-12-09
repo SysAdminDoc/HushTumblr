@@ -7,6 +7,7 @@
 * New **Full screen stays on the blog** switch on the Interface page, off by default. When you open a photo or video post full screen from a blog, swiping used to carry on into related posts from all over Tumblr. With the switch on, it keeps going through that blog's own posts, newest to oldest, from the one you opened.
 * Fix **Dark background color** refusing most colors when Morphe Manager patches on a 32-bit phone.
 * **Tooling:** The source census reads Awesome Morphe's new data files and records gitlab.com's switched-off code search as a skip.
+* **Tooling:** Gradle wrapper moved to 9.9.3.
 
 ## 0.0.12 (2026-12-05)
 
