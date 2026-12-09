@@ -365,6 +365,10 @@ final class SettingsNavigation extends BaseAdapter {
             if (selected() == null) route = "";
         }
         source.registerDataSetObserver(changes);
+        // The place comes back from this class's own state. The list's own brought back the row
+        // the keys were on at its old top, so a row that came while the screen was made again
+        // (the status card) sat above the view, out of reach until D-pad up.
+        list.setSaveEnabled(false);
         list.setAdapter(this);
         list.setOnItemClickListener((parent, view, position, id) -> {
             Preference item = getItem(position);
@@ -385,7 +389,10 @@ final class SettingsNavigation extends BaseAdapter {
         });
         rebuild();
         host.showPage(title(), route.isEmpty(), query, null);
-        if (state != null) showAt(state.getInt("position"), state.getInt("offset"));
+        if (state != null) {
+            restorePlace(state.getInt("position"), state.getInt("offset"),
+                    state.getInt("keyPosition", -1), state.getInt("keyTop"));
+        }
     }
 
     private void section(String id, String title, String detail, String icon, String group, int color) {
@@ -730,6 +737,24 @@ final class SettingsNavigation extends BaseAdapter {
     }
 
     /**
+     * Puts the list back at the place it had when the screen was made again, as when the phone
+     * turned. Touch isn't known yet, since the list isn't in a window, so this does the same with
+     * touch and without. At the top it stays at the top, whatever came above the first row while
+     * it was away: the new adapter fills from the top, and without touch a key lands on the first
+     * row that takes one, under the status card. Asked for row 0 without touch, the list put that
+     * key row at the top instead, with the card above the view. Elsewhere the first row in view a
+     * key could land on goes back where it was, and the rows above it fill in above it.
+     */
+    private void restorePlace(int position, int offset, int keyPosition, int keyTop) {
+        list.setAdapter(this);
+        if (position == 0 && offset == 0) return;
+        boolean byKeyRow = keyPosition > position && keyPosition < getCount() && isEnabled(keyPosition);
+        for (int row = position; byKeyRow && row < keyPosition; row++) byKeyRow = !isEnabled(row);
+        if (byKeyRow) list.setSelectionFromTop(keyPosition, keyTop - list.getListPaddingTop());
+        else list.setSelectionFromTop(position, offset);
+    }
+
+    /**
      * Without touch and with no row selected, selects the first row in view a key can land on
      * where it stands, and lays the list out at once, so the row is selected before the list
      * picks one itself.
@@ -787,6 +812,9 @@ final class SettingsNavigation extends BaseAdapter {
         state.putInt("position", list.getFirstVisiblePosition());
         View first = list.getChildAt(0);
         state.putInt("offset", first == null ? 0 : first.getTop());
+        int keyRow = keyRowInView();
+        state.putInt("keyPosition", keyRow);
+        state.putInt("keyTop", topOf(keyRow));
         Bundle results = new Bundle();
         for (HushTumblrPreferenceFragment.Row row : ownRows()) row.feedback.save(results, row.getKey());
         state.putBundle("feedback", results);

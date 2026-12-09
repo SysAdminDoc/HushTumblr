@@ -129,18 +129,6 @@ public class SettingsNavigationTest {
         assertNotNull("the card has nothing to say", ReleaseCheck.statusLine());
     }
 
-    /**
-     * Closes the screen and opens it again from Tumblr's menu, at the top of the main page. Without
-     * touch (SDK 37 here), a recreation brings the list back to the row its keys were on, so a card
-     * that wasn't there before sits just above what's in view.
-     */
-    private void reopen() {
-        dialog.dismissAllowingStateLoss();
-        ShadowLooper.idleMainLooper();
-        dialog = SettingsL10nTest.show(controller.get());
-        page = page(dialog);
-    }
-
     @Test @Config(sdk = {29, 30, 33, 36, 37})
     public void homeAndEveryCategoryAreReachableWithoutRemovingTheModel() {
         assertNotNull(page.navigation);
@@ -247,7 +235,6 @@ public class SettingsNavigationTest {
     @Test @Config(sdk = {30, 37})
     public void overviewPauseAndUndoUpdateTheSavedSwitchAndRestartNotice() {
         showTheCard();
-        reopen();
         layout(dialog.getView());
         android.widget.Button action = statusAction();
         assertEquals("Pause", action.getText().toString());
@@ -271,7 +258,6 @@ public class SettingsNavigationTest {
     @Test @Config(sdk = {30, 37})
     public void overviewPauseUsesTheSwitchWorkerAndPreventsRepeatedSaves() {
         showTheCard();
-        reopen();
         List<Runnable> writes = new ArrayList<>();
         HushTumblrPreferenceFragment.editWorkerForTests = writes::add;
         try {
@@ -606,6 +592,87 @@ public class SettingsNavigationTest {
         }
         assertTrue(firstKeyRow >= 0);
         assertEquals("a key lands on the first row in view that takes one", firstKeyRow, list().getSelectedItemPosition());
+    }
+
+    /**
+     * Without touch, a status card that comes with a recreation (here a release check found a
+     * newer HushTumblr while settings were open, then the phone turned) shows at the top of home,
+     * all of it in view, with the keys on the first row under it. It used to come back one row
+     * above the view, where only D-pad up brought it in.
+     */
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Config(sdk = {30, 37}, qualifiers = "w390dp-h600dp-night-xhdpi")
+    public void aStatusCardThatComesWithARecreationShowsInViewWithoutTouch() {
+        statusCardComesWithARecreation(true);
+    }
+
+    /** The same, with the screen turned before it was ever drawn. */
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Config(sdk = {30, 37}, qualifiers = "w390dp-h600dp-night-xhdpi")
+    public void aStatusCardThatComesWithARecreationBeforeADrawShowsInViewWithoutTouch() {
+        statusCardComesWithARecreation(false);
+    }
+
+    private void statusCardComesWithARecreation(boolean drawnFirst) {
+        // Keys drive the whole screen, so the windows made again come up without touch too.
+        boolean sessionWas = sessionTouchMode(false);
+        try {
+            touchMode(false);
+            if (drawnFirst) layout(dialog.getView(), 1200);
+            assertFalse("the list is driven by keys here", list().isInTouchMode());
+            assertNotEquals("no card yet", HushTumblrPreferenceFragment.STATUS_CARD,
+                    ((Preference) list().getItemAtPosition(0)).getKey());
+            assertEquals(0, list().getFirstVisiblePosition());
+
+            showTheCard();
+            layout(dialog.getView(), 1200);
+            assertFalse("the window made again is driven by keys too", list().isInTouchMode());
+            assertEquals(HushTumblrPreferenceFragment.STATUS_CARD, ((Preference) list().getItemAtPosition(0)).getKey());
+            assertEquals("the card is the top row in view: " + rowsInView(), 0, list().getFirstVisiblePosition());
+            assertTrue("the card's top is in view: " + rowsInView(), list().getChildAt(0).getTop() >= list().getListPaddingTop());
+            int firstKeyRow = -1;
+            for (int i = 0; i < list().getCount() && firstKeyRow < 0; i++) {
+                if (list().getAdapter().isEnabled(i)) firstKeyRow = i;
+            }
+            assertTrue(firstKeyRow > 0);
+            assertEquals("a key lands on the first row under the card: " + rowsInView(), firstKeyRow, list().getSelectedItemPosition());
+
+            // And it stays there through another turn of the phone.
+            recreate();
+            layout(dialog.getView(), 1200);
+            assertFalse(list().isInTouchMode());
+            assertEquals(HushTumblrPreferenceFragment.STATUS_CARD, ((Preference) list().getItemAtPosition(0)).getKey());
+            assertEquals("the card is still the top row in view: " + rowsInView(), 0, list().getFirstVisiblePosition());
+            assertTrue(rowsInView(), list().getChildAt(0).getTop() >= list().getListPaddingTop());
+            assertEquals(rowsInView(), firstKeyRow, list().getSelectedItemPosition());
+        } finally {
+            sessionTouchMode(sessionWas);
+        }
+    }
+
+    /**
+     * Sets the touch mode Robolectric's window session gives every window made after this, and
+     * returns the one it had. On a phone touch mode belongs to the whole screen, so a screen made
+     * again comes up in the mode the old one was in. The session starts in touch mode under native
+     * graphics, and on Android 17 a view root leaving touch mode doesn't reach it (on Android 11 it
+     * does), so there a recreation came up in touch mode whatever the old window was in.
+     */
+    private static boolean sessionTouchMode(boolean on) {
+        boolean was = org.robolectric.shadows.ShadowWindowManagerGlobal.getInTouchMode();
+        org.robolectric.util.ReflectionHelpers.callStaticMethod(org.robolectric.shadows.ShadowWindowManagerGlobal.class,
+                "setInTouchMode", org.robolectric.util.ReflectionHelpers.ClassParameter.from(boolean.class, on));
+        return was;
+    }
+
+    /** The rows in view as position, + or - for whether a key lands on it, and top; then the selection. */
+    private String rowsInView() {
+        StringBuilder rows = new StringBuilder("padding ").append(list().getListPaddingTop()).append(": ");
+        int first = list().getFirstVisiblePosition();
+        for (int i = 0; i < list().getChildCount(); i++) {
+            rows.append(first + i).append(list().getAdapter().isEnabled(first + i) ? "+" : "-")
+                    .append('@').append(list().getChildAt(i).getTop()).append(' ');
+        }
+        return rows.append("selected ").append(list().getSelectedItemPosition()).toString();
     }
 
     /** Scrolls home until [row] is the top row, 10 pixels above the top of the list. */
