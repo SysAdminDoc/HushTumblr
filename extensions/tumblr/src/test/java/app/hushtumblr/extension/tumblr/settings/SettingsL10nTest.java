@@ -191,7 +191,8 @@ public class SettingsL10nTest {
      */
     @Test
     public void inEveryShippedLanguageNothingOnTheScreenStaysEnglish() throws Exception {
-        String[][] languages = {{"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"pt-rBR", "pt-rbr"}, {"tr", "tr"}};
+        String[][] languages = {{"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"pt-rBR", "pt-rbr"}, {"ru", "ru"},
+                {"tr", "tr"}};
         for (String[] language : languages) {
             RuntimeEnvironment.setQualifiers("+" + language[0]);
             Map<String, String> table = TranslationsForTests.of(language[1]);
@@ -211,7 +212,8 @@ public class SettingsL10nTest {
     public void everySearchAliasHasItsLanguagesOwnWords() {
         RuntimeEnvironment.setQualifiers("+en");
         Map<String, String> english = SettingsNavigation.localizedSearchAliases();
-        String[][] languages = {{"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"pt-rBR", "pt-rbr"}, {"tr", "tr"}};
+        String[][] languages = {{"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"pt-rBR", "pt-rbr"}, {"ru", "ru"},
+                {"tr", "tr"}};
         for (String[] language : languages) {
             RuntimeEnvironment.setQualifiers("+" + language[0]);
             Map<String, String> table = TranslationsForTests.of(language[1]);
@@ -297,7 +299,7 @@ public class SettingsL10nTest {
         String other = "%1$s. They were set when you patched, so Pause can't turn them off. To rule one out, "
                 + "patch again and leave out the patch in brackets after it.";
         String[][] languages = {{"en", null}, {"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"pt-rBR", "pt-rbr"},
-                {"tr", "tr"}};
+                {"ru", "ru"}, {"tr", "tr"}};
         Map<PatchFamily, String> stand = new java.util.LinkedHashMap<>();
         stand.put(PatchFamily.HIDE_ADVERTISING_ID, "Hide advertising ID");
         stand.put(PatchFamily.FIX_PUSH_NOTIFICATIONS, "Fix push notifications");
@@ -358,7 +360,7 @@ public class SettingsL10nTest {
         for (PatchFamily family : PatchFamily.values()) {
             if (family.staysWhilePaused == null) continue;
             real++;
-            for (String language : new String[]{"en", "de", "es", "in-rID", "pt-rBR", "tr"}) {
+            for (String language : new String[]{"en", "de", "es", "in-rID", "pt-rBR", "ru", "tr"}) {
                 RuntimeEnvironment.setQualifiers("+" + language);
                 String shown = PatchFamily.staysWhilePausedSummary(EnumSet.of(family));
                 if (repeatsItsName(shown, family.patchName)) repeats.add(language + ": " + shown);
@@ -371,7 +373,7 @@ public class SettingsL10nTest {
         PatchFamily.staysWhilePausedForTests = Collections.singletonMap(PatchFamily.HIDE_ADVERTISING_ID,
                 "the sponsored message cache cleared when you patched");
         try {
-            for (String language : new String[]{"en", "de", "es", "in-rID", "pt-rBR", "tr"}) {
+            for (String language : new String[]{"en", "de", "es", "in-rID", "pt-rBR", "ru", "tr"}) {
                 RuntimeEnvironment.setQualifiers("+" + language);
                 String shown = PatchFamily.staysWhilePausedSummary(EnumSet.of(PatchFamily.HIDE_ADVERTISING_ID));
                 if (repeatsItsName(shown, PatchFamily.HIDE_ADVERTISING_ID.patchName)) repeats.add(language + ": " + shown);

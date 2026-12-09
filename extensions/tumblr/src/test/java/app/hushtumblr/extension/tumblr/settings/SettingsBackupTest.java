@@ -1300,7 +1300,7 @@ public class SettingsBackupTest {
         Settings.FIX_PUSH_NOTIFICATIONS.save(false);
         SettingsBackup.Snapshot snapshot = SettingsBackup.parse(fileWith(Settings.HIDE_ADVERTISING_ID, false,
                 Settings.FIX_PUSH_NOTIFICATIONS, true));
-        for (String language : new String[]{"de", "es", "in-rID", "pt-rBR", "tr"}) {
+        for (String language : new String[]{"de", "es", "in-rID", "pt-rBR", "ru", "tr"}) {
             RuntimeEnvironment.setQualifiers("+" + language);
             String message = SettingsBackupPreference.previewMessage(snapshot);
             String off = L10n.t("Off");

@@ -456,7 +456,7 @@ public class SettingsPolishTest {
         // L10n reads the application's language, so each pass sets it there. The shipped tables,
         // then the mirrored pseudo-locale for right-to-left.
         String[][] languages = {{"en-rUS", null}, {"de", "de"}, {"es", "es"}, {"in-rID", "in"}, {"pt-rBR", "pt-rbr"},
-                {"tr", "tr"}, {"ar-rXB-ldrtl", null}};
+                {"ru", "ru"}, {"tr", "tr"}, {"ar-rXB-ldrtl", null}};
         java.util.List<String> overTwoLines = new java.util.ArrayList<>();
         for (String[] pass : languages) {
             String language = pass[0];
