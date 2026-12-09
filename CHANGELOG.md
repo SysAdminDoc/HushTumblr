@@ -8,6 +8,7 @@
 * Fix **Dark background color** refusing most colors when Morphe Manager patches on a 32-bit phone.
 * **Tooling:** The source census reads Awesome Morphe's new data files and records gitlab.com's switched-off code search as a skip.
 * **Tooling:** Gradle wrapper moved to 9.9.3.
+* **Tooling:** Morphe gradle plugin moved to 2.2.0, which brings Android Gradle plugin 9.5.3 and Kotlin 2.4.21.
 
 ## 0.0.12 (2026-12-05)
 

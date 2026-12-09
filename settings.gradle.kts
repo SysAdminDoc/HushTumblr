@@ -33,17 +33,19 @@ pluginManagement {
     }
 }
 
-// app.morphe:morphe-patches-gradle-plugin 2.1.0 brings kotlin-gradle-plugin 2.4.21 as a
-// runtimeElements dependency, outside CVE-2026-53914 (GHSA-r937-wjx7-w2jp, the Kotlin build
+// app.morphe:morphe-patches-gradle-plugin 2.2.0 (like 2.1.0) brings kotlin-gradle-plugin 2.4.21
+// as a runtimeElements dependency, outside CVE-2026-53914 (GHSA-r937-wjx7-w2jp, the Kotlin build
 // cache's deserialisation flaw, fixed in 2.4.20), so the settings classpath no longer forces a
 // Kotlin version. 1.3.4 brought 2.4.10, inside it, and was forced to 2.4.20 here.
 // :patches:buildDependencyReport's build/dependency-reports/resolved-graph.tsv says which
 // version actually resolved; gradle/verification-metadata.xml also keeps older versions' entries.
 //
-// The same classpath brings Bouncy Castle 1.79, by way of the plugin's own bcprov 1.77 request
-// and the Android build tools' 1.79 request: 1.77 is inside all six advisories (CVE-2025-8916
-// 1.44 to 1.78, CVE-2026-5588 1.67 to 1.83, CVE-2025-14813, CVE-2026-0636 fixed in 1.84,
-// CVE-2026-8763, CVE-2026-13506 fixed in 1.85) and 1.79 is inside all but CVE-2025-8916.
+// The same classpath brings Bouncy Castle 1.80.2, by way of the plugin's own bcprov 1.77 request
+// and the 1.80.2 that AGP 9.5.3's build tools (sdk-common 32.5.3, apkzlib and builder 9.5.3) ask
+// for: 1.77 is inside all six advisories (CVE-2025-8916 1.44 to 1.78, CVE-2026-5588 1.67 to
+// 1.83, CVE-2025-14813, CVE-2026-0636 fixed in 1.84, CVE-2026-8763, CVE-2026-13506 fixed in
+// 1.85), and GitHub's advisory database lists bcprov 1.80.2 inside CVE-2026-8763 and
+// CVE-2026-13506 and its bcpkix inside CVE-2026-5588 (checked 2026-12-08).
 // :patches and :extensions:tumblr each force their own graphs to
 // the reviewed release, but neither reaches this one: a force on a project configuration cannot
 // touch the classpath the plugins themselves resolve on, and that classpath is where the
@@ -87,7 +89,7 @@ val allowMavenLocal = providers.gradleProperty("allowMavenLocal")
     .getOrElse(false)
 
 plugins {
-    id("app.morphe.patches") version "2.1.0"
+    id("app.morphe.patches") version "2.2.0"
 }
 
 settings {

@@ -72,28 +72,19 @@ function Set-Advisory([string]$Severity) {
 }
 function Assert-ReviewedBuildGraph($Report) {
     Assert-ReviewedToolingResolutions $Report
-    $utpNames = @('_internal-unified-test-platform-core',
-        '_internal-unified-test-platform-android-test-plugin-host-emulator-control')
-    foreach ($name in $utpNames) {
-        if (@($Report.Configurations | Where-Object { $_.EndsWith(':' + $name) }).Count -eq 0) {
-            throw "The resolved build graph is missing the Android host test configuration $name."
-        }
+    # AGP 9.5.3 resolves its host test platform through one configuration per module, named
+    # unified-test-platform-gradle-work-action (AGP 9.1.0's _internal-unified-test-platform-*
+    # configurations are gone).
+    $utpName = 'unified-test-platform-gradle-work-action'
+    if (@($Report.Configurations | Where-Object { $_.EndsWith(':' + $utpName) }).Count -eq 0) {
+        throw "The resolved build graph is missing the Android host test configuration $utpName."
     }
-    $netty = @($Report.Libraries | Where-Object {
-        $_.Group -eq 'io.netty' -and @($_.Configurations | Where-Object {
-            $origin = $_
-            @($utpNames | Where-Object { $origin.EndsWith(':' + $_) }).Count -gt 0
-        }).Count -gt 0
-    })
-    foreach ($name in @('netty-common', 'netty-handler', 'netty-codec-http2')) {
-        if (@($netty | Where-Object { $_.Name -eq $name }).Count -eq 0) {
-            throw "The resolved Android host test graph is missing $name."
-        }
-    }
-    foreach ($library in $netty) {
-        if ($library.Version -cne '4.1.138.Final') {
-            throw "Android host test Netty is not aligned at 4.1.138.Final: $($library.Purl)"
-        }
+    # AGP 9.1.0's test platform brought Netty 4.1.93 and 4.1.110 (GHSA-c4c3-7fpv-j4q5), held at
+    # 4.1.138 by a pin. AGP 9.5.3's brings none, so the pin went; Netty turning up again means a
+    # graph nobody has reviewed.
+    $netty = @($Report.Libraries | Where-Object { $_.Group -eq 'io.netty' })
+    if ($netty.Count -gt 0) {
+        throw "The resolved build graph brought Netty back, which no pin holds now: $(($netty | ForEach-Object { $_.Purl }) -join ', ')"
     }
     $settingsVersions = @{
         'org.bitbucket.b_c:jose4j' = '0.9.7'; 'org.jdom:jdom2' = '2.0.6.1'
@@ -122,15 +113,13 @@ function Assert-ReviewedBuildGraph($Report) {
         if ($libraries.Count -ne 1 -or $libraries[0].Version -cne $reviewed[$package]) {
             throw "Tooling $package did not resolve exactly at $($reviewed[$package]) across every graph."
         }
+        # Under AGP 9.5.3 the lint tool, not the test platform, is what brings these to each module.
         $required = @('settings:classpath')
         foreach ($project in @(':extensions:tumblr', ':extensions:shared', ':extensions:shared:library')) {
-            $required += $project + ':_internal-unified-test-platform-android-test-plugin-result-listener-gradle'
+            $required += $project + ':androidLintTool'
         }
         if ($parts[1] -ceq 'guava') {
             $required += @(':patches:compileClasspath', ':patches:patcherProvidedClasspath', ':patches:testRuntimeClasspath')
-            foreach ($project in @(':extensions:tumblr', ':extensions:shared', ':extensions:shared:library')) {
-                $required += $project + ':_internal-unified-test-platform-core'
-            }
         }
         foreach ($origin in $required) {
             if ($libraries[0].Configurations -cnotcontains $origin) {
@@ -140,11 +129,9 @@ function Assert-ReviewedBuildGraph($Report) {
     }
 }
 function New-ReviewedBuildReport {
-    $core = ':extensions:tumblr:_internal-unified-test-platform-core'
-    $emulator = ':extensions:tumblr:_internal-unified-test-platform-android-test-plugin-host-emulator-control'
+    $workAction = ':extensions:tumblr:unified-test-platform-gradle-work-action'
     $modules = [ordered]@{
-        'io.netty:netty-common' = '4.1.138.Final'; 'io.netty:netty-handler' = '4.1.138.Final'
-        'io.netty:netty-codec-http2' = '4.1.138.Final'; 'org.bitbucket.b_c:jose4j' = '0.9.7'
+        'com.android.tools.utp:gradle-work-action' = '32.5.3'; 'org.bitbucket.b_c:jose4j' = '0.9.7'
         'org.jdom:jdom2' = '2.0.6.1'; 'org.jetbrains.kotlin:kotlin-gradle-plugin' = '2.4.21'
         'org.bouncycastle:bcprov-jdk18on' = '1.86'; 'org.bouncycastle:bcpkix-jdk18on' = '1.86'
         'org.bouncycastle:bcutil-jdk18on' = '1.86'
@@ -152,21 +139,18 @@ function New-ReviewedBuildReport {
         'org.apache.httpcomponents:httpclient' = '4.5.14'
     }
     $tooling = @('settings:classpath') + @(':extensions:tumblr', ':extensions:shared', ':extensions:shared:library' | ForEach-Object {
-        $_ + ':_internal-unified-test-platform-android-test-plugin-result-listener-gradle'
+        $_ + ':androidLintTool'
     })
-    $guava = $tooling + @(':patches:compileClasspath', ':patches:patcherProvidedClasspath', ':patches:testRuntimeClasspath') +
-        @(':extensions:tumblr', ':extensions:shared', ':extensions:shared:library' | ForEach-Object {
-            $_ + ':_internal-unified-test-platform-core'
-        })
+    $guava = $tooling + @(':patches:compileClasspath', ':patches:patcherProvidedClasspath', ':patches:testRuntimeClasspath')
     return [ordered]@{
-        schemaVersion = 1; gradleVersion = '9.9.3'; configurations = @('settings:classpath', $core, $emulator) +
-            @($guava | Where-Object { $_ -notin @('settings:classpath', $core, $emulator) })
+        schemaVersion = 1; gradleVersion = '9.9.3'; configurations = @('settings:classpath', $workAction) +
+            @($guava | Where-Object { $_ -notin @('settings:classpath', $workAction) })
         components = @(foreach ($package in $modules.Keys) {
             $parts = $package.Split(':')
             [ordered]@{
                 group = $parts[0]; name = $parts[1]; version = $modules[$package]
                 purl = ('pkg:maven/' + $parts[0] + '/' + $parts[1] + '@' + $modules[$package])
-                configurations = @(if ($parts[0] -eq 'io.netty') { $core; $emulator }
+                configurations = @(if ($parts[0] -eq 'com.android.tools.utp') { $workAction }
                     elseif ($parts[1] -eq 'guava') { $guava }
                     elseif ($parts[1] -in @('commons-lang3', 'httpclient')) { $tooling }
                     else { 'settings:classpath' })
@@ -300,7 +284,7 @@ try {
     Remove-Item -LiteralPath $reportPath
     Assert-Fails { Read-BuildDependencyReport $reportPath | Out-Null } '*report is missing*buildDependencyReport*'
 
-    # Exercise the resolved values, including mixed Netty versions and the previous settings
+    # Exercise the resolved values, including Netty coming back and the previous settings
     # dependencies. -ResolvedReportPath runs these same checks against Gradle's real output.
     Write-Report (New-ReviewedBuildReport)
     Assert-ReviewedBuildGraph (Read-BuildDependencyReport $reportPath)
@@ -312,7 +296,7 @@ try {
     )) {
         foreach ($version in $regression.Versions) {
             foreach ($origin in @('settings:classpath', ':patches:patcherProvidedClasspath',
-                    ':extensions:shared:library:_internal-unified-test-platform-android-test-plugin-result-listener-gradle')) {
+                    ':extensions:shared:library:androidLintTool')) {
                 $fixture = New-ReviewedBuildReport
                 if ($fixture.configurations -notcontains $origin) { $fixture.configurations += $origin }
                 $component = $fixture.components | Where-Object { $_.name -ceq $regression.Name }
@@ -331,12 +315,18 @@ try {
     $component.configurations = @($component.configurations | Where-Object { $_ -cne ':patches:patcherProvidedClasspath' })
     Write-Report $fixture
     Assert-Fails { Assert-ReviewedBuildGraph (Read-BuildDependencyReport $reportPath) } '*missing its resolved origin*patcherProvidedClasspath*'
-    foreach ($oldVersion in @('4.1.93.Final', '4.1.110.Final')) {
+    # AGP 9.1.0's two affected releases and the 4.1.138 the old pin held: none has a pin now.
+    foreach ($nettyVersion in @('4.1.93.Final', '4.1.110.Final', '4.1.138.Final')) {
         $fixture = New-ReviewedBuildReport
-        $fixture.components[1].version = $oldVersion
-        $fixture.components[1].purl = 'pkg:maven/io.netty/netty-handler@' + $oldVersion
+        $nettyHandler = [ordered]@{
+            group = 'io.netty'; name = 'netty-handler'; version = $nettyVersion
+            purl = 'pkg:maven/io.netty/netty-handler@' + $nettyVersion
+            configurations = @(':extensions:tumblr:unified-test-platform-gradle-work-action')
+        }
+        $fixture.components = @($fixture.components) + @(, $nettyHandler)
+        Assert-True ($fixture.components.Count -eq 11) 'The Netty fixture did not add exactly one component.'
         Write-Report $fixture
-        Assert-Fails { Assert-ReviewedBuildGraph (Read-BuildDependencyReport $reportPath) } '*Netty is not aligned*'
+        Assert-Fails { Assert-ReviewedBuildGraph (Read-BuildDependencyReport $reportPath) } "*brought Netty back*netty-handler@$nettyVersion*"
     }
     foreach ($package in @('org.bitbucket.b_c:jose4j', 'org.jdom:jdom2')) {
         $fixture = New-ReviewedBuildReport
