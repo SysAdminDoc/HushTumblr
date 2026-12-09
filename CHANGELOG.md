@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* The patches move from 47.4.1.100 to Tumblr 47.5.0.107, the newest release. Every patch applies to it, so that's the version to patch.
 * Posting more than 20 images with **More images per post** on failed with "Something broke. Try again." Tumblr takes only 20 new images in one save, so a bigger post goes up in two now. The first 20 are saved as a draft, then the rest follow and the post goes out the way you set it.
 * Hide community posts and Hide posts from communities you haven't joined now clear community posts out of Explore, tag pages and search results too, not just your dashboard. A community's own page and the Communities tab still show everything.
 * New **Full screen stays on the blog** switch on the Interface page, off by default. When you open a photo or video post full screen from a blog, swiping used to carry on into related posts from all over Tumblr. With the switch on, it keeps going through that blog's own posts, newest to oldest, from the one you opened.
