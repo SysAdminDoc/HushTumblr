@@ -173,7 +173,7 @@
     },
     {
       "name": "Disable analytics",
-      "description": "Turns off Firebase and Google's analytics collection, and Tumblr's own tracking and ad measurement once it restarts. LiveRamp's identity tracker doesn't start when Tumblr launches, and Crashlytics crash reports stay off while the switch is on. The Firebase and Google analytics part stays until you patch again without it. On by default. Turn it off in Tumblr settings > HushTumblr > Privacy.",
+      "description": "Turns off Firebase and Google's analytics collection, and Tumblr's own tracking and ad measurement once it restarts. LiveRamp's identity tracker doesn't start when Tumblr launches, and Crashlytics crash reports stay off while the switch is on. The Firebase and Google analytics part stays until you patch again without it. On by default. Turn it off in Tumblr settings > HushTumblr > Privacy. Tumblr can see this one.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -681,7 +681,7 @@
     },
     {
       "name": "Hide advertising ID",
-      "description": "Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you'd deleted your ad ID in Android. On by default. Turn it off in Tumblr settings > HushTumblr > Privacy.",
+      "description": "Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you'd deleted your ad ID in Android. On by default. Turn it off in Tumblr settings > HushTumblr > Privacy. Tumblr can see this one.",
       "category": "Privacy",
       "use": true,
       "dependencies": [
@@ -2125,7 +2125,7 @@
     },
     {
       "name": "Reveal allowed mature content",
-      "description": "Removes mature-content covers only when Tumblr explicitly allows them for the signed-in adult account. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
+      "description": "Removes mature-content covers only when Tumblr explicitly allows them for the signed-in adult account. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one.",
       "category": "Posts",
       "use": true,
       "dependencies": [
@@ -2242,7 +2242,7 @@
     },
     {
       "name": "Sharper images",
-      "description": "Loads images in posts at a higher resolution when Tumblr has a larger copy, up to twice the width Tumblr shows them at, even on a slow connection. GIFs go up too, but never past the pixel count of a 1280 by 960 one. Uses more data. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
+      "description": "Loads images in posts at a higher resolution when Tumblr has a larger copy, up to twice the width Tumblr shows them at, even on a slow connection. GIFs go up too, but never past the pixel count of a 1280 by 960 one. Uses more data. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one.",
       "category": "Posts",
       "use": true,
       "dependencies": [
@@ -2281,7 +2281,7 @@
     },
     {
       "name": "Show mutual markers",
-      "description": "Marks blogs that follow your primary blog when you follow them. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
+      "description": "Marks blogs that follow your primary blog when you follow them. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one.",
       "category": "Posts",
       "use": true,
       "dependencies": [
