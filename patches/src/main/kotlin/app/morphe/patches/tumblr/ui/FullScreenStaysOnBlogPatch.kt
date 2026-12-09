@@ -74,7 +74,7 @@ internal class BlogViewerPlan(val video: BlogViewerOpener, val image: BlogViewer
 val fullScreenStaysOnBlogPatch = bytecodePatch(
     name = PATCH,
     description = "When you open a blog's post full screen, swiping goes on through that blog's posts instead of" +
-        " related posts from elsewhere. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+        " related posts from elsewhere. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one.",
     default = true,
 ) {
     category("Navigation")

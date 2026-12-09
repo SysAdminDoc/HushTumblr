@@ -45,7 +45,11 @@ final class TumblrSees {
             // Requests nobody tapped for: your followers list, and whether this account may see
             // mature posts.
             Settings.SHOW_MUTUAL_MARKERS,
-            Settings.REVEAL_ALLOWED_MATURE_CONTENT);
+            Settings.REVEAL_ALLOWED_MATURE_CONTENT,
+            // Posts of up to 30 images, a bigger one sent as a draft and then the post.
+            Settings.MORE_IMAGES_PER_POST,
+            // A blog's own page of posts asked for where the viewer asked for related posts.
+            Settings.FULL_SCREEN_STAYS_ON_BLOG);
 
     private TumblrSees() {
     }

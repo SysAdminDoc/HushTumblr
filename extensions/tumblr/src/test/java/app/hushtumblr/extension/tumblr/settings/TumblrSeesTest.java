@@ -136,7 +136,7 @@ public class TumblrSeesTest {
         assertFalse(row.getKey() + " says Tumblr can see it", summary.getText().toString().contains(LINE));
     }
 
-    /** The five switches whose change goes to Tumblr, and nothing that only changes this phone's screen. */
+    /** The seven switches whose change goes to Tumblr, and nothing that only changes this phone's screen. */
     @Test public void theMarkedSwitchesAreTheOnesTumblrCanSee() {
         Set<String> expected = new HashSet<>();
         expected.add(Settings.DISABLE_ANALYTICS.key);
@@ -144,6 +144,8 @@ public class TumblrSeesTest {
         expected.add(Settings.SHARPER_IMAGES.key);
         expected.add(Settings.SHOW_MUTUAL_MARKERS.key);
         expected.add(Settings.REVEAL_ALLOWED_MATURE_CONTENT.key);
+        expected.add(Settings.MORE_IMAGES_PER_POST.key);
+        expected.add(Settings.FULL_SCREEN_STAYS_ON_BLOG.key);
         assertEquals(expected, TumblrSees.KEYS);
         assertFalse(TumblrSees.KEYS.contains(Settings.HIDE_ADS.key));
         assertEquals(LINE, TumblrSees.line());

@@ -93,7 +93,7 @@ val moreImagesPerPostPatch = bytecodePatch(
     name = PATCH,
     description = "Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10." +
         " A post with more than 20 goes up in two saves, since Tumblr takes 20 new images at a time." +
-        " Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+        " Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one.",
     default = true,
 ) {
     category("Interface")

@@ -408,7 +408,7 @@
     },
     {
       "name": "Full screen stays on the blog",
-      "description": "When you open a blog's post full screen, swiping goes on through that blog's posts instead of related posts from elsewhere. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+      "description": "When you open a blog's post full screen, swiping goes on through that blog's posts instead of related posts from elsewhere. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one.",
       "category": "Navigation",
       "use": true,
       "dependencies": [
@@ -1968,7 +1968,7 @@
     },
     {
       "name": "More images per post",
-      "description": "Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10. A post with more than 20 goes up in two saves, since Tumblr takes 20 new images at a time. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+      "description": "Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10. A post with more than 20 goes up in two saves, since Tumblr takes 20 new images at a time. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one.",
       "category": "Interface",
       "use": true,
       "dependencies": [
