@@ -885,14 +885,14 @@ public final class L10nTranslations {
                 "Entfernt die Watch-it-Reihen und Video-Hub-Karten von Tumblr TV samt ihren \u00dcberschriften aus deinem Dashboard und anderen Feeds.");
         table.put("Takes ads and paid Blaze posts out of your dashboard and other feeds. Once Tumblr restarts, it stops asking for ads and its ad networks don't start.",
                 "Entfernt Werbung und bezahlte Blaze-Beitr\u00e4ge aus deinem Dashboard und anderen Feeds. Sobald Tumblr neu gestartet wurde, fragt es keine Werbung mehr an und seine Werbenetzwerke starten nicht.");
-        table.put("Takes every post shared to a community out of your dashboard. Communities still show their own posts.",
-                "Entfernt alle Beitr\u00e4ge, die in einer Community geteilt wurden, aus deinem Dashboard. Communitys zeigen ihre eigenen Beitr\u00e4ge weiterhin.");
+        table.put("Takes every post shared to a community out of your dashboard, Explore, tag pages and search results. A community's own page still shows its posts.",
+                "Entfernt alle Beitr\u00e4ge, die in einer Community geteilt wurden, aus deinem Dashboard, aus Entdecken, von Tag-Seiten und aus Suchergebnissen. Die Seite einer Community zeigt ihre eigenen Beitr\u00e4ge weiterhin.");
         table.put("Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Entfernt die Reblogs anderer Leute von deinen Beitr\u00e4gen aus deinem Dashboard. Dein Blog und der Rest von Tumblr zeigen sie weiterhin.");
         table.put("Takes posts from blogs you follow out of the For you tab. Following still shows them.",
                 "Entfernt Beitr\u00e4ge von Blogs, denen du folgst, aus dem Tab \u201eF\u00fcr dich\u201c. \u201eFolge ich\u201c zeigt sie weiterhin.");
-        table.put("Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.",
-                "Entfernt Beitr\u00e4ge aus Communitys, in denen du nicht bist, aus deinem Dashboard und beh\u00e4lt die aus Communitys, denen du beigetreten bist. Bewirkt nichts zus\u00e4tzlich, solange \u201eCommunity-Beitr\u00e4ge ausblenden\u201c an ist.");
+        table.put("Takes posts from communities you aren't in out of your dashboard, Explore, tag pages and search results, and keeps the ones you joined. Adds nothing while Hide community posts is on.",
+                "Entfernt Beitr\u00e4ge aus Communitys, in denen du nicht bist, aus deinem Dashboard, aus Entdecken, von Tag-Seiten und aus Suchergebnissen und beh\u00e4lt die aus Communitys, denen du beigetreten bist. Bewirkt nichts zus\u00e4tzlich, solange \u201eCommunity-Beitr\u00e4ge ausblenden\u201c an ist.");
         table.put("Takes posts out of your feeds when a hidden word matches one of the selected fields below.",
                 "Entfernt Posts aus deinen Feeds, wenn ein ausgeblendetes Wort in einem der unten ausgew\u00e4hlten Felder vorkommt.");
         table.put("Takes posts with a video anywhere in them, the reblogged part included, out of your dashboard and other feeds.",
@@ -2028,14 +2028,14 @@ public final class L10nTranslations {
                 "Quita las filas de Watch it y las tarjetas de video de Tumblr TV, y sus encabezados, de tu panel y otros feeds.");
         table.put("Takes ads and paid Blaze posts out of your dashboard and other feeds. Once Tumblr restarts, it stops asking for ads and its ad networks don't start.",
                 "Quita los anuncios y las publicaciones pagadas con Blaze de tu panel y de otros feeds. Cuando Tumblr se reinicia, deja de pedir anuncios y sus redes de anuncios no se inician.");
-        table.put("Takes every post shared to a community out of your dashboard. Communities still show their own posts.",
-                "Quita de tu panel todas las publicaciones compartidas en una comunidad. Las comunidades siguen mostrando sus propias publicaciones.");
+        table.put("Takes every post shared to a community out of your dashboard, Explore, tag pages and search results. A community's own page still shows its posts.",
+                "Quita de tu panel, de Explorar, de las p\u00e1ginas de etiquetas y de los resultados de b\u00fasqueda todas las publicaciones compartidas en una comunidad. La p\u00e1gina de una comunidad sigue mostrando sus propias publicaciones.");
         table.put("Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Quita de tu panel los reblogs que otras personas hacen de tus publicaciones. Tu blog y el resto de Tumblr los siguen mostrando.");
         table.put("Takes posts from blogs you follow out of the For you tab. Following still shows them.",
                 "Quita de la pesta\u00f1a A tu medida las publicaciones de los blogs que sigues. Siguiendo las sigue mostrando.");
-        table.put("Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.",
-                "Quita de tu panel las publicaciones de comunidades en las que no est\u00e1s y conserva las de comunidades a las que te uniste. No a\u00f1ade nada mientras Ocultar publicaciones de comunidades est\u00e9 activado.");
+        table.put("Takes posts from communities you aren't in out of your dashboard, Explore, tag pages and search results, and keeps the ones you joined. Adds nothing while Hide community posts is on.",
+                "Quita de tu panel, de Explorar, de las p\u00e1ginas de etiquetas y de los resultados de b\u00fasqueda las publicaciones de comunidades en las que no est\u00e1s y conserva las de comunidades a las que te uniste. No a\u00f1ade nada mientras Ocultar publicaciones de comunidades est\u00e9 activado.");
         table.put("Takes posts out of your feeds when a hidden word matches one of the selected fields below.",
                 "Quita publicaciones de tus feeds cuando una palabra oculta coincide en uno de los campos seleccionados abajo.");
         table.put("Takes posts with a video anywhere in them, the reblogged part included, out of your dashboard and other feeds.",
@@ -3171,14 +3171,14 @@ public final class L10nTranslations {
                 "Menghapus baris Watch it dan kartu video hub dari Tumblr TV, beserta judulnya, dari dasbor dan feed lainnya.");
         table.put("Takes ads and paid Blaze posts out of your dashboard and other feeds. Once Tumblr restarts, it stops asking for ads and its ad networks don't start.",
                 "Menghapus iklan dan postingan Blaze berbayar dari dasbor dan feed lainnya. Setelah Tumblr dimulai ulang, Tumblr berhenti meminta iklan dan jaringan iklannya tidak dijalankan.");
-        table.put("Takes every post shared to a community out of your dashboard. Communities still show their own posts.",
-                "Menghapus semua postingan yang dibagikan ke komunitas dari dasbor. Komunitas tetap menampilkan postingannya sendiri.");
+        table.put("Takes every post shared to a community out of your dashboard, Explore, tag pages and search results. A community's own page still shows its posts.",
+                "Menghapus semua postingan yang dibagikan ke komunitas dari dasbor, Jelajahi, halaman tag, dan hasil pencarian. Halaman komunitas itu sendiri tetap menampilkan postingannya.");
         table.put("Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Menghapus reblog orang lain atas postinganmu dari dasbor. Blogmu dan bagian lain Tumblr tetap menampilkannya.");
         table.put("Takes posts from blogs you follow out of the For you tab. Following still shows them.",
                 "Menghapus postingan dari blog yang kamu ikuti dari tab Untuk Anda. Mengikuti tetap menampilkannya.");
-        table.put("Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.",
-                "Menghapus postingan dari komunitas yang belum kamu masuki dari dasbor, dan mempertahankan postingan dari komunitas tempat kamu bergabung. Tidak menambah apa pun selama Sembunyikan postingan komunitas aktif.");
+        table.put("Takes posts from communities you aren't in out of your dashboard, Explore, tag pages and search results, and keeps the ones you joined. Adds nothing while Hide community posts is on.",
+                "Menghapus postingan dari komunitas yang belum kamu masuki dari dasbor, Jelajahi, halaman tag, dan hasil pencarian, dan mempertahankan postingan dari komunitas tempat kamu bergabung. Tidak menambah apa pun selama Sembunyikan postingan komunitas aktif.");
         table.put("Takes posts out of your feeds when a hidden word matches one of the selected fields below.",
                 "Menghapus postingan dari feed jika kata tersembunyi cocok dengan salah satu bidang yang dipilih di bawah.");
         table.put("Takes posts with a video anywhere in them, the reblogged part included, out of your dashboard and other feeds.",
@@ -4314,14 +4314,14 @@ public final class L10nTranslations {
                 "Tira do seu painel e de outros feeds as linhas do Watch it e os cards de v\u00eddeo do Tumblr TV, junto com os t\u00edtulos deles.");
         table.put("Takes ads and paid Blaze posts out of your dashboard and other feeds. Once Tumblr restarts, it stops asking for ads and its ad networks don't start.",
                 "Tira an\u00fancios e posts pagos com Blaze do seu painel e de outros feeds. Depois que o Tumblr reinicia, ele para de pedir an\u00fancios e as redes de an\u00fancios dele n\u00e3o iniciam.");
-        table.put("Takes every post shared to a community out of your dashboard. Communities still show their own posts.",
-                "Tira do seu painel todos os posts compartilhados em uma comunidade. As comunidades continuam mostrando os pr\u00f3prios posts.");
+        table.put("Takes every post shared to a community out of your dashboard, Explore, tag pages and search results. A community's own page still shows its posts.",
+                "Tira do seu painel, do Explorar, das p\u00e1ginas de tags e dos resultados de busca todos os posts compartilhados em uma comunidade. A p\u00e1gina de uma comunidade continua mostrando os pr\u00f3prios posts.");
         table.put("Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Tira do seu painel os reblogs que outras pessoas fazem dos seus posts. Seu blog e o resto do Tumblr continuam mostrando esses reblogs.");
         table.put("Takes posts from blogs you follow out of the For you tab. Following still shows them.",
                 "Tira da aba Para voc\u00ea os posts dos blogs que voc\u00ea segue. Seguindo continua mostrando esses posts.");
-        table.put("Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.",
-                "Tira do seu painel os posts de comunidades em que voc\u00ea n\u00e3o est\u00e1 e mant\u00e9m os das comunidades em que voc\u00ea entrou. N\u00e3o muda nada enquanto Ocultar posts de comunidades estiver ativado.");
+        table.put("Takes posts from communities you aren't in out of your dashboard, Explore, tag pages and search results, and keeps the ones you joined. Adds nothing while Hide community posts is on.",
+                "Tira do seu painel, do Explorar, das p\u00e1ginas de tags e dos resultados de busca os posts de comunidades em que voc\u00ea n\u00e3o est\u00e1 e mant\u00e9m os das comunidades em que voc\u00ea entrou. N\u00e3o muda nada enquanto Ocultar posts de comunidades estiver ativado.");
         table.put("Takes posts out of your feeds when a hidden word matches one of the selected fields below.",
                 "Remove posts dos seus feeds quando uma palavra oculta corresponde a um dos campos selecionados abaixo.");
         table.put("Takes posts with a video anywhere in them, the reblogged part included, out of your dashboard and other feeds.",
@@ -5457,14 +5457,14 @@ public final class L10nTranslations {
                 "Tumblr TV'nin Watch it sat\u0131rlar\u0131n\u0131 ve video kartlar\u0131n\u0131, ba\u015fl\u0131klar\u0131yla birlikte panondan ve di\u011fer ak\u0131\u015flardan kald\u0131r\u0131r.");
         table.put("Takes ads and paid Blaze posts out of your dashboard and other feeds. Once Tumblr restarts, it stops asking for ads and its ad networks don't start.",
                 "Reklamlar\u0131 ve \u00fccretli Blaze g\u00f6nderilerini panondan ve di\u011fer ak\u0131\u015flardan kald\u0131r\u0131r. Tumblr yeniden ba\u015flad\u0131ktan sonra reklam istemeyi b\u0131rak\u0131r ve reklam a\u011flar\u0131 ba\u015flamaz.");
-        table.put("Takes every post shared to a community out of your dashboard. Communities still show their own posts.",
-                "Bir toplulukta payla\u015f\u0131lan t\u00fcm g\u00f6nderileri panondan kald\u0131r\u0131r. Topluluklar kendi g\u00f6nderilerini g\u00f6stermeye devam eder.");
+        table.put("Takes every post shared to a community out of your dashboard, Explore, tag pages and search results. A community's own page still shows its posts.",
+                "Bir toplulukta payla\u015f\u0131lan t\u00fcm g\u00f6nderileri panondan, Ke\u015ffet'ten, etiket sayfalar\u0131ndan ve arama sonu\u00e7lar\u0131ndan kald\u0131r\u0131r. Bir toplulu\u011fun kendi sayfas\u0131 g\u00f6nderilerini g\u00f6stermeye devam eder.");
         table.put("Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.",
                 "Ba\u015fkalar\u0131n\u0131n senin g\u00f6nderilerinden yapt\u0131\u011f\u0131 yeniden bloglar\u0131 panondan kald\u0131r\u0131r. Blogun ve Tumblr'\u0131n geri kalan\u0131 onlar\u0131 g\u00f6stermeye devam eder.");
         table.put("Takes posts from blogs you follow out of the For you tab. Following still shows them.",
                 "Takip etti\u011fin bloglar\u0131n g\u00f6nderilerini Senin i\u00e7in sekmesinden kald\u0131r\u0131r. Takip Edilenler onlar\u0131 g\u00f6stermeye devam eder.");
-        table.put("Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.",
-                "\u0130\u00e7inde olmad\u0131\u011f\u0131n topluluklar\u0131n g\u00f6nderilerini panondan kald\u0131r\u0131r, kat\u0131ld\u0131\u011f\u0131n topluluklar\u0131n g\u00f6nderilerini tutar. Topluluk g\u00f6nderilerini gizle a\u00e7\u0131kken bir \u015fey eklemez.");
+        table.put("Takes posts from communities you aren't in out of your dashboard, Explore, tag pages and search results, and keeps the ones you joined. Adds nothing while Hide community posts is on.",
+                "\u0130\u00e7inde olmad\u0131\u011f\u0131n topluluklar\u0131n g\u00f6nderilerini panondan, Ke\u015ffet'ten, etiket sayfalar\u0131ndan ve arama sonu\u00e7lar\u0131ndan kald\u0131r\u0131r, kat\u0131ld\u0131\u011f\u0131n topluluklar\u0131n g\u00f6nderilerini tutar. Topluluk g\u00f6nderilerini gizle a\u00e7\u0131kken bir \u015fey eklemez.");
         table.put("Takes posts out of your feeds when a hidden word matches one of the selected fields below.",
                 "Gizlenen bir s\u00f6zc\u00fck a\u015fa\u011f\u0131daki se\u00e7ili alanlardan biriyle e\u015fle\u015fti\u011finde g\u00f6nderileri ak\u0131\u015flar\u0131n\u0131zdan kald\u0131r\u0131r.");
         table.put("Takes posts with a video anywhere in them, the reblogged part included, out of your dashboard and other feeds.",

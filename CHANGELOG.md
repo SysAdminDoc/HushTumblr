@@ -3,6 +3,7 @@
 ## Unreleased
 
 * Posting more than 20 images with **More images per post** on failed with "Something broke. Try again." Tumblr takes only 20 new images in one save, so a bigger post goes up in two now. The first 20 are saved as a draft, then the rest follow and the post goes out the way you set it.
+* Hide community posts and Hide posts from communities you haven't joined now clear community posts out of Explore, tag pages and search results too, not just your dashboard. A community's own page and the Communities tab still show everything.
 
 ## 0.0.12 (2026-12-05)
 
