@@ -520,6 +520,9 @@ Long-press a video in a post to share or copy its link, or save it.	Нажмит
 # context: the Fit full-screen videos switch on the Interface page, and its summary. Tall means taller than it is wide
 Fit full-screen videos	Вписывать видео в полноэкранном режиме
 Shows tall videos whole when you open them full screen, instead of cutting off the sides.	Показывает вертикальные видео целиком в полноэкранном режиме, а не обрезает их по бокам.
+# context: the Full screen stays on the blog switch on the Interface page, and its summary. Full screen is the viewer a photo or video post opens in; related posts are the ones Tumblr picks from other blogs
+Full screen stays on the blog	Полноэкранный режим остаётся в блоге
+When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.	Когда вы открываете пост блога в полноэкранном режиме, свайп ведёт по постам этого блога по порядку, а не по похожим постам из других мест.
 # context: the Tap to play feed videos switch on the Interface page, and its summary. A stopped video is one not playing right now
 Tap to play feed videos	Видео в ленте по нажатию
 Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.	Нажмите на остановленное видео в ленте, чтобы воспроизвести его прямо там. Нажмите ещё раз во время воспроизведения, чтобы открыть его на весь экран.
@@ -579,11 +582,11 @@ HushTumblr is paused, so the word filter hides nothing right now.	HushTumblr н�
 Hide the side menu	Скрывать боковое меню
 the side menu's rows	строки бокового меню
 Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.	Оставляет классический заголовок ленты вместо нового с кнопкой меню. Пока меню остаётся, в нём нет скрытых вами вкладок и TumblrMart.
-# context: two options under Hide suggested communities on the Feed page, and their summaries. Both act on the dashboard only. Hide community posts in the second summary is the first option's title.
+# context: two options under Hide suggested communities on the Feed page, and their summaries. Both act on the dashboard, Explore, tag pages and search results; a community's own page keeps its posts. Hide community posts in the second summary is the first option's title.
 Hide community posts	Скрывать посты сообществ
-Takes every post shared to a community out of your dashboard. Communities still show their own posts.	Убирает из вашей ленты все посты, опубликованные в сообществах. В самих сообществах их посты по-прежнему видны.
+Takes every post shared to a community out of your dashboard, Explore, tag pages and search results. A community's own page still shows its posts.	Убирает все посты, опубликованные в сообществах, из вашей ленты, «Обзора», страниц тегов и результатов поиска. На странице самого сообщества его посты по-прежнему видны.
 Hide posts from communities you haven't joined	Скрывать посты сообществ, в которые вы не вступили
-Takes posts from communities you aren't in out of your dashboard and keeps the ones you joined. Adds nothing while Hide community posts is on.	Убирает из вашей ленты посты сообществ, в которых вас нет, и оставляет посты тех, в которые вы вступили. Ничего не меняет, пока включено «Скрывать посты сообществ».
+Takes posts from communities you aren't in out of your dashboard, Explore, tag pages and search results, and keeps the ones you joined. Adds nothing while Hide community posts is on.	Убирает посты сообществ, в которых вас нет, из вашей ленты, «Обзора», страниц тегов и результатов поиска и оставляет посты тех, в которые вы вступили. Ничего не меняет, пока включено «Скрывать посты сообществ».
 # context: two options under Hide text posts on the Feed page, and their summaries. Both act on the dashboard only. Hide text posts in the first summary is that switch's title.
 Text posts only from blogs you follow	Текстовые посты только от блогов, которые вы читаете
 Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.	Оставляет в вашей ленте текстовые посты только от блогов, которые вы читаете, ваших собственных блогов и сообществ, в которых вы состоите. Работает и без «Скрывать текстовые посты».

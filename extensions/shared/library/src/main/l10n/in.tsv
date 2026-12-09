@@ -571,7 +571,7 @@ HushTumblr is paused, so the word filter hides nothing right now.	HushTumblr dij
 Hide the side menu	Sembunyikan menu samping
 the side menu's rows	baris menu samping
 Keeps the dashboard's classic header in place of the new one with a menu button. While the menu stays, it leaves out the tabs and TumblrMart you've hidden.	Mempertahankan header klasik dasbor, bukan header baru dengan tombol menu. Selama menu masih ada, tab dan TumblrMart yang kamu sembunyikan tidak ditampilkan di dalamnya.
-# context: two options under Hide suggested communities on the Feed page, and their summaries. Both act on the dashboard only. Hide community posts in the second summary is the first option's title.
+# context: two options under Hide suggested communities on the Feed page, and their summaries. Both act on the dashboard, Explore, tag pages and search results; a community's own page keeps its posts. Hide community posts in the second summary is the first option's title.
 Hide community posts	Sembunyikan postingan komunitas
 Takes every post shared to a community out of your dashboard, Explore, tag pages and search results. A community's own page still shows its posts.	Menghapus semua postingan yang dibagikan ke komunitas dari dasbor, Jelajahi, halaman tag, dan hasil pencarian. Halaman komunitas itu sendiri tetap menampilkan postingannya.
 Hide posts from communities you haven't joined	Sembunyikan postingan dari komunitas yang belum kamu masuki
