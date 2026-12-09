@@ -37,6 +37,7 @@ import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 
 import app.hushtumblr.extension.shared.SettingsContextRule;
+import app.hushtumblr.extension.shared.settings.BooleanSetting;
 
 /**
  * The drawn Off and On pictures in the "?" sheet of every option that changes how Tumblr looks:
@@ -99,6 +100,27 @@ public class SettingPicturesTest {
         // A row that hides posts or stops a popup has nothing on screen to picture.
         assertFalse(SettingPictures.has(Settings.HIDE_ADS.key));
         assertFalse(SettingPictures.has(null));
+    }
+
+    /**
+     * The switches that change how a post's header, a blog's page, the dashboard's header or a long
+     * text post looks show it in their sheet. The feed filters beside them hide whole posts, which
+     * leaves nothing to picture.
+     */
+    @Test public void theNewerVisualSwitchesHavePictures() {
+        for (BooleanSetting setting : new BooleanSetting[] {Settings.HIDE_JOIN_BUTTONS, Settings.HIDE_BLOG_HEADER_IMAGES,
+                Settings.HIDE_SIDE_MENU, Settings.UNFOLD_LONG_TEXT}) {
+            assertTrue(setting.key + " has no picture", SettingPictures.has(setting.key));
+            AlertDialog sheet = DescriptionInfo.show(activity(), "Title", DESCRIPTION, setting.key);
+            assertTrue(setting.key + ": no picture in its sheet", DescriptionInfo.picture(sheet) instanceof PicturePair);
+            sheet.dismiss();
+            controller.close();
+            controller = null;
+        }
+        for (BooleanSetting setting : new BooleanSetting[] {Settings.HIDE_COMMUNITY_POSTS,
+                Settings.HIDE_UNJOINED_COMMUNITY_POSTS, Settings.TEXT_POSTS_ONLY_FOLLOWED, Settings.HIDE_COMMUNITY_TEXT_POSTS}) {
+            assertFalse(setting.key + " hides posts, which has nothing to picture", SettingPictures.has(setting.key));
+        }
     }
 
     /** Off and On draw without failing, and a reader can see where they differ. */

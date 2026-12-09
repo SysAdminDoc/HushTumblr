@@ -203,6 +203,47 @@ public class SettingsNavigationTest {
         assertTrue(Settings.FIX_PUSH_NOTIFICATIONS.savedValue());
     }
 
+    /**
+     * The switches that came after the settings took their category pages each open on their own
+     * category's page, as a row with the "?" that holds its description.
+     */
+    @Test public void theNewerSwitchesSitOnTheirCategoryPagesWithTheirHelp() {
+        Object[][] rows = {
+                {Settings.HIDE_COMMUNITY_POSTS, "Feed"},
+                {Settings.HIDE_UNJOINED_COMMUNITY_POSTS, "Feed"},
+                {Settings.TEXT_POSTS_ONLY_FOLLOWED, "Feed"},
+                {Settings.HIDE_COMMUNITY_TEXT_POSTS, "Feed"},
+                {Settings.UNFOLD_LONG_TEXT, "Posts"},
+                {Settings.HIDE_JOIN_BUTTONS, "Posts"},
+                {Settings.HIDE_SIDE_MENU, "Interface"},
+                {Settings.HIDE_BLOG_HEADER_IMAGES, "Interface"}};
+        for (Object[] each : rows) {
+            String key = ((BooleanSetting) each[0]).key;
+            Preference row = page.findPreference(key);
+            assertNotNull(key + " has no row", row);
+            PreferenceCategory home = null;
+            for (Preference section : page.sections()) {
+                PreferenceCategory category = (PreferenceCategory) section;
+                for (int i = 0; i < category.getPreferenceCount(); i++) {
+                    if (category.getPreference(i) == row) home = category;
+                }
+            }
+            assertNotNull(key + " isn't on a page", home);
+            assertEquals(key, each[1], String.valueOf(home.getTitle()));
+            assertTrue(page.navigation.open(row));
+            int at = position(key);
+            assertTrue(key + " isn't in its page's list", at >= 0);
+            View view = list().getAdapter().getView(at, null, list());
+            view.measure(View.MeasureSpec.makeMeasureSpec(780, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+            TextView title = view.findViewById(android.R.id.title);
+            assertEquals(key + " has no \"?\"", DescriptionInfo.TAG, title.getTag());
+            assertTrue(key, title.getCompoundDrawablesRelative()[2] instanceof DescriptionInfo.Mark);
+            while (page.navigation.back()) { }
+        }
+    }
+
     @Test @Config(sdk = {30, 37})
     public void overviewPauseAndUndoUpdateTheSavedSwitchAndRestartNotice() {
         showTheCard();

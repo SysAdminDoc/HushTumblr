@@ -39,7 +39,7 @@ There are Hush patch sources for other apps too: [Hushfacebook](https://github.c
 
 ## Settings
 
-Long-press the Tumblr logo at the top of your dashboard. You can also tap **HushTumblr** at the bottom of Tumblr's Settings, or long-press the Tumblr icon. Switches apply without patching again, though a few, like Disable analytics, finish after Tumblr restarts, and a Restart row at the top of the page does that for you. **Pause** keeps your saved choices and makes the switches act as off, apart from Debug logging. Changes made while patching stay in the app. The same page backs up your settings.
+Long-press the Tumblr logo at the top of your dashboard or the Home tab in the bottom bar. You can also tap **HushTumblr** at the bottom of Tumblr's Settings, or long-press the Tumblr icon. The settings are grouped into Privacy, Content, Look and App, with a search box and a **?** beside each switch that explains it. For a switch that changes how Tumblr looks, the **?** also shows small Off and On pictures. A red **!** marks the few switches Tumblr can see. Switches apply without patching again, though a few, like Disable analytics, finish after Tumblr restarts, and a green **Tap to apply changes** button under the page does that for you. **Pause** keeps your saved choices and makes the switches act as off, apart from Debug logging. Changes made while patching stay in the app. Export and Import at the bottom of the main page back up your settings.
 
 ![HushTumblr settings overview, Feed and Privacy pages](assets/settings-preview.png)
 

@@ -95,6 +95,7 @@ final class Sketches {
         toggle(Settings.REVEAL_ALLOWED_MATURE_CONTENT, Sketches::revealMatureContent);
         toggle(Settings.HIDE_HASHTAGS, Sketches::hideHashtags);
         toggle(Settings.HIDE_FOLLOW_BUTTON, Sketches::hideFollowButton);
+        toggle(Settings.HIDE_JOIN_BUTTONS, Sketches::hideJoinButtons);
         toggle(Settings.HIDE_NOTE_COUNTS, Sketches::hideNoteCounts);
         toggle(Settings.HIDE_LIKE_BUTTON, (p, on) -> hideButton(p, on, LIKE));
         toggle(Settings.HIDE_REBLOG_BUTTON, (p, on) -> hideButton(p, on, REBLOG));
@@ -129,6 +130,7 @@ final class Sketches {
         toggle(Settings.DARK_BLOG_FOLLOW_BUTTON, Sketches::darkFollowButton);
         toggle(Settings.DARK_BACKGROUND, Sketches::darkBackground);
         toggle(Settings.DARK_BACKGROUND_WALLPAPER, Sketches::wallpaperBackground);
+        toggle(Settings.HIDE_BLOG_HEADER_IMAGES, Sketches::hideBlogHeaderImages);
     }
 
     private Sketches() {
@@ -289,6 +291,21 @@ final class Sketches {
         Post post = p.post();
         post.follow = on ? 0 : p.accent;
         dashboardWith(p, post);
+    }
+
+    /**
+     * A community post, its community's name under the blog's, with the Join button in the accent
+     * at the header's end, then the header without it.
+     */
+    private static void hideJoinButtons(Phone p, boolean on) {
+        Post post = p.post();
+        post.follow = 0;
+        post.timestamp = p.line;
+        dashboardWith(p, post);
+        if (on) return;
+        float middle = STATUS + Phone.HEADER + 2 + 6;
+        p.outline(50, middle - 3.5f, 66, middle + 3.5f, 3.5f, 0.8f, p.accent);
+        p.text(54, middle, 8, 1.8f, p.accent);
     }
 
     private static void hideNoteCounts(Phone p, boolean on) {
@@ -466,10 +483,34 @@ final class Sketches {
 
     /** A blog's avatar, its name and its Follow button under the header, the button in [button] with words in [words]. */
     private static void blogTop(Phone p, int button, int words) {
-        p.rect(WIDTH / 2 - 8, 42, WIDTH / 2 + 8, 58, 3, p.block);
-        p.text(WIDTH / 2 - 14, 63, 28, p.line);
-        p.rect(WIDTH / 2 - 12, 67, WIDTH / 2 + 12, 74, 3.5f, button);
-        p.text(WIDTH / 2 - 7, 70.5f, 14, 1.8f, words);
+        blogTop(p, 0, button, words);
+    }
+
+    /** The same, moved [shift] units down the screen (up when it's less than 0). */
+    private static void blogTop(Phone p, float shift, int button, int words) {
+        p.rect(WIDTH / 2 - 8, 42 + shift, WIDTH / 2 + 8, 58 + shift, 3, p.block);
+        p.text(WIDTH / 2 - 14, 63 + shift, 28, p.line);
+        p.rect(WIDTH / 2 - 12, 67 + shift, WIDTH / 2 + 12, 74 + shift, 3.5f, button);
+        p.text(WIDTH / 2 - 7, 70.5f + shift, 14, 1.8f, words);
+    }
+
+    /**
+     * A blog's page with its header picture across the top in the accent, then without it: the
+     * avatar, name and Follow button move up and the posts follow them.
+     */
+    private static void hideBlogHeaderImages(Phone p, boolean on) {
+        p.statusBar();
+        float shift = 0;
+        if (on) {
+            shift = STATUS + 4 - 42;
+        } else {
+            p.rect(0, STATUS, WIDTH, 50, 0, p.soft);
+            scene(p, STATUS, 50 - STATUS, false, p.accent);
+        }
+        blogTop(p, shift, p.bar, p.line);
+        p.feed(80 + shift, TABS_TOP);
+        p.tabBar(ALL_TABS, -1, 0, -1, 0);
+        p.navigationBar();
     }
 
     /** Explore's white search bar, then a dark one. */
