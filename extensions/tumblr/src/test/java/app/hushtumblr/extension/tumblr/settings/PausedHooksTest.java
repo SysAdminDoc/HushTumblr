@@ -98,6 +98,7 @@ import app.hushtumblr.extension.tumblr.timeline.TimelineItems;
 import app.hushtumblr.extension.tumblr.ui.AltTextCaptions;
 import app.hushtumblr.extension.tumblr.ui.BlazeButtons;
 import app.hushtumblr.extension.tumblr.ui.BlogTags;
+import app.hushtumblr.extension.tumblr.ui.BlogViewerForTests;
 import app.hushtumblr.extension.tumblr.ui.HushTagBlog;
 import app.hushtumblr.extension.tumblr.ui.BottomBarForTests;
 import app.hushtumblr.extension.tumblr.ui.BottomBarTabsForTests;
@@ -368,6 +369,8 @@ public class PausedHooksTest {
         probes.put(Settings.SHARE_VIDEO_LINKS, Collections.singletonList(() -> videoLinkMenu(context)));
         // A tall video opened full screen is fitted whole instead of filling the screen's height.
         probes.put(Settings.FIT_FULL_SCREEN_VIDEOS, Collections.singletonList(() -> !VideoFit.fillsHeight(true)));
+        // A post opened full screen from a blog's posts goes on into that blog's page.
+        probes.put(Settings.FULL_SCREEN_STAYS_ON_BLOG, Collections.singletonList(BlogViewerForTests::keptOnTheBlog));
         // A Tumblr screen starts with its text at the picked size.
         probes.put(Settings.TEXT_SIZE, Collections.singletonList(TextSizeForTests::aStartScales));
         // The post editor's image limit is the website's 30.

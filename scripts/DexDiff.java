@@ -307,7 +307,7 @@ public class DexDiff {
             Map.entry("noteCounts", 9), Map.entry("unreadDots", 2), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
-            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("textScale", 4),
+            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11));
 
     /**
@@ -5696,6 +5696,52 @@ public class DexDiff {
         }
 
         /**
+         * #28: the full-screen viewer's two openers, one per params class, each an instance method
+         * taking a Context, the post and the screen's name and answering an Intent. Each hands the
+         * screen's name to the opening hook first thing, and the address of the viewer's first page,
+         * the params' last text, goes through the content hook with the blog and the post (the
+         * params' first two texts) right before the params are built. OkHttp's client builder hands
+         * itself to the blog pages first thing in build().
+         */
+        void blogViewer(Contract c) {
+            String opening = c.strings.get(0), content = c.strings.get(1), pages = c.strings.get(2), reason = "blog viewer hook changed";
+            String text = "Ljava/lang/String;";
+            boolean found = true;
+            for (String params : List.of(c.strings.get(3), c.strings.get(4))) {
+                java.util.function.Predicate<Instruction> builds = i -> i.getOpcode() == Opcode.INVOKE_DIRECT_RANGE
+                        && called(i) != null && called(i).getDefiningClass().equals(params) && called(i).getName().equals("<init>");
+                List<Method> openers = new ArrayList<>();
+                for (Method m : tumblrMethods()) {
+                    List<? extends CharSequence> types = m.getParameterTypes();
+                    if (isStatic(m) || !m.getReturnType().equals("Landroid/content/Intent;") || types.size() != 3
+                            || !types.get(0).toString().equals("Landroid/content/Context;") || !types.get(2).toString().equals(text)) continue;
+                    if (instructions(m).stream().anyMatch(builds)) openers.add(m);
+                }
+                Method old = unique(openers, "the full-screen viewer's opener for " + params);
+                if (old == null) { found = false; continue; }
+                List<Instruction> was = instructions(old);
+                int build = firstIndex(was, 0, builds);
+                List<String> shape = new ArrayList<>();
+                for (CharSequence p : called(was.get(build)).getParameterTypes()) shape.add(p.toString());
+                int more = shape.lastIndexOf(text), start = ((RegisterRangeInstruction) was.get(build)).getStartRegister();
+                int address = start + 1;
+                for (int k = 0; k < more; k++) address += slots(shape.get(k));
+                int blog = start + 1, post = start + 2, screen = parameter(old, 2);
+                boolean shaped = shape.size() > 3 && shape.get(0).equals(text) && shape.get(1).equals(text) && more > 1
+                        && address < 16 && screen < 16 && firstIndex(was, build + 1, builds) < 0;
+                if (!shaped) { fail(reason + ": the viewer's params don't take the blog, the post and an address in " + old); found = false; continue; }
+                Method m = actual(old);
+                found &= hookAt(old, m, 0, opening, List.of(screen), -1, List.of(screen));
+                found &= hookAt(old, m, build, content, List.of(blog, post, address), address, List.of(blog, post, address));
+            }
+            String builder = pages.substring(pages.indexOf('(') + 1, pages.indexOf(')'));
+            Method client = nativeMethod(builder + "->build()Lokhttp3/OkHttpClient;", reason);
+            if (client == null || isStatic(client)) found = false;
+            else found &= hookAt(client, actual(client), 0, pages, List.of(parameter(client, -1)), -1, List.of());
+            capability(c.callee, found);
+        }
+
+        /**
          * The one read of the id [id] in [old], looked up through [owner]'s [name] and kept in a
          * field, with only a null check and a cast of the same register between. The hook takes
          * what was found right after it's kept.
@@ -7960,6 +8006,7 @@ public class DexDiff {
                     case "videoLinkPress": videoLinkPress(c); break;
                     case "fullScreenVideoFit": fullScreenVideoFit(c); break;
                     case "imageLimit": imageLimit(c); break;
+                    case "blogViewer": blogViewer(c); break;
                     case "readableText": readableText(c); break;
                     case "darkControls": darkControls(c); break;
                     case "longText": longText(c); break;

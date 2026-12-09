@@ -50,7 +50,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildDe() {
-        Map<String, String> table = new HashMap<>(1098);
+        Map<String, String> table = new HashMap<>(1102);
         fillDe0(table);
         fillDe1(table);
         fillDe2(table);
@@ -355,6 +355,8 @@ public final class L10nTranslations {
                 "Vergisst die gew\u00e4hlte Schriftdatei.");
         table.put("Full report saved to %1$s",
                 "Vollst\u00e4ndiger Bericht gespeichert unter %1$s");
+        table.put("Full screen stays on the blog",
+                "Vollbild bleibt im Blog");
         table.put("GPL-3.0, with the notices of the projects this is built on",
                 "GPL-3.0, mit den Hinweisen der Projekte, auf denen es aufbaut");
         table.put("Gift purchase popup",
@@ -429,11 +431,11 @@ public final class L10nTranslations {
                 "Reblogs von %1$s ausblenden");
         table.put("Hide reblogs of your posts",
                 "Reblogs deiner Beitr\u00e4ge ausblenden");
-        table.put("Hide reply notifications",
-                "Antwortbenachrichtigungen ausblenden");
     }
 
     private static void fillDe3(Map<String, String> table) {
+        table.put("Hide reply notifications",
+                "Antwortbenachrichtigungen ausblenden");
         table.put("Hide suggested blogs",
                 "Vorgeschlagene Blogs ausblenden");
         table.put("Hide suggested communities",
@@ -552,11 +554,11 @@ public final class L10nTranslations {
                 "Blaze-Beitr\u00e4ge behalten");
         table.put("Keep reblogs in communities",
                 "Reblogs in Communities behalten");
-        table.put("Keep reblogs with added content",
-                "Reblogs mit eigenem Inhalt behalten");
     }
 
     private static void fillDe4(Map<String, String> table) {
+        table.put("Keep reblogs with added content",
+                "Reblogs mit eigenem Inhalt behalten");
         table.put("Keep tagged reblogs",
                 "Reblogs mit Tags behalten");
         table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
@@ -675,11 +677,11 @@ public final class L10nTranslations {
                 "Optionale Hilfe zur Anmeldung, zu unterst\u00fctzten Links, zur Patch-Auswahl und zu Sicherungen.");
         table.put("Originals from %1$s",
                 "Originale von %1$s");
-        table.put("Other filters can still hide it.",
-                "Andere Filter k\u00f6nnen ihn trotzdem ausblenden.");
     }
 
     private static void fillDe5(Map<String, String> table) {
+        table.put("Other filters can still hide it.",
+                "Andere Filter k\u00f6nnen ihn trotzdem ausblenden.");
         table.put("Pause",
                 "Pausieren");
         table.put("Pause HushTumblr",
@@ -798,11 +800,11 @@ public final class L10nTranslations {
                 "Die Einstellungen lie\u00dfen sich nicht vollst\u00e4ndig aktualisieren. \u00d6ffne sie neu und versuche es noch einmal.");
         table.put("Settings exported.",
                 "Einstellungen exportiert.");
-        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
-                "Einstellungen exportiert. Die App, in der die Datei liegt, lie\u00df HushTumblr sie nicht zur\u00fccklesen, daher wurde sie nicht gepr\u00fcft.");
     }
 
     private static void fillDe6(Map<String, String> table) {
+        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
+                "Einstellungen exportiert. Die App, in der die Datei liegt, lie\u00df HushTumblr sie nicht zur\u00fccklesen, daher wurde sie nicht gepr\u00fcft.");
         table.put("Settings imported.",
                 "Einstellungen importiert.");
         table.put("Settings imported. %1$d setting changed.",
@@ -921,11 +923,11 @@ public final class L10nTranslations {
                 "Nimmt den Speichern-Button aus der Leiste unter Beitr\u00e4gen, wenn Tumblr einen zeigt.");
         table.put("Takes the Search Tumblr text off Explore's search bar and leaves the icon.",
                 "Entfernt den Text \u201eTumblr durchsuchen\u201c aus der Suchleiste in Entdecken und l\u00e4sst das Symbol stehen.");
-        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
-                "Entfernt den Tumblr-TV-Tab aus der unteren Leiste und verhindert, dass dich die Registrierung dorthin schickt.");
     }
 
     private static void fillDe7(Map<String, String> table) {
+        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
+                "Entfernt den Tumblr-TV-Tab aus der unteren Leiste und verhindert, dass dich die Registrierung dorthin schickt.");
         table.put("Takes the blogs Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Entfernt die Blogs, denen du laut Tumblr folgen sollst, samt ihren \u00dcberschriften aus deinem Dashboard und anderen Feeds.");
         table.put("Takes the comment button out of the footer under posts.",
@@ -1044,11 +1046,11 @@ public final class L10nTranslations {
                 "Tracking und App-Berechtigungen");
         table.put("Try a different word or clear the search.",
                 "Versuch ein anderes Wort oder l\u00f6sche die Suche.");
-        table.put("Try again, or go back to Tumblr.",
-                "Versuche es noch einmal oder kehre zu Tumblr zur\u00fcck.");
     }
 
     private static void fillDe8(Map<String, String> table) {
+        table.put("Try again, or go back to Tumblr.",
+                "Versuche es noch einmal oder kehre zu Tumblr zur\u00fcck.");
         table.put("Try it on a post",
                 "An einem Beitrag ausprobieren");
         table.put("Tumblr TV",
@@ -1147,6 +1149,8 @@ public final class L10nTranslations {
                 "Beh\u00e4lt Reblogs, bei denen jemand etwas Eigenes hinzugef\u00fcgt hat, wenn Reblogs ausgeblendet sind. Andere Beitragsfilter gelten weiter.");
         table.put("When reblogs are hidden, keep ones with tags. Other post filters still apply.",
                 "Beh\u00e4lt Reblogs mit Tags, wenn Reblogs ausgeblendet sind. Andere Beitragsfilter gelten weiter.");
+        table.put("When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.",
+                "Wenn du einen Beitrag eines Blogs im Vollbild \u00f6ffnest, wischst du der Reihe nach durch die Beitr\u00e4ge dieses Blogs statt durch \u00e4hnliche Beitr\u00e4ge von anderswo.");
         table.put("Whether Following puts the best posts first, and which suggested posts Tumblr adds to your dashboard.",
                 "Ob \u201eFolge ich\u201c die besten Beitr\u00e4ge zuerst zeigt und welche vorgeschlagenen Beitr\u00e4ge Tumblr in dein Dashboard mischt.");
         table.put("Whether GIFs and videos play by themselves: always, only on Wi-Fi or never.",
@@ -1165,13 +1169,13 @@ public final class L10nTranslations {
                 "Deine Auswahl ist gespeichert, aber dieser Build enth\u00e4lt den Patch daf\u00fcr nicht.");
         table.put("Your choices are saved. Tap Resume, then restart Tumblr.",
                 "Deine Auswahl bleibt gespeichert. Tippe auf Fortsetzen und starte Tumblr dann neu.");
+    }
+
+    private static void fillDe9(Map<String, String> table) {
         table.put("Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.",
                 "Deine gespeicherten Listen sind zu gro\u00df f\u00fcr eine Einstellungssicherung. K\u00fcrze sie vor dem Exportieren. Die vorhandene Datei wurde nicht ge\u00e4ndert.");
         table.put("Your settings",
                 "Deine Einstellungen");
-    }
-
-    private static void fillDe9(Map<String, String> table) {
         table.put("Your settings already match that file, so nothing will change.",
                 "Deine Einstellungen entsprechen bereits dieser Datei, es \u00e4ndert sich also nichts.");
         table.put("Your switches are working.",
@@ -1193,7 +1197,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildEs() {
-        Map<String, String> table = new HashMap<>(1098);
+        Map<String, String> table = new HashMap<>(1102);
         fillEs0(table);
         fillEs1(table);
         fillEs2(table);
@@ -1498,6 +1502,8 @@ public final class L10nTranslations {
                 "Olvida el archivo de fuente elegido.");
         table.put("Full report saved to %1$s",
                 "Informe completo guardado en %1$s");
+        table.put("Full screen stays on the blog",
+                "La pantalla completa se queda en el blog");
         table.put("GPL-3.0, with the notices of the projects this is built on",
                 "GPL-3.0, con los avisos de los proyectos en los que se basa");
         table.put("Gift purchase popup",
@@ -1572,11 +1578,11 @@ public final class L10nTranslations {
                 "Ocultar reblogs de %1$s");
         table.put("Hide reblogs of your posts",
                 "Ocultar reblogs de tus publicaciones");
-        table.put("Hide reply notifications",
-                "Ocultar notificaciones de respuestas");
     }
 
     private static void fillEs3(Map<String, String> table) {
+        table.put("Hide reply notifications",
+                "Ocultar notificaciones de respuestas");
         table.put("Hide suggested blogs",
                 "Ocultar blogs sugeridos");
         table.put("Hide suggested communities",
@@ -1695,11 +1701,11 @@ public final class L10nTranslations {
                 "Conservar publicaciones de Blaze");
         table.put("Keep reblogs in communities",
                 "Conservar reblogs en comunidades");
-        table.put("Keep reblogs with added content",
-                "Conservar reblogs con contenido a\u00f1adido");
     }
 
     private static void fillEs4(Map<String, String> table) {
+        table.put("Keep reblogs with added content",
+                "Conservar reblogs con contenido a\u00f1adido");
         table.put("Keep tagged reblogs",
                 "Conservar reblogs con etiquetas");
         table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
@@ -1818,11 +1824,11 @@ public final class L10nTranslations {
                 "Ayuda opcional para iniciar sesi\u00f3n, abrir enlaces compatibles, elegir parches y hacer copias de seguridad.");
         table.put("Originals from %1$s",
                 "Originales de %1$s");
-        table.put("Other filters can still hide it.",
-                "Otros filtros a\u00fan pueden ocultarla.");
     }
 
     private static void fillEs5(Map<String, String> table) {
+        table.put("Other filters can still hide it.",
+                "Otros filtros a\u00fan pueden ocultarla.");
         table.put("Pause",
                 "Pausar");
         table.put("Pause HushTumblr",
@@ -1941,11 +1947,11 @@ public final class L10nTranslations {
                 "No se pudo actualizar la configuraci\u00f3n por completo. Vuelve a abrirla e int\u00e9ntalo de nuevo.");
         table.put("Settings exported.",
                 "Configuraci\u00f3n exportada.");
-        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
-                "Configuraci\u00f3n exportada. La app que guarda el archivo no dej\u00f3 que HushTumblr lo volviera a leer, as\u00ed que no se comprob\u00f3.");
     }
 
     private static void fillEs6(Map<String, String> table) {
+        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
+                "Configuraci\u00f3n exportada. La app que guarda el archivo no dej\u00f3 que HushTumblr lo volviera a leer, as\u00ed que no se comprob\u00f3.");
         table.put("Settings imported.",
                 "Configuraci\u00f3n importada.");
         table.put("Settings imported. %1$d setting changed.",
@@ -2064,11 +2070,11 @@ public final class L10nTranslations {
                 "Quita el bot\u00f3n Guardar del pie de las publicaciones, cuando Tumblr lo muestra.");
         table.put("Takes the Search Tumblr text off Explore's search bar and leaves the icon.",
                 "Quita el texto Buscar en Tumblr de la barra de b\u00fasqueda de Explorar y deja el icono.");
-        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
-                "Quita la pesta\u00f1a de Tumblr TV de la barra inferior y evita que el registro te lleve all\u00ed.");
     }
 
     private static void fillEs7(Map<String, String> table) {
+        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
+                "Quita la pesta\u00f1a de Tumblr TV de la barra inferior y evita que el registro te lleve all\u00ed.");
         table.put("Takes the blogs Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Quita los blogs que Tumblr te sugiere seguir, y sus encabezados, de tu panel y otros feeds.");
         table.put("Takes the comment button out of the footer under posts.",
@@ -2187,11 +2193,11 @@ public final class L10nTranslations {
                 "Rastreo y permisos de la aplicaci\u00f3n");
         table.put("Try a different word or clear the search.",
                 "Prueba otra palabra o borra la b\u00fasqueda.");
-        table.put("Try again, or go back to Tumblr.",
-                "Int\u00e9ntalo de nuevo o vuelve a Tumblr.");
     }
 
     private static void fillEs8(Map<String, String> table) {
+        table.put("Try again, or go back to Tumblr.",
+                "Int\u00e9ntalo de nuevo o vuelve a Tumblr.");
         table.put("Try it on a post",
                 "Pru\u00e9balo con una publicaci\u00f3n");
         table.put("Tumblr TV",
@@ -2290,6 +2296,8 @@ public final class L10nTranslations {
                 "Al ocultar reblogs, conserva aquellos en los que quien rebloguea a\u00f1adi\u00f3 algo propio. Los dem\u00e1s filtros siguen aplic\u00e1ndose.");
         table.put("When reblogs are hidden, keep ones with tags. Other post filters still apply.",
                 "Al ocultar reblogs, conserva los que tengan etiquetas. Los dem\u00e1s filtros siguen aplic\u00e1ndose.");
+        table.put("When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.",
+                "Cuando abres a pantalla completa una publicaci\u00f3n de un blog, al deslizar sigues por las publicaciones de ese blog en orden, en lugar de publicaciones relacionadas de otros sitios.");
         table.put("Whether Following puts the best posts first, and which suggested posts Tumblr adds to your dashboard.",
                 "Si Siguiendo muestra primero las mejores publicaciones y qu\u00e9 publicaciones sugeridas a\u00f1ade Tumblr a tu panel.");
         table.put("Whether GIFs and videos play by themselves: always, only on Wi-Fi or never.",
@@ -2308,13 +2316,13 @@ public final class L10nTranslations {
                 "Tu elecci\u00f3n est\u00e1 guardada, pero esta versi\u00f3n no incluye el parche para ella.");
         table.put("Your choices are saved. Tap Resume, then restart Tumblr.",
                 "Tus preferencias est\u00e1n guardadas. Toca Reanudar y luego reinicia Tumblr.");
+    }
+
+    private static void fillEs9(Map<String, String> table) {
         table.put("Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.",
                 "Tus listas guardadas son demasiado grandes para una copia de los ajustes. Ac\u00f3rtalas antes de exportarlas. El archivo existente no se ha cambiado.");
         table.put("Your settings",
                 "Tus ajustes");
-    }
-
-    private static void fillEs9(Map<String, String> table) {
         table.put("Your settings already match that file, so nothing will change.",
                 "Tus ajustes ya coinciden con ese archivo, as\u00ed que no cambiar\u00e1 nada.");
         table.put("Your switches are working.",
@@ -2336,7 +2344,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildIn() {
-        Map<String, String> table = new HashMap<>(1098);
+        Map<String, String> table = new HashMap<>(1102);
         fillIn0(table);
         fillIn1(table);
         fillIn2(table);
@@ -2641,6 +2649,8 @@ public final class L10nTranslations {
                 "Melupakan file font yang dipilih.");
         table.put("Full report saved to %1$s",
                 "Laporan lengkap disimpan ke %1$s");
+        table.put("Full screen stays on the blog",
+                "Layar penuh tetap di blog");
         table.put("GPL-3.0, with the notices of the projects this is built on",
                 "GPL-3.0, beserta pemberitahuan dari proyek yang menjadi dasarnya");
         table.put("Gift purchase popup",
@@ -2715,11 +2725,11 @@ public final class L10nTranslations {
                 "Sembunyikan reblog dari %1$s");
         table.put("Hide reblogs of your posts",
                 "Sembunyikan reblog postinganmu");
-        table.put("Hide reply notifications",
-                "Sembunyikan notifikasi balasan");
     }
 
     private static void fillIn3(Map<String, String> table) {
+        table.put("Hide reply notifications",
+                "Sembunyikan notifikasi balasan");
         table.put("Hide suggested blogs",
                 "Sembunyikan blog yang disarankan");
         table.put("Hide suggested communities",
@@ -2838,11 +2848,11 @@ public final class L10nTranslations {
                 "Pertahankan postingan Blaze");
         table.put("Keep reblogs in communities",
                 "Pertahankan reblog di komunitas");
-        table.put("Keep reblogs with added content",
-                "Pertahankan reblog dengan konten tambahan");
     }
 
     private static void fillIn4(Map<String, String> table) {
+        table.put("Keep reblogs with added content",
+                "Pertahankan reblog dengan konten tambahan");
         table.put("Keep tagged reblogs",
                 "Pertahankan reblog bertag");
         table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
@@ -2961,11 +2971,11 @@ public final class L10nTranslations {
                 "Bantuan opsional untuk masuk, tautan yang didukung, pilihan patch, dan pencadangan.");
         table.put("Originals from %1$s",
                 "Postingan asli dari %1$s");
-        table.put("Other filters can still hide it.",
-                "Filter lain masih bisa menyembunyikannya.");
     }
 
     private static void fillIn5(Map<String, String> table) {
+        table.put("Other filters can still hide it.",
+                "Filter lain masih bisa menyembunyikannya.");
         table.put("Pause",
                 "Jeda");
         table.put("Pause HushTumblr",
@@ -3084,11 +3094,11 @@ public final class L10nTranslations {
                 "Pengaturan tidak dapat dimuat ulang sepenuhnya. Buka kembali pengaturan lalu coba lagi.");
         table.put("Settings exported.",
                 "Pengaturan diekspor.");
-        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
-                "Pengaturan diekspor. Aplikasi yang menyimpan file itu tidak mengizinkan HushTumblr membacanya kembali, jadi file itu tidak diperiksa.");
     }
 
     private static void fillIn6(Map<String, String> table) {
+        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
+                "Pengaturan diekspor. Aplikasi yang menyimpan file itu tidak mengizinkan HushTumblr membacanya kembali, jadi file itu tidak diperiksa.");
         table.put("Settings imported.",
                 "Pengaturan diimpor.");
         table.put("Settings imported. %1$d setting changed.",
@@ -3207,11 +3217,11 @@ public final class L10nTranslations {
                 "Menghapus tombol simpan dari bagian bawah postingan, saat Tumblr menampilkannya.");
         table.put("Takes the Search Tumblr text off Explore's search bar and leaves the icon.",
                 "Menghapus teks Cari Tumblr dari bilah pencarian Jelajahi dan menyisakan ikonnya.");
-        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
-                "Menghapus tab Tumblr TV dari bilah bawah dan mencegah pendaftaran mengarahkanmu ke sana.");
     }
 
     private static void fillIn7(Map<String, String> table) {
+        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
+                "Menghapus tab Tumblr TV dari bilah bawah dan mencegah pendaftaran mengarahkanmu ke sana.");
         table.put("Takes the blogs Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Menghapus blog yang disarankan Tumblr untuk kamu ikuti, beserta judulnya, dari dasbor dan feed lainnya.");
         table.put("Takes the comment button out of the footer under posts.",
@@ -3330,11 +3340,11 @@ public final class L10nTranslations {
                 "Pelacakan dan izin aplikasi");
         table.put("Try a different word or clear the search.",
                 "Coba kata lain atau hapus pencarian.");
-        table.put("Try again, or go back to Tumblr.",
-                "Coba lagi, atau kembali ke Tumblr.");
     }
 
     private static void fillIn8(Map<String, String> table) {
+        table.put("Try again, or go back to Tumblr.",
+                "Coba lagi, atau kembali ke Tumblr.");
         table.put("Try it on a post",
                 "Coba pada sebuah postingan");
         table.put("Tumblr TV",
@@ -3433,6 +3443,8 @@ public final class L10nTranslations {
                 "Saat reblog disembunyikan, pertahankan yang diberi tambahan sendiri oleh pembuat reblog. Filter postingan lainnya tetap berlaku.");
         table.put("When reblogs are hidden, keep ones with tags. Other post filters still apply.",
                 "Saat reblog disembunyikan, pertahankan yang memiliki tag. Filter postingan lainnya tetap berlaku.");
+        table.put("When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.",
+                "Saat kamu membuka postingan sebuah blog di layar penuh, geseran berlanjut ke postingan blog itu secara berurutan, bukan postingan terkait dari tempat lain.");
         table.put("Whether Following puts the best posts first, and which suggested posts Tumblr adds to your dashboard.",
                 "Apakah Mengikuti menampilkan postingan terbaik lebih dulu, dan postingan saran mana yang ditambahkan Tumblr ke dasbormu.");
         table.put("Whether GIFs and videos play by themselves: always, only on Wi-Fi or never.",
@@ -3451,13 +3463,13 @@ public final class L10nTranslations {
                 "Pilihan Anda tersimpan, tetapi build ini tidak menyertakan patch-nya.");
         table.put("Your choices are saved. Tap Resume, then restart Tumblr.",
                 "Pilihan Anda tersimpan. Ketuk Lanjutkan, lalu mulai ulang Tumblr.");
+    }
+
+    private static void fillIn9(Map<String, String> table) {
         table.put("Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.",
                 "Daftar tersimpan terlalu besar untuk cadangan pengaturan. Persingkat sebelum mengekspor. Berkas yang ada tidak diubah.");
         table.put("Your settings",
                 "Pengaturanmu");
-    }
-
-    private static void fillIn9(Map<String, String> table) {
         table.put("Your settings already match that file, so nothing will change.",
                 "Pengaturan Anda sudah sesuai dengan file itu, jadi tidak ada yang akan berubah.");
         table.put("Your switches are working.",
@@ -3479,7 +3491,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildPt_rBR() {
-        Map<String, String> table = new HashMap<>(1098);
+        Map<String, String> table = new HashMap<>(1102);
         fillPt_rBR0(table);
         fillPt_rBR1(table);
         fillPt_rBR2(table);
@@ -3784,6 +3796,8 @@ public final class L10nTranslations {
                 "Esquece o arquivo de fonte escolhido.");
         table.put("Full report saved to %1$s",
                 "Relat\u00f3rio completo salvo em %1$s");
+        table.put("Full screen stays on the blog",
+                "Tela cheia fica no blog");
         table.put("GPL-3.0, with the notices of the projects this is built on",
                 "GPL-3.0, com os avisos dos projetos em que o HushTumblr se baseia");
         table.put("Gift purchase popup",
@@ -3858,11 +3872,11 @@ public final class L10nTranslations {
                 "Ocultar reblogs de %1$s");
         table.put("Hide reblogs of your posts",
                 "Ocultar reblogs dos seus posts");
-        table.put("Hide reply notifications",
-                "Ocultar notifica\u00e7\u00f5es de respostas");
     }
 
     private static void fillPt_rBR3(Map<String, String> table) {
+        table.put("Hide reply notifications",
+                "Ocultar notifica\u00e7\u00f5es de respostas");
         table.put("Hide suggested blogs",
                 "Ocultar blogs sugeridos");
         table.put("Hide suggested communities",
@@ -3981,11 +3995,11 @@ public final class L10nTranslations {
                 "Manter posts do Blaze");
         table.put("Keep reblogs in communities",
                 "Manter reblogs em comunidades");
-        table.put("Keep reblogs with added content",
-                "Manter reblogs com conte\u00fado adicionado");
     }
 
     private static void fillPt_rBR4(Map<String, String> table) {
+        table.put("Keep reblogs with added content",
+                "Manter reblogs com conte\u00fado adicionado");
         table.put("Keep tagged reblogs",
                 "Manter reblogs com tags");
         table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
@@ -4104,11 +4118,11 @@ public final class L10nTranslations {
                 "Ajuda opcional para entrar, abrir links compat\u00edveis, escolher patches e fazer backups.");
         table.put("Originals from %1$s",
                 "Originais de %1$s");
-        table.put("Other filters can still hide it.",
-                "Outros filtros ainda podem ocult\u00e1-lo.");
     }
 
     private static void fillPt_rBR5(Map<String, String> table) {
+        table.put("Other filters can still hide it.",
+                "Outros filtros ainda podem ocult\u00e1-lo.");
         table.put("Pause",
                 "Pausar");
         table.put("Pause HushTumblr",
@@ -4227,11 +4241,11 @@ public final class L10nTranslations {
                 "N\u00e3o foi poss\u00edvel atualizar completamente as configura\u00e7\u00f5es. Reabra as configura\u00e7\u00f5es e tente novamente.");
         table.put("Settings exported.",
                 "Configura\u00e7\u00f5es exportadas.");
-        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
-                "Configura\u00e7\u00f5es exportadas. O app que guarda o arquivo n\u00e3o deixou o HushTumblr l\u00ea-lo de volta, ent\u00e3o ele n\u00e3o foi conferido.");
     }
 
     private static void fillPt_rBR6(Map<String, String> table) {
+        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
+                "Configura\u00e7\u00f5es exportadas. O app que guarda o arquivo n\u00e3o deixou o HushTumblr l\u00ea-lo de volta, ent\u00e3o ele n\u00e3o foi conferido.");
         table.put("Settings imported.",
                 "Configura\u00e7\u00f5es importadas.");
         table.put("Settings imported. %1$d setting changed.",
@@ -4350,11 +4364,11 @@ public final class L10nTranslations {
                 "Tira o bot\u00e3o de salvar do rodap\u00e9 dos posts, quando o Tumblr mostra um.");
         table.put("Takes the Search Tumblr text off Explore's search bar and leaves the icon.",
                 "Tira o texto Buscar no Tumblr da barra de busca do Explorar e deixa o \u00edcone.");
-        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
-                "Tira a aba do Tumblr TV da barra inferior e impede que o cadastro mande voc\u00ea para l\u00e1.");
     }
 
     private static void fillPt_rBR7(Map<String, String> table) {
+        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
+                "Tira a aba do Tumblr TV da barra inferior e impede que o cadastro mande voc\u00ea para l\u00e1.");
         table.put("Takes the blogs Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Tira do seu painel e de outros feeds os blogs que o Tumblr sugere que voc\u00ea siga, junto com os t\u00edtulos deles.");
         table.put("Takes the comment button out of the footer under posts.",
@@ -4473,11 +4487,11 @@ public final class L10nTranslations {
                 "Rastreamento e permiss\u00f5es do aplicativo");
         table.put("Try a different word or clear the search.",
                 "Tente outra palavra ou limpe a busca.");
-        table.put("Try again, or go back to Tumblr.",
-                "Tente novamente ou volte para o Tumblr.");
     }
 
     private static void fillPt_rBR8(Map<String, String> table) {
+        table.put("Try again, or go back to Tumblr.",
+                "Tente novamente ou volte para o Tumblr.");
         table.put("Try it on a post",
                 "Teste em um post");
         table.put("Tumblr TV",
@@ -4576,6 +4590,8 @@ public final class L10nTranslations {
                 "Ao ocultar reblogs, mant\u00e9m aqueles em que quem reblogou adicionou algo pr\u00f3prio. Os outros filtros continuam valendo.");
         table.put("When reblogs are hidden, keep ones with tags. Other post filters still apply.",
                 "Ao ocultar reblogs, mant\u00e9m os que t\u00eam tags. Os outros filtros continuam valendo.");
+        table.put("When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.",
+                "Quando voc\u00ea abre um post de um blog em tela cheia, deslizar continua pelos posts desse blog em ordem, em vez de posts relacionados de outros lugares.");
         table.put("Whether Following puts the best posts first, and which suggested posts Tumblr adds to your dashboard.",
                 "Se Seguindo mostra primeiro os melhores posts e quais posts sugeridos o Tumblr coloca no seu painel.");
         table.put("Whether GIFs and videos play by themselves: always, only on Wi-Fi or never.",
@@ -4594,13 +4610,13 @@ public final class L10nTranslations {
                 "Sua escolha est\u00e1 salva, mas esta vers\u00e3o n\u00e3o inclui o patch para ela.");
         table.put("Your choices are saved. Tap Resume, then restart Tumblr.",
                 "Suas escolhas est\u00e3o salvas. Toque em Retomar e depois reinicie o Tumblr.");
+    }
+
+    private static void fillPt_rBR9(Map<String, String> table) {
         table.put("Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.",
                 "Suas listas salvas s\u00e3o grandes demais para um backup das configura\u00e7\u00f5es. Reduza-as antes de exportar. O arquivo existente n\u00e3o foi alterado.");
         table.put("Your settings",
                 "Suas configura\u00e7\u00f5es");
-    }
-
-    private static void fillPt_rBR9(Map<String, String> table) {
         table.put("Your settings already match that file, so nothing will change.",
                 "Suas configura\u00e7\u00f5es j\u00e1 correspondem \u00e0s desse arquivo, ent\u00e3o nada ser\u00e1 alterado.");
         table.put("Your switches are working.",
@@ -4622,7 +4638,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildTr() {
-        Map<String, String> table = new HashMap<>(1098);
+        Map<String, String> table = new HashMap<>(1102);
         fillTr0(table);
         fillTr1(table);
         fillTr2(table);
@@ -4927,6 +4943,8 @@ public final class L10nTranslations {
                 "Se\u00e7ilen yaz\u0131 tipi dosyas\u0131n\u0131 unutur.");
         table.put("Full report saved to %1$s",
                 "Tam rapor \u015furaya kaydedildi: %1$s");
+        table.put("Full screen stays on the blog",
+                "Tam ekran blogda kal\u0131r");
         table.put("GPL-3.0, with the notices of the projects this is built on",
                 "GPL-3.0, \u00fczerine kuruldu\u011fu projelerin lisans bildirimleriyle");
         table.put("Gift purchase popup",
@@ -5001,11 +5019,11 @@ public final class L10nTranslations {
                 "%1$s blogunun yeniden payla\u015f\u0131mlar\u0131n\u0131 gizle");
         table.put("Hide reblogs of your posts",
                 "G\u00f6nderilerinin yeniden bloglar\u0131n\u0131 gizle");
-        table.put("Hide reply notifications",
-                "Yan\u0131t bildirimlerini gizle");
     }
 
     private static void fillTr3(Map<String, String> table) {
+        table.put("Hide reply notifications",
+                "Yan\u0131t bildirimlerini gizle");
         table.put("Hide suggested blogs",
                 "\u00d6nerilen bloglar\u0131 gizle");
         table.put("Hide suggested communities",
@@ -5124,11 +5142,11 @@ public final class L10nTranslations {
                 "Blaze g\u00f6nderilerini tut");
         table.put("Keep reblogs in communities",
                 "Topluluklardaki yeniden bloglamalar\u0131 tut");
-        table.put("Keep reblogs with added content",
-                "Eklenen i\u00e7eri\u011fi olan yeniden bloglamalar\u0131 tut");
     }
 
     private static void fillTr4(Map<String, String> table) {
+        table.put("Keep reblogs with added content",
+                "Eklenen i\u00e7eri\u011fi olan yeniden bloglamalar\u0131 tut");
         table.put("Keep tagged reblogs",
                 "Etiketli yeniden bloglamalar\u0131 tut");
         table.put("Keeps text posts on your dashboard only from blogs you follow, your own blogs and communities you're in. Works without Hide text posts.",
@@ -5247,11 +5265,11 @@ public final class L10nTranslations {
                 "Giri\u015f, desteklenen ba\u011flant\u0131lar, yama se\u00e7imleri ve yedeklemeler i\u00e7in iste\u011fe ba\u011fl\u0131 yard\u0131m.");
         table.put("Originals from %1$s",
                 "%1$s blogunun as\u0131l g\u00f6nderileri");
-        table.put("Other filters can still hide it.",
-                "Di\u011fer filtreler yine de onu gizleyebilir.");
     }
 
     private static void fillTr5(Map<String, String> table) {
+        table.put("Other filters can still hide it.",
+                "Di\u011fer filtreler yine de onu gizleyebilir.");
         table.put("Pause",
                 "Duraklat");
         table.put("Pause HushTumblr",
@@ -5370,11 +5388,11 @@ public final class L10nTranslations {
                 "Ayarlar tamamen yenilenemedi. Ayarlar\u0131 yeniden a\u00e7\u0131p tekrar dene.");
         table.put("Settings exported.",
                 "Ayarlar d\u0131\u015fa aktar\u0131ld\u0131.");
-        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
-                "Ayarlar d\u0131\u015fa aktar\u0131ld\u0131. Dosyay\u0131 tutan uygulama HushTumblr'\u0131n onu geri okumas\u0131na izin vermedi, bu y\u00fczden kontrol edilmedi.");
     }
 
     private static void fillTr6(Map<String, String> table) {
+        table.put("Settings exported. The app holding the file wouldn't let HushTumblr read it back, so it wasn't checked.",
+                "Ayarlar d\u0131\u015fa aktar\u0131ld\u0131. Dosyay\u0131 tutan uygulama HushTumblr'\u0131n onu geri okumas\u0131na izin vermedi, bu y\u00fczden kontrol edilmedi.");
         table.put("Settings imported.",
                 "Ayarlar i\u00e7e aktar\u0131ld\u0131.");
         table.put("Settings imported. %1$d setting changed.",
@@ -5493,11 +5511,11 @@ public final class L10nTranslations {
                 "Tumblr g\u00f6sterdi\u011finde g\u00f6nderilerin alt\u0131ndaki kaydet d\u00fc\u011fmesini kald\u0131r\u0131r.");
         table.put("Takes the Search Tumblr text off Explore's search bar and leaves the icon.",
                 "Ke\u015ffet'in arama \u00e7ubu\u011fundan Tumblr'da ara yaz\u0131s\u0131n\u0131 kald\u0131r\u0131r ve simgeyi b\u0131rak\u0131r.");
-        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
-                "Tumblr TV sekmesini alt \u00e7ubuktan kald\u0131r\u0131r ve kay\u0131t olduktan sonra seni oraya g\u00f6ndermesini engeller.");
     }
 
     private static void fillTr7(Map<String, String> table) {
+        table.put("Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.",
+                "Tumblr TV sekmesini alt \u00e7ubuktan kald\u0131r\u0131r ve kay\u0131t olduktan sonra seni oraya g\u00f6ndermesini engeller.");
         table.put("Takes the blogs Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.",
                 "Tumblr'\u0131n takip etmeni \u00f6nerdi\u011fi bloglar\u0131 ve ba\u015fl\u0131klar\u0131n\u0131 panondan ve di\u011fer ak\u0131\u015flardan kald\u0131r\u0131r.");
         table.put("Takes the comment button out of the footer under posts.",
@@ -5616,11 +5634,11 @@ public final class L10nTranslations {
                 "Takip ve uygulama izinleri");
         table.put("Try a different word or clear the search.",
                 "Ba\u015fka bir kelime deneyin veya aramay\u0131 temizleyin.");
-        table.put("Try again, or go back to Tumblr.",
-                "Tekrar dene veya Tumblr'a geri d\u00f6n.");
     }
 
     private static void fillTr8(Map<String, String> table) {
+        table.put("Try again, or go back to Tumblr.",
+                "Tekrar dene veya Tumblr'a geri d\u00f6n.");
         table.put("Try it on a post",
                 "Bir g\u00f6nderide dene");
         table.put("Tumblr TV",
@@ -5719,6 +5737,8 @@ public final class L10nTranslations {
                 "Yeniden bloglamalar gizlenirken, yeniden bloglayan\u0131n kendi eklemesi olanlar\u0131 tutar. Di\u011fer g\u00f6nderi filtreleri uygulanmaya devam eder.");
         table.put("When reblogs are hidden, keep ones with tags. Other post filters still apply.",
                 "Yeniden bloglamalar gizlenirken etiketli olanlar\u0131 tutar. Di\u011fer g\u00f6nderi filtreleri uygulanmaya devam eder.");
+        table.put("When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.",
+                "Bir blogun g\u00f6nderisini tam ekranda a\u00e7t\u0131\u011f\u0131n\u0131zda kayd\u0131rma, ba\u015fka yerlerden ilgili g\u00f6nderiler yerine o blogun g\u00f6nderileriyle s\u0131rayla devam eder.");
         table.put("Whether Following puts the best posts first, and which suggested posts Tumblr adds to your dashboard.",
                 "Takip Edilenler'in en iyi g\u00f6nderileri \u00f6nce g\u00f6sterip g\u00f6stermeyece\u011fi ve Tumblr'\u0131n panona hangi \u00f6nerilen g\u00f6nderileri ekledi\u011fi.");
         table.put("Whether GIFs and videos play by themselves: always, only on Wi-Fi or never.",
@@ -5737,13 +5757,13 @@ public final class L10nTranslations {
                 "Se\u00e7imin kaydedildi ama bu s\u00fcr\u00fcm onun yamas\u0131n\u0131 i\u00e7ermiyor.");
         table.put("Your choices are saved. Tap Resume, then restart Tumblr.",
                 "Tercihleriniz kay\u0131tl\u0131. Devam et'e dokunun, sonra Tumblr'\u0131 yeniden ba\u015flat\u0131n.");
+    }
+
+    private static void fillTr9(Map<String, String> table) {
         table.put("Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.",
                 "Kaydedilen listeler ayar yede\u011fi i\u00e7in \u00e7ok b\u00fcy\u00fck. D\u0131\u015fa aktarmadan \u00f6nce k\u0131salt\u0131n. Mevcut dosya de\u011fi\u015ftirilmedi.");
         table.put("Your settings",
                 "Ayarlar\u0131n");
-    }
-
-    private static void fillTr9(Map<String, String> table) {
         table.put("Your settings already match that file, so nothing will change.",
                 "Ayarlar\u0131n zaten o dosyayla ayn\u0131, bu y\u00fczden hi\u00e7bir \u015fey de\u011fi\u015fmeyecek.");
         table.put("Your switches are working.",

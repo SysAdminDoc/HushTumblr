@@ -41,6 +41,7 @@ family|showPostTimestamps|Show post timestamps|nativePostTimestamps
 family|visibleAltText|Visible image descriptions|photoAltTextCaptions,galleryAltTextCaptions
 family|shareVideoLinks|Share video links|videoLinkPress
 family|fitFullScreenVideos|Fit full-screen videos|fullScreenVideoFit
+family|fullScreenStaysOnBlog|Full screen stays on the blog|blogViewer
 family|tapToPlayFeedVideos|Tap to play feed videos|feedVideoTap
 family|sharperImages|Sharper images|imageSizes
 family|collapseLongPosts|Collapse long posts|longPostRows,longTrailRows,longPostExpand
@@ -170,6 +171,11 @@ mutation|videoLinkPress|videoLinkPress|Lapp/hushtumblr/extension/tumblr/ui/Video
 # The full-screen video page's answer for a tall video goes through the extension on its way into the
 # flag that picks the player's fixed-height mode.
 mutation|fullScreenVideoFit|fullScreenVideoFit|Lapp/hushtumblr/extension/tumblr/ui/VideoFit;->fillsHeight(Z)Z|Lcom/tumblr/videohub/R$id;->background_image_view
+# The full-screen viewer's video and image openers hand the screen's name to the opening hook first
+# thing, and the viewer's first page address goes through the content hook with the blog and the post
+# right before the params are built. Then the blog pages OkHttp's client builder hands itself to first
+# thing in build(), and the two params classes (#28).
+mutation|blogViewer|blogViewer|Lapp/hushtumblr/extension/tumblr/ui/BlogViewer;->opening(Ljava/lang/String;)V|Lapp/hushtumblr/extension/tumblr/ui/BlogViewer;->moreContent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;|Lapp/hushtumblr/extension/tumblr/ui/BlogViewerPages;->install(Lokhttp3/OkHttpClient$Builder;)V|Lcom/tumblr/videohub/repository/VideoHubParams$TimelineMediaVideoHubParams$TimelineVideoHubVideoParams;|Lcom/tumblr/videohub/repository/VideoHubParams$TimelineMediaVideoHubParams$TimelineVideoHubImageParams;
 # A tap on a feed video's overlay asks the extension before Tumblr's callback, keeping the answer in the
 # view parameter Tumblr never reads, and the overlay answers the extension's bridge.
 mutation|feedVideoTap|feedVideoTap|Lapp/hushtumblr/extension/tumblr/ui/FeedVideoTap;->onTap(Ljava/lang/Object;)I|Lcom/tumblr/R$id;->replay_button|Lcom/tumblr/R$id;->sponsored_text|Lapp/hushtumblr/extension/tumblr/ui/HushFeedVideo;

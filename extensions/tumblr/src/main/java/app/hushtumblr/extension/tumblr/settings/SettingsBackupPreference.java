@@ -557,6 +557,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_show_image_descriptions": return L10n.t("Visible image descriptions");
             case "hushtumblr_share_video_links": return L10n.t("Share video links");
             case "hushtumblr_fit_full_screen_videos": return L10n.t("Fit full-screen videos");
+            case "hushtumblr_full_screen_stays_on_blog": return L10n.t("Full screen stays on the blog");
             case "hushtumblr_tap_to_play_feed_videos": return L10n.t("Tap to play feed videos");
             case "hushtumblr_sharper_images": return L10n.t("Sharper images");
             case "hushtumblr_collapse_long_posts": return L10n.t("Collapse long posts");

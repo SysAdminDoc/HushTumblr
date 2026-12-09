@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard. You can also tap **Hush
 
 ## Patches
 
-There are 67 patches.
+There are 68 patches.
 
 | Patch | What it does |
 |---|---|
@@ -58,6 +58,7 @@ There are 67 patches.
 | `Fit full-screen videos` | Shows tall videos whole in the full-screen player, instead of filling the screen's height and cutting off the sides. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Fix hard-to-read text` | Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and shades the box you type in when you search a blog so the words show over a bright header. On by default. Turn it off in Tumblr settings > HushTumblr > Interface. |
 | `Fix push notifications` | Lets the patched app sign up for push notifications. Firebase can refuse a patched Tumblr whose request doesn't name Tumblr's original signature, so this sends its fingerprint. On by default. Turn it off in Tumblr settings > HushTumblr > Notifications. |
+| `Full screen stays on the blog` | When you open a blog's post full screen, swiping goes on through that blog's posts instead of related posts from elsewhere. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide Blaze prompts` | Hides the prompts to pay for Blaze, Tumblr's way to promote a post. That covers the Blaze buttons on your blog and dashboard, the nudge after you post, the Blaze banners, and the Blaze buttons on posts: the flame under your own posts, Blaze in a post's menu and the share sheet, and Promote in community posts. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide Featured posts` | Takes the staff-picked posts Tumblr shows under a Featured header out of your dashboard and other feeds. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Hide More posts like this` | Takes the "More posts like this" grid out from under a post you open, along with its heading. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
@@ -124,7 +125,7 @@ These three have no switch:
 
 ## Privacy
 
-HushTumblr collects nothing and has no server. The release check is off until you turn it on. Then it asks `api.github.com` for the latest release at most once a day, and when you tap **Check now**. Links to `github.com`, `gitlab.com`, `www.gnu.org`, `ko-fi.com` and `help.tumblr.com` open in your browser only when you tap them. **Report a problem** opens a GitHub issue form with your versions, phone model and the switches you have on filled in, and nothing is posted until you submit it there. Muted posts and word lists stay on your phone. With `More images per post` on, a post with more than 20 new images goes to Tumblr in two saves, because Tumblr takes 20 at a time. Each one goes through Tumblr's own connection to the address the post was already going to.
+HushTumblr collects nothing and has no server. The release check is off until you turn it on. Then it asks `api.github.com` for the latest release at most once a day, and when you tap **Check now**. Links to `github.com`, `gitlab.com`, `www.gnu.org`, `ko-fi.com` and `help.tumblr.com` open in your browser only when you tap them. **Report a problem** opens a GitHub issue form with your versions, phone model and the switches you have on filled in, and nothing is posted until you submit it there. Muted posts and word lists stay on your phone. With `More images per post` on, a post with more than 20 new images goes to Tumblr in two saves, because Tumblr takes 20 at a time. Each one goes through Tumblr's own connection to the address the post was already going to. With `Full screen stays on the blog` on, the full-screen viewer asks Tumblr for the blog's own pages of posts, the same ones the blog shows you, through Tumblr's own connection. Which post sits on which page is kept in memory only, and it's gone when Tumblr closes.
 
 ## Help
 

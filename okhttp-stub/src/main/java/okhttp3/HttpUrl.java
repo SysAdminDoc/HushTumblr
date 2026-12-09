@@ -18,12 +18,20 @@ public final class HttpUrl {
         throw new UnsupportedOperationException("stub");
     }
 
+    public String encodedQuery() {
+        throw new UnsupportedOperationException("stub");
+    }
+
     public Builder newBuilder() {
         throw new UnsupportedOperationException("stub");
     }
 
     public static final class Builder {
         public Builder encodedPath(String encodedPath) {
+            throw new UnsupportedOperationException("stub");
+        }
+
+        public Builder encodedQuery(String encodedQuery) {
             throw new UnsupportedOperationException("stub");
         }
 

@@ -870,6 +870,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Fit full-screen videos"),
                     L10n.t("Shows tall videos whole when you open them full screen, instead of cutting off the sides."),
                     SettingsIcons.INTERFACE);
+            patchToggle(ui, context, build, PatchFamily.FULL_SCREEN_STAYS_ON_BLOG, Settings.FULL_SCREEN_STAYS_ON_BLOG,
+                    L10n.t("Full screen stays on the blog"),
+                    L10n.t("When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere."),
+                    SettingsIcons.INTERFACE);
             patchToggle(ui, context, build, PatchFamily.TAP_TO_PLAY_FEED_VIDEOS, Settings.TAP_TO_PLAY_FEED_VIDEOS,
                     L10n.t("Tap to play feed videos"),
                     L10n.t("Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen."),

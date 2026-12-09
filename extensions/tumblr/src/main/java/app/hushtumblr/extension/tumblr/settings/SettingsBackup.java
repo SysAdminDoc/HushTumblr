@@ -172,6 +172,7 @@ public final class SettingsBackup {
             Settings.SHOW_IMAGE_DESCRIPTIONS,
             Settings.SHARE_VIDEO_LINKS,
             Settings.FIT_FULL_SCREEN_VIDEOS,
+            Settings.FULL_SCREEN_STAYS_ON_BLOG,
             Settings.TAP_TO_PLAY_FEED_VIDEOS,
             Settings.SHARPER_IMAGES,
             Settings.COLLAPSE_LONG_POSTS,

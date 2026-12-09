@@ -125,7 +125,7 @@ private fun Instruction.literal(): Int? = when (opcode) {
 }
 
 /** Whether any branch in [method] lands on [index]. */
-private fun MutableMethod.branchesOnto(index: Int): Boolean =
+internal fun MutableMethod.branchesOnto(index: Int): Boolean =
     implementation!!.instructions.any { it is BuilderOffsetInstruction && it.target.location.index == index }
 
 internal fun BytecodePatchContext.resolveImageLimits(): ImageLimitPlan {
@@ -203,23 +203,30 @@ internal fun BytecodePatchContext.resolveImageLimits(): ImageLimitPlan {
  * this build first: one that was renamed, dropped or changed in kind would otherwise only fail when a
  * post is saved.
  */
-internal fun BytecodePatchContext.resolveUploadSplit(): MutableMethod {
-    requireExtensionHook(PATCH, UPLOAD_SPLIT_HOOK)
-    val builder = classDefByOrNull(CLIENT_BUILDER) ?: throw PatchException("$PATCH: this build has no $CLIENT_BUILDER")
+internal fun BytecodePatchContext.resolveUploadSplit(): MutableMethod = resolveClientBuild(PATCH, UPLOAD_SPLIT_HOOK, "the upload split")
+
+/**
+ * OkHttpClient.Builder.build(), where [patch]'s interceptor [hook] goes in first thing. Every OkHttp
+ * class and member the extension uses is looked up in this build too: [what] would otherwise only
+ * fail when it's first used.
+ */
+internal fun BytecodePatchContext.resolveClientBuild(patch: String, hook: String, what: String): MutableMethod {
+    requireExtensionHook(patch, hook)
+    val builder = classDefByOrNull(CLIENT_BUILDER) ?: throw PatchException("$patch: this build has no $CLIENT_BUILDER")
     val build = builder.methods.filter { method ->
         method.name == "build" && method.hasShape(emptyList(), "Lokhttp3/OkHttpClient;") && !method.isStatic()
-    }.only(PATCH, "OkHttpClient.Builder.build()")
-    requireShape(PATCH, build.implementation != null, "OkHttpClient.Builder.build() has no body")
+    }.only(patch, "OkHttpClient.Builder.build()")
+    requireShape(patch, build.implementation != null, "OkHttpClient.Builder.build() has no body")
     val missing = sortedSetOf<String>()
     classDefForEach { owner ->
         if (!owner.type.startsWith(EXTENSION_ROOT)) return@classDefForEach
         for (type in owner.interfaces) if (type.startsWith(OKHTTP)) missing += unimplemented(owner, type)
         for (method in owner.methods) for (step in method.instructionList()) okHttpGap(step)?.let { missing += it }
     }
-    requireShape(PATCH, missing.isEmpty(), "this build's OkHttp lacks what the upload split uses: ${missing.joinToString()}")
+    requireShape(patch, missing.isEmpty(), "this build's OkHttp lacks what $what uses: ${missing.joinToString()}")
     val client = mutableOf(build)
-    requireShape(PATCH, !client.branchesOnto(0), "something jumps onto the start of OkHttpClient.Builder.build()")
-    requireShape(PATCH, client.implementation!!.registerCount <= 16, "OkHttpClient.Builder.build() keeps itself in a register the hook can't name")
+    requireShape(patch, !client.branchesOnto(0), "something jumps onto the start of OkHttpClient.Builder.build()")
+    requireShape(patch, client.implementation!!.registerCount <= 16, "OkHttpClient.Builder.build() keeps itself in a register the hook can't name")
     return client
 }
 

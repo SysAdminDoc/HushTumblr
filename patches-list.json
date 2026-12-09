@@ -407,6 +407,45 @@
       "options": []
     },
     {
+      "name": "Full screen stays on the blog",
+      "description": "When you open a blog's post full screen, swiping goes on through that blog's posts instead of related posts from elsewhere. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+      "category": "Navigation",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushTumblr settings"
+      ],
+      "compatiblePackages": {
+        "com.tumblr": [
+          "47.4.1.100"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Tumblr",
+          "packageName": "com.tumblr",
+          "description": null,
+          "appIconColor": 6453,
+          "signatures": [
+            "39ac9c821ad2d605e4849f066e8aad3cca27d5e13eb03ad8755be234a2985dfd"
+          ],
+          "targets": [
+            {
+              "version": "47.4.1.100",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 1470401100,
+                "ARMEABI_V7A": 1470401100,
+                "X86": 1470401100,
+                "X86_64": 1470401100
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide Blaze prompts",
       "description": "Hides the prompts to pay for Blaze, Tumblr's way to promote a post. That covers the Blaze buttons on your blog and dashboard, the nudge after you post, the Blaze banners, and the Blaze buttons on posts: the flame under your own posts, Blaze in a post's menu and the share sheet, and Promote in community posts. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
       "category": "Interface",
