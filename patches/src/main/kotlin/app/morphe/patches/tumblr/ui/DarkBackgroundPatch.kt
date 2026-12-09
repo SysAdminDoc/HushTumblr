@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.colorOption
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.compat.AppCompatibilities
+import app.morphe.patches.tumblr.shared.PatcherMath
 import app.morphe.patches.tumblr.lookup.fieldRef
 import app.morphe.patches.tumblr.lookup.hasShape
 import app.morphe.patches.tumblr.lookup.instructionList
@@ -202,11 +203,15 @@ internal fun raisedColor(color: Int, step: Int): Int {
     return BLACK or channel(16) or channel(8) or channel(0)
 }
 
-/** WCAG 2.2's relative luminance of an opaque color. */
-private fun luminance(color: Int): Double {
+/**
+ * WCAG 2.2's relative luminance of an opaque color. The validator runs this at patch time, so the
+ * power goes through [PatcherMath]: Manager's 32-bit ARM JVM answers Math.pow with garbage, which
+ * refused every color with a channel above 0x0A.
+ */
+internal fun luminance(color: Int): Double {
     fun linear(shift: Int): Double {
         val channel = (color shr shift and 0xFF) / 255.0
-        return if (channel <= 0.04045) channel / 12.92 else Math.pow((channel + 0.055) / 1.055, 2.4)
+        return if (channel <= 0.04045) channel / 12.92 else PatcherMath.pow((channel + 0.055) / 1.055, 2.4)
     }
     return 0.2126 * linear(16) + 0.7152 * linear(8) + 0.0722 * linear(0)
 }

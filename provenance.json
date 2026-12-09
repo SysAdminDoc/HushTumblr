@@ -251,6 +251,17 @@
       "via": [],
       "license": "GPL-3.0-only",
       "changes": "Hushfacebook's text size, ported for Tumblr in 2026 (#23): package app.hushtumblr.extension.tumblr.ui. The size is its own text setting read only while the Text size switch is on, the row offers every size but 100%, and the settings entry's activity callbacks call it as each Tumblr screen is created, resumes and is destroyed. The font scale math and the configuration callbacks are unchanged."
+    },
+    {
+      "paths": [
+        "patches/src/main/kotlin/app/morphe/patches/tumblr/shared/PatcherMath.kt"
+      ],
+      "origin": "ported",
+      "upstream": "https://github.com/SysAdminDoc/Hushfacebook",
+      "commit": "16e3b7cc105ec20fc02f6a7b59938395ca46fdcb",
+      "via": [],
+      "license": "GPL-3.0-only",
+      "changes": "Hushfacebook's patch-time math (its #685), ported for Tumblr in 2026: package app.morphe.patches.tumblr.shared. Dark background color's option check takes its powers from it, since Morphe Manager's 32-bit ARM patcher gets java.lang.Math's pow wrong. The functions are unchanged."
     }
   ]
 }
