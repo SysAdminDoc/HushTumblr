@@ -116,6 +116,8 @@ if (!allowMavenLocal) {
 }
 
 include(":patches:stub")
+// Outside extensions/, which the Morphe settings plugin takes as extension modules.
+include(":okhttp-stub")
 
 // Plugin dependencies live on the settings classpath, outside every project's configurations.
 // Keep that resolved graph for the root project's advisory-report task. Resolving its external

@@ -172,7 +172,10 @@ tasks.withType<Test>().configureEach {
 dependencies {
     compileOnly(project(":extensions:shared:library"))
     compileOnly(libs.annotation)
+    // OkHttp's names as Tumblr keeps them, for the upload split (#21). Tumblr's own OkHttp runs.
+    compileOnly(project(":okhttp-stub"))
     testImplementation(project(":extensions:shared:library"))
+    testImplementation(project(":okhttp-stub"))
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
 }

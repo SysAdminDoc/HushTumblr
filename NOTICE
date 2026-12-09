@@ -131,6 +131,19 @@ https://github.com/google/material-design-icons
 Original outlined icons, embedded as PNG images.
 
 
+OkHttp
+------
+
+Copyright Square, Inc.
+https://github.com/square/okhttp
+okhttp-stub declares the parts of OkHttp's public API that the Tumblr
+extension calls, so it compiles against the copy Tumblr carries. Nothing from
+it is packaged.
+
+The Material Design icons and OkHttp are licensed under the Apache License,
+Version 2.0:
+
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/

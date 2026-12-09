@@ -176,7 +176,8 @@ mutation|feedVideoTap|feedVideoTap|Lapp/hushtumblr/extension/tumblr/ui/FeedVideo
 # The post editor's image limit: its number goes through the hook right before the limit is built and
 # gets the stock number back once it's stored, and the share screen's cap goes through the hook right
 # before it reads the images it was handed. Then the message only those two read, and the share screen.
-mutation|imageLimit|imageLimit|Lapp/hushtumblr/extension/tumblr/ui/MoreImages;->imageBlocks(I)I|Lcom/tumblr/R$array;->canvas_image_blocks_limit|Lcom/tumblr/creation/receiver/ShareActivity;
+# Last, the upload split OkHttp's client builder hands itself to first thing in build() (#21).
+mutation|imageLimit|imageLimit|Lapp/hushtumblr/extension/tumblr/ui/MoreImages;->imageBlocks(I)I|Lcom/tumblr/R$array;->canvas_image_blocks_limit|Lcom/tumblr/creation/receiver/ShareActivity;|Lapp/hushtumblr/extension/tumblr/ui/UploadSplitter;->install(Lokhttp3/OkHttpClient$Builder;)V
 # A related tag's fixed height goes through its hook, with the tag, on its way into the tag's layout
 # params, and the blog search box's tint through its hook, with the box and the text color, on its way
 # into setTint. Then the height's dimension, the tag row and the blog search screen.

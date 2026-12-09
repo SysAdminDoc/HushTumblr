@@ -71,7 +71,7 @@ There are 67 patches.
 | `Line between posts` | Draws a thin line in the gap between posts, so it's easier to see where one ends and the next begins. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `App font` | Replaces Tumblr's own font with your phone's font, or a font file you choose in settings. Fonts a post's author picked stay as they are. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Text size` | Makes Tumblr's text bigger or smaller than your phone's font size, from 85% to 130%. Starts off. Turn it on and pick a size in Tumblr settings > HushTumblr > Interface. |
-| `More images per post` | Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
+| `More images per post` | Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10. A post with more than 20 goes up in two saves, since Tumblr takes 20 new images at a time. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide hashtags` | Takes the tags off the bottom of posts in your dashboard, other feeds and Tumblr TV, and keeps the source link. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Hide liked posts` | Takes the posts you've already liked out of your dashboard as each page loads. Your likes and the rest of Tumblr still show them. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Hide followed blogs in For you` | Takes posts from blogs you follow out of the For you tab as each page loads. Following and the rest of Tumblr still show them. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
@@ -124,7 +124,7 @@ These three have no switch:
 
 ## Privacy
 
-HushTumblr collects nothing and has no server. The release check is off until you turn it on. Then it asks `api.github.com` for the latest release at most once a day, and when you tap **Check now**. Links to `github.com`, `gitlab.com`, `www.gnu.org`, `ko-fi.com` and `help.tumblr.com` open in your browser only when you tap them. **Report a problem** opens a GitHub issue form with your versions, phone model and the switches you have on filled in, and nothing is posted until you submit it there. Muted posts and word lists stay on your phone.
+HushTumblr collects nothing and has no server. The release check is off until you turn it on. Then it asks `api.github.com` for the latest release at most once a day, and when you tap **Check now**. Links to `github.com`, `gitlab.com`, `www.gnu.org`, `ko-fi.com` and `help.tumblr.com` open in your browser only when you tap them. **Report a problem** opens a GitHub issue form with your versions, phone model and the switches you have on filled in, and nothing is posted until you submit it there. Muted posts and word lists stay on your phone. With `More images per post` on, a post with more than 20 new images goes to Tumblr in two saves, because Tumblr takes 20 at a time. Each one goes through Tumblr's own connection to the address the post was already going to.
 
 ## Help
 

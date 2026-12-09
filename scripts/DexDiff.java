@@ -307,7 +307,7 @@ public class DexDiff {
             Map.entry("noteCounts", 9), Map.entry("unreadDots", 2), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
-            Map.entry("reblogSources", 5), Map.entry("imageLimit", 3), Map.entry("textScale", 4),
+            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11));
 
     /**
@@ -5628,7 +5628,8 @@ public class DexDiff {
          * limit's message: the limit's number goes through the extension right before the limit is
          * built from it and its message, and the register gets the stock number back right after the
          * limit is stored, for the limits built after it. The share screen's cap, set to the same
-         * number, goes through the extension right before it reads the images it was handed.
+         * number, goes through the extension right before it reads the images it was handed. OkHttp's
+         * client builder hands itself to the upload split first thing in build().
          */
         void imageLimit(Contract c) {
             String hook = c.strings.get(0), message = c.strings.get(1), share = c.strings.get(2), reason = "image limit hook changed";
@@ -5684,6 +5685,13 @@ public class DexDiff {
                 if (!shaped) { fail(reason + ": the share screen's cap isn't the editor's " + stock + " set before it reads its images in " + capped); found = false; }
                 else found &= hookAt(capped, actual(capped), read, hook, List.of(cap), cap, List.of(cap));
             }
+            // #21: the upload split goes in front of every OkHttp client's interceptors, first thing in
+            // the builder's build(), handed the builder.
+            String split = c.strings.get(3);
+            String builder = split.substring(split.indexOf('(') + 1, split.indexOf(')'));
+            Method client = nativeMethod(builder + "->build()Lokhttp3/OkHttpClient;", reason);
+            if (client == null || isStatic(client)) found = false;
+            else found &= hookAt(client, actual(client), 0, split, List.of(parameter(client, -1)), -1, List.of());
             capability(c.callee, found);
         }
 

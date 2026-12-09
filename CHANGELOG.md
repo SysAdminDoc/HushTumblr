@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* Posting more than 20 images with **More images per post** on failed with "Something broke. Try again." Tumblr takes only 20 new images in one save, so a bigger post goes up in two now. The first 20 are saved as a draft, then the rest follow and the post goes out the way you set it.
+
 ## 0.0.12 (2026-12-05)
 
 * New **Unfold long text** switch on the Posts page, off by default. Long posts show whole in your timelines and on blogs, with no Keep reading or View post to tap. A blog's description under its avatar, Tumblr TV captions and the reply previews under a post show all their text too. If Collapse long posts is also on, a post gets cut only once, at the length you picked there.
