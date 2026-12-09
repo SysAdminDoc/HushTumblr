@@ -16,7 +16,7 @@
 * Settings read in Russian when your phone is set to Russian.
 * **Tooling:** The source census reads Awesome Morphe's new data files and records gitlab.com's switched-off code search as a skip.
 * **Tooling:** Gradle wrapper moved to 9.9.3.
-* **Tooling:** Morphe gradle plugin moved to 2.2.0, which brings Android Gradle plugin 9.5.3 and Kotlin 2.4.21.
+* **Tooling:** Morphe gradle plugin moved to 2.3.0, which brings Android Gradle plugin 9.5.3 and Kotlin 2.4.21. It now comes from the Gradle Plugin Portal as `software.morphe.patches`, and the patcher from Maven Central.
 * **Tooling:** The final dex check reads the gallery caption cleanup the way that plugin's D8 compiles it now. Each null check is one branch, and the lock's handler jumps back to a shared unlock and rethrow.
 * **Tooling:** Library pins moved to Bouncy Castle 1.87, Commons Lang 3.22.0, androidx.annotation 1.11.0 and Robolectric 4.18.1.
 
