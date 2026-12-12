@@ -402,6 +402,21 @@ public class SettingsNavigationTest {
         assertEquals(failed, SettingsFeedbackTest.message(privacy));
     }
 
+    /**
+     * A category page that comes back after the screen is made again (a text size change, a turn,
+     * dark mode) keeps its chips. The page's navigation asked the dialog for them before the page
+     * held it, so they stayed hidden.
+     */
+    @Test public void aCategoryPageMadeAgainKeepsItsChips() {
+        page.navigation.navigate("Interface");
+        layout(dialog.getView());
+        assertTrue("no chips on a category page", dialog.getView().findViewWithTag(SettingsDialog.CHIPS).isShown());
+        recreate();
+        layout(dialog.getView());
+        assertEquals("Interface", page.navigation.route());
+        assertTrue("the chips didn't come back", dialog.getView().findViewWithTag(SettingsDialog.CHIPS).isShown());
+    }
+
     /** A Resume from home answers for the pause too, so a page's pause line drops what the last one said. */
     @Test public void aResumeFromHomeClearsWhatAPagesPauseLineLastSaid() {
         BaseSettings.PAUSED.save(true);
