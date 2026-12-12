@@ -86,6 +86,7 @@ family|hideSaveButton|Hide the Save button|saveButton
 family|hideUnreadDots|Hide unread dots|unreadDots
 family|hideExploreTab|Hide the Explore tab|exploreTab
 family|hideNotificationsTab|Hide the Notifications tab|notificationsTab
+family|hideForYouTab|Hide the For you tab|forYouTab
 family|hideSideMenu|Hide the side menu|sideMenuFlags,sideMenuRows
 family|reorderTabs|Reorder the bottom bar|tabOrder
 family|darkBackground|Dark background color|themeBackground,blogHeaderImages
@@ -252,6 +253,9 @@ mutation|exploreTab,notificationsTab,tabOrder,communitiesTabButton|bottomBarTabs
 mutation|themeBackground|darkBackground|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->onActivityTheme(Landroid/app/Activity;)V|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->onComposeTheme(Landroid/content/res/Resources$Theme;)V|Lcom/tumblr/themes/R$attr;->themeMainContentBackgroundColor|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->designPage(J)J|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->designPanel(J)J|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->designFooter(J)J|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->pageColor(I)I|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->hubColor(Ljava/lang/String;)Ljava/lang/String;|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->pageTextColor(I)I
 # The answer to a blog page's question whether to show its header picture, moved back over it.
 mutation|blogHeaderImages|blogHeaderImages|Lapp/hushtumblr/extension/tumblr/ui/BlogHeaderImages;->shown(I)Z
+# The hook the dashboard asks about each tab before keeping it, the tab's class and the label its
+# description prints its hidden answer after, which finds the getter the dashboard asks.
+mutation|forYouTab|forYouTab|Lapp/hushtumblr/extension/tumblr/ui/DashboardTabs;->hidden(Ljava/lang/Object;I)Z|Lcom/tumblr/tabs/Tab;|, isHidden=
 # The hook the reply box flag goes through on its way to a notes screen, and how the flag's name ends.
 mutation|replyKeyboard|replyKeyboard|Lapp/hushtumblr/extension/tumblr/ui/ReplyKeyboard;->focus(I)Z|.autofocus_reply_field
 # The diamond's question, the TumblrMart button hook, the two search bar room hooks and the

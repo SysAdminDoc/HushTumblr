@@ -579,6 +579,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_hide_blog_header_images": return L10n.t("Hide blog header images");
             case "hushtumblr_hide_explore_tab": return L10n.t("Hide the Explore tab");
             case "hushtumblr_hide_notifications_tab": return L10n.t("Hide the Notifications tab");
+            case "hushtumblr_hide_for_you_tab": return L10n.t("Hide the For you tab");
             case "hushtumblr_hide_launcher_shortcut": return L10n.t("Hide the HushTumblr shortcut");
             case "hushtumblr_hide_people_shortcuts": return L10n.t("Hide people shortcuts");
             case "hushtumblr_hide_menu_drawer": return L10n.t("Hide the side menu");

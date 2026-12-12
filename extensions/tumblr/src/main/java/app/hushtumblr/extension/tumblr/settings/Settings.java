@@ -481,6 +481,14 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_blog_header_images", FALSE);
 
     /**
+     * The dashboard's row of tabs leaves out For you (#30), the way it leaves out a tab hidden in
+     * Tumblr's own tab settings ({@link app.hushtumblr.extension.tumblr.ui.DashboardTabs}). The row
+     * is built from Tumblr's saved tabs as the dashboard starts, so a change shows after a restart.
+     */
+    public static final BooleanSetting HIDE_FOR_YOU_TAB =
+            new BooleanSetting("hushtumblr_hide_for_you_tab", FALSE, true);
+
+    /**
      * The bottom bar doesn't show the Explore tab's button; the tab itself stays in Tumblr's list
      * ({@link app.hushtumblr.extension.tumblr.ui.BottomBarTabs}). Off to start.
      */

@@ -187,6 +187,7 @@ public final class SettingsBackup {
             Settings.HIDE_BLOG_HEADER_IMAGES,
             Settings.HIDE_EXPLORE_TAB,
             Settings.HIDE_NOTIFICATIONS_TAB,
+            Settings.HIDE_FOR_YOU_TAB,
             Settings.HIDE_SIDE_MENU,
             Settings.REORDER_TABS,
             Settings.FIX_PUSH_NOTIFICATIONS,

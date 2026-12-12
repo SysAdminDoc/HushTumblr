@@ -838,6 +838,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Hide the Explore tab"), L10n.t("Takes the Explore and search button off the bottom bar."), SettingsIcons.BLOCK);
             patchToggle(ui, context, build, PatchFamily.HIDE_NOTIFICATIONS_TAB, Settings.HIDE_NOTIFICATIONS_TAB,
                     L10n.t("Hide the Notifications tab"), L10n.t("Takes the Notifications button off the bottom bar."), SettingsIcons.BLOCK);
+            // The dashboard's tabs are read as it starts (DashboardTabs), so this shows after a restart.
+            patchToggle(ui, context, build, PatchFamily.HIDE_FOR_YOU_TAB, Settings.HIDE_FOR_YOU_TAB,
+                    L10n.t("Hide the For you tab"), L10n.t("Takes For you out of the tabs at the top of your dashboard."), SettingsIcons.BLOCK);
             // Flag-backed, and the menu's rows are built with the header, so both show after a restart.
             patchToggle(ui, context, build, PatchFamily.HIDE_SIDE_MENU, Settings.HIDE_SIDE_MENU,
                     L10n.t("Hide the side menu"), L10n.t("Keeps the dashboard's classic header in place of the new one "

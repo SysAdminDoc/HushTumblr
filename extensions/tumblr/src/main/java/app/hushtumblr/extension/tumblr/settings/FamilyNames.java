@@ -92,6 +92,7 @@ public final class FamilyNames {
     public static final String DARK_BACKGROUND = "Dark background color";
     public static final String HIDE_EXPLORE_TAB = "Hide the Explore tab";
     public static final String HIDE_NOTIFICATIONS_TAB = "Hide the Notifications tab";
+    public static final String HIDE_FOR_YOU_TAB = "Hide the For you tab";
     public static final String HIDE_SIDE_MENU = "Hide the side menu";
     public static final String REORDER_TABS = "Reorder the bottom bar";
     public static final String FIX_PUSH_NOTIFICATIONS = "Fix push notifications";

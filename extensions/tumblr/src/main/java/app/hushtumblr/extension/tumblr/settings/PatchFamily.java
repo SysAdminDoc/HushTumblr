@@ -121,6 +121,7 @@ public enum PatchFamily {
             Settings.HIDE_BLOG_HEADER_IMAGES),
     HIDE_EXPLORE_TAB(FamilyNames.HIDE_EXPLORE_TAB, "hideExploreTab", null, Settings.HIDE_EXPLORE_TAB),
     HIDE_NOTIFICATIONS_TAB(FamilyNames.HIDE_NOTIFICATIONS_TAB, "hideNotificationsTab", null, Settings.HIDE_NOTIFICATIONS_TAB),
+    HIDE_FOR_YOU_TAB(FamilyNames.HIDE_FOR_YOU_TAB, "hideForYouTab", null, Settings.HIDE_FOR_YOU_TAB),
     HIDE_SIDE_MENU(FamilyNames.HIDE_SIDE_MENU, "hideSideMenu", null, Settings.HIDE_SIDE_MENU),
     REORDER_TABS(FamilyNames.REORDER_TABS, "reorderTabs", null, Settings.REORDER_TABS),
     FIX_PUSH_NOTIFICATIONS(FamilyNames.FIX_PUSH_NOTIFICATIONS, "fixPushNotifications", null, Settings.FIX_PUSH_NOTIFICATIONS),
@@ -209,7 +210,7 @@ public enum PatchFamily {
 
     /** The families the Interface page holds. The page and its home row both read this. */
     static final Set<PatchFamily> INTERFACE_PAGE = Collections.unmodifiableSet(EnumSet.of(REORDER_TABS,
-            HIDE_NOTIFICATIONS_TAB, HIDE_EXPLORE_TAB, HIDE_SIDE_MENU, DARK_BACKGROUND, HIDE_UNREAD_DOTS, HIDE_TUMBLRMART,
+            HIDE_NOTIFICATIONS_TAB, HIDE_EXPLORE_TAB, HIDE_FOR_YOU_TAB, HIDE_SIDE_MENU, DARK_BACKGROUND, HIDE_UNREAD_DOTS, HIDE_TUMBLRMART,
             TURN_OFF_SCREENSHOT_SHARING, SKIP_REVIEW_PROMPTS, HIDE_BLOG_NOTIFICATION_REMINDERS,
             HIDE_GIFT_MESSAGE_POPUPS, HIDE_BLAZE_PROMPTS, HIDE_COMMUNITIES_TAB, HIDE_TUMBLR_TV, LINE_BETWEEN_POSTS, APP_FONT,
             FIT_FULL_SCREEN_VIDEOS, FULL_SCREEN_STAYS_ON_BLOG, TAP_TO_PLAY_FEED_VIDEOS, HIDE_MORE_POSTS_LIKE_THIS, TEXT_SIZE,
@@ -306,6 +307,7 @@ public enum PatchFamily {
         BLOG_HEADER_IMAGES(DARK_BACKGROUND, "blogHeaderImages", "Hide blog header images"),
         EXPLORE_TAB(HIDE_EXPLORE_TAB, "exploreTab", "Hide the Explore tab"),
         NOTIFICATIONS_TAB(HIDE_NOTIFICATIONS_TAB, "notificationsTab", "Hide the Notifications tab"),
+        FOR_YOU_TAB(HIDE_FOR_YOU_TAB, "forYouTab", "Hide the For you tab"),
         // Two parts: the flag that brings the new header, and the menu's rows while it's kept.
         SIDE_MENU_FLAGS(HIDE_SIDE_MENU, "sideMenuFlags", "Hide the side menu"),
         SIDE_MENU_ROWS(HIDE_SIDE_MENU, "sideMenuRows", "the side menu's rows"),

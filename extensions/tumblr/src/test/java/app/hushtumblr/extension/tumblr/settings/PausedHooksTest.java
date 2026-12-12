@@ -116,6 +116,7 @@ import app.hushtumblr.extension.tumblr.ui.StoreButtons;
 import app.hushtumblr.extension.tumblr.ui.SideMenu;
 import app.hushtumblr.extension.tumblr.ui.MoreImages;
 import app.hushtumblr.extension.tumblr.ui.DarkControls;
+import app.hushtumblr.extension.tumblr.ui.DashboardTabs;
 import app.hushtumblr.extension.tumblr.ui.ReadableText;
 import app.hushtumblr.extension.tumblr.ui.ReplyKeyboard;
 import app.hushtumblr.extension.tumblr.ui.TextSizeForTests;
@@ -417,6 +418,14 @@ public class PausedHooksTest {
         probes.put(Settings.UNFOLD_LONG_TEXT, Arrays.asList(() -> !LongText.authorCut(true), () -> LongText.opened(false)));
         // A post's notes are told not to focus their reply box.
         probes.put(Settings.NO_REPLY_KEYBOARD, Collections.singletonList(() -> !ReplyKeyboard.focus(1)));
+        // For you is left out of the dashboard's row of tabs.
+        probes.put(Settings.HIDE_FOR_YOU_TAB, Collections.singletonList(() -> DashboardTabs.hidden(new Object() {
+            @Override public String toString() {
+                return "Tab(id=stuff_for_you, title=For you, description=null, isHidden=false, isMoveable=false, "
+                        + "isHideable=false, timelineUri=/v2/tabs/for_you, searchTimelineUri=null, loggingId=stuff_for_you, "
+                        + "isNew=false, lab=null, isSponsored=false, isPinnable=false)";
+            }
+        }, 0)));
         // A related tag grows to fit its text, a blog's search box gets a shade behind what's typed,
         // and a count under a post gets an auto size that keeps it on one line.
         probes.put(Settings.FIX_HARD_TO_READ_TEXT, Arrays.asList(

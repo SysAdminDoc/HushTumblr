@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* New **Hide the For you tab** switch on the Interface page, off by default. Tumblr lets you hide every tab at the top of the dashboard except For you. With the switch on, For you is left out of the row too. It takes effect after Tumblr restarts.
 * New **Open replies without the keyboard** switch on the Posts page, off by default. Tapping the comment button under a post used to open the replies with the keyboard already covering half of them. With the switch on they open with the keyboard down, and a tap on the reply box brings it up.
 * Collapse long posts has a new **Don't count photos** option. With it on, a post is cut for its text alone, so a photo set shows whole and a long caption under it still gets the Read more row.
 * Two new switches on the Interface page, **Hide the HushTumblr shortcut** and **Hide people shortcuts**, clear out the menu you get from a long-press on Tumblr's icon. The first takes HushTumblr settings off it, the second takes the people Tumblr adds. The Tumblr logo, the Home tab and Tumblr's own settings still open HushTumblr.

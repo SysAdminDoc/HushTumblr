@@ -142,6 +142,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.DARK_BACKGROUND, "Dark background color");
         ROW_TITLES.put(PatchFamily.HIDE_EXPLORE_TAB, "Hide the Explore tab");
         ROW_TITLES.put(PatchFamily.HIDE_NOTIFICATIONS_TAB, "Hide the Notifications tab");
+        ROW_TITLES.put(PatchFamily.HIDE_FOR_YOU_TAB, "Hide the For you tab");
         ROW_TITLES.put(PatchFamily.HIDE_SIDE_MENU, "Hide the side menu");
         ROW_TITLES.put(PatchFamily.REORDER_TABS, "Reorder the bottom bar");
         ROW_TITLES.put(PatchFamily.FIX_PUSH_NOTIFICATIONS, "Fix push notifications");

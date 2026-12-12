@@ -309,7 +309,7 @@ public class DexDiff {
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
-            Map.entry("blogHeaderImages", 1), Map.entry("replyKeyboard", 2));
+            Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("replyKeyboard", 2));
 
     /**
      * A start-call, next-call, sole-call or once-call line: its method reference, the next-call's
@@ -7883,6 +7883,77 @@ public class DexDiff {
         }
 
         /**
+         * Hide the For you tab. The dashboard's row of tabs is built by the one place that asks a
+         * tab whether it's hidden, branches on the answer right after and adds the tab to a
+         * collection. [hook] is asked there once, in front of that branch, with the tab that's
+         * added and Tumblr's answer, and its own answer is moved back over Tumblr's. The tab asked
+         * has to be the tab added: the same register, or a cast copy of it. The hidden answer is the
+         * tab's ()Z getter of the boolean its description prints after the rule's label. A clean
+         * target with no such place has nothing to hook and its capability stays off.
+         */
+        void forYouTab(Contract c) {
+            String hook = c.strings.get(0), tab = c.strings.get(1);
+            ClassDef owner = clean.classes.get(tab);
+            String getter = owner == null ? null : printedGetter(owner, c.strings.get(2));
+            List<Method> keepers = new ArrayList<>();
+            List<Integer> asks = new ArrayList<>();
+            if (getter != null) for (Method m : tumblrMethods()) {
+                List<Instruction> body = instructions(m);
+                for (int k = 0; k + 3 < body.size(); k++) {
+                    Instruction kept = body.get(k + 1), test = body.get(k + 2), add = body.get(k + 3);
+                    if (body.get(k).getOpcode() != Opcode.INVOKE_VIRTUAL || !isCall(body.get(k), tab, getter, "()Z")) continue;
+                    if (kept.getOpcode() != Opcode.MOVE_RESULT || test.getOpcode() != Opcode.IF_NEZ || firstRegister(test) != firstRegister(kept)) continue;
+                    if (add.getOpcode() != Opcode.INVOKE_INTERFACE || !isCall(add, "Ljava/util/Collection;", "add", "(Ljava/lang/Object;)Z")) continue;
+                    keepers.add(m);
+                    asks.add(k);
+                }
+            }
+            boolean found = false;
+            if (keepers.size() > 1) fail(hook + ": " + keepers.size() + " places keep the tabs that aren't hidden, expected 1");
+            else if (keepers.size() == 1) {
+                Method old = keepers.get(0);
+                List<Instruction> body = instructions(old);
+                int at = asks.get(0), asked = arguments(body.get(at)).get(0), hidden = firstRegister(body.get(at + 1));
+                int kept = arguments(body.get(at + 3)).get(1), back = at - 1;
+                while (back >= 0 && body.get(back).getOpcode() == Opcode.CHECK_CAST && firstRegister(body.get(back)) == asked) back--;
+                Instruction copy = get(body, back);
+                boolean same = asked == kept || copy instanceof TwoRegisterInstruction t && t.getRegisterA() == asked && t.getRegisterB() == kept
+                        && Set.of(Opcode.MOVE_OBJECT, Opcode.MOVE_OBJECT_FROM16, Opcode.MOVE_OBJECT_16).contains(copy.getOpcode());
+                if (!same || kept == hidden || kept >= 16 || hidden >= 16) fail(hook + ": the tab that's kept isn't the tab that's asked in " + old);
+                else found = hookAt(old, actual(old), at + 2, hook, List.of(kept, hidden), hidden, List.of(kept, hidden));
+            }
+            capability(c.callee, found);
+        }
+
+        /**
+         * The name of [owner]'s ()Z getter of the boolean its toString prints right after [label],
+         * or null. R8 reads every field up front and appends them afterwards, so the printed
+         * register is followed back to the read that filled it.
+         */
+        static String printedGetter(ClassDef owner, String label) {
+            Method described = null;
+            for (Method m : owner.getMethods()) if (m.getName().equals("toString") && descriptor(m).equals("()" + STRING_TYPE)) described = m;
+            if (described == null) return null;
+            List<Instruction> body = instructions(described);
+            int named = firstIndex(body, 0, i -> reference(i) instanceof StringReference text && text.getString().equals(label));
+            if (named < 0) return null;
+            int shown = firstIndex(body, named + 1, i -> reference(i) instanceof StringReference
+                    || isCall(i, "Ljava/lang/StringBuilder;", "append", "(Z)Ljava/lang/StringBuilder;"));
+            if (shown < 0 || reference(body.get(shown)) instanceof StringReference) return null;
+            int printed = arguments(body.get(shown)).get(1), read = shown - 1;
+            while (read >= 0 && !writes(body.get(read), printed)) read--;
+            FieldReference kept = read < 0 || body.get(read).getOpcode() != Opcode.IGET_BOOLEAN ? null : field(body.get(read));
+            if (kept == null || !kept.getDefiningClass().equals(owner.getType())) return null;
+            List<String> getters = new ArrayList<>();
+            for (Method m : owner.getMethods()) {
+                List<Instruction> steps = instructions(m);
+                if (!isStatic(m) && descriptor(m).equals("()Z") && steps.size() == 2 && steps.get(0).getOpcode() == Opcode.IGET_BOOLEAN
+                        && field(steps.get(0)).getName().equals(kept.getName()) && steps.get(1).getOpcode() == Opcode.RETURN) getters.add(m.getName());
+            }
+            return getters.size() == 1 ? getters.get(0) : null;
+        }
+
+        /**
          * Open replies without the keyboard. The one class whose static initializer makes the name
          * ending in the rule's text keeps it in a field of its own, and the one place in that class
          * that reads the field, then one of the class's own booleans, and passes the two together
@@ -8405,6 +8476,7 @@ public class DexDiff {
                     case "bottomBarTabs": bottomBarTabs(c); break;
                     case "darkBackground": darkBackground(c); break;
                     case "blogHeaderImages": blogHeaderImages(c); break;
+                    case "forYouTab": forYouTab(c); break;
                     case "replyKeyboard": replyKeyboard(c); break;
                     case "storeButtons": storeButtons(c); break;
                     case "blazeButtons": blazeButtons(c); break;
