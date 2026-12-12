@@ -380,11 +380,13 @@ public class PausedHooksTest {
         probes.put(Settings.MORE_IMAGES_PER_POST, Collections.singletonList(() -> MoreImages.imageBlocks(10) != 10));
         // An author's Keep reading cut and Tumblr's height cut both come off.
         probes.put(Settings.UNFOLD_LONG_TEXT, Arrays.asList(() -> !LongText.authorCut(true), () -> LongText.opened(false)));
-        // A related tag grows to fit its text, and a blog's search box gets a shade behind what's typed.
+        // A related tag grows to fit its text, a blog's search box gets a shade behind what's typed,
+        // and a count under a post gets an auto size that keeps it on one line.
         probes.put(Settings.FIX_HARD_TO_READ_TEXT, Arrays.asList(
                 () -> ReadableText.relatedTagHeight(new android.widget.TextView(context), 47) != 47,
                 () -> ReadableText.blogSearchBox(new android.graphics.drawable.GradientDrawable(), 0xFFFFFFFF, 0x33FFFFFF)
-                        != 0x33FFFFFF));
+                        != 0x33FFFFFF,
+                PausedHooksTest::countFitted));
         // Explore's search bar turns dark and loses its label, and a blog's Follow button turns dark.
         probes.put(Settings.DARK_SEARCH_BAR, Collections.singletonList(() -> searchBar(context, false)));
         probes.put(Settings.HIDE_SEARCH_BAR_LABEL, Collections.singletonList(() -> searchBar(context, true)));
@@ -448,6 +450,19 @@ public class PausedHooksTest {
         container.addView(controls);
         VideoLinks.bind(container, "https://va.media.tumblr.com/tumblr_probe.mp4");
         return VideoLinks.press(pressed -> false).onLongClick(controls);
+    }
+
+    /** A fresh count each time, so what the ring keeps from one probe never answers another. */
+    private static boolean countFitted() {
+        String count = new String(new char[] {'1', '2', ',', '3', '4', '5'});
+        ReadableText.engagementCount(count);
+        Object sizes = new Object() {
+            @SuppressWarnings("unused")
+            public Object a(long min, long max, long step) {
+                return max;
+            }
+        };
+        return ReadableText.countAutoSize(count, sizes, (1L << 32) | Float.floatToRawIntBits(14f)) != null;
     }
 
     private static boolean sharperPick() {

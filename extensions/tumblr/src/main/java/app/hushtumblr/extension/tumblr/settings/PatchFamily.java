@@ -263,6 +263,7 @@ public enum PatchFamily {
         FONT_SCALE(TEXT_SIZE, "fontScale", "Text size"),
         IMAGE_LIMIT(MORE_IMAGES_PER_POST, "imageLimit", "More images per post"),
         READABLE_TEXT(FIX_HARD_TO_READ_TEXT, "readableText", "Fix hard-to-read text"),
+        READABLE_COUNTS(FIX_HARD_TO_READ_TEXT, "readableCounts", "counts under a post"),
         DARK_CONTROLS(DARK_SEARCH_BAR_AND_FOLLOW, "darkControls", "Dark search bar and Follow button"),
         SCREENSHOT_SHARING_FLAGS(TURN_OFF_SCREENSHOT_SHARING, "screenshotSharingFlags", "Turn off screenshot sharing"),
         UPDATE_PROMPT_FLAGS(DISABLE_UPDATE_PROMPTS, "updatePromptFlags", "Disable update prompts"),

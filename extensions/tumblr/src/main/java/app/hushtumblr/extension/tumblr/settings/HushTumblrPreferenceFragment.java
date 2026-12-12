@@ -906,7 +906,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     SettingsIcons.INTERFACE);
             patchToggle(ui, context, build, PatchFamily.FIX_HARD_TO_READ_TEXT, Settings.FIX_HARD_TO_READ_TEXT,
                     L10n.t("Fix hard-to-read text"),
-                    L10n.t("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and shades the box you type in when you search a blog so the words show over a bright header."),
+                    L10n.t("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header."),
                     SettingsIcons.INTERFACE);
             // Explore keeps its screen, so the two bar switches show after a restart. A blog reads its switch as it opens.
             patchToggle(ui, context, build, PatchFamily.DARK_SEARCH_BAR_AND_FOLLOW, Settings.DARK_SEARCH_BAR,

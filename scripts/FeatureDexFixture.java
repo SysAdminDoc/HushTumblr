@@ -145,10 +145,10 @@ public final class FeatureDexFixture {
     private static final Map<String, String[]> FAMILIES = new LinkedHashMap<>();
     private static final Map<String, Boolean> FLAGS = new LinkedHashMap<>();
     /**
-     * No fixture dex carries Explore's header presenter, the reblog trail entry or the Read more
-     * binder, so the patch leaves those capabilities off.
+     * No fixture dex carries Explore's header presenter, the reblog trail entry, the Read more
+     * binder or the footer's count, so the patch leaves those capabilities off.
      */
-    private static final Set<String> ABSENT = Set.of("exploreHeaderAd", "longTrailRows", "longPostExpand");
+    private static final Set<String> ABSENT = Set.of("exploreHeaderAd", "longTrailRows", "longPostExpand", "readableCounts");
     private static final List<String> SMALL_CASES = new ArrayList<>();
     private static final String WRAPPED_TAGS = "Lcom/tumblr/ui/widget/PostCardWrappedTags;";
     private static final String TAG_LISTENER = "Lcom/tumblr/ui/widget/t$b;";

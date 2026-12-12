@@ -52,7 +52,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildDe() {
-        Map<String, String> table = new HashMap<>(1110);
+        Map<String, String> table = new HashMap<>(1112);
         fillDe0(table);
         fillDe1(table);
         fillDe2(table);
@@ -345,8 +345,8 @@ public final class L10nTranslations {
                 "Die Datenerfassung von Firebase und Google Analytics ist ausgeschaltet");
         table.put("Fit full-screen videos",
                 "Vollbildvideos einpassen");
-        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and shades the box you type in when you search a blog so the words show over a bright header.",
-                "Passt die verwandten Tags unter einem Trendthema an gr\u00f6\u00dfere Schriftgr\u00f6\u00dfen an, wo Tumblr sie halb abschneidet, und hinterlegt das Eingabefeld der Blogsuche, damit der Text auch \u00fcber einem hellen Header lesbar ist.");
+        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header.",
+                "Passt die verwandten Tags unter einem Trendthema an gr\u00f6\u00dfere Schriftgr\u00f6\u00dfen an, wo Tumblr sie halb abschneidet, und h\u00e4lt die Zahlen unter einem Beitrag in einer Zeile, etwas kleiner, wenn der Platz fehlt, damit die letzten Ziffern nicht in eine zweite Zeile rutschen. Au\u00dferdem hinterlegt es das Eingabefeld der Blogsuche, damit der Text auch \u00fcber einem hellen Header lesbar ist.");
         table.put("Fix hard-to-read text",
                 "Schwer lesbaren Text korrigieren");
         table.put("Fix push notifications",
@@ -1192,6 +1192,8 @@ public final class L10nTranslations {
                 "Deine Schalter sind aktiv.");
         table.put("ad networks at launch",
                 "Werbenetzwerke beim Start");
+        table.put("counts under a post",
+                "die Zahlen unter einem Beitrag");
         table.put("gallery image descriptions",
                 "Bildbeschreibungen in Galerien");
         table.put("long reblog trail entries",
@@ -1207,7 +1209,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildEs() {
-        Map<String, String> table = new HashMap<>(1110);
+        Map<String, String> table = new HashMap<>(1112);
         fillEs0(table);
         fillEs1(table);
         fillEs2(table);
@@ -1500,8 +1502,8 @@ public final class L10nTranslations {
                 "La recopilaci\u00f3n de Firebase y Google Analytics est\u00e1 desactivada");
         table.put("Fit full-screen videos",
                 "Ajustar videos a pantalla completa");
-        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and shades the box you type in when you search a blog so the words show over a bright header.",
-                "Ajusta las etiquetas relacionadas bajo un tema en tendencia con tama\u00f1os de texto m\u00e1s grandes, donde Tumblr las corta por la mitad, y pone un fondo en el cuadro donde escribes al buscar en un blog para que las palabras se vean sobre una cabecera clara.");
+        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header.",
+                "Ajusta las etiquetas relacionadas bajo un tema en tendencia con tama\u00f1os de texto m\u00e1s grandes, donde Tumblr las corta por la mitad, y mantiene los n\u00fameros bajo una publicaci\u00f3n en una sola l\u00ednea, un poco m\u00e1s peque\u00f1os si no hay espacio, para que sus \u00faltimas cifras no pasen a una segunda l\u00ednea. Tambi\u00e9n pone un fondo en el cuadro donde escribes al buscar en un blog para que las palabras se vean sobre una cabecera clara.");
         table.put("Fix hard-to-read text",
                 "Corregir texto dif\u00edcil de leer");
         table.put("Fix push notifications",
@@ -2347,6 +2349,8 @@ public final class L10nTranslations {
                 "Tus interruptores est\u00e1n funcionando.");
         table.put("ad networks at launch",
                 "las redes de anuncios al abrir");
+        table.put("counts under a post",
+                "los n\u00fameros bajo una publicaci\u00f3n");
         table.put("gallery image descriptions",
                 "descripciones de galer\u00edas");
         table.put("long reblog trail entries",
@@ -2362,7 +2366,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildIn() {
-        Map<String, String> table = new HashMap<>(1110);
+        Map<String, String> table = new HashMap<>(1112);
         fillIn0(table);
         fillIn1(table);
         fillIn2(table);
@@ -2655,8 +2659,8 @@ public final class L10nTranslations {
                 "Pengumpulan data Firebase dan Google Analytics dinonaktifkan");
         table.put("Fit full-screen videos",
                 "Paskan video layar penuh");
-        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and shades the box you type in when you search a blog so the words show over a bright header.",
-                "Menyesuaikan tag terkait di bawah topik yang sedang tren pada ukuran teks lebih besar, yang oleh Tumblr terpotong setengah, dan memberi latar pada kotak tempat kamu mengetik saat mencari di sebuah blog agar tulisannya terlihat di atas header yang terang.");
+        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header.",
+                "Menyesuaikan tag terkait di bawah topik yang sedang tren pada ukuran teks lebih besar, yang oleh Tumblr terpotong setengah, dan menjaga angka di bawah postingan tetap dalam satu baris, sedikit lebih kecil jika tempatnya tidak cukup, agar digit terakhirnya tidak turun ke baris kedua. Juga memberi latar pada kotak tempat kamu mengetik saat mencari di sebuah blog agar tulisannya terlihat di atas header yang terang.");
         table.put("Fix hard-to-read text",
                 "Perbaiki teks yang sulit dibaca");
         table.put("Fix push notifications",
@@ -3502,6 +3506,8 @@ public final class L10nTranslations {
                 "Sakelar Anda aktif.");
         table.put("ad networks at launch",
                 "jaringan iklan saat dibuka");
+        table.put("counts under a post",
+                "angka di bawah postingan");
         table.put("gallery image descriptions",
                 "deskripsi galeri");
         table.put("long reblog trail entries",
@@ -3517,7 +3523,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildPt_rBR() {
-        Map<String, String> table = new HashMap<>(1110);
+        Map<String, String> table = new HashMap<>(1112);
         fillPt_rBR0(table);
         fillPt_rBR1(table);
         fillPt_rBR2(table);
@@ -3810,8 +3816,8 @@ public final class L10nTranslations {
                 "A coleta do Firebase e do Google Analytics est\u00e1 desativada");
         table.put("Fit full-screen videos",
                 "Ajustar v\u00eddeos em tela cheia");
-        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and shades the box you type in when you search a blog so the words show over a bright header.",
-                "Ajusta as tags relacionadas embaixo de um assunto em alta em tamanhos de texto maiores, onde o Tumblr corta pela metade, e p\u00f5e um fundo na caixa em que voc\u00ea digita ao buscar em um blog para as palavras aparecerem sobre um cabe\u00e7alho claro.");
+        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header.",
+                "Ajusta as tags relacionadas embaixo de um assunto em alta em tamanhos de texto maiores, onde o Tumblr corta pela metade, e mant\u00e9m os n\u00fameros embaixo de um post em uma linha s\u00f3, um pouco menores quando falta espa\u00e7o, para os \u00faltimos d\u00edgitos n\u00e3o irem para uma segunda linha. Tamb\u00e9m p\u00f5e um fundo na caixa em que voc\u00ea digita ao buscar em um blog para as palavras aparecerem sobre um cabe\u00e7alho claro.");
         table.put("Fix hard-to-read text",
                 "Corrigir texto dif\u00edcil de ler");
         table.put("Fix push notifications",
@@ -4657,6 +4663,8 @@ public final class L10nTranslations {
                 "Suas op\u00e7\u00f5es est\u00e3o funcionando.");
         table.put("ad networks at launch",
                 "as redes de an\u00fancios ao abrir");
+        table.put("counts under a post",
+                "os n\u00fameros embaixo de um post");
         table.put("gallery image descriptions",
                 "descri\u00e7\u00f5es de galerias");
         table.put("long reblog trail entries",
@@ -4672,7 +4680,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildRu() {
-        Map<String, String> table = new HashMap<>(1130);
+        Map<String, String> table = new HashMap<>(1132);
         fillRu0(table);
         fillRu1(table);
         fillRu2(table);
@@ -4981,8 +4989,8 @@ public final class L10nTranslations {
                 "\u0421\u0431\u043e\u0440 \u0434\u0430\u043d\u043d\u044b\u0445 Firebase \u0438 Google Analytics \u043e\u0442\u043a\u043b\u044e\u0447\u0451\u043d");
         table.put("Fit full-screen videos",
                 "\u0412\u043f\u0438\u0441\u044b\u0432\u0430\u0442\u044c \u0432\u0438\u0434\u0435\u043e \u0432 \u043f\u043e\u043b\u043d\u043e\u044d\u043a\u0440\u0430\u043d\u043d\u043e\u043c \u0440\u0435\u0436\u0438\u043c\u0435");
-        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and shades the box you type in when you search a blog so the words show over a bright header.",
-                "\u0412\u043c\u0435\u0449\u0430\u0435\u0442 \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0442\u0435\u0433\u0438 \u043f\u043e\u0434 \u043f\u043e\u043f\u0443\u043b\u044f\u0440\u043d\u043e\u0439 \u0442\u0435\u043c\u043e\u0439 \u043f\u0440\u0438 \u043a\u0440\u0443\u043f\u043d\u043e\u043c \u0442\u0435\u043a\u0441\u0442\u0435, \u0433\u0434\u0435 Tumblr \u043e\u0431\u0440\u0435\u0437\u0430\u0435\u0442 \u0438\u0445 \u043d\u0430\u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0443, \u0438 \u0437\u0430\u0442\u0435\u043c\u043d\u044f\u0435\u0442 \u043f\u043e\u043b\u0435 \u0432\u0432\u043e\u0434\u0430 \u043f\u0440\u0438 \u043f\u043e\u0438\u0441\u043a\u0435 \u043f\u043e \u0431\u043b\u043e\u0433\u0443, \u0447\u0442\u043e\u0431\u044b \u0441\u043b\u043e\u0432\u0430 \u0431\u044b\u043b\u0438 \u0432\u0438\u0434\u043d\u044b \u043d\u0430 \u0441\u0432\u0435\u0442\u043b\u043e\u043c \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u0435.");
+        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header.",
+                "\u0412\u043c\u0435\u0449\u0430\u0435\u0442 \u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0442\u0435\u0433\u0438 \u043f\u043e\u0434 \u043f\u043e\u043f\u0443\u043b\u044f\u0440\u043d\u043e\u0439 \u0442\u0435\u043c\u043e\u0439 \u043f\u0440\u0438 \u043a\u0440\u0443\u043f\u043d\u043e\u043c \u0442\u0435\u043a\u0441\u0442\u0435, \u0433\u0434\u0435 Tumblr \u043e\u0431\u0440\u0435\u0437\u0430\u0435\u0442 \u0438\u0445 \u043d\u0430\u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0443, \u0438 \u0434\u0435\u0440\u0436\u0438\u0442 \u0441\u0447\u0451\u0442\u0447\u0438\u043a\u0438 \u043f\u043e\u0434 \u043f\u043e\u0441\u0442\u043e\u043c \u0432 \u043e\u0434\u043d\u043e\u0439 \u0441\u0442\u0440\u043e\u043a\u0435, \u0447\u0443\u0442\u044c \u0443\u043c\u0435\u043d\u044c\u0448\u0430\u044f \u0438\u0445, \u0435\u0441\u043b\u0438 \u043c\u0435\u0441\u0442\u0430 \u043c\u0430\u043b\u043e, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 \u0446\u0438\u0444\u0440\u044b \u043d\u0435 \u043f\u0435\u0440\u0435\u043d\u043e\u0441\u0438\u043b\u0438\u0441\u044c \u043d\u0430 \u0432\u0442\u043e\u0440\u0443\u044e \u0441\u0442\u0440\u043e\u043a\u0443. \u0410 \u0435\u0449\u0451 \u0437\u0430\u0442\u0435\u043c\u043d\u044f\u0435\u0442 \u043f\u043e\u043b\u0435 \u0432\u0432\u043e\u0434\u0430 \u043f\u0440\u0438 \u043f\u043e\u0438\u0441\u043a\u0435 \u043f\u043e \u0431\u043b\u043e\u0433\u0443, \u0447\u0442\u043e\u0431\u044b \u0441\u043b\u043e\u0432\u0430 \u0431\u044b\u043b\u0438 \u0432\u0438\u0434\u043d\u044b \u043d\u0430 \u0441\u0432\u0435\u0442\u043b\u043e\u043c \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u0435.");
         table.put("Fix hard-to-read text",
                 "\u0418\u0441\u043f\u0440\u0430\u0432\u043b\u044f\u0442\u044c \u043f\u043b\u043e\u0445\u043e \u0447\u0438\u0442\u0430\u0435\u043c\u044b\u0439 \u0442\u0435\u043a\u0441\u0442");
         table.put("Fix push notifications",
@@ -5832,6 +5840,8 @@ public final class L10nTranslations {
                 "\u0412\u0430\u0448\u0438 \u043f\u0435\u0440\u0435\u043a\u043b\u044e\u0447\u0430\u0442\u0435\u043b\u0438 \u0440\u0430\u0431\u043e\u0442\u0430\u044e\u0442.");
         table.put("ad networks at launch",
                 "\u0440\u0435\u043a\u043b\u0430\u043c\u043d\u044b\u0435 \u0441\u0435\u0442\u0438 \u043f\u0440\u0438 \u0437\u0430\u043f\u0443\u0441\u043a\u0435");
+        table.put("counts under a post",
+                "\u0441\u0447\u0451\u0442\u0447\u0438\u043a\u0438 \u043f\u043e\u0434 \u043f\u043e\u0441\u0442\u043e\u043c");
         table.put("gallery image descriptions",
                 "\u043e\u043f\u0438\u0441\u0430\u043d\u0438\u044f \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0439 \u0432 \u0433\u0430\u043b\u0435\u0440\u0435\u044f\u0445");
         table.put("long reblog trail entries",
@@ -5847,7 +5857,7 @@ public final class L10nTranslations {
     }
 
     private static Map<String, String> buildTr() {
-        Map<String, String> table = new HashMap<>(1110);
+        Map<String, String> table = new HashMap<>(1112);
         fillTr0(table);
         fillTr1(table);
         fillTr2(table);
@@ -6140,8 +6150,8 @@ public final class L10nTranslations {
                 "Firebase ve Google Analytics veri toplama kapal\u0131");
         table.put("Fit full-screen videos",
                 "Tam ekran videolar\u0131 s\u0131\u011fd\u0131r");
-        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and shades the box you type in when you search a blog so the words show over a bright header.",
-                "Trend bir konunun alt\u0131ndaki ilgili etiketleri, Tumblr'\u0131n yar\u0131dan kesti\u011fi b\u00fcy\u00fck metin boyutlar\u0131nda s\u0131\u011fd\u0131r\u0131r ve bir blogda arama yaparken yazd\u0131\u011f\u0131n kutuya zemin ekler, b\u00f6ylece yaz\u0131 a\u00e7\u0131k renkli bir ba\u015fl\u0131\u011f\u0131n \u00fczerinde de okunur.");
+        table.put("Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header.",
+                "Trend bir konunun alt\u0131ndaki ilgili etiketleri, Tumblr'\u0131n yar\u0131dan kesti\u011fi b\u00fcy\u00fck metin boyutlar\u0131nda s\u0131\u011fd\u0131r\u0131r ve bir g\u00f6nderinin alt\u0131ndaki say\u0131lar\u0131 tek sat\u0131rda tutar, yer yoksa biraz k\u00fc\u00e7\u00fclt\u00fcr, b\u00f6ylece son rakamlar ikinci sat\u0131ra kaymaz. Ayr\u0131ca bir blogda arama yaparken yazd\u0131\u011f\u0131n kutuya zemin ekler, b\u00f6ylece yaz\u0131 a\u00e7\u0131k renkli bir ba\u015fl\u0131\u011f\u0131n \u00fczerinde de okunur.");
         table.put("Fix hard-to-read text",
                 "Okunmas\u0131 zor metni d\u00fczelt");
         table.put("Fix push notifications",
@@ -6987,6 +6997,8 @@ public final class L10nTranslations {
                 "Anahtarlar\u0131n \u00e7al\u0131\u015f\u0131yor.");
         table.put("ad networks at launch",
                 "a\u00e7\u0131l\u0131\u015fta reklam a\u011flar\u0131");
+        table.put("counts under a post",
+                "bir g\u00f6nderinin alt\u0131ndaki say\u0131lar");
         table.put("gallery image descriptions",
                 "galeri a\u00e7\u0131klamalar\u0131");
         table.put("long reblog trail entries",
