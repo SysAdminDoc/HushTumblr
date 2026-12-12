@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* New **Open replies without the keyboard** switch on the Posts page, off by default. Tapping the comment button under a post used to open the replies with the keyboard already covering half of them. With the switch on they open with the keyboard down, and a tap on the reply box brings it up.
+* Collapse long posts has a new **Don't count photos** option. With it on, a post is cut for its text alone, so a photo set shows whole and a long caption under it still gets the Read more row.
+* Two new switches on the Interface page, **Hide the HushTumblr shortcut** and **Hide people shortcuts**, clear out the menu you get from a long-press on Tumblr's icon. The first takes HushTumblr settings off it, the second takes the people Tumblr adds. The Tumblr logo, the Home tab and Tumblr's own settings still open HushTumblr.
+* Text size and Collapsed post length open a list to pick from now. Each tap on the row used to move to the next size, so going back one meant tapping all the way around.
 * Like and note counts under a post stay on one line. A long count used to drop its last digits onto a second line, so **Fix hard-to-read text** now shrinks it a little when there's no room.
 * The patches move from 47.4.1.100 to Tumblr 47.5.0.107, the newest release. Every patch applies to it, so that's the version to patch.
 * Posting more than 20 images with **More images per post** on failed with "Something broke. Try again." Tumblr takes only 20 new images in one save, so a bigger post goes up in two now. The first 20 are saved as a draft, then the rest follow and the post goes out the way you set it.

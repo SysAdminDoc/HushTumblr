@@ -633,3 +633,11 @@ Coffee Ko-fi donate	Kopi Ko-fi donasi
 Tumblr can see this.	Tumblr bisa melihat ini.
 # context: what a screen reader says for the two small sketches in a setting's help sheet; %1$s is the setting's name, %2$s the first sketch's label (Off, or one end of its choices), %3$s the second's
 Picture: %1$s, %2$s, then %3$s	Gambar: %1$s, %2$s, lalu %3$s
+Don't count photos	Jangan hitung foto
+When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.	Saat postingan panjang diciutkan, foto tidak dihitung dalam panjangnya, jadi postingan hanya dipotong karena teksnya.
+Open replies without the keyboard	Buka balasan tanpa keyboard
+Opens a post's replies with the keyboard down. Tap the reply box when you want to type.	Membuka balasan postingan tanpa memunculkan keyboard. Ketuk kotak balasan saat kamu ingin mengetik.
+Hide the HushTumblr shortcut	Sembunyikan pintasan HushTumblr
+Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Menghapus pengaturan HushTumblr dari menu yang terbuka saat kamu menekan lama ikon Tumblr. Logo Tumblr, tab Beranda, dan pengaturan Tumblr tetap membuka layar ini.
+Hide people shortcuts	Sembunyikan pintasan orang
+Takes the people Tumblr adds out of the menu that opens when you long-press Tumblr's icon. They leave the share sheet's suggestions too.	Menghapus orang yang ditambahkan Tumblr dari menu yang terbuka saat kamu menekan lama ikon Tumblr. Mereka juga hilang dari saran di menu berbagi.

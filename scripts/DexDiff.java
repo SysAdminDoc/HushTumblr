@@ -309,7 +309,7 @@ public class DexDiff {
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
-            Map.entry("blogHeaderImages", 1));
+            Map.entry("blogHeaderImages", 1), Map.entry("replyKeyboard", 2));
 
     /**
      * A start-call, next-call, sole-call or once-call line: its method reference, the next-call's
@@ -7882,6 +7882,52 @@ public class DexDiff {
             return false;
         }
 
+        /**
+         * Open replies without the keyboard. The one class whose static initializer makes the name
+         * ending in the rule's text keeps it in a field of its own, and the one place in that class
+         * that reads the field, then one of the class's own booleans, and passes the two together
+         * is where a notes screen is told to start in its reply box. [hook] is asked there once,
+         * right before the two are passed, with that boolean, and its answer is moved back over it.
+         * A clean target with no such class has nothing to hook and its capability stays off.
+         */
+        void replyKeyboard(Contract c) {
+            String hook = c.strings.get(0), ending = c.strings.get(1);
+            List<Method> makers = new ArrayList<>();
+            for (Method m : tumblrMethods()) if (m.getName().equals("<clinit>") && clean.texts.getOrDefault(m.toString(), Set.of()).contains(ending)) makers.add(m);
+            boolean found = false;
+            if (makers.size() > 1) fail(hook + ": " + makers.size() + " classes make the reply box's argument name, expected 1");
+            else if (makers.size() == 1) {
+                List<Instruction> start = instructions(makers.get(0));
+                String owner = makers.get(0).getDefiningClass();
+                int named = firstIndex(start, 0, i -> reference(i) instanceof StringReference text && text.getString().equals(ending));
+                int stored = firstIndex(start, named + 1, i -> reference(i) instanceof StringReference || i.getOpcode() == Opcode.SPUT_OBJECT);
+                FieldReference key = stored < 0 || start.get(stored).getOpcode() != Opcode.SPUT_OBJECT ? null : field(start.get(stored));
+                List<Method> builders = new ArrayList<>();
+                List<Integer> reads = new ArrayList<>();
+                if (key != null && key.getDefiningClass().equals(owner) && key.getType().equals(STRING_TYPE)) for (Method m : clean.classes.get(owner).getMethods()) {
+                    List<Instruction> body = instructions(m);
+                    for (int k = 0; k + 2 < body.size(); k++) {
+                        Instruction name = body.get(k), flag = body.get(k + 1), put = body.get(k + 2);
+                        if (name.getOpcode() != Opcode.SGET_OBJECT || !names(field(name), owner + "->" + key.getName())) continue;
+                        if (flag.getOpcode() != Opcode.IGET_BOOLEAN || !field(flag).getDefiningClass().equals(owner)) continue;
+                        MethodReference call = called(put);
+                        List<Integer> passed = call == null ? List.of() : arguments(put);
+                        if (call == null || !types(call).equals(List.of(STRING_TYPE, "Z")) || passed.size() != 3
+                                || passed.get(1) != firstRegister(name) || passed.get(2) != firstRegister(flag)) continue;
+                        builders.add(m);
+                        reads.add(k);
+                    }
+                }
+                if (builders.size() != 1) fail(hook + ": " + builders.size() + " places pass the reply box flag to a notes screen, expected 1");
+                else {
+                    Method old = builders.get(0);
+                    int flag = firstRegister(instructions(old).get(reads.get(0) + 1));
+                    found = hookAt(old, actual(old), reads.get(0) + 2, hook, List.of(flag), flag, List.of(flag));
+                }
+            }
+            capability(c.callee, found);
+        }
+
         static boolean themeOfWrapper(Instruction i) {
             return i.getOpcode() == Opcode.INVOKE_VIRTUAL && isCall(i, "Landroid/view/ContextThemeWrapper;", "getTheme", "()Landroid/content/res/Resources$Theme;");
         }
@@ -8359,6 +8405,7 @@ public class DexDiff {
                     case "bottomBarTabs": bottomBarTabs(c); break;
                     case "darkBackground": darkBackground(c); break;
                     case "blogHeaderImages": blogHeaderImages(c); break;
+                    case "replyKeyboard": replyKeyboard(c); break;
                     case "storeButtons": storeButtons(c); break;
                     case "blazeButtons": blazeButtons(c); break;
                     default: fail("unknown mutation kind " + c.target);

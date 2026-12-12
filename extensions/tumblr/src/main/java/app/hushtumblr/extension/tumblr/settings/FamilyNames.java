@@ -39,6 +39,7 @@ public final class FamilyNames {
     public static final String SHARPER_IMAGES = "Sharper images";
     public static final String COLLAPSE_LONG_POSTS = "Collapse long posts";
     public static final String UNFOLD_LONG_TEXT = "Unfold long text";
+    public static final String NO_REPLY_KEYBOARD = "Open replies without the keyboard";
     public static final String SHOW_POST_TIMESTAMPS = "Show post timestamps";
     public static final String HIDE_ADS = "Hide ads";
     public static final String DISABLE_ANALYTICS = "Disable analytics";

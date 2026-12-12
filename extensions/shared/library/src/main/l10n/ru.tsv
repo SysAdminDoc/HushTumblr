@@ -644,3 +644,11 @@ Coffee Ko-fi donate	Кофе Ko-fi пожертвовать донат
 Tumblr can see this.	Tumblr это видит.
 # context: what a screen reader says for the two small sketches in a setting's help sheet; %1$s is the setting's name, %2$s the first sketch's label (Off, or one end of its choices), %3$s the second's
 Picture: %1$s, %2$s, then %3$s	Рисунок: %1$s, %2$s, затем %3$s
+Don't count photos	Не учитывать фото
+When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.	Когда длинные посты сворачиваются, фото не учитываются в длине, поэтому пост обрезается только из-за текста.
+Open replies without the keyboard	Открывать ответы без клавиатуры
+Opens a post's replies with the keyboard down. Tap the reply box when you want to type.	Открывает ответы к посту, не показывая клавиатуру. Нажмите на поле ответа, когда захотите написать.
+Hide the HushTumblr shortcut	Скрывать ярлык HushTumblr
+Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Убирает настройки HushTumblr из меню, которое открывается при долгом нажатии на значок Tumblr. Логотип Tumblr, вкладка «Главная» и настройки Tumblr по-прежнему открывают этот экран.
+Hide people shortcuts	Скрывать ярлыки людей
+Takes the people Tumblr adds out of the menu that opens when you long-press Tumblr's icon. They leave the share sheet's suggestions too.	Убирает людей, которых добавляет Tumblr, из меню, которое открывается при долгом нажатии на значок Tumblr. Они пропадают и из предложений в меню «Поделиться».

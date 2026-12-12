@@ -633,3 +633,11 @@ Coffee Ko-fi donate	Kaffee Ko-fi spenden
 Tumblr can see this.	Tumblr kann das sehen.
 # context: what a screen reader says for the two small sketches in a setting's help sheet; %1$s is the setting's name, %2$s the first sketch's label (Off, or one end of its choices), %3$s the second's
 Picture: %1$s, %2$s, then %3$s	Bild: %1$s, %2$s, dann %3$s
+Don't count photos	Fotos nicht mitzählen
+When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.	Wenn lange Beiträge gekürzt werden, zählen Fotos nicht zur Länge. Ein Beitrag wird dann nur wegen seines Textes gekürzt.
+Open replies without the keyboard	Antworten ohne Tastatur öffnen
+Opens a post's replies with the keyboard down. Tap the reply box when you want to type.	Öffnet die Antworten eines Beitrags, ohne die Tastatur einzublenden. Tippe auf das Antwortfeld, wenn du schreiben möchtest.
+Hide the HushTumblr shortcut	HushTumblr-Verknüpfung ausblenden
+Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Entfernt die HushTumblr-Einstellungen aus dem Menü, das sich öffnet, wenn du das Tumblr-Symbol gedrückt hältst. Das Tumblr-Logo, der Home-Tab und die Tumblr-Einstellungen öffnen diesen Bildschirm weiterhin.
+Hide people shortcuts	Personen-Verknüpfungen ausblenden
+Takes the people Tumblr adds out of the menu that opens when you long-press Tumblr's icon. They leave the share sheet's suggestions too.	Entfernt die Personen, die Tumblr hinzufügt, aus dem Menü, das sich öffnet, wenn du das Tumblr-Symbol gedrückt hältst. Sie verschwinden auch aus den Vorschlägen im Teilen-Menü.

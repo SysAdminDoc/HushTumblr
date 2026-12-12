@@ -136,8 +136,10 @@ public enum PatchFamily {
             Settings.FULL_SCREEN_STAYS_ON_BLOG),
     TAP_TO_PLAY_FEED_VIDEOS(FamilyNames.TAP_TO_PLAY_FEED_VIDEOS, "tapToPlayFeedVideos", null, Settings.TAP_TO_PLAY_FEED_VIDEOS),
     SHARPER_IMAGES(FamilyNames.SHARPER_IMAGES, "sharperImages", null, Settings.SHARPER_IMAGES),
-    COLLAPSE_LONG_POSTS(FamilyNames.COLLAPSE_LONG_POSTS, "collapseLongPosts", null, Settings.COLLAPSE_LONG_POSTS),
+    COLLAPSE_LONG_POSTS(FamilyNames.COLLAPSE_LONG_POSTS, "collapseLongPosts", null, Settings.COLLAPSE_LONG_POSTS,
+            Settings.LONG_POSTS_SKIP_PHOTOS),
     UNFOLD_LONG_TEXT(FamilyNames.UNFOLD_LONG_TEXT, "unfoldLongText", null, Settings.UNFOLD_LONG_TEXT),
+    NO_REPLY_KEYBOARD(FamilyNames.NO_REPLY_KEYBOARD, "noReplyKeyboard", null, Settings.NO_REPLY_KEYBOARD),
     MUTE_ROOT_POSTS(FamilyNames.MUTE_ROOT_POSTS, "muteRootPosts", null, Settings.MUTE_ROOT_POSTS),
     SHOW_MUTUAL_MARKERS(FamilyNames.SHOW_MUTUAL_MARKERS, "showMutualMarkers", null, Settings.SHOW_MUTUAL_MARKERS),
     REVEAL_ALLOWED_MATURE_CONTENT(FamilyNames.REVEAL_ALLOWED_MATURE_CONTENT, "revealAllowedMatureContent", null,
@@ -169,16 +171,18 @@ public enum PatchFamily {
      * patch whose later switches are options of its first, such as Keep Blaze posts under Hide ads.
      */
     public List<BooleanSetting> enablers() {
-        return this == HIDE_ADS || this == HIDE_REBLOGS || this == HIDE_POSTS_WITH_WORDS
+        return this == HIDE_ADS || this == HIDE_REBLOGS || this == HIDE_POSTS_WITH_WORDS || this == COLLAPSE_LONG_POSTS
                 ? switches.subList(0, 1) : switches;
     }
 
     /**
      * The switches of the settings entry itself, which no family owns: every build with this screen
-     * carries them. Today that's the release check. Pause turns them off like a family's switches,
-     * so the screen draws them above the Pause row with the rest.
+     * carries them. That's the release check and the two for the menu on Tumblr's launcher icon.
+     * Pause turns them off like a family's switches, so the screen draws them above the Pause row
+     * with the rest.
      */
-    static final List<BooleanSetting> ENTRY_SWITCHES = Collections.singletonList(Settings.CHECK_FOR_RELEASES);
+    static final List<BooleanSetting> ENTRY_SWITCHES = Collections.unmodifiableList(Arrays.asList(
+            Settings.CHECK_FOR_RELEASES, Settings.HIDE_LAUNCHER_SHORTCUT, Settings.HIDE_PEOPLE_SHORTCUTS));
 
 
     /** The families a test says this build carries, instead of asking {@link SettingsStatus}. */
@@ -216,7 +220,7 @@ public enum PatchFamily {
     static final Set<PatchFamily> POSTS_PAGE = Collections.unmodifiableSet(EnumSet.of(HIDE_SAVE_BUTTON,
             HIDE_SHARE_BUTTON, HIDE_COMMENT_BUTTON, HIDE_REBLOG_BUTTON, HIDE_LIKE_BUTTON, HIDE_NOTE_COUNTS, HIDE_FOLLOW_BUTTON,
             HIDE_HASHTAGS, TAG_BLOG_SEARCH, SHOW_POST_TIMESTAMPS, VISIBLE_ALT_TEXT, SHARE_VIDEO_LINKS, SHARPER_IMAGES,
-            COLLAPSE_LONG_POSTS, UNFOLD_LONG_TEXT, REVEAL_ALLOWED_MATURE_CONTENT, SHOW_MUTUAL_MARKERS));
+            COLLAPSE_LONG_POSTS, UNFOLD_LONG_TEXT, NO_REPLY_KEYBOARD, REVEAL_ALLOWED_MATURE_CONTENT, SHOW_MUTUAL_MARKERS));
 
     /** The families the Privacy page holds. The page and its home row both read this. */
     static final Set<PatchFamily> PRIVACY_PAGE = Collections.unmodifiableSet(EnumSet.of(DISABLE_ANALYTICS,
@@ -239,6 +243,7 @@ public enum PatchFamily {
         LONG_TRAIL_ROWS(COLLAPSE_LONG_POSTS, "longTrailRows", "long reblog trail entries"),
         LONG_POST_EXPAND(COLLAPSE_LONG_POSTS, "longPostExpand", "opening a cut post in place"),
         LONG_TEXT(UNFOLD_LONG_TEXT, "longText", "Unfold long text"),
+        REPLY_KEYBOARD(NO_REPLY_KEYBOARD, "replyKeyboard", "Open replies without the keyboard"),
         NATIVE_POST_TIMESTAMPS(SHOW_POST_TIMESTAMPS, "nativePostTimestamps", "Show post timestamps"),
         ACTIVITY_NOTIFICATION_LIST(FILTER_ACTIVITY_NOTIFICATIONS, "activityNotificationList", "Filter activity notifications"),
         PAID_POST_HEADER(HIDE_ADS, "paidPostHeader", "Hide ads"),

@@ -96,6 +96,7 @@ family|fixHardToReadText|Fix hard-to-read text|readableText,readableCounts
 family|darkSearchBarAndFollow|Dark search bar and Follow button|darkControls
 family|textSize|Text size|fontScale
 family|unfoldLongText|Unfold long text|longText
+family|noReplyKeyboard|Open replies without the keyboard|replyKeyboard
 
 mutation|settings|settings|Lcom/tumblr/App;|Lcom/tumblr/ui/activity/JumpoffActivity;|Lapp/hushtumblr/extension/tumblr/settings/SettingsEntry;
 # The HushTumblr row in Tumblr's own Settings screen: its package, the field its first row is
@@ -251,6 +252,8 @@ mutation|exploreTab,notificationsTab,tabOrder,communitiesTabButton|bottomBarTabs
 mutation|themeBackground|darkBackground|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->onActivityTheme(Landroid/app/Activity;)V|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->onComposeTheme(Landroid/content/res/Resources$Theme;)V|Lcom/tumblr/themes/R$attr;->themeMainContentBackgroundColor|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->designPage(J)J|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->designPanel(J)J|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->designFooter(J)J|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->pageColor(I)I|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->hubColor(Ljava/lang/String;)Ljava/lang/String;|Lapp/hushtumblr/extension/tumblr/ui/DarkBackground;->pageTextColor(I)I
 # The answer to a blog page's question whether to show its header picture, moved back over it.
 mutation|blogHeaderImages|blogHeaderImages|Lapp/hushtumblr/extension/tumblr/ui/BlogHeaderImages;->shown(I)Z
+# The hook the reply box flag goes through on its way to a notes screen, and how the flag's name ends.
+mutation|replyKeyboard|replyKeyboard|Lapp/hushtumblr/extension/tumblr/ui/ReplyKeyboard;->focus(I)Z|.autofocus_reply_field
 # The diamond's question, the TumblrMart button hook, the two search bar room hooks and the
 # preference only the diamond's class names.
 mutation|premiumDiamond,tumblrMartButtons|storeButtons|Lapp/hushtumblr/extension/tumblr/ui/StoreButtons;->hideDiamond(Landroid/view/View;Landroid/view/View;)Z|Lapp/hushtumblr/extension/tumblr/ui/StoreButtons;->hideTumblrMart(Landroid/view/View;)V|Lapp/hushtumblr/extension/tumblr/ui/StoreButtons;->tumblrMartRoom(I)I|Lapp/hushtumblr/extension/tumblr/ui/StoreButtons;->diamondRoom(I)I|arg_has_clicked_on_premium_diamond

@@ -117,6 +117,7 @@ import app.hushtumblr.extension.tumblr.ui.SideMenu;
 import app.hushtumblr.extension.tumblr.ui.MoreImages;
 import app.hushtumblr.extension.tumblr.ui.DarkControls;
 import app.hushtumblr.extension.tumblr.ui.ReadableText;
+import app.hushtumblr.extension.tumblr.ui.ReplyKeyboard;
 import app.hushtumblr.extension.tumblr.ui.TextSizeForTests;
 import app.hushtumblr.extension.tumblr.ui.VideoFit;
 import app.hushtumblr.extension.tumblr.ui.FeedVideoTap;
@@ -191,7 +192,41 @@ public class PausedHooksTest {
         ReleaseCheck.Stored.CHECKED_AT.savedValue();
         // A Tumblr start a day after the last try asks GitHub for the newest release.
         probes.put(Settings.CHECK_FOR_RELEASES, ReleaseCheckForTests::aStartAsksGitHub);
+        // A start leaves the HushTumblr shortcut off the launcher icon's menu.
+        probes.put(Settings.HIDE_LAUNCHER_SHORTCUT, PausedHooksTest::shortcutLeftOut);
+        // A person Tumblr adds to that menu doesn't get there.
+        probes.put(Settings.HIDE_PEOPLE_SHORTCUTS, PausedHooksTest::personLeftOut);
         return probes;
+    }
+
+    /** Whether a start's look at the launcher menu left the HushTumblr shortcut off it. */
+    private static boolean shortcutLeftOut() {
+        Context app = org.robolectric.RuntimeEnvironment.getApplication();
+        android.content.pm.ShortcutManager manager = app.getSystemService(android.content.pm.ShortcutManager.class);
+        manager.removeAllDynamicShortcuts();
+        SettingsEntry.publishShortcutNow(app);
+        return !onTheMenu(manager, SettingsEntry.SHORTCUT_ID);
+    }
+
+    /** Whether one of Tumblr's people, added the way Tumblr adds them, was kept off the launcher menu. */
+    private static boolean personLeftOut() {
+        Context app = org.robolectric.RuntimeEnvironment.getApplication();
+        android.content.pm.ShortcutManager manager = app.getSystemService(android.content.pm.ShortcutManager.class);
+        manager.removeAllDynamicShortcuts();
+        android.content.pm.ShortcutInfo person = new android.content.pm.ShortcutInfo.Builder(app, "pause-probe-person")
+                .setShortLabel("friend")
+                .setIntent(new android.content.Intent(android.content.Intent.ACTION_VIEW))
+                .setCategories(Collections.singleton(SettingsEntry.PERSON_CATEGORY))
+                .build();
+        SettingsEntry.addDynamicShortcuts(manager, Collections.singletonList(person));
+        return !onTheMenu(manager, "pause-probe-person");
+    }
+
+    private static boolean onTheMenu(android.content.pm.ShortcutManager manager, String id) {
+        for (android.content.pm.ShortcutInfo shortcut : manager.getDynamicShortcuts()) {
+            if (id.equals(shortcut.getId())) return true;
+        }
+        return false;
     }
 
     private static Map<BooleanSetting, List<Probe>> probes() {
@@ -380,6 +415,8 @@ public class PausedHooksTest {
         probes.put(Settings.MORE_IMAGES_PER_POST, Collections.singletonList(() -> MoreImages.imageBlocks(10) != 10));
         // An author's Keep reading cut and Tumblr's height cut both come off.
         probes.put(Settings.UNFOLD_LONG_TEXT, Arrays.asList(() -> !LongText.authorCut(true), () -> LongText.opened(false)));
+        // A post's notes are told not to focus their reply box.
+        probes.put(Settings.NO_REPLY_KEYBOARD, Collections.singletonList(() -> !ReplyKeyboard.focus(1)));
         // A related tag grows to fit its text, a blog's search box gets a shade behind what's typed,
         // and a count under a post gets an auto size that keeps it on one line.
         probes.put(Settings.FIX_HARD_TO_READ_TEXT, Arrays.asList(
@@ -416,6 +453,9 @@ public class PausedHooksTest {
     private static Set<BooleanSetting> probedSwitches(Map<BooleanSetting, List<Probe>> probes) {
         Set<BooleanSetting> covered = new HashSet<>(probes.keySet());
         covered.addAll(dependentSwitches());
+        // An option of Collapse long posts, which changes nothing alone. Its parent, both outcomes and
+        // the pause are held in LongPostsTest (withDontCountPhotosAPostIsCutForItsTextAlone).
+        covered.add(Settings.LONG_POSTS_SKIP_PHOTOS);
         return covered;
     }
 
