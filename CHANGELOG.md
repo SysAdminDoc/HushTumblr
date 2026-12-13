@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* **Tooling:** The release walk knows the new settings pages. It used to take every category page for the settings home, since each page keeps the search box, and failed all ten. A screen dump that comes back empty while Tumblr is busy is tried again too, and a fix to the walk can now land between a release's cut and its publish.
+
 ## 0.0.13 (2026-12-12)
 
 * New **Hide the For you tab** switch on the Interface page, off by default. Tumblr lets you hide every tab at the top of the dashboard except For you. With the switch on, For you is left out of the row too. It takes effect after Tumblr restarts.
