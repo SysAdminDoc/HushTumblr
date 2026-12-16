@@ -5,6 +5,10 @@
 # that is not listed here, and on a line here that no longer matches the code.
 # The exceptions below are restricted to Tumblr 47.6.0.109. Their native preflights and exact
 # DEX fixture tests bind the descriptors to the stated behavior and refuse changed shapes.
+# Only the path|descriptor lines and the descriptors written with a semicolon carry 47.6.0.109's
+# names (checked 2026-12-16). A bare name in the notes (Lqib, Lgcg, Ljam and the like) is from
+# the build the note was first written against. The code no longer names those classes, so
+# retargets didn't carry them, and they don't match 47.6.0.109.
 
 # Mature content. Lkl4.k(Ljgg;)Z is the checked four-register content-label cover predicate.
 # Lbqn.b returns Ldtn and calls Laf1.Y0()Z before the cover predicate, preserving the separate
