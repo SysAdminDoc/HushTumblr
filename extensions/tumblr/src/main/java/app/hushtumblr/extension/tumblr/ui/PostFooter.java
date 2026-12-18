@@ -191,15 +191,20 @@ public final class PostFooter {
      * word. The count itself otherwise. Never throws.
      */
     public static String textCount(String count) {
-        return Boolean.TRUE.equals(SWAPPED.get()) ? "" : count;
+        // Taken once: the answer belongs to the one text just written, not to whatever bolds next.
+        boolean swapped = Boolean.TRUE.equals(SWAPPED.get());
+        SWAPPED.remove();
+        return swapped ? "" : count;
     }
 
     /**
      * Injected where a post's notes screen has written its "12 notes" title. Tumblr's own "Notes" in
-     * its place while Hide note counts is on. The title itself otherwise. Never throws.
+     * its place while Hide note counts is on. The title itself otherwise. Nothing bolds a count in the
+     * title, so unlike {@link #communityCommentsText} it leaves {@link #textCount} alone. Never throws.
      */
     public static String notesTitle(String title) {
-        return countFree(title, NOTES_LABEL, () -> L10n.t("Notes"), "notes count hidden");
+        String word = wordFor(title, NOTES_LABEL, () -> L10n.t("Notes"), "notes count hidden");
+        return word != null ? word : title;
     }
 
     /**

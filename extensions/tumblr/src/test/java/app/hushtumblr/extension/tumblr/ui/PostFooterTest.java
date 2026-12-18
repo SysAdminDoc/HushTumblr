@@ -207,6 +207,17 @@ public class PostFooterTest {
     }
 
     @Test
+    public void aSwappedTextBlanksOnlyTheOneCountBoldedRightAfterIt() {
+        Settings.HIDE_NOTE_COUNTS.save(true);
+        assertEquals("Comments", PostFooter.communityCommentsText("1,234 comments"));
+        assertEquals("", PostFooter.textCount("1,234"));
+        assertEquals("the next count bolded on this thread is its own", "7", PostFooter.textCount("7"));
+
+        assertEquals("Notes", PostFooter.notesTitle("12 notes"));
+        assertEquals("a notes title has no bolded count to blank", "3", PostFooter.textCount("3"));
+    }
+
+    @Test
     public void aMissingTumblrWordFallsBackToHushTumblrs() {
         assertEquals("Notes", PostFooter.tumblrLabel(null, PostFooter.NOTES_LABEL, () -> "Notes"));
         Context context = RuntimeEnvironment.getApplication();
