@@ -108,13 +108,15 @@ public final class DiagnosticRedactor {
      * account's id), are matched whole or after an underscore or hyphen, so an ordinary setting
      * such as {@code hide_paid_partnership} keeps its value. The longer ones may follow any prefix, camel case included ({@code topLevelPostId}),
      * and take a hyphen as well as an underscore. An account's own id is {@link #USER_ID_NAMES}.
+     * Tumblr names a blog by blog_name, blog_id or tumblelog, and a post's reblog_key opens it.
      */
     private static final String CONTENT_ID_NAMES =
             "(?:[a-z0-9]+[_-])*(?:aid|cid|pk)|[a-z0-9_-]*(?:fbid|pk[_-]?id|media[_-]?id|story[_-]?id"
                     + "|post[_-]?id|feedback[_-]?id|video[_-]?id|item[_-]?id|group[_-]?id|page[_-]?id"
                     + "|profile[_-]?id|actor[_-]?id"
                     + "|pin[_-]?id|board[_-]?id|section[_-]?id|conversation[_-]?id"
-                    + "|thread[_-]?id|comment[_-]?id|msg[_-]?id|message[_-]?id)";
+                    + "|thread[_-]?id|comment[_-]?id|msg[_-]?id|message[_-]?id"
+                    + "|blog[_-]?name|blog[_-]?id|tumblelog|reblog[_-]?key)";
     /**
      * Names carrying the id of an account, or a list of them: user_id, userid, userId, user-id and
      * their plurals, after any prefix ({@code X-User-Id}).
@@ -288,6 +290,27 @@ public final class DiagnosticRedactor {
             "(?i)" + EDGE + "(" + USER_ID_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|" + USER_ID_VALUE + ")");
     private static final Pattern CONTENT_ID = Pattern.compile(
             "(?i)" + EDGE + "(" + CONTENT_ID_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|" + CONTENT_ID_VALUE + ")");
+    /**
+     * A file on the phone's shared storage, whose folder and file names are the owner's. A path
+     * under /data is the app's own and reads the same on every phone, so it stays. The path runs
+     * to the next space, quote or bracket, so an earlier rule's [host omitted] inside it stays whole.
+     */
+    private static final Pattern STORAGE_PATH = Pattern.compile(
+            "(?<![A-Za-z0-9_.~/-])/(?:storage|sdcard|mnt/sdcard)(?![A-Za-z0-9_.~-])[^" + SPACE + "\"'<>\\[]*+");
+    /**
+     * A JSON Web Token on its own: base64url parts joined by dots, the first a JSON object, which
+     * always starts eyJ. One behind a credential's name or a scheme went with it already.
+     */
+    private static final Pattern BARE_JWT = Pattern.compile(
+            "(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{8,}+\\.[A-Za-z0-9_-]{2,}+\\.[A-Za-z0-9_-]*+");
+    /**
+     * An email address, or what is left of one after {@link #HOST} took its Tumblr host. The name
+     * in front of the @ is ASCII, so a name glued to a letter outside ASCII waits for
+     * {@link #GLUED_HANDLE}, and a host needs a dot and a top level of letters, so the identity hash
+     * Java prints after a class name ({@code Foo@1a2b3c}) stays.
+     */
+    private static final Pattern EMAIL = Pattern.compile("(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}+@"
+            + "(?:(?:[A-Za-z0-9-]{1,63}+\\.){1,8}[A-Za-z]{2,24}+(?![A-Za-z0-9-])|\\[host omitted\\])");
 
     private DiagnosticRedactor() {
     }
@@ -314,6 +337,9 @@ public final class DiagnosticRedactor {
         passed = replace(CREDENTIAL, passed, "$1=[omitted]");
         passed = replace(USER_ID, passed, "$1=[omitted]");
         passed = replace(CONTENT_ID, passed, "$1=[omitted]");
+        passed = replace(STORAGE_PATH, passed, "[path omitted]");
+        passed = replace(BARE_JWT, passed, "[token omitted]");
+        passed = replace(EMAIL, passed, "[email omitted]");
         passed = replace(BARE_CONTENT_ID, passed, "[id omitted]");
         passed = replace(NAMED_HANDLE, passed, "[handle omitted]");
         return replace(GLUED_HANDLE, passed, "[handle omitted]");

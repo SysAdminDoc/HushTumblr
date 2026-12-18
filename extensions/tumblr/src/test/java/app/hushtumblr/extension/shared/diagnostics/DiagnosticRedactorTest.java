@@ -128,12 +128,59 @@ public class DiagnosticRedactorTest {
         assertEquals("Hid this account", DiagnosticRedactor.redact("Hid " + label(null)));
     }
 
-    @Test public void aHandleOnItsOwnGoesWhileAnEmailAndAnObjectHashStay() {
+    /** The handle rule leaves an email to the email rule and an object hash to nobody. */
+    @Test public void aHandleAndAnEmailGoWhileAnObjectHashStays() {
         String text = DiagnosticRedactor.redact(
                 "@dana.q wrote to dana@example.com from Foo@1a2b3c and mentioned @dana_q2");
 
-        assertEquals("[handle omitted] wrote to dana@example.com from Foo@1a2b3c"
+        assertEquals("[handle omitted] wrote to [email omitted] from Foo@1a2b3c"
                 + " and mentioned [handle omitted]", text);
+    }
+
+    /**
+     * An address goes whole, also when the host rule took its Tumblr host first. A hash Java
+     * prints after a class name has no dot, and an @ after a letter outside ASCII is the handle
+     * rules' to read, so both stay as they were.
+     */
+    @Test public void anEmailAddressGoesWhole() {
+        assertEquals("sent to [email omitted].", DiagnosticRedactor.redact("sent to dana.q+tumblr@mail.example.co.uk."));
+        assertEquals("from [email omitted] at 1790000000000",
+                DiagnosticRedactor.redact("from dana_q@tumblr.com at 1790000000000"));
+        assertEquals("mailto:[email omitted]", DiagnosticRedactor.redact("mailto:DANA@EXAMPLE.ORG"));
+        assertEquals("[Foo@1a2b3c, com.tumblr.Bar@4d5e6f]",
+                DiagnosticRedactor.redact("[Foo@1a2b3c, com.tumblr.Bar@4d5e6f]"));
+        assertEquals("josé@[host omitted]", DiagnosticRedactor.redact("josé@tumblr.com"));
+    }
+
+    /** A JSON Web Token on its own, with no name or scheme in front of it. */
+    @Test public void aBareWebTokenGoes() {
+        assertEquals("retrying with [token omitted] after 401", DiagnosticRedactor.redact("retrying with "
+                + "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3In0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U after 401"));
+        assertEquals("unsigned [token omitted] kept", DiagnosticRedactor.redact(
+                "unsigned eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0. kept"));
+        assertEquals("keyJar.eyJson.done", DiagnosticRedactor.redact("keyJar.eyJson.done"));
+    }
+
+    /** Shared storage holds the owner's own folder and file names; the app's own folders stay. */
+    @Test public void aSharedStoragePathGoesAndTheAppsOwnStays() {
+        assertEquals("saved [path omitted] ok", DiagnosticRedactor.redact(
+                "saved /storage/emulated/0/Download/dana-q-report.txt ok"));
+        assertEquals("read [path omitted] and [path omitted]", DiagnosticRedactor.redact(
+                "read /sdcard/DCIM/IMG_0001.jpg and /storage/1A2B-3C4D/Music/x.mp3"));
+        String[] kept = {
+                "cache /data/user/0/com.tumblr/cache/image_manager_disk_cache",
+                "\tat com.tumblr.storage.StorageManager.open(StorageManager.java:12)",
+                "/storagebox/x and data/sdcard/x",
+        };
+        for (String line : kept) assertEquals(line, DiagnosticRedactor.redact(line));
+    }
+
+    /** Tumblr's names for a blog and for the key that opens a post, which a timeline log prints. */
+    @Test public void aBlogsNameIdAndReblogKeyGo() {
+        assertEquals("blog_name=[omitted] blogId=[omitted] tumblelog=[omitted] reblog_key=[omitted] retries=3",
+                DiagnosticRedactor.redact("blog_name=dana-q blogId: t:Ab12 tumblelog=dana-q reblog_key=Xy9Zk retries=3"));
+        String counters = "blog_name_count=3 blogIdCount=4 reblog_keys_seen=5 reblogged=6 tumblelogs=7";
+        assertEquals(counters, DiagnosticRedactor.redact(counters));
     }
 
     /**
@@ -288,6 +335,7 @@ public class DiagnosticRedactorTest {
             "section_id", "sectionId", "section-id", "conversation_id", "conversationId", "conversation-id",
             "access_hash", "accessHash", "access-hash", "phone", "phone_number", "phoneNumber", "phone-number",
             "X-API-Key", "api-key", "x-goog-api-key", "access-key", "private-key",
+            "blog_name", "blogName", "blog-id", "blogId", "tumblelog", "reblog_key", "reblogKey",
     };
 
     /** A no-break space, the long s and the Kelvin sign, built from code points so no editor swaps them. */
@@ -485,6 +533,13 @@ public class DiagnosticRedactorTest {
             {"@access_token=asciiHandleH14", "asciiHandleH14"},
             {"@sessionid=asciiHandleH15", "asciiHandleH15"},
             {"@user_id=asciiHandleH16", "asciiHandleH16"},
+            // A web token, an email address and a shared storage path, each with no name in front.
+            {"retrying with eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqd3RMZWFrMSJ9.jwtSignatureLeakB1_x after 401",
+                    "eyJzdWIiOiJqd3RMZWFrMSJ9", "jwtSignatureLeakB1_x"},
+            {"wrote to emailLeakB2@example.com", "emailLeakB2"},
+            {"from emailLeakB3@tumblr.com", "emailLeakB3"},
+            {"saved /storage/emulated/0/Download/pathLeakB4.txt", "pathLeakB4"},
+            {"read /sdcard/pathLeakB5/x.jpg", "pathLeakB5"},
     });
 
     @Test public void namedFieldsHideShortValuesAndKeepTheFollowingBuildData() {
