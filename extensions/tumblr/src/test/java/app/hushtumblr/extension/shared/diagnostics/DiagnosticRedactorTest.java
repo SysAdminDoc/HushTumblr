@@ -287,6 +287,7 @@ public class DiagnosticRedactorTest {
             "pin_id", "pinId", "pin-id", "board_id", "boardId", "board-id",
             "section_id", "sectionId", "section-id", "conversation_id", "conversationId", "conversation-id",
             "access_hash", "accessHash", "access-hash", "phone", "phone_number", "phoneNumber", "phone-number",
+            "X-API-Key", "api-key", "x-goog-api-key", "access-key", "private-key",
     };
 
     /** A no-break space, the long s and the Kelvin sign, built from code points so no editor swaps them. */
@@ -630,6 +631,18 @@ public class DiagnosticRedactorTest {
         assertEquals("java.io.IOException: Cookie=[omitted]\n"
                 + "\tSuppressed: java.io.IOException: close failed\n\t\tat app.Foo.close(Foo.java:9)",
                 DiagnosticRedactor.redact(suppressed));
+    }
+
+    /**
+     * A key's name written with a hyphen, the way a header prints it. Only api_key and apikey
+     * counted, so X-API-Key: and api-key= kept their values.
+     */
+    @Test public void aKeyNameWrittenWithAHyphenLosesItsValue() {
+        assertEquals("X-API-Key=[omitted]", DiagnosticRedactor.redact("X-API-Key: k1"));
+        assertEquals("api-key=[omitted]&next=1", DiagnosticRedactor.redact("api-key=k2&next=1"));
+        assertEquals("access-key=[omitted] private-key=[omitted]",
+                DiagnosticRedactor.redact("access-key=k3 private-key=k4"));
+        assertEquals("keyboard-key=on", DiagnosticRedactor.redact("keyboard-key=on"));
     }
 
     /** A word after Bearer or OAuth is a credential only when it looks like one. */
