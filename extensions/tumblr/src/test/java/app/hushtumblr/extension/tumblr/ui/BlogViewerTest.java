@@ -29,6 +29,9 @@ import app.hushtumblr.extension.shared.SettingsContextRule;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
 import app.hushtumblr.extension.shared.settings.HushTumblrPause;
 import app.hushtumblr.extension.shared.settings.PauseForTests;
+import app.hushtumblr.extension.tumblr.rootmute.HushAccountIdentity;
+import app.hushtumblr.extension.tumblr.rootmute.MatureAccountsForTests;
+import app.hushtumblr.extension.tumblr.rootmute.RootPostMutes;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.PatchFamilyForTests;
 import app.hushtumblr.extension.tumblr.settings.Settings;
@@ -87,6 +90,53 @@ public class BlogViewerTest {
     @Test public void aPostOnNoPageSeenKeepsTumblrsRelatedPosts() {
         Settings.FULL_SCREEN_STAYS_ON_BLOG.save(true);
         assertEquals(RELATED, open("BlogPagesTabPosts", "999"));
+    }
+
+    @Test public void aPageNotedForAnotherBlogKeepsTumblrsRelatedPosts() {
+        Settings.FULL_SCREEN_STAYS_ON_BLOG.save(true);
+        BlogViewer.opening("BlogPagesTabPosts");
+        assertEquals(RELATED, BlogViewer.moreContent("someoneelse", "400", RELATED));
+        for (String blog : new String[] {"staff", "Staff", "staff.tumblr.com"}) {
+            BlogViewer.opening("BlogPagesTabPosts");
+            assertEquals(blog, MARKED, BlogViewer.moreContent(blog, "400", RELATED));
+        }
+        assertTrue(BlogPages.pageOf("/v2/blog/t:abc123/posts?npf=true", "staff"));
+        assertFalse(BlogPages.pageOf("/v2/blog/staffer.tumblr.com/posts", "staff"));
+        assertFalse(BlogPages.pageOf("/v2/blog/staff.tumblr.com/posts", null));
+        assertFalse(BlogPages.pageOf("/related/staff/posts", "staff"));
+    }
+
+    @Test public void aLogoutOrAnotherAccountForgetsTheNotedPages() throws JSONException {
+        MatureAccountsForTests.reset();
+        try {
+            MatureAccountsForTests.commit(new Account("account-a"));
+            BlogPages.remember(BlogViewerForTests.PAGE_PATH, BlogViewerForTests.PAGE);
+            MatureAccountsForTests.commit(new Account("account-a"));
+            assertEquals("the same account coming in again", MARKED, BlogPages.pageHolding("400"));
+            MatureAccountsForTests.commit(new Account("account-b"));
+            assertNull("another account", BlogPages.pageHolding("400"));
+            BlogPages.remember(BlogViewerForTests.PAGE_PATH, BlogViewerForTests.PAGE);
+            RootPostMutes.logout();
+            assertNull("a logout", BlogPages.pageHolding("400"));
+        } finally {
+            MatureAccountsForTests.restore();
+        }
+    }
+
+    @Test public void onlyAPlainReplyWithinTheLimitIsReadForRewriting() {
+        assertTrue(ReplyText.readable(null, -1));
+        assertTrue(ReplyText.readable("", 10));
+        assertTrue(ReplyText.readable(" Identity ", 10));
+        assertTrue(ReplyText.readable(null, ReplyText.MOST_BYTES));
+        assertFalse(ReplyText.readable(null, ReplyText.MOST_BYTES + 1));
+        for (String encoding : new String[] {"gzip", "br", "deflate", "gzip, identity"})
+            assertFalse(encoding, ReplyText.readable(encoding, 10));
+    }
+
+    private static final class Account implements HushAccountIdentity {
+        private final String id;
+        Account(String id) { this.id = id; }
+        @Override public String hushAccountId() { return id; }
     }
 
     @Test public void theScreenIsTakenOnlyOnce() {

@@ -13,8 +13,11 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+
+import app.hushtumblr.extension.tumblr.rootmute.RootPostMutes;
 
 /**
  * Full screen stays on the blog (#28): what {@link BlogViewer} and {@link BlogViewerPages} share.
@@ -52,7 +55,32 @@ final class BlogPages {
         }
     };
 
+    /** The credentials and account the notes were taken under. Guarded by PAGES. */
+    private static long epoch = RootPostMutes.credentialEpoch();
+    private static String account;
+
+    /** Held here: RootPostMutes keeps its observers weakly. */
+    private static final Runnable ACCOUNT_CHANGED = BlogPages::accountChanged;
+
+    static {
+        RootPostMutes.addAccountObserver(ACCOUNT_CHANGED);
+    }
+
     private BlogPages() {
+    }
+
+    /**
+     * Another account's blog pages aren't this one's: a logout, new credentials or a different
+     * account forgets every page. The same account's details coming in again keeps them.
+     */
+    private static void accountChanged() {
+        RootPostMutes.AccountSnapshot now = RootPostMutes.accountSnapshot();
+        long credentials = RootPostMutes.credentialEpoch();
+        synchronized (PAGES) {
+            if (credentials != epoch || now != null && account != null && !account.equals(now.accountKey)) PAGES.clear();
+            epoch = credentials;
+            if (now != null) account = now.accountKey;
+        }
     }
 
     /** Whether [screen] lists a blog's own posts. */
@@ -90,6 +118,24 @@ final class BlogPages {
             page = PAGES.get(postId);
         }
         return page == null ? null : mark(page, postId);
+    }
+
+    /**
+     * Whether the noted [page] is [blog]'s own, by the name Tumblr opened the viewer with. A page
+     * that names its blog by id rather than name can't be told apart and counts as the blog's.
+     */
+    static boolean pageOf(String page, String blog) {
+        if (page == null || blog == null || !page.startsWith("/v2/blog/")) return false;
+        String rest = page.substring("/v2/blog/".length());
+        int slash = rest.indexOf('/');
+        if (slash <= 0) return false;
+        String named = rest.substring(0, slash).toLowerCase(Locale.ROOT);
+        if (named.startsWith("t:")) return true;
+        return withoutHost(named).equals(withoutHost(blog.toLowerCase(Locale.ROOT)));
+    }
+
+    private static String withoutHost(String name) {
+        return name.endsWith(".tumblr.com") ? name.substring(0, name.length() - ".tumblr.com".length()) : name;
     }
 
     /** [pathAndQuery] with the marker [value] added to its query. */

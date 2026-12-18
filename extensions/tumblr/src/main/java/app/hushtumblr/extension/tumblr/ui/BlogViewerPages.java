@@ -54,8 +54,9 @@ public final class BlogViewerPages implements Interceptor {
         String after;
         boolean page;
         try {
-            after = BlogPages.blogPage(request.method(), url.host(), url.encodedPath()) ? BlogPages.marker(url.encodedQuery()) : null;
-            page = after == null && BlogPages.blogPage(request.method(), url.host(), url.encodedPath()) && BlogViewer.on();
+            boolean blogPage = BlogPages.blogPage(request.method(), url.host(), url.encodedPath());
+            after = blogPage ? BlogPages.marker(url.encodedQuery()) : null;
+            page = after == null && blogPage && BlogViewer.on();
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.FULL_SCREEN_STAYS_ON_BLOG, BlogViewer.STEP, failure);
             return chain.proceed(request);
@@ -63,7 +64,8 @@ public final class BlogViewerPages implements Interceptor {
         if (after != null) return viewerPage(chain, request, url, after);
         Response response = chain.proceed(request);
         if (!page || !response.isSuccessful()) return response;
-        String body = read(response);
+        String body = ReplyText.read(response);
+        if (body == null) return response;
         try {
             String query = url.encodedQuery();
             BlogPages.remember(url.encodedPath() + (query == null ? "" : "?" + query), body);
@@ -78,7 +80,12 @@ public final class BlogViewerPages implements Interceptor {
         HttpUrl unmarked = url.newBuilder().encodedQuery(BlogPages.unmarked(url.encodedQuery())).build();
         Response response = chain.proceed(request.newBuilder().url(unmarked).build());
         if (!response.isSuccessful()) return response;
-        String body = read(response);
+        String body = ReplyText.read(response);
+        if (body == null) {
+            // The viewer can't read a blog page's shape, so a page too big or still encoded ends its posts here.
+            response.close();
+            return answer(response, BlogPages.emptyViewerPage());
+        }
         try {
             return answer(response, BlogPages.asViewerPage(body, after));
         } catch (Throwable failure) {
@@ -88,16 +95,8 @@ public final class BlogViewerPages implements Interceptor {
     }
 
     private static Response answer(Response response, String body) {
-        return response.newBuilder().removeHeader("Content-Length").body(ResponseBody.create(body, jsonType())).build();
-    }
-
-    private static String read(Response response) throws IOException {
-        try {
-            ResponseBody body = response.body();
-            return body == null ? "" : body.string();
-        } finally {
-            response.close();
-        }
+        return response.newBuilder().removeHeader("Content-Length").removeHeader("Content-Encoding")
+                .body(ResponseBody.create(body, jsonType())).build();
     }
 
     private static MediaType jsonType() {
