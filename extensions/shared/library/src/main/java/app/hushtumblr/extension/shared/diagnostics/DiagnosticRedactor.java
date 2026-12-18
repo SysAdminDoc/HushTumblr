@@ -162,26 +162,26 @@ public final class DiagnosticRedactor {
      * the line after it. An unquoted value without a scheme runs to the end of its line and takes
      * indented continuation lines, but never a Java trace line.
      */
-    private static final String HEADER =
+    private static final Pattern HEADER = Pattern.compile(
             "(?i)" + EDGE + "((?:proxy-)?authorization|set-cookie|cookie)" + SEPARATOR + "(?:" + QUOTED
                     + "|(?:\\r?\\n[ \\t]*(?=" + SCHEME + "[ \\t]))?"
                     + "(?:" + SCHEME + "(?:[ \\t]+|[ \\t]*\\r?\\n[ \\t]*" + NOT_TRACE + ")" + TOKEN
                     + "(?:\\r?\\n[ \\t]*" + TOKEN + "(?=[ \\t]*(?:\\r?\\n|$)))?[^\\r\\n]*"
-                    + "|[^\\r\\n]*(?:\\r?\\n[ \\t]++" + NOT_TRACE + "[^\\r\\n]*)*))";
+                    + "|[^\\r\\n]*(?:\\r?\\n[ \\t]++" + NOT_TRACE + "[^\\r\\n]*)*))");
     /**
      * A name and value pair as HAR files and header dumps print them, {"name": ..., "value": ...},
      * where the name is a header, cookie or id the rules know. Only the value goes.
      */
-    private static final String NAME_VALUE_PAIR =
+    private static final Pattern NAME_VALUE_PAIR = Pattern.compile(
             "(?i)(\\\\*\"name\\\\*\"[ \\t]*:[ \\t]*\\\\*\"(?:(?:proxy-)?authorization|set-cookie|" + CREDENTIAL_NAMES
-                    + "|" + USER_ID_NAMES + "|" + CONTENT_ID_NAMES + ")\\\\*\"[ \\t]*,[ \\t]*\\\\*\"value\\\\*\"[ \\t]*:[ \\t]*)" + QUOTED;
+                    + "|" + USER_ID_NAMES + "|" + CONTENT_ID_NAMES + ")\\\\*\"[ \\t]*,[ \\t]*\\\\*\"value\\\\*\"[ \\t]*:[ \\t]*)" + QUOTED);
     /**
      * A Bearer, OAuth or Basic credential written with no header name in front of it. A word
      * counts as one only with a digit, +, / or = in it, so "OAuth callback" and "Basic settings"
      * stay as written.
      */
-    private static final String BARE_SCHEME =
-            "(?i)" + EDGE + "(bearer|oauth|basic)(?:[ \\t]+|%20)(?=[a-z._~-]*[0-9+/=%])[a-z0-9._~+/=%-]{8,}";
+    private static final Pattern BARE_SCHEME = Pattern.compile(
+            "(?i)" + EDGE + "(bearer|oauth|basic)(?:[ \\t]+|%20)(?=[a-z._~-]*[0-9+/=%])[a-z0-9._~+/=%-]{8,}");
     /** Where a credential's or an id's object or list starts: its name, the separator, then { or [. */
     private static final Pattern BLOCK_START = Pattern.compile("(?i)" + EDGE + "(" + CREDENTIAL_NAMES + "|"
             + USER_ID_NAMES + "|" + CONTENT_ID_NAMES + ")" + SEPARATOR + "(?=[\\[{])");
@@ -222,7 +222,7 @@ public final class DiagnosticRedactor {
      * the JDK's isn't: an id printed in Arabic-Indic digits, as some languages print numbers, went
      * on a phone and stayed in the tests.
      */
-    private static final String BARE_CONTENT_ID = "(?<!\\p{Nd})\\p{Nd}{15,21}(?!\\p{Nd})";
+    private static final Pattern BARE_CONTENT_ID = Pattern.compile("(?<!\\p{Nd})\\p{Nd}{15,21}(?!\\p{Nd})");
     /**
      * A creator's name, as the bundle writes it into a toast or a banner: between Unicode's
      * first-strong isolate U+2068 and its pop U+2069. Every toast is written to the buffer as it
@@ -230,7 +230,7 @@ public final class DiagnosticRedactor {
      * around it. The isolate pair marks it in every language. A run with no pop is cut to the
      * end of the line, so a name that lost its closing mark is still not printed.
      */
-    private static final String ISOLATED_NAME = "⁨[^⁩\\n]*⁩?";
+    private static final Pattern ISOLATED_NAME = Pattern.compile("⁨[^⁩\\n]*⁩?");
     /**
      * A name right after @ that the credential, user id or content id rules would otherwise
      * redact: {@code @token}, {@code @access_token}, {@code @sessionid}, {@code @user_id}. Left to
@@ -249,30 +249,45 @@ public final class DiagnosticRedactor {
      * One naming a credential or an id the redactor knows waits for {@link #NAMED_HANDLE}
      * instead, so the value behind {@code @token=secret} is not left holding the name's = sign.
      */
-    private static final String HANDLE = "(?<![A-Za-z0-9_.@/:])(?<![^\\x00-\\x7F])@(?!(?i:"
-            + KNOWN_HANDLE_NAME + "))[A-Za-z0-9_.]{2,}";
+    private static final Pattern HANDLE = Pattern.compile("(?<![A-Za-z0-9_.@/:])(?<![^\\x00-\\x7F])@(?!(?i:"
+            + KNOWN_HANDLE_NAME + "))[A-Za-z0-9_.]{2,}");
     /**
      * A handle straight after a character outside ASCII, taken last. Taken first, it took the
      * name out of {@code é@token=secret} or {@code josé@tumblr.com/dana.q.1987} and left the
      * secret or the path behind, so the credential, id and host rules see it before it goes.
      */
-    private static final String GLUED_HANDLE = "(?<=[^\\x00-\\x7F])@[A-Za-z0-9_.]{2,}";
+    private static final Pattern GLUED_HANDLE = Pattern.compile("(?<=[^\\x00-\\x7F])@[A-Za-z0-9_.]{2,}");
     /**
      * A handle naming a credential, a user id or a content id, taken last for the same reason as
      * {@link #GLUED_HANDLE}: taken first, it left {@code @token=secret}, {@code @sessionid=100012}
      * and {@code @user_id=100012} holding their values, since the name behind the @ was gone by
      * the time the credential, user id and content id rules ran.
      */
-    private static final String NAMED_HANDLE = "(?<![A-Za-z0-9_.@/:])(?<![^\\x00-\\x7F])@(?=(?i:"
-            + KNOWN_HANDLE_NAME + "))[A-Za-z0-9_.]{2,}";
+    private static final Pattern NAMED_HANDLE = Pattern.compile("(?<![A-Za-z0-9_.@/:])(?<![^\\x00-\\x7F])@(?=(?i:"
+            + KNOWN_HANDLE_NAME + "))[A-Za-z0-9_.]{2,}");
     /**
      * One of Tumblr's hosts without a scheme, with any port or path after it. The subdomain is
      * optional: the rule asked for one before, so {@code tmblr.co/abc} passed while
      * {@code www.tmblr.co/abc} didn't. A host has to end at a word edge, so a package name
      * ({@code com.tumblr}) and a longer name ({@code tmblr.coffee}) stay.
      */
-    private static final String HOST =
-            "(?i)" + EDGE + "(?:[a-z0-9-]+\\.)*" + HOST_SUFFIXES + EDGE + "(?:[:/][^" + SPACE + "\"'<>]*)?";
+    private static final Pattern HOST = Pattern.compile(
+            "(?i)" + EDGE + "(?:[a-z0-9-]+\\.)*" + HOST_SUFFIXES + EDGE + "(?:[:/][^" + SPACE + "\"'<>]*)?");
+    /** An address with a scheme: https://, tumblr:// or any other. */
+    private static final Pattern URL = Pattern.compile(
+            "(?i)" + EDGE + "[a-z][a-z0-9+.-]*://[^" + SPACE + "\"'<>]+");
+    /** A password, whose unquoted value runs to the end of its line. */
+    private static final Pattern PASSWORD = Pattern.compile(
+            "(?i)" + EDGE + "(" + PASSWORD_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|[^\\r\\n]*)");
+    /** A phone number, a credential, an account id and a content id, each with its own value's shape. */
+    private static final Pattern PHONE = Pattern.compile(
+            "(?i)" + EDGE + "(" + PHONE_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|" + PHONE_VALUE + ")");
+    private static final Pattern CREDENTIAL = Pattern.compile(
+            "(?i)" + EDGE + "(" + CREDENTIAL_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|[^" + SPACE + ",&\"'<>]+)");
+    private static final Pattern USER_ID = Pattern.compile(
+            "(?i)" + EDGE + "(" + USER_ID_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|" + USER_ID_VALUE + ")");
+    private static final Pattern CONTENT_ID = Pattern.compile(
+            "(?i)" + EDGE + "(" + CONTENT_ID_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|" + CONTENT_ID_VALUE + ")");
 
     private DiagnosticRedactor() {
     }
@@ -284,30 +299,28 @@ public final class DiagnosticRedactor {
         return plain == once ? once : withoutPrivateValues(plain);
     }
 
-    /** Every rule, in order. */
+    /** Every rule, in order, each compiled once. */
     private static String withoutPrivateValues(String text) {
-        String passed = text
-                .replaceAll(ISOLATED_NAME, "[name omitted]")
-                .replaceAll(HANDLE, "[handle omitted]")
-                .replaceAll("(?i)" + EDGE + "[a-z][a-z0-9+.-]*://[^" + SPACE + "\"'<>]+", "[url omitted]")
-                .replaceAll(HOST, "[host omitted]")
-                .replaceAll(NAME_VALUE_PAIR, "$1[omitted]")
-                .replaceAll(HEADER, "$1=[omitted]")
-                .replaceAll(BARE_SCHEME, "$1 [omitted]")
-                .replaceAll("(?i)" + EDGE + "(" + PASSWORD_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|[^\\r\\n]*)",
-                        "$1=[omitted]");
-        return withoutCredentialBlocks(passed)
-                .replaceAll("(?i)" + EDGE + "(" + PHONE_NAMES + ")" + SEPARATOR
-                        + "(?:" + QUOTED + "|" + PHONE_VALUE + ")", "$1=[omitted]")
-                .replaceAll("(?i)" + EDGE + "(" + CREDENTIAL_NAMES + ")" + SEPARATOR
-                        + "(?:" + QUOTED + "|[^" + SPACE + ",&\"'<>]+)", "$1=[omitted]")
-                .replaceAll("(?i)" + EDGE + "(" + USER_ID_NAMES + ")" + SEPARATOR
-                        + "(?:" + QUOTED + "|" + USER_ID_VALUE + ")", "$1=[omitted]")
-                .replaceAll("(?i)" + EDGE + "(" + CONTENT_ID_NAMES + ")" + SEPARATOR
-                        + "(?:" + QUOTED + "|" + CONTENT_ID_VALUE + ")", "$1=[omitted]")
-                .replaceAll(BARE_CONTENT_ID, "[id omitted]")
-                .replaceAll(NAMED_HANDLE, "[handle omitted]")
-                .replaceAll(GLUED_HANDLE, "[handle omitted]");
+        String passed = replace(ISOLATED_NAME, text, "[name omitted]");
+        passed = replace(HANDLE, passed, "[handle omitted]");
+        passed = replace(URL, passed, "[url omitted]");
+        passed = replace(HOST, passed, "[host omitted]");
+        passed = replace(NAME_VALUE_PAIR, passed, "$1[omitted]");
+        passed = replace(HEADER, passed, "$1=[omitted]");
+        passed = replace(BARE_SCHEME, passed, "$1 [omitted]");
+        passed = replace(PASSWORD, passed, "$1=[omitted]");
+        passed = withoutCredentialBlocks(passed);
+        passed = replace(PHONE, passed, "$1=[omitted]");
+        passed = replace(CREDENTIAL, passed, "$1=[omitted]");
+        passed = replace(USER_ID, passed, "$1=[omitted]");
+        passed = replace(CONTENT_ID, passed, "$1=[omitted]");
+        passed = replace(BARE_CONTENT_ID, passed, "[id omitted]");
+        passed = replace(NAMED_HANDLE, passed, "[handle omitted]");
+        return replace(GLUED_HANDLE, passed, "[handle omitted]");
+    }
+
+    private static String replace(Pattern rule, String text, String with) {
+        return rule.matcher(text).replaceAll(with);
     }
 
     /**
