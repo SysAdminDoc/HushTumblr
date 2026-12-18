@@ -79,6 +79,24 @@ public final class DiagnosticRedactor {
     /** Tumblr's phone fields, matched whole so phoneCount and headphone remain readable. */
     private static final String PHONE_NAMES = "phone(?:[_-]?number)?";
     /**
+     * Where a name may start: not straight after a letter, digit, underscore or hyphen, so only
+     * where its run of name characters does. {@link #EDGE} also let a rule start again after
+     * every hyphen inside a run, each try read the rest of the run, and a long hyphenated run
+     * took quadratic time. The names take a hyphenated prefix themselves instead. Case is
+     * switched off inside it for the same reason as in {@link #EDGE}.
+     */
+    private static final String NAME_START = "(?-i:(?<![A-Za-z0-9_-]))";
+    /**
+     * The rest of a name after the word that makes it one, taken once and never given back. It
+     * stops before the hyphen of a -> separator.
+     */
+    private static final String NAME_TAIL = "(?:[a-z0-9_]++|-(?!>))*+";
+    /**
+     * Any part of a name's run up to a hyphen, for the names matched whole: {@link #EDGE} let them
+     * start after a hyphen ({@code X-IG-mid}), and {@link #NAME_START} starts at the run.
+     */
+    private static final String AFTER_HYPHEN = "(?:[a-z0-9_-]*-)?";
+    /**
      * Credential and device names kept from the shared redaction rules this class was built on:
      * sessionid, ds_user_id and csrftoken are cookie names a session can use, and rur, mid and
      * ig_did go with them. family_device_id, X-IG-Device-ID, X-IG-Android-ID and advertiser_id are
@@ -93,14 +111,22 @@ public final class DiagnosticRedactor {
      * purpose: a name nobody thought of stays hidden.
      */
     private static final String CREDENTIAL_NAMES =
-            "[a-z0-9_-]*(?:token|session|sessionid|secret|password|passwd|passphrase|passcode|signature"
+            "(?>[a-z0-9_-]*?(?:token|session|sessionid|secret|password|passwd|passphrase|passcode|signature"
                     + "|cookie|credential|api[_-]?key|access[_-]?key|private[_-]?key|device[_-]?id|install[_-]?id"
                     + "|openudid|android[_-]?id|ds_user_id|ig_did|machine[_-]?id|advertiser[_-]?id"
-                    + "|advertising[_-]?id|adid)[a-z0-9_-]*"
-                    + "|(?!" + ORDINARY_WORDS + "(?![a-z0-9_]|-(?!>)))[a-z0-9_-]*(?:sid|uid|iid|auth)[a-z0-9_-]*"
-                    + "|rur|mid|pwd|access[_-]?hash|" + PHONE_NAMES;
+                    + "|advertising[_-]?id|adid)" + NAME_TAIL + ")"
+                    + "|(?!-*+" + ORDINARY_WORDS + "(?![a-z0-9_]|-(?!>)))(?>[a-z0-9_-]*?(?:sid|uid|iid|auth)" + NAME_TAIL + ")"
+                    + "|" + AFTER_HYPHEN + "(?:rur|mid|pwd|access[_-]?hash|" + PHONE_NAMES + ")";
+    /** The longer names of {@link #CONTENT_ID_NAMES}, after any prefix. */
+    private static final String LONG_ID_NAMES = "[a-z0-9_-]*(?:fbid|pk[_-]?id|media[_-]?id|story[_-]?id"
+            + "|post[_-]?id|feedback[_-]?id|video[_-]?id|item[_-]?id|group[_-]?id|page[_-]?id"
+            + "|profile[_-]?id|actor[_-]?id"
+            + "|pin[_-]?id|board[_-]?id|section[_-]?id|conversation[_-]?id"
+            + "|thread[_-]?id|comment[_-]?id|msg[_-]?id|message[_-]?id"
+            + "|blog[_-]?name|blog[_-]?id|tumblelog|reblog[_-]?key)";
     /** Names whose unquoted value can hold spaces and semicolons, so it runs to the end of its line. */
-    private static final String PASSWORD_NAMES = "[a-z0-9_-]*(?:password|passwd|passphrase|passcode)[a-z0-9_-]*|pwd";
+    private static final String PASSWORD_NAMES =
+            "(?>[a-z0-9_-]*?(?:password|passwd|passphrase|passcode)" + NAME_TAIL + ")|" + AFTER_HYPHEN + "pwd";
     /**
      * Names carrying the id of one account, post, reply or message. Each of these resolves to
      * something somebody can open, so a shared report would otherwise carry a slice of what was
@@ -109,14 +135,11 @@ public final class DiagnosticRedactor {
      * such as {@code hide_paid_partnership} keeps its value. The longer ones may follow any prefix, camel case included ({@code topLevelPostId}),
      * and take a hyphen as well as an underscore. An account's own id is {@link #USER_ID_NAMES}.
      * Tumblr names a blog by blog_name, blog_id or tumblelog, and a post's reblog_key opens it.
+     *
+     * <p>A short name ends its run, since the rules want a separator after it, so the parts in
+     * front of it are taken once and never given back.
      */
-    private static final String CONTENT_ID_NAMES =
-            "(?:[a-z0-9]+[_-])*(?:aid|cid|pk)|[a-z0-9_-]*(?:fbid|pk[_-]?id|media[_-]?id|story[_-]?id"
-                    + "|post[_-]?id|feedback[_-]?id|video[_-]?id|item[_-]?id|group[_-]?id|page[_-]?id"
-                    + "|profile[_-]?id|actor[_-]?id"
-                    + "|pin[_-]?id|board[_-]?id|section[_-]?id|conversation[_-]?id"
-                    + "|thread[_-]?id|comment[_-]?id|msg[_-]?id|message[_-]?id"
-                    + "|blog[_-]?name|blog[_-]?id|tumblelog|reblog[_-]?key)";
+    private static final String CONTENT_ID_NAMES = AFTER_HYPHEN + "(?:[a-z0-9]++_)*+(?:aid|cid|pk)|" + LONG_ID_NAMES;
     /**
      * Names carrying the id of an account, or a list of them: user_id, userid, userId, user-id and
      * their plurals, after any prefix ({@code X-User-Id}).
@@ -131,25 +154,29 @@ public final class DiagnosticRedactor {
      * A name's closing quote: plain, escaped once or more when the JSON is itself inside a string,
      * as a unicode escape, as HTML or percent-encoded.
      */
-    private static final String QUOTE_MARK = "(?:\\\\*[\"']|" + ESCAPED_QUOTE + "|&quot;|%22)";
+    private static final String QUOTE_MARK = "(?:\\\\*+[\"']|" + ESCAPED_QUOTE + "|&quot;|%22)";
     /**
      * What comes between a name and its value: spaces, the name's closing quote, then =, :, =>
      * or ->, written plain or percent-encoded. It never crosses a line break, so a name at the end
-     * of a line can't take the stack frame printed under it.
+     * of a line can't take the stack frame printed under it. Each run of spaces is taken whole and
+     * never given back: two runs side by side could split a long run every way, which took
+     * quadratic time.
      */
-    private static final String SEPARATOR = "[ \\t]*" + QUOTE_MARK + "?[ \\t]*(?:=>|->|[=:]|%3[ad])[ \\t]*";
+    private static final String SEPARATOR = "[ \\t]*+" + QUOTE_MARK + "?[ \\t]*+(?:=>|->|[=:]|%3[ad])[ \\t]*+";
     /**
      * A quoted value, whole. A double-quoted one ends at a quote escaped exactly as its opening
      * one was, so an escaped quote inside a JSON string, or JSON inside a string, doesn't end it
      * early. Values quoted by unicode escape, HTML or percent-encoding end at the same mark. An
-     * unclosed one runs to the end of its line.
+     * unclosed one runs to the end of its line. A value ends every rule it's in, so nothing after
+     * it needs a character back: each loop is possessive, and so keeps no backtracking state per
+     * character, which overflowed the JVM's stack on a long value.
      */
     private static final String QUOTED =
-            "(?:(?<q>\\\\*)\"(?:[^\\\\\"\\r\\n]|\\\\++(?!\")|(?!\\k<q>\")\\\\+\")*(?:\\k<q>\")?"
-                    + "|'(?:[^\\\\'\\r\\n]|\\\\.)*'?"
-                    + "|" + ESCAPED_QUOTE + "(?:(?!" + ESCAPED_QUOTE + ")[^\\r\\n])*(?:" + ESCAPED_QUOTE + ")?"
-                    + "|&quot;(?:(?!&quot;)[^\\r\\n])*(?:&quot;)?"
-                    + "|%22(?:(?!%22)[^" + SPACE + "&])*(?:%22)?)";
+            "(?:(?<q>\\\\*+)\"(?:[^\\\\\"\\r\\n]|\\\\++(?!\")|(?!\\k<q>\")\\\\+\")*+(?:\\k<q>\")?"
+                    + "|'(?:[^\\\\'\\r\\n]|\\\\.)*+'?"
+                    + "|" + ESCAPED_QUOTE + "(?:(?!" + ESCAPED_QUOTE + ")[^\\r\\n])*+(?:" + ESCAPED_QUOTE + ")?"
+                    + "|&quot;(?:(?!&quot;)[^\\r\\n])*+(?:&quot;)?"
+                    + "|%22(?:(?!%22)[^" + SPACE + "&])*+(?:%22)?)";
     /** The schemes an Authorization value names before its credential. */
     private static final String SCHEME = "(?:bearer|basic|digest|oauth|negotiate)";
     /** A credential's characters: the token68 of RFC 9110, and percent signs. */
@@ -169,14 +196,16 @@ public final class DiagnosticRedactor {
                     + "|(?:\\r?\\n[ \\t]*(?=" + SCHEME + "[ \\t]))?"
                     + "(?:" + SCHEME + "(?:[ \\t]+|[ \\t]*\\r?\\n[ \\t]*" + NOT_TRACE + ")" + TOKEN
                     + "(?:\\r?\\n[ \\t]*" + TOKEN + "(?=[ \\t]*(?:\\r?\\n|$)))?[^\\r\\n]*"
-                    + "|[^\\r\\n]*(?:\\r?\\n[ \\t]++" + NOT_TRACE + "[^\\r\\n]*)*))");
+                    + "|[^\\r\\n]*+(?:\\r?\\n[ \\t]++" + NOT_TRACE + "[^\\r\\n]*+)*+))");
     /**
      * A name and value pair as HAR files and header dumps print them, {"name": ..., "value": ...},
-     * where the name is a header, cookie or id the rules know. Only the value goes.
+     * where the name is a header, cookie or id the rules know. Only the value goes. It starts
+     * where a run of backslashes does, or a try at every backslash of a long run read the rest of it.
      */
     private static final Pattern NAME_VALUE_PAIR = Pattern.compile(
-            "(?i)(\\\\*\"name\\\\*\"[ \\t]*:[ \\t]*\\\\*\"(?:(?:proxy-)?authorization|set-cookie|" + CREDENTIAL_NAMES
-                    + "|" + USER_ID_NAMES + "|" + CONTENT_ID_NAMES + ")\\\\*\"[ \\t]*,[ \\t]*\\\\*\"value\\\\*\"[ \\t]*:[ \\t]*)" + QUOTED);
+            "(?i)(?<!\\\\)(\\\\*+\"name\\\\*+\"[ \\t]*+:[ \\t]*+\\\\*+\"(?:(?:proxy-)?authorization|set-cookie|"
+                    + CREDENTIAL_NAMES + "|" + USER_ID_NAMES + "|" + CONTENT_ID_NAMES
+                    + ")\\\\*+\"[ \\t]*+,[ \\t]*+\\\\*+\"value\\\\*+\"[ \\t]*+:[ \\t]*+)" + QUOTED);
     /**
      * A Bearer, OAuth or Basic credential written with no header name in front of it. A word
      * counts as one only with a digit, +, / or = in it, so "OAuth callback" and "Basic settings"
@@ -185,7 +214,7 @@ public final class DiagnosticRedactor {
     private static final Pattern BARE_SCHEME = Pattern.compile(
             "(?i)" + EDGE + "(bearer|oauth|basic)(?:[ \\t]+|%20)(?=[a-z._~-]*[0-9+/=%])[a-z0-9._~+/=%-]{8,}");
     /** Where a credential's or an id's object or list starts: its name, the separator, then { or [. */
-    private static final Pattern BLOCK_START = Pattern.compile("(?i)" + EDGE + "(" + CREDENTIAL_NAMES + "|"
+    private static final Pattern BLOCK_START = Pattern.compile("(?i)" + NAME_START + "(" + CREDENTIAL_NAMES + "|"
             + USER_ID_NAMES + "|" + CONTENT_ID_NAMES + ")" + SEPARATOR + "(?=[\\[{])");
     /** How far an object or list is followed before it's cut at the end of its first line. */
     private static final int BLOCK_MAX_CHARS = 8_192;
@@ -201,15 +230,15 @@ public final class DiagnosticRedactor {
      * end of its line. Angle brackets are part of it, as in {@code user_id=<id>}, and so are square
      * ones, so a list the block rule already cut to {@code [omitted]} is taken whole.
      */
-    private static final String USER_ID_VALUE = "[^ \\t\\r\\n;&\"')}]*(?:[ \\t]++(?![a-z][a-z0-9_-]*" + SEPARATOR
-            + ")[^ \\t\\r\\n;&\"')}]*)*";
+    private static final String USER_ID_VALUE = "[^ \\t\\r\\n;&\"')}]*+(?:[ \\t]++(?![a-z][a-z0-9_-]*" + SEPARATOR
+            + ")[^ \\t\\r\\n;&\"')}]*+)*+";
     /**
      * A formatted phone number can contain spaces and parentheses. A space continues its value
      * only before another digit or opening parenthesis, so a following retries=3 stays visible.
      * The no-break space and decimal digits are explicit for the JDK and Android's ICU engine.
      */
     private static final String PHONE_VALUE =
-            "[+(]*\\p{Nd}(?:[\\p{Nd}().+-]|[ \\t\\xA0]++(?=[\\p{Nd}(]))*";
+            "[+(]*+\\p{Nd}(?:[\\p{Nd}().+-]|[ \\t\\xA0]++(?=[\\p{Nd}(]))*+";
     /**
      * A bare id, for the places that print a list of them with no name in front. A Tumblr post's
      * id runs to eighteen digits, and the Meta ids this rule was first written for are fifteen or
@@ -238,10 +267,11 @@ public final class DiagnosticRedactor {
      * redact: {@code @token}, {@code @access_token}, {@code @sessionid}, {@code @user_id}. Left to
      * {@link #HANDLE}, taken first, it took the name out of {@code @token=secret} and left the
      * value behind, the same way a name glued to a non-ASCII letter did. {@link #NAMED_HANDLE}
-     * waits for those rules instead.
+     * waits for those rules instead. Only the start of a name is read here, with no separator
+     * after it, so a short id name is the first part of its run that starts with one.
      */
-    private static final String KNOWN_HANDLE_NAME =
-            "(?:" + CREDENTIAL_NAMES + "|" + USER_ID_NAMES + "|" + CONTENT_ID_NAMES + ")";
+    private static final String KNOWN_HANDLE_NAME = "(?:" + CREDENTIAL_NAMES + "|" + USER_ID_NAMES
+            + "|(?:(?!aid|cid|pk)[a-z0-9]++[_-])*+(?:aid|cid|pk)|" + LONG_ID_NAMES + ")";
     /**
      * An account handle, which starts with @ and stands on its own. One glued to something in
      * front of it is not a handle: an email address, or the identity hash Java prints after a
@@ -271,25 +301,27 @@ public final class DiagnosticRedactor {
      * One of Tumblr's hosts without a scheme, with any port or path after it. The subdomain is
      * optional: the rule asked for one before, so {@code tmblr.co/abc} passed while
      * {@code www.tmblr.co/abc} didn't. A host has to end at a word edge, so a package name
-     * ({@code com.tumblr}) and a longer name ({@code tmblr.coffee}) stay.
+     * ({@code com.tumblr}) and a longer name ({@code tmblr.coffee}) stay. A label is at most 63
+     * characters and a host has at most ten in front of Tumblr's, as DNS allows: unbounded, a try
+     * at every label of a long dotted or hyphenated run read the rest of it.
      */
-    private static final Pattern HOST = Pattern.compile(
-            "(?i)" + EDGE + "(?:[a-z0-9-]+\\.)*" + HOST_SUFFIXES + EDGE + "(?:[:/][^" + SPACE + "\"'<>]*)?");
-    /** An address with a scheme: https://, tumblr:// or any other. */
+    private static final Pattern HOST = Pattern.compile("(?i)" + EDGE + "(?:[a-z0-9-]{1,63}+\\.){0,10}"
+            + HOST_SUFFIXES + EDGE + "(?:[:/][^" + SPACE + "\"'<>]*+)?");
+    /** An address with a scheme of up to 64 characters: https://, tumblr:// or any other. */
     private static final Pattern URL = Pattern.compile(
-            "(?i)" + EDGE + "[a-z][a-z0-9+.-]*://[^" + SPACE + "\"'<>]+");
+            "(?i)" + EDGE + "[a-z][a-z0-9+.-]{0,63}+://[^" + SPACE + "\"'<>]++");
     /** A password, whose unquoted value runs to the end of its line. */
     private static final Pattern PASSWORD = Pattern.compile(
-            "(?i)" + EDGE + "(" + PASSWORD_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|[^\\r\\n]*)");
+            "(?i)" + NAME_START + "(" + PASSWORD_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|[^\\r\\n]*+)");
     /** A phone number, a credential, an account id and a content id, each with its own value's shape. */
     private static final Pattern PHONE = Pattern.compile(
             "(?i)" + EDGE + "(" + PHONE_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|" + PHONE_VALUE + ")");
-    private static final Pattern CREDENTIAL = Pattern.compile(
-            "(?i)" + EDGE + "(" + CREDENTIAL_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|[^" + SPACE + ",&\"'<>]+)");
+    private static final Pattern CREDENTIAL = Pattern.compile("(?i)" + NAME_START + "(" + CREDENTIAL_NAMES + ")"
+            + SEPARATOR + "(?:" + QUOTED + "|[^" + SPACE + ",&\"'<>]++)");
     private static final Pattern USER_ID = Pattern.compile(
-            "(?i)" + EDGE + "(" + USER_ID_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|" + USER_ID_VALUE + ")");
-    private static final Pattern CONTENT_ID = Pattern.compile(
-            "(?i)" + EDGE + "(" + CONTENT_ID_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|" + CONTENT_ID_VALUE + ")");
+            "(?i)" + NAME_START + "(" + USER_ID_NAMES + ")" + SEPARATOR + "(?:" + QUOTED + "|" + USER_ID_VALUE + ")");
+    private static final Pattern CONTENT_ID = Pattern.compile("(?i)" + NAME_START + "(" + CONTENT_ID_NAMES + ")"
+            + SEPARATOR + "(?:" + QUOTED + "|" + CONTENT_ID_VALUE + ")");
     /**
      * A file on the phone's shared storage, whose folder and file names are the owner's. A path
      * under /data is the app's own and reads the same on every phone, so it stays. The path runs

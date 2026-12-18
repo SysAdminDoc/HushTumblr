@@ -846,6 +846,35 @@ public class DiagnosticRedactorTest {
         assertEquals("Grösse: 3 MB", DiagnosticRedactor.redact("Größe: 3 MB"));
     }
 
+    /**
+     * The shapes that made a rule try every split of a long run, try again from every hyphen,
+     * label or backslash in it, or keep a backtracking frame per character. At this size each one
+     * ran for minutes or overflowed the stack; an export would hang or die on one long line.
+     */
+    @Test(timeout = 120_000) public void aLongPathologicalLineIsRedactedQuickly() {
+        String[] shapes = {
+                "token" + longRun(" "), longRun("a-"), longRun("token-"), longRun("x-sid-"), longRun("a_"),
+                longRun("a."), longRun("a+."), longRun("\\"), "token=\"" + longRun("a"), "token='" + longRun("a"),
+                "token=\"" + longRun("\\\\\\\""), "user_id=" + longRun("a "), "Cookie: x" + longRun("\n  a"),
+                "phone=1" + longRun(" 1"), longRun("a.") + "@", "/storage/" + longRun("a/"),
+        };
+        for (String shape : shapes) {
+            long start = System.nanoTime();
+            String redacted = DiagnosticRedactor.redact(shape);
+            long millis = (System.nanoTime() - start) / 1_000_000;
+            assertTrue("a line starting " + shape.substring(0, 12).replace("\n", "\\n") + " took " + millis + " ms",
+                    millis < 5_000);
+            assertFalse(redacted.isEmpty());
+        }
+    }
+
+    /** [unit] repeated to 200,000 characters. */
+    private static String longRun(String unit) {
+        StringBuilder run = new StringBuilder(200_000 + unit.length());
+        while (run.length() < 200_000) run.append(unit);
+        return run.toString();
+    }
+
     /** A no-break space is part of a value, and an id in another script's digits is still an id. */
     @Test public void aNoBreakSpaceOrAnotherScriptsDigitsHideNothing() {
         assertEquals("access_token=[omitted] next", DiagnosticRedactor.redact("access_token=a" + NBSP + "b next"));
