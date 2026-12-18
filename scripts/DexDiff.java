@@ -1788,7 +1788,7 @@ public class DexDiff {
      * What keeps [merged] from carrying every classes*.dex at [base]'s root byte for byte, and no
      * other classes*.dex there: "lacks", "changes" and "adds" with the entry names, or nothing.
      *
-     * <p>The comparison reads a bundle's merge, which carries no signature, while Meta's signer is
+     * <p>The comparison reads a bundle's merge, which carries no signature, while Tumblr's signer is
      * checked on base.apk and the device half runs base.apk. The CLI's merger copies base.apk's
      * classes*.dex as they are; other dex a merge carries (the Facebook sibling's 580 in-app
      * browser's, from split_heliumcore.apk, twice) came from the splits under other names.
@@ -9031,7 +9031,7 @@ public class DexDiff {
         for (Map.Entry<String, String> e : before.entrySet()) {
             if (prints(after.get(e.getKey())).size() < prints(e.getValue()).size()) removed.add(e.getKey());
         }
-        // The clean side is Meta's build, which carries none of the bundle's code. A merged bundle
+        // The clean side is Tumblr's own build, which carries none of the bundle's code. A merged bundle
         // carries no signature to prove that the way base.apk does, and a patched build on the clean
         // side would hide everything the bundle added.
         Set<String> cleanOwn = new TreeSet<>();
@@ -9064,7 +9064,7 @@ public class DexDiff {
         int problems = 0;
         if (!baseMismatch.isEmpty()) {
             System.out.println("[diff] FAIL: the clean APK " + clean.getName() + " doesn't carry " + signedBase.getName()
-                    + "'s code as it is: it " + String.join("; ", baseMismatch) + ". Meta's signer was checked on "
+                    + "'s code as it is: it " + String.join("; ", baseMismatch) + ". Tumblr's signer was checked on "
                     + signedBase.getName() + ", so this would compare against code nobody checked.");
             problems++;
         } else if (signedBase != null) {
