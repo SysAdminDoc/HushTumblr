@@ -28,7 +28,8 @@ final class RootPostMuteStore {
 
     static final String REBLOGS = "reblogs:", ORIGINALS = "originals:";
 
-    static boolean validRoot(String id) { return id != null && id.matches("[1-9][0-9]{0,29}"); }
+    static boolean validRoot(String id) { return id != null && ROOT.matcher(id).matches(); }
+    private static final Pattern ROOT = Pattern.compile("[1-9][0-9]{0,29}"), ACCOUNT = Pattern.compile("[0-9a-f]{64}");
     /** One blog's reblogs or its originals. Blog names are stored lowercased, as Tumblr sends them. */
     static boolean validBlogRule(String entry) { return entry != null && BLOG_RULE.matcher(entry).matches(); }
     private static final Pattern BLOG_RULE = Pattern.compile("(reblogs|originals):[a-z0-9-]{1,64}");
@@ -41,7 +42,7 @@ final class RootPostMuteStore {
     static boolean validEntry(String entry) { return validRoot(entry) || validBlogRule(entry); }
     static boolean reblogRule(String rule) { return rule.startsWith(REBLOGS); }
     static String ruleBlog(String rule) { return rule.substring(rule.indexOf(':') + 1); }
-    private static boolean validAccount(String key) { return key != null && key.matches("[0-9a-f]{64}"); }
+    private static boolean validAccount(String key) { return key != null && ACCOUNT.matcher(key).matches(); }
 
     Set<String> roots(String account) {
         Set<String> roots = accounts.get(account);
