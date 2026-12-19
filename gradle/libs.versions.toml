@@ -68,6 +68,15 @@ httpclient = "4.5.14"
 # AGP 9.5.3's build tools ask for is outside CVE-2025-8916, and GitHub's advisory database lists
 # its bcprov inside CVE-2026-8763 and CVE-2026-13506 and its bcpkix inside CVE-2026-5588.
 bouncycastle = "1.87"
+# Test-only pins for :patches and :extensions:tumblr.
+junit = "4.13.2"
+# The apksig the patcher above brings at run time, on the patch tests' compile classpath as well.
+apksig = "9.1.1"
+# The module and commit the patcher above brings at run time (2.9.0, 2.8.2 and 2.7.0 all bring
+# e016e76dcc), on the patch tests' compile classpath as well. Gradle keeps whichever of two commits
+# sorts higher, not the newer one, so this pin moves with the patcher. REAndroid's own arsclib is a
+# different module sharing the com.reandroid classes, so it can't stand in for this one.
+arsclib = "e016e76dcc"
 
 [libraries]
 # Maven Central's copy since plugin 2.3.0. Its 2.8.2 jar is byte for byte the GitHub Packages one
@@ -77,6 +86,9 @@ annotation = { module = "androidx.annotation:annotation", version.ref = "annotat
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin-stdlib" }
+junit = { module = "junit:junit", version.ref = "junit" }
+apksig = { module = "com.android.tools.build:apksig", version.ref = "apksig" }
+arsclib = { module = "com.github.MorpheApp:ARSCLib", version.ref = "arsclib" }
 
 [plugins]
 android-library = { id = "com.android.library" }
