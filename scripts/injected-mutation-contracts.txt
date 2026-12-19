@@ -88,6 +88,7 @@ family|hideUnreadDots|Hide unread dots|unreadDots
 family|hideExploreTab|Hide the Explore tab|exploreTab
 family|hideNotificationsTab|Hide the Notifications tab|notificationsTab
 family|hideForYouTab|Hide the For you tab|forYouTab
+family|hideDashboardTabRow|Hide the dashboard tab row|dashboardTabRow
 family|hideSideMenu|Hide the side menu|sideMenuFlags,sideMenuRows
 family|reorderTabs|Reorder the bottom bar|tabOrder
 family|darkBackground|Dark background color|themeBackground,blogHeaderImages
@@ -257,6 +258,9 @@ mutation|blogHeaderImages|blogHeaderImages|Lapp/hushtumblr/extension/tumblr/ui/B
 # The hook the dashboard asks about each tab before keeping it, the tab's class and the label its
 # description prints its hidden answer after, which finds the getter the dashboard asks.
 mutation|forYouTab|forYouTab|Lapp/hushtumblr/extension/tumblr/ui/DashboardTabs;->hidden(Ljava/lang/Object;I)Z|Lcom/tumblr/tabs/Tab;|, isHidden=
+# The hook the dashboard's row of tabs goes to where it lands, the question the edit tabs button's
+# method asks first, the dashboard's host, and the view ID of the button it keeps in a field.
+mutation|dashboardTabRow|dashboardTabRow|Lapp/hushtumblr/extension/tumblr/ui/DashboardTabRow;->hideRow(Landroid/view/View;)V|Lapp/hushtumblr/extension/tumblr/ui/DashboardTabRow;->skipEditButton()Z|Lcom/tumblr/tabbeddashboard/fragments/TabbedDashboardHostFragment;|configure_dashboard_tabs
 # The hook the reply box flag goes through on its way to a notes screen, and how the flag's name ends.
 mutation|replyKeyboard|replyKeyboard|Lapp/hushtumblr/extension/tumblr/ui/ReplyKeyboard;->focus(I)Z|.autofocus_reply_field
 # The diamond's question, the TumblrMart button hook, the two search bar room hooks and the

@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 71 patches.
+There are 72 patches.
 
 | Patch | What it does |
 |---|---|
@@ -90,6 +90,7 @@ There are 71 patches.
 | `Hide the Explore tab` | Takes the Explore and search button off the bottom bar. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide the Follow button` | Takes the Follow button out of the header of posts from blogs you don't follow yet. Another switch takes the Join button off community posts in your feeds. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Hide the For you tab` | Takes For you out of the tabs at the top of your dashboard. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
+| `Hide the dashboard tab row` | Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide the Notifications tab` | Takes the Notifications button off the bottom bar. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide the Save button` | Takes the Save button out of the footer under posts in your dashboard and other feeds, when Tumblr shows one. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Hide the ad-free banner` | Hides the banner on your dashboard that asks you to pay for Ad-Free Browsing. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |

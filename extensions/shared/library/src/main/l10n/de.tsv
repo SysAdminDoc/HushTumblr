@@ -642,6 +642,9 @@ Open replies without the keyboard	Antworten ohne Tastatur öffnen
 Opens a post's replies with the keyboard down. Tap the reply box when you want to type.	Öffnet die Antworten eines Beitrags, ohne die Tastatur einzublenden. Tippe auf das Antwortfeld, wenn du schreiben möchtest.
 Hide the For you tab	Tab „Für dich“ ausblenden
 Takes For you out of the tabs at the top of your dashboard.	Entfernt „Für dich“ aus den Tabs oben in deinem Dashboard.
+# context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.
+Hide the dashboard tab row	Tab-Reihe im Dashboard ausblenden
+Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.	Entfernt die Reihe der Tabs oben in deinem Dashboard. Zwischen den Tabs wischst du weiter seitlich.
 Hide the HushTumblr shortcut	HushTumblr-Verknüpfung ausblenden
 Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Entfernt die HushTumblr-Einstellungen aus dem Menü, das sich öffnet, wenn du das Tumblr-Symbol gedrückt hältst. Das Tumblr-Logo, der Home-Tab und die Tumblr-Einstellungen öffnen diesen Bildschirm weiterhin.
 Hide people shortcuts	Personen-Verknüpfungen ausblenden

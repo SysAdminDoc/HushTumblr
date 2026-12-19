@@ -498,6 +498,14 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_for_you_tab", FALSE, true);
 
     /**
+     * The dashboard's row of tabs is hidden, whatever tabs it holds, and its button to change them
+     * with it (#32, {@link app.hushtumblr.extension.tumblr.ui.DashboardTabRow}). The pages still
+     * swipe. The row is hidden as the dashboard's view is made, so a change shows after a restart.
+     */
+    public static final BooleanSetting HIDE_DASHBOARD_TAB_ROW =
+            new BooleanSetting("hushtumblr_hide_dashboard_tab_row", FALSE, true);
+
+    /**
      * The bottom bar doesn't show the Explore tab's button; the tab itself stays in Tumblr's list
      * ({@link app.hushtumblr.extension.tumblr.ui.BottomBarTabs}). Off to start.
      */
