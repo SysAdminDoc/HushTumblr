@@ -304,6 +304,9 @@ Hide suggested communities	Vorgeschlagene Communitys ausblenden
 Takes the communities Tumblr suggests you join, and their headings, out of your dashboard and other feeds.	Entfernt die Communitys, denen du laut Tumblr beitreten sollst, samt ihren Überschriften aus deinem Dashboard und anderen Feeds.
 Hide suggested tags	Vorgeschlagene Tags ausblenden
 Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.	Entfernt die Tags, denen du laut Tumblr folgen sollst, samt ihren Überschriften aus deinem Dashboard und anderen Feeds.
+# context: the Hide the followed tags row switch on the Feed page. The row is the tag cards (Changes on Tumblr, Staff Picks, Trending) Tumblr's server puts near the top of the dashboard, under a heading it words several ways (Have you seen these lately?, Need more? Try these, Find something new and others); German users see Hast du die schon gesehen?. Keep Staff Picks and Trending as Tumblr names them, and quote a heading only in the words Tumblr shows in your language.
+Hide the followed tags row	Reihe der gefolgten Tags ausblenden
+Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?	Entfernt die Reihe mit Tag-Karten wie Staff Picks und Trending samt Überschrift aus deinem Dashboard. Tumblr gibt der Reihe verschiedene Überschriften, etwa „Hast du die schon gesehen?“.
 Hide Watch it rows	Watch-it-Reihen ausblenden
 Takes Tumblr TV's Watch it rows and video hub cards, and their headings, out of your dashboard and other feeds.	Entfernt die Watch-it-Reihen und Video-Hub-Karten von Tumblr TV samt ihren Überschriften aus deinem Dashboard und anderen Feeds.
 # context: the Hide More posts like this switch on the Interface page. More posts like this is the heading Tumblr shows over related posts under a post you open; use the words Tumblr shows in your language.

@@ -1655,6 +1655,45 @@
       "options": []
     },
     {
+      "name": "Hide the followed tags row",
+      "description": "Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately? Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
+      "category": "Navigation",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushTumblr settings"
+      ],
+      "compatiblePackages": {
+        "com.tumblr": [
+          "47.6.0.109"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Tumblr",
+          "packageName": "com.tumblr",
+          "description": null,
+          "appIconColor": 6453,
+          "signatures": [
+            "39ac9c821ad2d605e4849f066e8aad3cca27d5e13eb03ad8755be234a2985dfd"
+          ],
+          "targets": [
+            {
+              "version": "47.6.0.109",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 1470600109,
+                "ARMEABI_V7A": 1470600109,
+                "X86": 1470600109,
+                "X86_64": 1470600109
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide the like button",
       "description": "Takes the like button out of the footer under posts in your dashboard and other feeds, and the reactions off community posts. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
       "category": "Posts",

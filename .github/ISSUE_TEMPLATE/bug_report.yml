@@ -107,6 +107,7 @@ body:
         - Hide the diamond and TumblrMart
         - Hide the Explore tab
         - Hide the Follow button
+        - Hide the followed tags row
         - Hide the For you tab
         - Hide the like button
         - Hide the Notifications tab

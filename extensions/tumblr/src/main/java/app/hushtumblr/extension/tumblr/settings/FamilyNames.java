@@ -61,6 +61,7 @@ public final class FamilyNames {
     public static final String HIDE_SUGGESTED_BLOGS = "Hide suggested blogs";
     public static final String HIDE_SUGGESTED_COMMUNITIES = "Hide suggested communities";
     public static final String HIDE_SUGGESTED_TAGS = "Hide suggested tags";
+    public static final String HIDE_FOLLOWED_TAGS_ROW = "Hide the followed tags row";
     public static final String HIDE_WATCH_IT_ROWS = "Hide Watch it rows";
     public static final String HIDE_MORE_POSTS_LIKE_THIS = "Hide More posts like this";
     public static final String TEXT_SIZE = "Text size";

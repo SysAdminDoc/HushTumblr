@@ -108,6 +108,8 @@ public final class SettingsStatus {
     public static boolean suggestedCommunityCards() { return false; }
     public static boolean hideSuggestedTags() { return false; }
     public static boolean suggestedTagCards() { return false; }
+    public static boolean hideFollowedTagsRow() { return false; }
+    public static boolean followedTagsRow() { return false; }
     public static boolean hideWatchItRows() { return false; }
     public static boolean watchItRows() { return false; }
     public static boolean hideMorePostsLikeThis() { return false; }

@@ -245,6 +245,15 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_suggested_tags", FALSE);
 
     /**
+     * The row of tag cards (Changes on Tumblr, Staff Picks, Trending) a feed shows under a heading the
+     * server words several ways ("Have you seen these lately?", "Need more? Try these" and more), and
+     * its heading, come out of each page (#31,
+     * {@link app.hushtumblr.extension.tumblr.timeline.TimelineFilter}). Off to start.
+     */
+    public static final BooleanSetting HIDE_FOLLOWED_TAGS_ROW =
+            new BooleanSetting("hushtumblr_hide_followed_tags_row", FALSE);
+
+    /**
      * Tumblr TV's "Watch it" rows and video hub cards, and their headings, come out of each page
      * ({@link app.hushtumblr.extension.tumblr.timeline.TimelineFilter}). Off to start.
      */

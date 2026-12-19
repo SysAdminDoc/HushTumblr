@@ -114,6 +114,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.HIDE_SUGGESTED_BLOGS, "Hide suggested blogs");
         ROW_TITLES.put(PatchFamily.HIDE_SUGGESTED_COMMUNITIES, "Hide suggested communities");
         ROW_TITLES.put(PatchFamily.HIDE_SUGGESTED_TAGS, "Hide suggested tags");
+        ROW_TITLES.put(PatchFamily.HIDE_FOLLOWED_TAGS_ROW, "Hide the followed tags row");
         ROW_TITLES.put(PatchFamily.HIDE_WATCH_IT_ROWS, "Hide Watch it rows");
         ROW_TITLES.put(PatchFamily.HIDE_MORE_POSTS_LIKE_THIS, "Hide More posts like this");
         ROW_TITLES.put(PatchFamily.HIDE_FEATURED_POSTS, "Hide Featured posts");

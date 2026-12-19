@@ -301,6 +301,9 @@ Hide suggested communities	Ocultar comunidades sugeridas
 Takes the communities Tumblr suggests you join, and their headings, out of your dashboard and other feeds.	Tira do seu painel e de outros feeds as comunidades em que o Tumblr sugere que você entre, junto com os títulos delas.
 Hide suggested tags	Ocultar tags sugeridas
 Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.	Tira do seu painel e de outros feeds as tags que o Tumblr sugere que você siga, junto com os títulos delas.
+# context: the Hide the followed tags row switch on the Feed page. The row is the tag cards (Changes on Tumblr, Staff Picks, Trending) Tumblr's server puts near the top of the dashboard, under a heading it words several ways (Have you seen these lately?, Need more? Try these, Find something new and others); German users see Hast du die schon gesehen?. Keep Staff Picks and Trending as Tumblr names them, and quote a heading only in the words Tumblr shows in your language.
+Hide the followed tags row	Ocultar a linha de tags seguidas
+Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?	Tira do seu painel a linha de cards de tags como Staff Picks e Trending, junto com o título. O Tumblr dá títulos diferentes a essa linha.
 Hide Watch it rows	Ocultar linhas do Watch it
 Takes Tumblr TV's Watch it rows and video hub cards, and their headings, out of your dashboard and other feeds.	Tira do seu painel e de outros feeds as linhas do Watch it e os cards de vídeo do Tumblr TV, junto com os títulos deles.
 # context: the Hide More posts like this switch on the Interface page. More posts like this is the heading Tumblr shows over related posts under a post you open; use the words Tumblr shows in your language.

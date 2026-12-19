@@ -85,6 +85,7 @@ public enum PatchFamily {
     HIDE_SUGGESTED_COMMUNITIES(FamilyNames.HIDE_SUGGESTED_COMMUNITIES, "hideSuggestedCommunities", null,
             Settings.HIDE_SUGGESTED_COMMUNITIES, Settings.HIDE_COMMUNITY_POSTS, Settings.HIDE_UNJOINED_COMMUNITY_POSTS),
     HIDE_SUGGESTED_TAGS(FamilyNames.HIDE_SUGGESTED_TAGS, "hideSuggestedTags", null, Settings.HIDE_SUGGESTED_TAGS),
+    HIDE_FOLLOWED_TAGS_ROW(FamilyNames.HIDE_FOLLOWED_TAGS_ROW, "hideFollowedTagsRow", null, Settings.HIDE_FOLLOWED_TAGS_ROW),
     HIDE_WATCH_IT_ROWS(FamilyNames.HIDE_WATCH_IT_ROWS, "hideWatchItRows", null, Settings.HIDE_WATCH_IT_ROWS),
     HIDE_MORE_POSTS_LIKE_THIS(FamilyNames.HIDE_MORE_POSTS_LIKE_THIS, "hideMorePostsLikeThis", null,
             Settings.HIDE_MORE_POSTS_LIKE_THIS),
@@ -205,7 +206,7 @@ public enum PatchFamily {
             HIDE_POSTS_WITH_WORDS, HIDE_TEXT_POSTS, HIDE_PHOTO_POSTS, HIDE_VIDEO_POSTS, HIDE_LIKED_POSTS, HIDE_OWN_REBLOGS,
             HIDE_REBLOGS_OF_YOURS, HIDE_FOLLOWED_IN_FOR_YOU,
             HIDE_REBLOGS, HIDE_WATCH_IT_ROWS, HIDE_FEATURED_POSTS,
-            HIDE_SUGGESTED_TAGS, HIDE_SUGGESTED_COMMUNITIES, HIDE_SUGGESTED_BLOGS, HIDE_AD_FREE_BANNER, HIDE_ADS,
+            HIDE_FOLLOWED_TAGS_ROW, HIDE_SUGGESTED_TAGS, HIDE_SUGGESTED_COMMUNITIES, HIDE_SUGGESTED_BLOGS, HIDE_AD_FREE_BANNER, HIDE_ADS,
             MUTE_ROOT_POSTS));
 
     /** The families the Interface page holds. The page and its home row both read this. */
@@ -277,6 +278,7 @@ public enum PatchFamily {
         SUGGESTED_COMMUNITY_CARDS(HIDE_SUGGESTED_COMMUNITIES, "suggestedCommunityCards",
                 "Hide suggested communities"),
         SUGGESTED_TAG_CARDS(HIDE_SUGGESTED_TAGS, "suggestedTagCards", "Hide suggested tags"),
+        FOLLOWED_TAGS_ROW(HIDE_FOLLOWED_TAGS_ROW, "followedTagsRow", "Hide the followed tags row"),
         WATCH_IT_ROWS(HIDE_WATCH_IT_ROWS, "watchItRows", "Hide Watch it rows"),
         MORE_POSTS_LIKE_THIS(HIDE_MORE_POSTS_LIKE_THIS, "morePostsLikeThis", "Hide More posts like this"),
         FEATURED_POSTS(HIDE_FEATURED_POSTS, "featuredPosts", "Hide Featured posts"),

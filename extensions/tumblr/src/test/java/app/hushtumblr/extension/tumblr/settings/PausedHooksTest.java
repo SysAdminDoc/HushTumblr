@@ -301,6 +301,8 @@ public class PausedHooksTest {
                 Collections.singletonList(TimelineItems::aDashboardLosesAnUnjoinedCommunityPost));
         // A page with a carousel of suggested tags comes back without it.
         probes.put(Settings.HIDE_SUGGESTED_TAGS, Collections.singletonList(TimelineItems::aPageLosesItsTagCarousel));
+        // A dashboard page with the row of followed tag cards comes back without it.
+        probes.put(Settings.HIDE_FOLLOWED_TAGS_ROW, Collections.singletonList(TimelineItems::aPageLosesItsFollowedTagsRow));
         // A page with a Watch it row comes back without it.
         probes.put(Settings.HIDE_WATCH_IT_ROWS, Collections.singletonList(TimelineItems::aPageLosesItsWatchItRow));
         // A page of More posts like this tiles comes back without them.

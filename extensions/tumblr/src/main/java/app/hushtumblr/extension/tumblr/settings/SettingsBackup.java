@@ -125,6 +125,7 @@ public final class SettingsBackup {
             Settings.HIDE_COMMUNITY_POSTS,
             Settings.HIDE_UNJOINED_COMMUNITY_POSTS,
             Settings.HIDE_SUGGESTED_TAGS,
+            Settings.HIDE_FOLLOWED_TAGS_ROW,
             Settings.HIDE_WATCH_IT_ROWS,
             Settings.HIDE_MORE_POSTS_LIKE_THIS,
             Settings.HIDE_FEATURED_POSTS,
