@@ -410,6 +410,35 @@ public class TimelineFilterTest {
         assertFalse(String.join("\n", HookStatus.report("")).contains("timeline item"));
     }
 
+    /**
+     * With every switch that reads an item on, each item's payload is still read once a page, the
+     * heading check after the switches included. A dismiss menu's getters and a banner's missing
+     * sponsor getter are looked up once per class, and the missing one still keeps the banner.
+     */
+    @Test
+    public void eachItemIsReadOnceAPageHoweverManySwitchesAreOn() {
+        Settings.KEEP_BLAZE_POSTS.save(true);
+        Settings.HIDE_FEATURED_POSTS.save(true);
+        Settings.HIDE_SUGGESTED_BLOGS.save(true);
+        Settings.HIDE_WATCH_IT_ROWS.save(true);
+        Settings.HIDE_POSTS_WITH_WORDS.save(true);
+        TextSettings.HIDDEN_WORDS.save(TimelineItems.PROBE_WORD);
+        List<TimelineObject> page = Arrays.asList(TimelineItems.post(),
+                TimelineItems.servedWithHeader("blaze", DisplayType.SPONSORED, new TextBlock("kept")),
+                TimelineItems.featuredPost("sparkle", "/v2/user/dismiss/post"),
+                TimelineItems.of(TimelineObjectType.BANNER),
+                TimelineItems.of(TimelineObjectType.TITLE), TimelineItems.post());
+        assertSame(page, TimelineItems.onTheDashboard(page));
+        for (TimelineObject item : page) assertEquals(1, item.dataReadsForTests());
+
+        int getters = TimelineFilter.gettersForTests();
+        List<TimelineObject> again = Arrays.asList(TimelineItems.featuredPost("sparkle", "/v2/user/dismiss/post"),
+                TimelineItems.of(TimelineObjectType.BANNER), TimelineItems.post());
+        assertSame(again, TimelineItems.onTheDashboard(again));
+        assertEquals(getters, TimelineFilter.gettersForTests());
+        assertTrue(String.join("\n", HookStatus.report("")).contains("timeline item"));
+    }
+
     /** A heading before a featured post stays, as it does before any post a post switch takes out. */
     @Test
     public void aHeadingBeforeAFeaturedPostStays() {
