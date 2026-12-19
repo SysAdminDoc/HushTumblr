@@ -11,6 +11,16 @@
 * New **Hide the followed tags row** switch on the Feed page, off by default. It takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard, whichever way Tumblr words the heading ("Have you seen these lately?" is one). Search results and the Your tags tab keep their rows.
 * New **Hide the dashboard tab row** switch on the Interface page, off by default. It takes the row of tabs off the top of your dashboard, however many tabs you have, along with the edit tabs button at its end. You can still swipe sideways from tab to tab. It takes effect after Tumblr restarts.
 * **Tooling:** DexDiff checks both hooks Hide the dashboard tab row adds to the dashboard. Fixture builds with a hook left out or miswired make sure it refuses each one for its own reason.
+* Show mutual markers no longer wakes up every second while a marker is on screen. It refreshes once, when its list of mutuals gets old, and turning the switch off or on updates the markers already showing. A list that runs to more than one page is followed on Tumblr's second API address too.
+* Reveal allowed mature content kept your account's answer for about 128 posts, then asked Tumblr again. It keeps it for the whole session now, and forgets it the moment you switch accounts or log out.
+* Full screen stays on the blog leaves a compressed or very large blog page alone instead of reading it into memory, and forgets the pages it saw when you switch accounts. It also checks the post you opened really is on that blog before staying there.
+* With More images per post on, a post that goes up in two parts listed only that part's new uploads as its media, so an image already on Tumblr's servers could go missing from it. Those stay in now. If Tumblr's answer to the first part can't be read, that draft is deleted and you get an error, where it used to stay behind in your drafts.
+* With Hide note counts on, opening a post's notes could blank the next count Tumblr drew somewhere else. Each count reads only its own text now.
+* Copy video link no longer crashes Tumblr on a phone that refuses the copy. You get "Couldn't copy the link. Try again." instead.
+* Mute root posts could stop recognizing your account when Tumblr had more than 32 requests going at once, like on a fast scroll. Only the oldest request is forgotten now.
+* Report a problem never cuts a long phone name in the middle of an emoji, which reached GitHub as a question mark.
+* Dark background color could leave one of Tumblr's gray panels in place when two parts of the app asked for the colors at the same moment at startup. The second one waits for the answer now.
+* Less work while you scroll. Filtering a page reads each post once however many switches are on, and Hide posts with these words checks the hidden and allowed words in one pass. Collapse long posts finds a long reblog's cut without searching its blocks again for every row, image descriptions reuse their caption when a post scrolls back into view, and App font looks for its file once instead of on every piece of text. Fix hard-to-read text skips its count check entirely while it's off.
 
 ## 0.0.13 (2026-12-12)
 
