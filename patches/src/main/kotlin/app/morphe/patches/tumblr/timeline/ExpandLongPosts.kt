@@ -28,6 +28,7 @@ import app.morphe.patches.tumblr.misc.extension.parameterRegisterNumber
 import app.morphe.patches.tumblr.misc.extension.patchLog
 import app.morphe.patches.tumblr.misc.extension.requireParameterIntact
 import app.morphe.util.ControlFlow
+import app.morphe.util.straight
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
@@ -441,10 +442,7 @@ private fun endsOnce(method: Method): Boolean {
  */
 private fun Method.straightAfter(from: Int, to: Int): Boolean {
     val flow = ControlFlow.of(this)
-    return (from + 1..to).all { at ->
-        flow.instructions.indices.filter { at in flow.normal[it] || at in flow.exceptional[it] } == listOf(at - 1) &&
-            at !in flow.exceptional[at - 1]
-    }
+    return (from + 1..to).all { flow.straight(it) }
 }
 
 /**

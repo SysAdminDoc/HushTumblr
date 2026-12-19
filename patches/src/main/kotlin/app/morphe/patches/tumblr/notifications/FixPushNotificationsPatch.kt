@@ -30,6 +30,7 @@ import app.morphe.util.RegisterKind
 import app.morphe.util.RegisterKinds
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.namedRegisters
+import app.morphe.util.straight
 import app.morphe.util.writesRegister
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -194,8 +195,7 @@ internal fun BytecodePatchContext.resolveFirebaseHeader(): FirebaseHeaderPlan {
         apiOperands.size == 3 && apiOperands.distinct().size == 3 && apiKey.namedRegisters() == listOf(apiOperands[1]) &&
         body.getOrNull(sink + 2)?.isHeaderWrite() == true && apiOperands[0] == operands[0] &&
         apiOperands[2] == method.implementation!!.registerCount - 1 &&
-        flow.normal.indices.all { at -> sink + 2 !in flow.normal[at] || at == sink + 1 } &&
-        flow.exceptional.none { sink + 2 in it } &&
+        flow.straight(sink + 2) &&
         body.getOrNull(sink + 3)?.opcode == Opcode.RETURN_OBJECT && body.getOrNull(sink + 3)?.namedRegisters() == listOf(operands[0]),
         "the certificate header is no longer followed by the API key header and the connection's return")
     val hooks = classDefByOrNull(PUSH_NOTIFICATIONS)?.methods?.filter { hook ->
@@ -220,10 +220,6 @@ internal fun BytecodePatchContext.requireExtensionCertificate() {
         throw PatchException("$PATCH: the extension doesn't answer with Tumblr's certificate fingerprint")
     }
 }
-
-/** [at] is entered only by falling through from the instruction before it. */
-private fun ControlFlow.straight(at: Int) = at > 0 && at in normal[at - 1] &&
-    normal.indices.none { from -> from != at - 1 && at in normal[from] } && exceptional.none { at in it }
 
 /** Some path from the entry reaches [target] without [avoiding] completing; a write that throws adds nothing. */
 private fun ControlFlow.reaches(target: Int, avoiding: Int): Boolean {

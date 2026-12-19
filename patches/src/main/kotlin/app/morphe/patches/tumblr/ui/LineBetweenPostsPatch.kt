@@ -32,6 +32,7 @@ import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
 import app.morphe.util.ControlFlow
 import app.morphe.util.namedRegisters
+import app.morphe.util.straight
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -168,7 +169,7 @@ internal fun BytecodePatchContext.resolvePostGaps(): PostGapPlan {
     val child = steps.getOrNull(children + 1)?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT } as? OneRegisterInstruction
     requireShape(
         PATCH,
-        child != null && children > reads + 1 && children + 2 < paints && draw.fallsThroughOnly(children + 2),
+        child != null && children > reads + 1 && children + 2 < paints && ControlFlow.of(draw).straight(children + 2),
         "the draw doesn't take each row it paints a gap for before the paint",
     )
     val neighbors = resolveRowNeighbors(owner.methods)
@@ -220,7 +221,7 @@ private fun BytecodePatchContext.resolveRowNeighbors(methods: Iterable<Method>):
     requireShape(
         PATCH,
         above != here && steps[pickers].namedRegisters().drop(1) == listOf(above, here) && at <= pickers &&
-            (at until pickers).none { k -> writesEither(steps[k], above, here) } && offsets.fallsThroughOnly(at),
+            (at until pickers).none { k -> writesEither(steps[k], above, here) } && ControlFlow.of(offsets).straight(at),
         "the gap size picker doesn't take the item above the row and the row's own as they were read",
     )
     val cardClass = classDefByOrNull(card)
@@ -240,10 +241,3 @@ private fun BytecodePatchContext.resolveRowNeighbors(methods: Iterable<Method>):
 private fun writesEither(step: Instruction, first: Int, second: Int): Boolean =
     step.opcode.setsRegister() && step is OneRegisterInstruction && (step.registerA == first || step.registerA == second ||
         step.opcode.setsWideRegister() && (step.registerA + 1 == first || step.registerA + 1 == second))
-
-/** Whether instruction [at] is reached only by falling through from the one before it. */
-private fun Method.fallsThroughOnly(at: Int): Boolean {
-    val flow = ControlFlow.of(this)
-    if (at <= 0 || at >= flow.instructions.size || at !in flow.normal[at - 1]) return false
-    return flow.normal.indices.none { k -> k != at - 1 && at in flow.normal[k] } && flow.exceptional.none { at in it }
-}

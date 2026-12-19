@@ -24,6 +24,7 @@ import app.morphe.patches.tumblr.misc.extension.requireStatusMethod
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.EXTENSION_ROOT
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
+import app.morphe.util.isJumpTarget
 import app.morphe.util.writesRegister
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
@@ -140,8 +141,8 @@ private fun BytecodePatchContext.resolveOpener(params: String, shape: List<Strin
         "the $what viewer's params aren't handed the post's id",
     )
     requireShape(PATCH, writerOf(steps, build, address)?.methodRef()?.returnType == TEXT, "the $what viewer's first page isn't a text address")
-    requireShape(PATCH, !opener.branchesOnto(0), "something jumps onto the start of the $what viewer's opener")
-    requireShape(PATCH, !opener.branchesOnto(build), "something jumps onto the $what viewer's params")
+    requireShape(PATCH, !opener.isJumpTarget(0), "something jumps onto the start of the $what viewer's opener")
+    requireShape(PATCH, !opener.isJumpTarget(build), "something jumps onto the $what viewer's params")
     return BlogViewerOpener(opener, screen, build, blog, post, address)
 }
 

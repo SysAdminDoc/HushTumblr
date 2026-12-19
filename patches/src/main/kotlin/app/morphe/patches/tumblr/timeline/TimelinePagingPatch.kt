@@ -31,7 +31,7 @@ import app.morphe.patches.tumblr.misc.extension.requireThisIntact
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.descriptor
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
-import app.morphe.patches.tumblr.ui.isJumpTarget
+import app.morphe.util.isJumpTarget
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction

@@ -16,7 +16,7 @@ import app.morphe.patches.tumblr.lookup.mutableOf
 import app.morphe.patches.tumblr.lookup.requireExtensionHook
 import app.morphe.patches.tumblr.lookup.strings
 import app.morphe.patches.tumblr.misc.extension.patchLog
-import app.morphe.patches.tumblr.ui.isJumpTarget
+import app.morphe.util.isJumpTarget
 import com.android.tools.smali.dexlib2.iface.Method
 
 /** What gets each long press on a bottom bar tab, before Tumblr's own code. */

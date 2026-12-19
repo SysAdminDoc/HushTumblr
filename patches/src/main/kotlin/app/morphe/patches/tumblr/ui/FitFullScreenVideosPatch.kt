@@ -24,9 +24,9 @@ import app.morphe.patches.tumblr.misc.extension.requireStatusMethod
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.EXTENSION_ROOT
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
+import app.morphe.util.isJumpTarget
 import app.morphe.util.writesRegister
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.BuilderInstruction
 import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -139,7 +139,7 @@ internal fun BytecodePatchContext.resolveVideoFit(): VideoFitPlan {
     )
     requireShape(
         PATCH,
-        (constructor.implementation!!.instructions[branch.at] as BuilderInstruction).location.labels.isEmpty(),
+        !constructor.isJumpTarget(branch.at),
         "Tumblr's code jumps to the tall video answer",
     )
     val builds = steps.indices.filter { at ->

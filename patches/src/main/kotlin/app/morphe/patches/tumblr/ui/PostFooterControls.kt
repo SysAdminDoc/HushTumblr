@@ -22,6 +22,7 @@ import app.morphe.patches.tumblr.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.tumblr.misc.extension.requireLocals
 import app.morphe.patches.tumblr.misc.extension.requireThisIntact
 import app.morphe.patches.tumblr.misc.settings.EXTENSION_ROOT
+import app.morphe.util.isJumpTarget
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 

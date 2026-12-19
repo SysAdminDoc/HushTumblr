@@ -25,9 +25,9 @@ import app.morphe.patches.tumblr.misc.extension.enableStatus
 import app.morphe.patches.tumblr.misc.extension.requireStatusMethod
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
+import app.morphe.util.isJumpTarget
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.BuilderInstruction
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -144,7 +144,7 @@ private fun Instruction.calls(owner: String, name: String, parameters: List<Stri
 
 private fun MutableMethod.requireNoJumpTo(at: Int, what: String) = requireShape(
     PATCH,
-    (implementation!!.instructions[at] as BuilderInstruction).location.labels.isEmpty(),
+    !isJumpTarget(at),
     "Tumblr's code jumps to $what",
 )
 

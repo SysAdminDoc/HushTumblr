@@ -35,9 +35,9 @@ import app.morphe.patches.tumblr.misc.extension.requireStatusMethod
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.EXTENSION_ROOT
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
+import app.morphe.util.isJumpTarget
 import app.morphe.util.writesRegister
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.BuilderInstruction
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -244,7 +244,7 @@ private fun Instruction.loadsTagHeight(): Boolean =
 
 private fun MutableMethod.requireNoJumpTo(at: Int, what: String) = requireShape(
     PATCH,
-    (implementation!!.instructions[at] as BuilderInstruction).location.labels.isEmpty(),
+    !isJumpTarget(at),
     "Tumblr's code jumps to $what",
 )
 
