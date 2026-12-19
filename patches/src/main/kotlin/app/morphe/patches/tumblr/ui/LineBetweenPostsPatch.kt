@@ -172,7 +172,10 @@ internal fun BytecodePatchContext.resolvePostGaps(): PostGapPlan {
         child != null && children > reads + 1 && children + 2 < paints && ControlFlow.of(draw).straight(children + 2),
         "the draw doesn't take each row it paints a gap for before the paint",
     )
-    val neighbors = resolveRowNeighbors(owner.methods)
+    // The draw's last parameter is RecyclerView's per-layout state, whose inner class R8 renames.
+    val state = draw.parameterTypes[2].toString()
+    requireShape(PATCH, state.startsWith("Landroidx/recyclerview/widget/RecyclerView\$"), "the draw takes no RecyclerView state")
+    val neighbors = resolveRowNeighbors(owner.methods, state)
     return PostGapPlan(
         mutableOf(draw), reads, kept!!.registerA, paints, paint!!.startRegister, paint.registerCount,
         children + 2, child!!.registerA,
@@ -194,10 +197,9 @@ private class RowNeighbors(
  * The spacing's getItemOffsets and, in it, the two timeline items it hands the gap's size picker,
  * the one above the row and the row's own, each read by position just before.
  */
-private fun BytecodePatchContext.resolveRowNeighbors(methods: Iterable<Method>): RowNeighbors {
+private fun BytecodePatchContext.resolveRowNeighbors(methods: Iterable<Method>, state: String): RowNeighbors {
     val offsets = methods.filter { method ->
-        method.parameterTypes.map(CharSequence::toString) ==
-            listOf("Landroid/graphics/Rect;", VIEW, RECYCLER_VIEW, "Landroidx/recyclerview/widget/RecyclerView\$a0;") &&
+        method.parameterTypes.map(CharSequence::toString) == listOf("Landroid/graphics/Rect;", VIEW, RECYCLER_VIEW, state) &&
             !method.isStatic() && method.returnType == "V" && method.implementation != null
     }.only(PATCH, "the timeline spacing's offsets")
     val steps = offsets.instructionList()

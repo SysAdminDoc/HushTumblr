@@ -17,6 +17,7 @@ import app.morphe.patches.tumblr.lookup.hasShape
 import app.morphe.patches.tumblr.lookup.instructionList
 import app.morphe.patches.tumblr.lookup.isStatic
 import app.morphe.patches.tumblr.lookup.methodRef
+import app.morphe.patches.tumblr.lookup.moshiWriter
 import app.morphe.patches.tumblr.lookup.mutableOf
 import app.morphe.patches.tumblr.lookup.only
 import app.morphe.patches.tumblr.lookup.requireExtensionHook
@@ -377,10 +378,7 @@ private fun requireMenuSources(method: MutableMethod, at: Int, sources: List<Int
 }
 
 private fun BytecodePatchContext.rootGetter(key: String, result: String): String {
-    val adapterType = POST.removeSuffix(";") + "JsonAdapter;"
-    val adapter = classDefByOrNull(adapterType)?.methods?.filter {
-        it.name == "toJson" && it.hasShape(listOf("Lslb;", "Ljava/lang/Object;"), "V")
-    }.orEmpty().only(PATCH, "Moshi Post writer").instructionList()
+    val adapter = moshiWriter(PATCH, POST.removeSuffix(";") + "JsonAdapter;").instructionList()
     val at = adapter.indices.filter { adapter[it].stringRef() == key }.only(PATCH, "Moshi $key binding")
     val call = adapter.drop(at + 1).takeWhile { it.stringRef() == null }.firstNotNullOfOrNull {
         it.methodRef()?.takeIf { method -> it.opcode == Opcode.INVOKE_VIRTUAL && method.definingClass == POST }

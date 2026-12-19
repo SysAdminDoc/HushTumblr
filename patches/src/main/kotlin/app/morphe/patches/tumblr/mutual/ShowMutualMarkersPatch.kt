@@ -282,7 +282,7 @@ private fun BytecodePatchContext.requireDirectGetter(descriptor: String, field: 
         && body[1].namedRegisters() == listOf(0), "$descriptor direct getter changed")
 }
 private fun BytecodePatchContext.mutualJsonGetter(owner: String, key: String, result: String): String {
-    val writer = mutualMethod(owner.removeSuffix(";") + "JsonAdapter;", "toJson", listOf("Lslb;", OBJECT), "V").instructionList()
+    val writer = moshiWriter(PATCH, owner.removeSuffix(";") + "JsonAdapter;").instructionList()
     val at = writer.indexOfFirst { it.stringRef() == key }
     requireShape(PATCH, at >= 0, "$owner JSON key $key is missing")
     val getter = writer.drop(at + 1).takeWhile { it.stringRef() == null }.firstNotNullOfOrNull {

@@ -11,10 +11,9 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
-import app.morphe.patches.tumblr.lookup.hasShape
 import app.morphe.patches.tumblr.lookup.instructionList
-import app.morphe.patches.tumblr.lookup.isStatic
 import app.morphe.patches.tumblr.lookup.methodRef
+import app.morphe.patches.tumblr.lookup.moshiReader
 import app.morphe.patches.tumblr.lookup.mutableOf
 import app.morphe.patches.tumblr.lookup.requireShape
 import app.morphe.patches.tumblr.misc.extension.freeLocalsAt
@@ -56,11 +55,8 @@ internal fun BytecodePatchContext.resolvePostJsonPresence(): PostJsonPresencePla
     val model = classDefByOrNull(POST)
     requireShape(PATCH, model != null && model.fields.none { it.name in setOf("hushRootTrailPresent", "hushPaidContextKnown") }
         && model.methods.none { it.name == "hushSetJsonPresence" }, "the shared presence bridge already exists or Post is missing")
-    val reader = classDefByOrNull(ADAPTER)?.methods?.singleOrNull {
-        it.name == "fromJson" && it.hasShape(listOf("Lskb;"), "Ljava/lang/Object;") && !it.isStatic()
-    }
-    requireShape(PATCH, reader?.implementation?.registerCount == 182, "the erased Post JSON reader changed")
-    val method = reader!!
+    val method = moshiReader(PATCH, ADAPTER)
+    requireShape(PATCH, method.implementation?.registerCount == 182, "the erased Post JSON reader changed")
     val body = method.instructionList()
     fun one(at: Int, opcode: Opcode, register: Int) = body.getOrNull(at)?.let {
         it.opcode == opcode && (it as? OneRegisterInstruction)?.registerA == register

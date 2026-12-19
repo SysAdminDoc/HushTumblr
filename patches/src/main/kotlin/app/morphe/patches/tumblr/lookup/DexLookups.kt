@@ -56,6 +56,29 @@ internal fun BytecodePatchContext.appClassesWithString(text: String): List<Class
         !owner.type.startsWith(EXTENSION_ROOT) && owner.methods.any { text in it.strings() }
     }.distinctBy { it.type }
 
+/**
+ * [adapter]'s `toJson(writer, Object)V`, the erased override every caller goes through, found by
+ * its shape so the Moshi writer's per-build name never has to be written down. Refuses, naming
+ * [patch], when the adapter is missing or has none or several.
+ */
+internal fun BytecodePatchContext.moshiWriter(patch: String, adapter: String): Method =
+    classDefByOrNull(adapter)?.methods?.filter { method ->
+        val types = method.parameterTypes.map(CharSequence::toString)
+        method.name == "toJson" && !method.isStatic() && method.returnType == "V" && types.size == 2 &&
+            types[0].isAppType() && types[1] == "Ljava/lang/Object;"
+    }.orEmpty().only(patch, "$adapter's toJson")
+
+/** [adapter]'s `fromJson(reader)Object`, found and refused the same way as [moshiWriter]. */
+internal fun BytecodePatchContext.moshiReader(patch: String, adapter: String): Method =
+    classDefByOrNull(adapter)?.methods?.filter { method ->
+        val types = method.parameterTypes.map(CharSequence::toString)
+        method.name == "fromJson" && !method.isStatic() && method.returnType == "Ljava/lang/Object;" &&
+            types.size == 1 && types[0].isAppType()
+    }.orEmpty().only(patch, "$adapter's fromJson")
+
+/** A class of the app's own rather than Java's or Android's, as Moshi's reader and writer are once R8 renames them. */
+private fun String.isAppType(): Boolean = startsWith("L") && !startsWith("Ljava/") && !startsWith("Landroid/")
+
 /** The patchable copy of [method] in its own class. */
 internal fun BytecodePatchContext.mutableOf(method: MethodReference): MutableMethod =
     mutableClassDefBy(method.definingClass).methods.single { it.sameAs(method) }
