@@ -25,11 +25,13 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
+import java.text.Normalizer;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -401,6 +403,60 @@ public class PostRulesTest {
         assertFalse(PostRules.matches("cafe", words));
         assertFalse(PostRules.matches("\uff43\uff41\uff46\uff45\u0301", words));
         assertFalse(PostRules.matches("caf\u00e9", PostRules.wordList("cafe")));
+    }
+
+    /**
+     * Text already in NFC and lower case comes back as it is, and any other text comes out as the
+     * full normalize, lower case, normalize again gives it: a decomposed accent, a capital that
+     * lowers to a precomposed letter, a dotted capital I and the Angstrom sign.
+     */
+    @Test @Config(sdk = {26, 36, 37})
+    public void matchingTextSkipsANormalizationThatChangesNothing() {
+        String plain = "my cat pics";
+        assertSame(plain, PostRules.matchingText(plain));
+        for (String text : Arrays.asList(plain, "A CAFE" + (char) 0x0301, "CAF" + (char) 0x00C9,
+                "caf" + (char) 0x00E9, (char) 0x0130 + "stanbul", (char) 0x212B + "ngstr" + (char) 0x00F6 + "m")) {
+            String full = Normalizer.normalize(Normalizer.normalize(text, Normalizer.Form.NFC).toLowerCase(Locale.ROOT),
+                    Normalizer.Form.NFC);
+            assertEquals(text, full, PostRules.matchingText(text));
+        }
+    }
+
+    /**
+     * The feed's word rule gives the answer the preview's two lookups give, wherever the hidden and
+     * allowed words sit among the selected fields, and reads each text block once doing it.
+     */
+    @Test
+    public void hiddenAndAllowedWordsAreCheckedInOnePassWithThePreviewsAnswer() {
+        List<String> hidden = PostRules.wordList("cat"), allowed = PostRules.wordList("kitten");
+        PostRules rules = new PostRules(false, false, false, false, false, false, false,
+                hidden, allowed, true, true, true, true, false);
+        for (int h = -1; h < 4; h++) {
+            for (int a = -1; a < 4; a++) {
+                String[] fields = {"dog", "dog", "dog", "dog"};
+                if (h >= 0) fields[h] = "a cat";
+                if (a >= 0) fields[a] = fields[a] + " and a kitten";
+                int[] reads = new int[1];
+                HushText text = () -> {
+                    reads[0]++;
+                    return fields[0];
+                };
+                HushText trailText = () -> {
+                    reads[0]++;
+                    return fields[1];
+                };
+                HushTrail entry = () -> Collections.singletonList(trailText);
+                List<?> trail = Collections.singletonList(entry);
+                TimelineItems.Post post = new TimelineItems.Post(Collections.singletonList(text), trail,
+                        Collections.singletonList(fields[2]), fields[3], null);
+                String where = "hidden in " + h + ", allowed in " + a;
+                boolean expected = rules.wordHit(post, trail, hidden) != null && rules.wordHit(post, trail, allowed) == null;
+                assertEquals(where, h >= 0 && a < 0, expected);
+                reads[0] = 0;
+                assertEquals(where, expected ? FamilyNames.HIDE_POSTS_WITH_WORDS : null, rules.removes(post));
+                assertTrue(where + ": " + reads[0] + " reads", reads[0] <= 2);
+            }
+        }
     }
 
     @Test @Config(sdk = {26, 36, 37})
