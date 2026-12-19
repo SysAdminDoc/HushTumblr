@@ -57,7 +57,6 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
@@ -243,8 +242,9 @@ fun MutableMethod.addInstructionsAtControlFlowLabel(
     }
     // Compiled the way the patcher compiles it, with a stand-in nop for each label the code names but
     // doesn't hold, to know its length. A label's name is internal to the patcher, so the names come
-    // from the code; a type after a colon gets a stand-in too, which is counted the same way.
-    val held = Regex("""^\s*:(\w+)\s*$""", RegexOption.MULTILINE).findAll(instructions).map { it.groupValues[1] }.toSet()
+    // from the code; a type after a colon gets a stand-in too, which is counted the same way. A label
+    // line may carry a comment after it.
+    val held = Regex("""^\s*:(\w+)\s*(?:#.*)?$""", RegexOption.MULTILINE).findAll(instructions).map { it.groupValues[1] }.toSet()
     val standIns = Regex(""":(\w+)""").findAll(instructions).map { it.groupValues[1] }.toSet() - held
     val compiled = (instructions + standIns.joinToString("") { "\n:$it\nnop" }).toInstructions(this)
     // A switch or array table of the hook's own would be checked, and copied, against the method's padding.
@@ -269,7 +269,7 @@ internal fun MutableMethod.insertAtControlFlowLabel(
 
     // Add patch code at same index as duplicated instruction,
     // so it uses the original instruction control flow label.
-    addInstructionsWithLabels(insertIndex + 1, instructions, *externalLabels)
+    addInstructions(insertIndex + 1, instructions, *externalLabels)
 
     // Remove original non duplicated instruction.
     removeInstruction(insertIndex)

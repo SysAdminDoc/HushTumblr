@@ -6,7 +6,6 @@
 package app.morphe.patches.tumblr.ui
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -244,7 +243,7 @@ private fun MutableMethod.handNoTagsWhenAsked() {
     val text = parameterRegister(tagParameter("Ljava/lang/String;"))
     val list = parameterRegister(tagParameter("Ljava/util/List;"))
     val first = getInstruction(0)
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static {}, $HIDE_TAGS_HOOK

@@ -7,7 +7,6 @@ package app.morphe.patches.tumblr.ui
 
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -217,7 +216,7 @@ internal fun BytecodePatchContext.keepCountsOnOneLine(): Boolean {
     val count = plan.count
     count.method.addInstructions(count.at, "invoke-static { v${count.count} }, $ENGAGEMENT_COUNT_HOOK")
     val text = plan.text
-    text.method.addInstructionsWithLabels(
+    text.method.addInstructions(
         text.at,
         """
             sget-object v${text.sizes}, ${text.companion}->${text.companionField}:${text.companion}

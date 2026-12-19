@@ -6,7 +6,6 @@
 package app.morphe.patches.tumblr.ui
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.bytecodePatch
@@ -99,7 +98,7 @@ val tapToPlayFeedVideosPatch = bytecodePatch(
         val overlay = mutableClassDefBy(plan.overlay)
         overlay.interfaces.add(HUSH_FEED_VIDEO)
         overlay.methods.addAll(plan.bridges)
-        plan.tap.addInstructionsWithLabels(
+        plan.tap.addInstructions(
             0,
             """
                 invoke-static { v${plan.self} }, $FEED_VIDEO_TAP_HOOK

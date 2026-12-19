@@ -6,7 +6,6 @@
 package app.morphe.patches.tumblr.ui
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.bytecodePatch
@@ -117,7 +116,7 @@ val lineBetweenPostsPatch = bytecodePatch(
                 "move-result v${plan.debugRegister}",
         )
         val (aboveKind, hereKind) = plan.scratch
-        plan.offsets.addInstructionsWithLabels(
+        plan.offsets.addInstructions(
             plan.neighborsAt,
             """
                 const/4 v$aboveKind, 0x0

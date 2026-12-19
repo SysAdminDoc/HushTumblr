@@ -5,7 +5,7 @@
  */
 package app.morphe.patches.tumblr.timeline
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.bytecodePatch
@@ -283,7 +283,7 @@ internal fun applyTimelinePaging(plan: TimelinePagingPlan) {
     val links = delivery.parameterRegister(2)
     val scratch = "v${plan.scratch}"
     val empty = "v${plan.empty}"
-    delivery.addInstructionsWithLabels(
+    delivery.addInstructions(
         plan.at,
         """
             const/4 $scratch, 0x0

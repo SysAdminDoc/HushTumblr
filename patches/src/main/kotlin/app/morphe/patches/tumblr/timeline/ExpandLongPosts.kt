@@ -6,7 +6,6 @@
 package app.morphe.patches.tumblr.timeline
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -142,7 +141,7 @@ internal fun BytecodePatchContext.expandLongPostsInPlace(patch: String): Boolean
     site.bind.addInstructions(site.bindAt, "invoke-static { v${site.button}, v${site.item} }, $LONG_POSTS_READ_MORE_SHOWN_HOOK")
     val binder = site.tap.localRegisterCount()
     val view = site.tap.parameterRegisterNumber(0)
-    site.tap.addInstructionsWithLabels(
+    site.tap.addInstructions(
         0,
         """
             invoke-static { v$binder, v$view }, $LONG_POSTS_READ_MORE_HOOK
@@ -160,7 +159,7 @@ internal fun BytecodePatchContext.expandLongPostsInPlace(patch: String): Boolean
             READ_MORE_BINDER, "hushReadMoreScreen", emptyList(), OBJECT, AccessFlags.PUBLIC.value,
             null, null, MutableMethodImplementation(2),
         ).toMutable().apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     iget-object v0, p0, $READ_MORE_BINDER->$ENTRY_FIELD:$STRING
@@ -198,7 +197,7 @@ internal fun BytecodePatchContext.expandLongPostsInPlace(patch: String): Boolean
             TIMELINE_FRAGMENT, "hushExpandPost", listOf(ImmutableMethodParameter(OBJECT, null, null)), "Z",
             AccessFlags.PUBLIC.value, null, null, MutableMethodImplementation(6),
         ).toMutable().apply {
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-virtual { p0 }, $TIMELINE_FRAGMENT->$ADAPTER_GETTER()$TIMELINE_ADAPTER

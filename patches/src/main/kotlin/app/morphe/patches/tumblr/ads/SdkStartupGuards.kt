@@ -5,7 +5,7 @@
  */
 package app.morphe.patches.tumblr.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -116,7 +116,7 @@ internal fun BytecodePatchContext.guardStartups(patch: String, guards: List<Star
     for ((guard, smali) in planned) {
         val signature = guard.target.substringAfter("->")
         val method = mutableClassDefBy(guard.target.substringBefore("->")).methods.single { it.signature() == signature }
-        method.addInstructionsWithLabels(0, smali, ExternalLabel("hush_launch", method.getInstruction(0)))
+        method.addInstructions(0, smali, ExternalLabel("hush_launch", method.getInstruction(0)))
     }
     return true
 }

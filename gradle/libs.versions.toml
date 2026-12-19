@@ -20,8 +20,8 @@
 # kotlin-reflect or kotlinx-serialization (PatchListGenerator names option types itself), no
 # BytecodeMode at all, PackageMetadata takes usesEmbeddedDex and minSdkVersion, and ApkMerger.merge
 # swaps cleanMetaInf for a TargetDevice and a step callback. 2.8.0 (2026-12-02, Manager 2.10.0)
-# gave addInstructions() labels and deprecated addInstructionsWithLabels(), which callers here
-# still use, so the build warns at each. 2.8.2 went stable on 2026-12-03 with Manager 2.10.2 and
+# gave addInstructions() labels and deprecated addInstructionsWithLabels(), which nothing here
+# calls any more. 2.8.2 went stable on 2026-12-03 with Manager 2.10.2 and
 # desktop 2.6.3; it only moves smali to a68ae1212f. 2.9.0 went stable on 2026-12-11 with Manager
 # 2.11.0 and desktop 2.7.0: same smali, ARSCLib and Kotlin as 2.8.2. It fails a patch whose added
 # registers would split explicit ones, leaves the method untouched when adding instructions with

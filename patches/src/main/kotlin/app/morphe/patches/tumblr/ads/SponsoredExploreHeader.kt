@@ -5,7 +5,7 @@
  */
 package app.morphe.patches.tumblr.ads
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -68,7 +68,7 @@ internal fun BytecodePatchContext.hideSponsoredExploreHeader(patch: String): Boo
         patchLog.warning("${refused.message}, so Explore's sponsored header stays")
         return false
     }
-    site.method.addInstructionsWithLabels(
+    site.method.addInstructions(
         site.at,
         """
             invoke-static { v${site.response} }, $EXPLORE_HEADER_HOOK

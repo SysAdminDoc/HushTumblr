@@ -5,7 +5,7 @@
  */
 package app.morphe.patches.tumblr.privacy
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.bytecodePatch
@@ -72,7 +72,7 @@ val sanitizeSharingLinksPatch = bytecodePatch(
         requireStatusMethod("shareLinkTag")
         requireExtensionHook(PATCH, SHARE_TAG_HOOK)
         val site = resolveShareLink(PATCH)
-        site.method.addInstructionsWithLabels(
+        site.method.addInstructions(
             site.at,
             """
                 invoke-static { }, $SHARE_TAG_HOOK

@@ -6,7 +6,6 @@
 package app.morphe.patches.tumblr.ui
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -268,7 +267,7 @@ private fun MutableMethod.hideDiamondWhenAsked() {
     val diamond = parameterRegister(0)
     val dot = parameterRegister(1)
     val first = getInstruction(0)
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static/range {$diamond .. $dot}, $HIDE_DIAMOND_HOOK

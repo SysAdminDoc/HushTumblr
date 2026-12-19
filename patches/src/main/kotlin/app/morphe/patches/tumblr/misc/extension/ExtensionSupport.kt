@@ -18,7 +18,7 @@
  */
 package app.morphe.patches.tumblr.misc.extension
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -104,7 +104,7 @@ internal fun BytecodePatchContext.writeStub(type: String, name: String, register
         stub.annotations,
         stub.hiddenApiRestrictions,
         MutableMethodImplementation(registers),
-    ).toMutable().apply { addInstructionsWithLabels(0, smali) }
+    ).toMutable().apply { addInstructions(0, smali) }
     classDef.methods.remove(stub)
     classDef.methods.add(body)
 }
@@ -293,7 +293,7 @@ internal fun Method.requireFreeAt(
 internal fun MutableMethod.returnEarlyWhen(what: String, hook: String, returnSmali: String) {
     requireLocals(what, 1)
     val first = getInstruction(0)
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-static {}, $hook

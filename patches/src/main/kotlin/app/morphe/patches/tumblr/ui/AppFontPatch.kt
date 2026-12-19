@@ -6,7 +6,6 @@
 package app.morphe.patches.tumblr.ui
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
@@ -104,7 +103,7 @@ val appFontPatch = bytecodePatch(
             )
         }
         val first = plan.load.getInstruction(0)
-        plan.load.addInstructionsWithLabels(
+        plan.load.addInstructions(
             0,
             """
                 invoke-static { p0, p1 }, $FONT_REPLACEMENT_HOOK
