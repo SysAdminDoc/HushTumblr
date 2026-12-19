@@ -443,6 +443,9 @@ internal fun BytecodePatchContext.resolveReadableCounts(): ReadableCountsPlan {
     val defaults = start + sizedTypes.lastIndex
     val text = start
     requireShape(PATCH, text < 16 && style < 16, "BasicText's text or style sits past what the added calls can name")
+    // The added code sets these with const/16 and move-object/from16, which name a register in 8 bits.
+    requireShape(PATCH, maxOf(softWrap, autoSize, defaults) <= 255,
+        "BasicText's soft wrap, auto size or defaults sit past what the added constants can name")
 
     val method = mutableOf(plain)
     fun lastConstant(register: Int, value: Int, what: String) {

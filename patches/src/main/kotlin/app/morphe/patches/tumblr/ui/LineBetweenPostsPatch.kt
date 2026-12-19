@@ -224,6 +224,7 @@ private fun BytecodePatchContext.resolveRowNeighbors(methods: Iterable<Method>):
             (at until pickers).none { k -> writesEither(steps[k], above, here) } && ControlFlow.of(offsets).straight(at),
         "the gap size picker doesn't take the item above the row and the row's own as they were read",
     )
+    requireShape(PATCH, above <= 15 && here <= 15, "the offsets keep the items in v$above and v$here, past what the added calls can name")
     val cardClass = classDefByOrNull(card)
     requireShape(
         PATCH,

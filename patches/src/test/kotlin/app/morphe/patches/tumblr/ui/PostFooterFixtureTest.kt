@@ -12,6 +12,7 @@ import app.morphe.Fixtures
 import app.morphe.PatchContexts
 import app.morphe.patcher.patch.BytecodePatch
 import app.morphe.patcher.patch.BytecodePatchContext
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patches.tumblr.lookup.fieldRef
 import app.morphe.patches.tumblr.lookup.instructionList
 import app.morphe.patches.tumblr.lookup.isStatic
@@ -23,12 +24,15 @@ import app.morphe.patches.tumblr.misc.extension.localRegisterCount
 import app.morphe.patches.tumblr.misc.extension.parameterRegisterNumber
 import app.morphe.util.namedRegisters
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.experimental.categories.Category
 import java.io.File
@@ -234,6 +238,26 @@ class PostFooterFixtureTest {
         }
     }
 
+    @Test
+    fun `a count formatter or community footer bind past v15 refuses`() {
+        for (build in Fixtures.declaredBuilds()) {
+            val classes = footerClasses(build)
+            val formatter = PatchContexts.of(classes).resolveCountFormatter()
+            val formatterRefused = assertThrows(PatchException::class.java) {
+                PatchContexts.of(PatchContexts.withMoreLocals(classes, formatter)).resolveCountFormatter()
+            }
+            assertTrue("${build.name}: ${formatterRefused.message}",
+                formatterRefused.message!!.contains("past what the added call can name"))
+            fun bindOf(context: BytecodePatchContext) =
+                context.resolveCommunityFooterBind("test", HIDE_COMMUNITY_SHARE_HOOK, COMMUNITY_SHARE_CONTROLS)
+            val bind = bindOf(PatchContexts.of(classes)).method
+            val bindRefused = assertThrows(PatchException::class.java) {
+                bindOf(PatchContexts.of(PatchContexts.withMoreLocals(classes, bind)))
+            }
+            assertTrue("${build.name}: ${bindRefused.message}", bindRefused.message!!.contains("past what the added call can name"))
+        }
+    }
+
     /**
      * Applies [patch] to each declared build and checks the button Compose calls [control] asks
      * [hook] first and returns at once on true, that [community]'s hook, when the patch has one, goes
@@ -291,7 +315,9 @@ class PostFooterFixtureTest {
      * count plural, the notes title among them, the adapter that makes the notes tabs, and the two
      * Views a comment on the notes writes its own counts with.
      */
-    private fun footerContext(build: File): BytecodePatchContext {
+    private fun footerContext(build: File): BytecodePatchContext = PatchContexts.of(footerClasses(build))
+
+    private fun footerClasses(build: File): List<ClassDef> {
         val classes = FixtureDex.classesWhere(build, { true }) { method ->
             method.strings().any { it.startsWith(FOOTER_CONTROLS) || it.startsWith(COMMUNITY_COMMENTS_TEXT) } ||
                 (method.isStatic() && method.returnType == "Ljava/lang/String;" &&
@@ -300,7 +326,7 @@ class PostFooterFixtureTest {
                 method.instructionList().any { it.fieldRef()?.name == "note_count_show" } || method.makesNotesTabs() ||
                 COMMENT_COUNT_VIEWS.any { it.first == method.definingClass }
         }
-        return PatchContexts.of(ExtensionDex.classes() + classes)
+        return ExtensionDex.classes() + classes
     }
 
     private fun BytecodePatchContext.bodyOf(method: Method): List<Instruction> =

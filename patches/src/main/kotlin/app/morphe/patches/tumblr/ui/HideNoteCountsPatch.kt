@@ -251,6 +251,8 @@ internal fun BytecodePatchContext.resolveCountFormatter(): MutableMethod {
         },
         "the footer's count formatter doesn't leave zero blank and write the rest as digits",
     )
+    val count = formatter.parameterRegisterNumber(0)
+    requireShape(PATCH, count <= 15, "the footer's count formatter keeps its count in v$count, past what the added call can name")
     return mutableOf(formatter)
 }
 
