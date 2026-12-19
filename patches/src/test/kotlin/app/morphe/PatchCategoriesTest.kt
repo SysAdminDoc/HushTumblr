@@ -55,8 +55,8 @@ class PatchCategoriesTest {
     }
 
     private fun shippedPatches() = run {
-        val catalog = File("../patches-list.json").takeIf { it.isFile } ?: File("patches-list.json")
-        assertTrue("could not find the patch list from ${File(".").absolutePath}", catalog.isFile)
+        val catalog = File(RepoFiles.root, "patches-list.json")
+        assertTrue("could not find the patch list under ${RepoFiles.root}", catalog.isFile)
         JsonParser.parseString(catalog.readText()).asJsonObject.getAsJsonArray("patches")
             .map { it.asJsonObject }
     }
@@ -83,8 +83,8 @@ class PatchCategoriesTest {
      */
     @Test
     fun `the catalog carries the categories the declarations carry`() {
-        val root = File("src/main/kotlin").takeIf { it.isDirectory } ?: File("patches/src/main/kotlin")
-        assertTrue("could not find the patch sources from ${File(".").absolutePath}", root.isDirectory)
+        val root = File(RepoFiles.root, "patches/src/main/kotlin")
+        assertTrue("could not find the patch sources under ${RepoFiles.root}", root.isDirectory)
         val declared = root.walkTopDown().filter { it.extension == "kt" }
             .flatMap { file -> Regex("category\\(\"([^\"]*)\"\\)").findAll(file.readText()).map { it.groupValues[1] } }
             .groupingBy { it }.eachCount()

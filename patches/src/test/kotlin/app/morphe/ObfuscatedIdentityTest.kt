@@ -107,10 +107,10 @@ class ObfuscatedIdentityTest {
     }
 
     private fun scan(): Set<String> {
-        val repo = if (File("src/main/kotlin").isDirectory) File("..") else File(".")
+        val repo = RepoFiles.root
         val patches = File(repo, "patches/src/main/kotlin")
         val extension = File(repo, "extensions/tumblr/src/main/java")
-        assertTrue("could not find the sources from ${File(".").absolutePath}", patches.isDirectory && extension.isDirectory)
+        assertTrue("could not find the sources under $repo", patches.isDirectory && extension.isDirectory)
 
         val found = sortedSetOf<String>()
         for (root in listOf(patches, extension)) {

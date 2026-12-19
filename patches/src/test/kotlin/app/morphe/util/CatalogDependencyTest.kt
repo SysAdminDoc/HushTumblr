@@ -18,6 +18,7 @@
  */
 package app.morphe.util
 
+import app.morphe.RepoFiles
 import com.google.gson.JsonParser
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -35,10 +36,8 @@ import org.junit.Test
  */
 class CatalogDependencyTest {
     private fun catalogPatches() = run {
-        // The repository root first. The other way round, a run whose working directory is the
-        // root resolves "../patches-list.json" to a sibling of the checkout, outside it.
-        val catalog = File("patches-list.json").takeIf { it.isFile } ?: File("../patches-list.json")
-        assertTrue("could not find the patch list from ${File(".").absolutePath}", catalog.isFile)
+        val catalog = File(RepoFiles.root, "patches-list.json")
+        assertTrue("could not find the patch list under ${RepoFiles.root}", catalog.isFile)
         JsonParser.parseString(catalog.readText()).asJsonObject.getAsJsonArray("patches")
             .map { it.asJsonObject }
     }
