@@ -626,6 +626,27 @@ public class RootPostMutesTest {
         assertTrue(text.contains("12345")); assertFalse(text.contains("account-a-unique-uuid"));
     }
 
+    /**
+     * Past 32 requests waiting at once, only the oldest are forgotten: one made in the middle of the
+     * burst still proves its response, and the first one no longer can.
+     */
+    @Test public void aBurstOfRequestsForgetsOnlyTheOldest() {
+        List<Object> made = new ArrayList<>();
+        for (int i = 0; i < 40; i++) {
+            Object request = new Object();
+            made.add(request);
+            RootPostMutes.requestCreated(request);
+        }
+        RootPostMutes.requestEntered(made.get(0));
+        RootPostMutes.beginAccountChange((HushAccountIdentity) () -> "forgotten-request");
+        RootPostMutes.commitAccount(); RootPostMutes.requestExited();
+        assertNull(RootPostMutes.capture());
+        RootPostMutes.requestEntered(made.get(20));
+        RootPostMutes.beginAccountChange((HushAccountIdentity) () -> "remembered-request");
+        RootPostMutes.commitAccount(); RootPostMutes.requestExited();
+        assertNotNull(RootPostMutes.capture());
+    }
+
     @Test public void responsesCreatedBeforeLogoutOrDuringCredentialReplacementCannotAuthenticate() {
         Object old = new Object(); RootPostMutes.requestCreated(old);
         RootPostMutes.logout();
