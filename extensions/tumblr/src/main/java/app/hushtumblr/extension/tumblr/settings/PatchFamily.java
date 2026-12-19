@@ -169,6 +169,10 @@ public enum PatchFamily {
     /** The switches Pause turns off for this patch. Empty when it has none. */
     public final List<BooleanSetting> switches;
 
+    /** What the build answered the first time {@link #inBuild} asked, or null until then. */
+    @Nullable
+    volatile Boolean selectedInBuild;
+
     /**
      * The switches that can each turn this patch on: every one of {@link #switches}, except for a
      * patch whose later switches are options of its first, such as Keep Blaze posts under Hide ads.
@@ -322,6 +326,9 @@ public enum PatchFamily {
         public final PatchFamily family;
         final String statusMethod;
         public final String label;
+        /** What the build answered the first time {@link #installed} asked, or null until then. */
+        @Nullable
+        volatile Boolean installedInBuild;
 
         Capability(PatchFamily family, String statusMethod, String label) {
             this.family = family;
@@ -329,19 +336,27 @@ public enum PatchFamily {
             this.label = label;
         }
 
-        /** A patch-time fact, independent of whether its switch is on or the app is paused. */
+        /**
+         * A patch-time fact, independent of whether its switch is on or the app is paused. The build
+         * is asked once, since a patched flag never changes while the app runs.
+         */
         public boolean installed() {
             Set<Capability> forced = capabilitiesForTests;
             if (forced != null) return forced.contains(this);
             Set<PatchFamily> forcedBuild = inBuildForTests;
             // Existing whole-family tests represent complete builds unless they specify targets.
             if (forcedBuild != null) return forcedBuild.contains(family);
+            Boolean known = installedInBuild;
+            if (known != null) return known;
+            boolean found;
             try {
-                return Boolean.TRUE.equals(SettingsStatus.class.getMethod(statusMethod).invoke(null));
+                found = Boolean.TRUE.equals(SettingsStatus.class.getMethod(statusMethod).invoke(null));
             } catch (ReflectiveOperationException | RuntimeException failure) {
                 Logger.printException(() -> "Could not ask whether " + label + " is covered in this build", failure);
-                return false;
+                found = false;
             }
+            installedInBuild = found;
+            return found;
         }
     }
 
@@ -400,16 +415,21 @@ public enum PatchFamily {
         this.switches = Collections.unmodifiableList(Arrays.asList(switches));
     }
 
-    /** Whether this patch was selected for this build. */
+    /** Whether this patch was selected for this build, asked of the build once. */
     public boolean inBuild() {
         Set<PatchFamily> forced = inBuildForTests;
         if (forced != null) return forced.contains(this);
+        Boolean known = selectedInBuild;
+        if (known != null) return known;
+        boolean found;
         try {
-            return Boolean.TRUE.equals(SettingsStatus.class.getMethod(statusMethod).invoke(null));
+            found = Boolean.TRUE.equals(SettingsStatus.class.getMethod(statusMethod).invoke(null));
         } catch (ReflectiveOperationException | RuntimeException failure) {
             Logger.printException(() -> "Could not ask whether " + patchName + " is in this build", failure);
-            return false;
+            found = false;
         }
+        selectedInBuild = found;
+        return found;
     }
 
     /** The families this build carries, in declaration order. */
