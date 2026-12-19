@@ -147,7 +147,7 @@ class ReadmePatchNamesTest {
         val rows = readmePatchRows()
         val listed = rows.map { it.name }.toSet()
         val shipped = shippedPatchDescriptions()
-        // HushTumblr ships three patches today, so fewer than three means the scan broke.
+        // HushTumblr ships dozens of patches, so fewer than three means the scan broke.
         assertTrue("the scan found no patches", factories >= 3)
         assertEquals("the README has a duplicate patch row", rows.size, listed.size)
 

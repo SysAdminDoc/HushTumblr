@@ -751,7 +751,7 @@ group = "app.morphe"
 patches {
     about {
         name = "HushTumblr"
-        description = "HushTumblr patches for Tumblr, built for Morphe. Turns off Firebase analytics, hides your advertising ID from Tumblr and the ad companies inside it, and adds a HushTumblr settings page."
+        description = "HushTumblr patches for Tumblr, built for Morphe. They turn off tracking, hide ads and clutter, give you more control over your feed and posts, and make Tumblr easier to look at and read. You can turn most of them on or off in Tumblr settings > HushTumblr."
         source = "https://github.com/SysAdminDoc/HushTumblr"
         author = "SysAdminDoc"
         contact = "https://github.com/SysAdminDoc/HushTumblr/issues"
