@@ -13,8 +13,7 @@
         "extensions/shared/library/src/main/java/app/hushtumblr/extension/shared/settings/**",
         "extensions/shared/library/src/main/java/app/hushtumblr/extension/shared/ui/**",
         "patches/src/main/kotlin/app/morphe/patches/shared/misc/**",
-        "patches/src/main/kotlin/app/morphe/util/**",
-        "patches/stub/src/main/java/android/**"
+        "patches/src/main/kotlin/app/morphe/util/**"
       ],
       "origin": "ported",
       "upstream": "https://github.com/SysAdminDoc/HushPinterest",

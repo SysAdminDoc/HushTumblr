@@ -122,7 +122,6 @@ if (!allowMavenLocal) {
     }
 }
 
-include(":patches:stub")
 // Outside extensions/, which the Morphe settings plugin takes as extension modules.
 include(":okhttp-stub")
 

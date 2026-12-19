@@ -50,10 +50,8 @@ fun Instruction.namedRegisters(): List<Int> = when (this) {
  *
  * <p>Computed backwards over the whole control-flow graph. Conditional branches, gotos, packed
  * and sparse switches and exception handlers are all followed, so the answer holds on every
- * path and not only on the one a forward walk happens to take. [findFreeRegister] scans
- * forward from an index and treats a switch as a leaf, which is enough for most hooks and
- * gave up on a 509-instruction profile view-model where a report call had to be guarded; this
- * is the same question answered properly.
+ * path and not only on the one a forward walk happens to take, which would treat a switch as a
+ * leaf.
  *
  * <p>Reads are over-approximated on purpose. A register named by an instruction counts as
  * read unless it is the plain destination of an instruction that only writes it, and any

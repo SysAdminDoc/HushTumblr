@@ -884,9 +884,6 @@ dependencies {
     // Required due to smali, or build fails. Can be removed once smali is bumped.
     implementation(libs.guava)
 
-    // Android API stubs defined here.
-    compileOnly(project(":patches:stub"))
-
     // The register and instruction helpers under app.morphe.util are the only thing tested
     // here. They take dexlib2 methods, so the patcher has to be on the test runtime classpath
     // as well as the compile one.
@@ -970,7 +967,6 @@ tasks {
             .withPathSensitivity(PathSensitivity.RELATIVE)
         inputs.files(
             rootProject.fileTree("patches/src/main"),
-            rootProject.fileTree("patches/stub/src/main"),
             rootProject.fileTree("extensions") {
                 include("**/src/main/**")
                 exclude("**/build/**")
