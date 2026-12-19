@@ -17,7 +17,7 @@ import app.morphe.patches.tumblr.lookup.hasShape
 import app.morphe.patches.tumblr.lookup.instructionList
 import app.morphe.patches.tumblr.lookup.isStatic
 import app.morphe.patches.tumblr.lookup.methodRef
-import app.morphe.patches.tumblr.lookup.moshiWriter
+import app.morphe.patches.tumblr.lookup.moshiGetter
 import app.morphe.patches.tumblr.lookup.mutableOf
 import app.morphe.patches.tumblr.lookup.only
 import app.morphe.patches.tumblr.lookup.requireExtensionHook
@@ -378,13 +378,7 @@ private fun requireMenuSources(method: MutableMethod, at: Int, sources: List<Int
 }
 
 private fun BytecodePatchContext.rootGetter(key: String, result: String): String {
-    val adapter = moshiWriter(PATCH, POST.removeSuffix(";") + "JsonAdapter;").instructionList()
-    val at = adapter.indices.filter { adapter[it].stringRef() == key }.only(PATCH, "Moshi $key binding")
-    val call = adapter.drop(at + 1).takeWhile { it.stringRef() == null }.firstNotNullOfOrNull {
-        it.methodRef()?.takeIf { method -> it.opcode == Opcode.INVOKE_VIRTUAL && method.definingClass == POST }
-    }
-    requireShape(PATCH, call != null && call.hasShape(emptyList(), result), "the canonical $key getter changed")
-    val getter = rootMethod(POST, call!!.name, emptyList(), result)
+    val getter = rootMethod(POST, moshiGetter(PATCH, POST, key, result).name, emptyList(), result)
     requireDirectRootGetter(getter, result)
     val field = getter.instructionList().first().fieldRef()!!
     requireShape(PATCH, classDefByOrNull(POST)?.fields?.any {

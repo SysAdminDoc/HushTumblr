@@ -10,6 +10,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.tumblr.misc.settings.EXTENSION_ROOT
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -75,6 +76,22 @@ internal fun BytecodePatchContext.moshiReader(patch: String, adapter: String): M
         method.name == "fromJson" && !method.isStatic() && method.returnType == "Ljava/lang/Object;" &&
             types.size == 1 && types[0].isAppType()
     }.orEmpty().only(patch, "$adapter's fromJson")
+
+/**
+ * The getter [model]'s Moshi adapter writes [key] from: the first call on [model] after the key's
+ * name and before the next name, taking nothing and answering [result]. Refuses, naming [patch],
+ * unless the adapter's erased `toJson` writes the key exactly once and such a call follows it.
+ */
+internal fun BytecodePatchContext.moshiGetter(patch: String, model: String, key: String, result: String): MethodReference {
+    val writer = moshiWriter(patch, model.removeSuffix(";") + "JsonAdapter;").instructionList()
+    val at = writer.indices.filter { writer[it].stringRef() == key }.only(patch, "$model's JSON key \"$key\"")
+    val getter = writer.drop(at + 1).takeWhile { it.stringRef() == null }.firstNotNullOfOrNull { instruction ->
+        instruction.methodRef()?.takeIf { instruction.opcode == Opcode.INVOKE_VIRTUAL && it.definingClass == model }
+    }
+    requireShape(patch, getter != null && getter.hasShape(emptyList(), result),
+        "no getter of $result on $model follows its JSON key \"$key\"")
+    return getter!!
+}
 
 /** A class of the app's own rather than Java's or Android's, as Moshi's reader and writer are once R8 renames them. */
 private fun String.isAppType(): Boolean = startsWith("L") && !startsWith("Ljava/") && !startsWith("Landroid/")

@@ -14,7 +14,7 @@ import app.morphe.patches.tumblr.lookup.fieldRef
 import app.morphe.patches.tumblr.lookup.instructionList
 import app.morphe.patches.tumblr.lookup.isStatic
 import app.morphe.patches.tumblr.lookup.methodRef
-import app.morphe.patches.tumblr.lookup.stringRef
+import app.morphe.patches.tumblr.lookup.moshiGetter
 import app.morphe.patches.tumblr.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -346,24 +346,15 @@ internal fun BytecodePatchContext.resolveBridges(bridges: List<ModelBridge>): Li
 /** A model's public getter, located by the JSON key in its generated adapter. */
 private fun BytecodePatchContext.resolveGetter(type: String, getter: BridgeGetter): String {
     val model = classDefByOrNull(type) ?: throw PatchException("$PATCH: Tumblr's $type wasn't found")
-    val adapterType = type.removeSuffix(";") + "JsonAdapter;"
-    val adapter = classDefByOrNull(adapterType) ?: throw PatchException("$PATCH: Tumblr's $adapterType wasn't found")
-    val toJson = adapter.methods.singleOrNull { it.name == "toJson" && it.parameterTypes.size == 2 && it.returnType == "V" }
-        ?: throw PatchException("$PATCH: $adapterType has no single toJson")
-    val body = toJson.instructionList()
     if (model.methods.any { it.name == getter.name && it.parameterTypes.isEmpty() }) {
         throw PatchException("$PATCH: $type already has a method named ${getter.name}")
     }
-    val key = body.indexOfFirst { it.stringRef() == getter.key }
-    if (key < 0) throw PatchException("$PATCH: $adapterType doesn't write \"${getter.key}\"")
-    val call = body.drop(key + 1).takeWhile { it.stringRef() == null }.firstNotNullOfOrNull { instruction ->
-        instruction.methodRef()?.takeIf { instruction.opcode == Opcode.INVOKE_VIRTUAL && it.definingClass == type }
-    } ?: throw PatchException("$PATCH: no call on $type follows \"${getter.key}\"")
+    val call = moshiGetter(PATCH, type, getter.key, getter.nativeType)
     val declared = model.methods.any {
         it.name == call.name && it.parameterTypes.isEmpty() && it.returnType == getter.nativeType && !it.isStatic() &&
             AccessFlags.PUBLIC.isSet(it.accessFlags)
     }
-    if (call.name in OBJECT_METHODS || call.parameterTypes.isNotEmpty() || call.returnType != getter.nativeType || !declared) {
+    if (call.name in OBJECT_METHODS || !declared) {
         throw PatchException("$PATCH: $type->${call.name} isn't a public getter of ${getter.nativeType}")
     }
     return "$type->${call.name}()${getter.nativeType}"

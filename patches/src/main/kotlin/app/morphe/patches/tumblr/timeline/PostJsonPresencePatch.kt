@@ -20,6 +20,7 @@ import app.morphe.patches.tumblr.misc.extension.freeLocalsAt
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.util.ControlFlow
 import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.util.writesRegister
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
@@ -71,11 +72,7 @@ internal fun BytecodePatchContext.resolvePostJsonPresence(): PostJsonPresencePla
             r.registerA == 3 && r.registerB == 10 && r.registerC == mask
         } == true
     } == true
-    fun untouched(register: Int, from: Int, until: Int) = body.subList(from, until).none {
-        it.opcode.setsRegister() && (it as? OneRegisterInstruction)?.let { r ->
-            r.registerA == register || (it.opcode.setsWideRegister() && r.registerA + 1 == register)
-        } == true
-    }
+    fun untouched(register: Int, from: Int, until: Int) = body.subList(from, until).none { writesRegister(it, register) }
     val constructors = body.indices.filter { body[it].methodRef()?.let { r -> r.definingClass == POST && r.name == "<init>" } == true }
     val allocations = body.indices.filter { body[it].opcode == Opcode.NEW_INSTANCE &&
         (body[it] as? ReferenceInstruction)?.reference.toString() == POST }

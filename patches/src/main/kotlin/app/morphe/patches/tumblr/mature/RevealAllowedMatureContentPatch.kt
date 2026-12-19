@@ -17,6 +17,7 @@ import app.morphe.patches.tumblr.lookup.hasShape
 import app.morphe.patches.tumblr.lookup.instructionList
 import app.morphe.patches.tumblr.lookup.isStatic
 import app.morphe.patches.tumblr.lookup.methodRef
+import app.morphe.patches.tumblr.lookup.moshiGetter
 import app.morphe.patches.tumblr.lookup.moshiReader
 import app.morphe.patches.tumblr.lookup.mutableOf
 import app.morphe.patches.tumblr.lookup.only
@@ -279,16 +280,8 @@ private fun BytecodePatchContext.matureMethod(type: String, name: String, parame
         && AccessFlags.PUBLIC.isSet(it.accessFlags) }.orEmpty().only(PATCH, "$type->$name native ABI")
 
 private fun BytecodePatchContext.matureJsonGetter(type: String, key: String, result: String): String {
-    val writer = classDefByOrNull(type.removeSuffix(";") + "JsonAdapter;")?.methods?.filter {
-        it.name == "toJson" && it.parameterTypes.size == 2 && it.returnType == "V"
-    }.orEmpty().only(PATCH, "$type JSON writer").instructionList()
-    val index = writer.indexOfFirst { it.stringRef() == key }
-    requireShape(PATCH, index >= 0, "$type JSON key $key is missing")
-    val getter = writer.drop(index + 1).takeWhile { it.stringRef() == null }.firstNotNullOfOrNull {
-        it.methodRef()?.takeIf { call -> it.opcode == Opcode.INVOKE_VIRTUAL && call.definingClass == type }
-    }
-    requireShape(PATCH, getter != null && getter.hasShape(emptyList(), result), "$type JSON key $key has no exact raw getter")
-    val declared = matureMethod(type, getter!!.name, emptyList(), result)
+    val getter = moshiGetter(PATCH, type, key, result)
+    val declared = matureMethod(type, getter.name, emptyList(), result)
     requireShape(PATCH, !declared.isStatic(), "$type JSON key $key is no longer an instance getter")
     return getter.toString()
 }

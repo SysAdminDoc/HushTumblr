@@ -28,9 +28,9 @@ import app.morphe.patches.tumblr.misc.extension.requireStatusMethod
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.EXTENSION_ROOT
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
+import app.morphe.util.branchTarget
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
@@ -291,7 +291,7 @@ internal fun BytecodePatchContext.resolveFeedVideoTap(): FeedVideoTapPlan {
     """)
 
     val tap = mutableOf(original)
-    requireShape(PATCH, (tap.implementation!!.instructions[1] as BuilderOffsetInstruction).target.location.index == 3,
+    requireShape(PATCH, tap.branchTarget(1) == 3,
         "the video overlay's tap handler jumps somewhere new")
     return FeedVideoTapPlan(type, tap, tap.parameterRegisterNumber(0), tap.parameterRegisterNumber(1), 3, opener,
         listOf(playInPlace, pausePlayback))

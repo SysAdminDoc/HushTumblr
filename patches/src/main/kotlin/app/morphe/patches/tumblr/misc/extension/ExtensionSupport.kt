@@ -28,10 +28,10 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.util.ControlFlow
 import app.morphe.util.RegisterLiveness
 import app.morphe.util.returnEarly
+import app.morphe.util.writesRegister
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.util.BitSet
 
@@ -161,12 +161,7 @@ internal fun Method.requireThisIntact(what: String, readAt: Collection<Int>) {
 /** Throws unless nothing that can run before one of [readAt] writes any of [registers], which hold [held] on entry. */
 private fun Method.requireEntryValueAt(what: String, held: String, registers: Set<Int>, readAt: Collection<Int>) {
     val flow = ControlFlow.of(this)
-    val writes = flow.instructions.indices.filter { index ->
-        val instruction = flow.instructions[index]
-        val destination = (instruction as? OneRegisterInstruction)?.registerA
-        instruction.opcode.setsRegister() && destination != null &&
-            (destination in registers || (instruction.opcode.setsWideRegister() && destination + 1 in registers))
-    }
+    val writes = flow.instructions.indices.filter { index -> registers.any { writesRegister(flow.instructions[index], it) } }
     // A write takes effect on its normal successors; a throw from it leaves the old value.
     val reached = BitSet()
     val pending = ArrayDeque<Int>()

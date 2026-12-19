@@ -24,10 +24,10 @@ import app.morphe.patches.tumblr.misc.extension.requireStatusMethod
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.EXTENSION_ROOT
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
+import app.morphe.util.branchTarget
 import app.morphe.util.isJumpTarget
 import app.morphe.util.writesRegister
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.BuilderOffsetInstruction
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
@@ -112,9 +112,6 @@ private fun tallBranch(steps: List<Instruction>): TallBranch? {
     return null
 }
 
-private fun MutableMethod.jumpTarget(index: Int): Int =
-    (implementation!!.instructions[index] as BuilderOffsetInstruction).target.location.index
-
 internal fun BytecodePatchContext.resolveVideoFit(): VideoFitPlan {
     requireExtensionHook(PATCH, VIDEO_FIT_HOOK)
     val found = mutableListOf<Method>()
@@ -133,8 +130,8 @@ internal fun BytecodePatchContext.resolveVideoFit(): VideoFitPlan {
     requireShape(PATCH, branch.tall < 16, "the tall video answer sits in a register the hook can't name")
     requireShape(
         PATCH,
-        constructor.jumpTarget(branch.ratioAt + 2) == branch.ratioAt + 6 &&
-            constructor.jumpTarget(branch.ratioAt + 5) == branch.ratioAt + 7,
+        constructor.branchTarget(branch.ratioAt + 2) == branch.ratioAt + 6 &&
+            constructor.branchTarget(branch.ratioAt + 5) == branch.ratioAt + 7,
         "the tall video branch jumps somewhere new",
     )
     requireShape(

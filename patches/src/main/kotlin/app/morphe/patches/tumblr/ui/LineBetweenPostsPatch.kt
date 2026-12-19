@@ -33,10 +33,10 @@ import app.morphe.patches.tumblr.misc.settings.settingsPatch
 import app.morphe.util.ControlFlow
 import app.morphe.util.namedRegisters
 import app.morphe.util.straight
+import app.morphe.util.writesRegister
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
@@ -223,7 +223,7 @@ private fun BytecodePatchContext.resolveRowNeighbors(methods: Iterable<Method>, 
     requireShape(
         PATCH,
         above != here && steps[pickers].namedRegisters().drop(1) == listOf(above, here) && at <= pickers &&
-            (at until pickers).none { k -> writesEither(steps[k], above, here) } && ControlFlow.of(offsets).straight(at),
+            (at until pickers).none { k -> writesRegister(steps[k], above) || writesRegister(steps[k], here) } && ControlFlow.of(offsets).straight(at),
         "the gap size picker doesn't take the item above the row and the row's own as they were read",
     )
     requireShape(PATCH, above <= 15 && here <= 15, "the offsets keep the items in v$above and v$here, past what the added calls can name")
@@ -240,7 +240,3 @@ private fun BytecodePatchContext.resolveRowNeighbors(methods: Iterable<Method>, 
     val scratch = offsets.freeLocalsAt(PATCH + ": the item payloads", at, 2, reads = listOf(above, here))
     return RowNeighbors(mutableOf(offsets), row, at, above, here, "$card->${payload.name}()$TIMELINEABLE", scratch)
 }
-
-private fun writesEither(step: Instruction, first: Int, second: Int): Boolean =
-    step.opcode.setsRegister() && step is OneRegisterInstruction && (step.registerA == first || step.registerA == second ||
-        step.opcode.setsWideRegister() && (step.registerA + 1 == first || step.registerA + 1 == second))

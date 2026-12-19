@@ -289,6 +289,24 @@ internal fun writesRegister(instruction: Instruction, register: Int): Boolean {
 }
 
 /**
+ * The index of the instruction the branch, goto, switch or fill-array-data at [index] points at, or
+ * -1 when the instruction there points nowhere or lands between instructions.
+ */
+fun List<Instruction>.branchTarget(index: Int): Int {
+    val branch = getOrNull(index) as? OffsetInstruction ?: return -1
+    val addresses = runningFold(0) { address, instruction -> address + instruction.codeUnits }
+    return addresses.indexOf(addresses[index] + branch.codeOffset)
+}
+
+/** [branchTarget] over this method's instructions. */
+fun Method.branchTarget(index: Int): Int = implementation?.instructions?.toList().orEmpty().branchTarget(index)
+
+/** Whether the instruction leaves the method: a return of any kind, or a throw. */
+fun Instruction.endsFlow(): Boolean = opcode in METHOD_EXITS
+
+private val METHOD_EXITS = setOf(Opcode.RETURN_VOID, Opcode.RETURN, Opcode.RETURN_WIDE, Opcode.RETURN_OBJECT, Opcode.THROW)
+
+/**
  * Every instruction that can read the value the instruction at [index] writes, before the
  * register it wrote is written again: the value's uses, on every path from there, following
  * branches, switch arms and exception handlers. An instruction inside a try block that throws
