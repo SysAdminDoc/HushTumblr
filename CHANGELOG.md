@@ -21,6 +21,15 @@
 * Report a problem never cuts a long phone name in the middle of an emoji, which reached GitHub as a question mark.
 * Dark background color could leave one of Tumblr's gray panels in place when two parts of the app asked for the colors at the same moment at startup. The second one waits for the answer now.
 * Less work while you scroll. Filtering a page reads each post once however many switches are on, and Hide posts with these words checks the hidden and allowed words in one pass. Collapse long posts finds a long reblog's cut without searching its blocks again for every row, image descriptions reuse their caption when a post scrolls back into view, and App font looks for its file once instead of on every piece of text. Fix hard-to-read text skips its count check entirely while it's off.
+* The bundle's description covers what the patches do now. It still named only the first three: analytics, the advertising ID and the settings page.
+* **Tooling:** The advertising ID and font hooks go in at the return's own label too, so a branch that jumps straight to a return runs them.
+* **Tooling:** A patch whose added call can only name a register up to v15 (v255 for the hard-to-read text fix) checks the register first and refuses before changing anything. A build that moved the value higher used to fail in smali halfway through the patch.
+* **Tooling:** The startup guards and the crash reporting switch say they did nothing on a Tumblr build without the SDKs they're for. They used to report success, so the patch recorded a capability it never gave.
+* **Tooling:** The carousel lookup stops at the next JSON key, and the dark background refuses a styles file that already has its wallpaper style instead of writing it twice.
+* **Tooling:** Moshi's renamed reader and writer, Kotlin's empty coroutine context and RecyclerView's per-layout state are found by their shape, not by the names R8 gave them in one build. The identity notes list short AndroidX names now, inner classes included.
+* **Tooling:** Jump targets, straight-line code, register writes, branch targets and the walk from a Moshi key to its getter each have one shared helper. The patches that kept their own copies call it now.
+* **Tooling:** Dead bytecode helpers, the unused privacy call planner and the empty Android stub module are gone. No patch calls the deprecated `addInstructionsWithLabels` any more, the patch list generator closes its class loader, and a hook label with a comment after it works.
+* **Tooling:** JUnit, apksig and ARSCLib for the tests are pinned in the version catalog. Both Bouncy Castle gates read the requests off the resolved graph, so they still check a build that reuses the configuration cache.
 
 ## 0.0.13 (2026-12-12)
 
