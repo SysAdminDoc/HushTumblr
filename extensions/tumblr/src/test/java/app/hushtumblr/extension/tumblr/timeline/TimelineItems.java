@@ -439,6 +439,11 @@ public final class TimelineItems {
         return aDashboardScreenLoses(yourReblogOf(Collections.singletonList(new TextBlock("first")), new TextBlock("mine")));
     }
 
+    /** PausedHooksTest's probe for Hide your own posts. */
+    public static boolean aPageLosesYourOwnOriginalPost() {
+        return aDashboardScreenLoses(yourPostWith(new TextBlock("my original post")));
+    }
+
     /** PausedHooksTest's probe for Hide liked posts. */
     public static boolean aPageLosesItsLikedPost() {
         return aDashboardScreenLoses(likedPostWith(new TextBlock("liked already")));

@@ -439,6 +439,8 @@ Keep reblogs in communities	Оставлять реблоги в сообщес�
 When reblogs are hidden, keep ones shared to a community. Other post filters still apply.	Когда реблоги скрыты, оставлять те, которыми поделились в сообществе. Другие фильтры постов продолжают действовать.
 Hide your own reblogs	Скрывать свои реблоги
 Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.	Убирает ваши реблоги из вашей ленты. В вашем блоге и в остальном Tumblr они по-прежнему видны.
+Hide your own posts	Скрывать свои посты
+Takes all of your own posts, originals and reblogs, out of your dashboard. Your blog, Drafts, Queue and single-post views still show them.	Убирает все ваши посты, оригиналы и реблоги, из вашей ленты. В вашем блоге, черновиках, очереди и при открытии отдельного поста они по-прежнему видны.
 # context: a switch on the Feed page, next to Hide your own reblogs. It hides posts where someone else reblogged a post you made, or reblogged it from you.
 Hide reblogs of your posts	Скрывать реблоги ваших постов
 Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.	Убирает из вашей ленты реблоги ваших постов, сделанные другими. В вашем блоге и в остальном Tumblr они по-прежнему видны.

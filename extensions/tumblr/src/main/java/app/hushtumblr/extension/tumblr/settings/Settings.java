@@ -406,6 +406,14 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_own_reblogs", FALSE);
 
     /**
+     * Any post made on a blog of yours (originals and reblogs alike), the ones Tumblr says you can
+     * edit, leaves each page of the dashboard. Your blog, Drafts, Queue and single-post views keep
+     * them ({@link app.hushtumblr.extension.tumblr.timeline.DashboardPosts}).
+     */
+    public static final BooleanSetting HIDE_OWN_POSTS =
+            new BooleanSetting("hushtumblr_hide_own_posts", FALSE);
+
+    /**
      * Someone else's reblog of a post from one of your blogs, reblogged straight from it or first
      * made there, leaves each page of the dashboard. A blog's own page and a post opened by itself
      * keep it ({@link app.hushtumblr.extension.tumblr.timeline.DashboardPosts}).

@@ -428,6 +428,8 @@ Keep reblogs in communities	Reblogs in Communities behalten
 When reblogs are hidden, keep ones shared to a community. Other post filters still apply.	Behält Reblogs, die in einer Community geteilt wurden, wenn Reblogs ausgeblendet sind. Andere Beitragsfilter gelten weiter.
 Hide your own reblogs	Eigene Reblogs ausblenden
 Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.	Entfernt die Reblogs, die du gemacht hast, aus deinem Dashboard. Dein Blog und der Rest von Tumblr zeigen sie weiterhin.
+Hide your own posts	Eigene Beiträge ausblenden
+Takes all of your own posts, originals and reblogs, out of your dashboard. Your blog, Drafts, Queue and single-post views still show them.	Entfernt alle deine eigenen Beiträge, Originale und Reblogs, aus deinem Dashboard. Dein Blog, Entwürfe, die Warteschlange und Einzelansichten zeigen sie weiterhin.
 # context: a switch on the Feed page, next to Hide your own reblogs. It hides posts where someone else reblogged a post you made, or reblogged it from you.
 Hide reblogs of your posts	Reblogs deiner Beiträge ausblenden
 Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.	Entfernt die Reblogs anderer Leute von deinen Beiträgen aus deinem Dashboard. Dein Blog und der Rest von Tumblr zeigen sie weiterhin.

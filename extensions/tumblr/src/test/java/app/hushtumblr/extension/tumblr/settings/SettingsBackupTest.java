@@ -293,6 +293,7 @@ public class SettingsBackupTest {
                 Settings.KEEP_REBLOGS_WITH_CONTENT,
                 Settings.KEEP_COMMUNITY_REBLOGS,
                 Settings.HIDE_OWN_REBLOGS,
+                Settings.HIDE_OWN_POSTS,
                 Settings.HIDE_REBLOGS_OF_YOURS,
                 Settings.HIDE_LIKED_POSTS,
                 Settings.HIDE_FOLLOWED_IN_FOR_YOU,

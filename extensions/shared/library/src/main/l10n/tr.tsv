@@ -428,6 +428,8 @@ Keep reblogs in communities	Topluluklardaki yeniden bloglamaları tut
 When reblogs are hidden, keep ones shared to a community. Other post filters still apply.	Yeniden bloglamalar gizlenirken bir toplulukta paylaşılanları tutar. Diğer gönderi filtreleri uygulanmaya devam eder.
 Hide your own reblogs	Kendi yeniden bloglarını gizle
 Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.	Yaptığın yeniden blogları panondan kaldırır. Blogun ve Tumblr'ın geri kalanı onları göstermeye devam eder.
+Hide your own posts	Kendi gönderilerini gizle
+Takes all of your own posts, originals and reblogs, out of your dashboard. Your blog, Drafts, Queue and single-post views still show them.	Hem özgün gönderilerini hem de yeniden bloglarını panondan kaldırır. Blogun, Taslaklar, Kuyruk ve tekli gönderi görünümleri onları göstermeye devam eder.
 # context: a switch on the Feed page, next to Hide your own reblogs. It hides posts where someone else reblogged a post you made, or reblogged it from you.
 Hide reblogs of your posts	Gönderilerinin yeniden bloglarını gizle
 Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.	Başkalarının senin gönderilerinden yaptığı yeniden blogları panondan kaldırır. Blogun ve Tumblr'ın geri kalanı onları göstermeye devam eder.
