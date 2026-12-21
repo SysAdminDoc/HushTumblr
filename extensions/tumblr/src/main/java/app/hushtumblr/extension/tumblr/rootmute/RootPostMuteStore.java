@@ -21,6 +21,9 @@ final class RootPostMuteStore {
     static final int MAX_ROOTS = 500;
     static final int MAX_ACCOUNTS = 8;
     static final int MAX_BYTES = 256 * 1024;
+    static final String BACKUP_FORMAT = "hushtumblr-muted-posts";
+    static final int BACKUP_SCHEMA = 1;
+    static final int MAX_BACKUP_BYTES = 64 * 1024;
     private final LinkedHashMap<String, Set<String>> accounts;
 
     RootPostMuteStore() { accounts = new LinkedHashMap<>(); }
@@ -90,6 +93,53 @@ final class RootPostMuteStore {
             accounts.put((String) key, Collections.unmodifiableSet(roots));
         }
         return new RootPostMuteStore(accounts);
+    }
+
+    /**
+     * Encodes one verified account's entries into an account-scoped JSON backup. No account key or
+     * other account's list ever enters this document.
+     */
+    static String encodeAccountBackup(Set<String> entries) throws JSONException {
+        if (entries == null || entries.size() > MAX_ROOTS || !entries.stream().allMatch(RootPostMuteStore::validEntry)) {
+            throw invalid();
+        }
+        JSONArray array = new JSONArray();
+        for (String entry : entries) array.put(entry);
+        String json = new JSONObject()
+                .put("format", BACKUP_FORMAT)
+                .put("schema", BACKUP_SCHEMA)
+                .put("entries", array)
+                .toString();
+        if (json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > MAX_BACKUP_BYTES) throw invalid();
+        return json;
+    }
+
+    /**
+     * Validates an account-scoped JSON backup before anything touches storage: size envelope, exact
+     * format and schema version, bounded entry count, valid root IDs / blog rules, and no duplicates.
+     */
+    static Set<String> decodeAccountBackup(String text) throws JSONException {
+        if (text == null || text.trim().isEmpty()) throw invalid();
+        if (text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > MAX_BACKUP_BYTES) throw invalid();
+        JSONObject document = new JSONObject(text);
+        if (document.length() != 3) throw invalid();
+        Object format = document.opt("format");
+        Object schema = document.opt("schema");
+        Object rawEntries = document.opt("entries");
+        if (!BACKUP_FORMAT.equals(format) || !(schema instanceof Integer) || ((Integer) schema) != BACKUP_SCHEMA
+                || !(rawEntries instanceof JSONArray)) {
+            throw invalid();
+        }
+        JSONArray array = (JSONArray) rawEntries;
+        if (array.length() > MAX_ROOTS) throw invalid();
+        LinkedHashSet<String> entries = new LinkedHashSet<>();
+        for (int i = 0; i < array.length(); i++) {
+            Object item = array.get(i);
+            if (!(item instanceof String) || !validEntry((String) item) || !entries.add((String) item)) {
+                throw invalid();
+            }
+        }
+        return Collections.unmodifiableSet(entries);
     }
 
     private static JSONException invalid() { return new JSONException("Invalid private mute document"); }

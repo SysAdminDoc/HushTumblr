@@ -465,6 +465,17 @@ Stored only on this device for this Tumblr account. Tap a row to remove it. Up t
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	Bu cihaz sekiz hesap için susturulan gönderi listesi saklar. Dokuzuncu bir hesap gönderi susturduğunda, en uzun süredir değişmeyen liste silinir.
 Post	Gönderi
 Clear muted posts	Susturulan gönderileri temizle
+Export JSON	JSON dışa aktar
+Import JSON	JSON içe aktar
+Import muted posts	Susturulan gönderileri içe aktar
+Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Susturulan gönderileri yönet ekranından dışa aktarılan JSON'u yapıştır. Kayıtlar bu hesabın listesiyle birleştirilir.
+Paste exported JSON	Dışa aktarılan JSON'u yapıştır
+That doesn't look like a valid muted posts backup.	Bu, geçerli bir susturulan gönderi yedeğine benzemiyor.
+Copied %1$d muted entries as JSON for this account.	Bu hesap için %1$d susturulmuş kayıt JSON olarak kopyalandı.
+Couldn't copy muted posts. Try again.	Susturulan gönderiler kopyalanamadı. Tekrar dene.
+Imported %1$d muted entries for this account.	Bu hesap için %1$d susturulmuş kayıt içe aktarıldı.
+All entries in that backup are already on this account's list.	Bu yedekteki tüm kayıtlar zaten bu hesabın listesinde var.
+Import would exceed the 500-entry limit for this account. Nothing was changed.	İçe aktarma bu hesap için 500 kayıt sınırını aşar. Hiçbir şey değiştirilmedi.
 Post unmuted	Gönderinin susturması kaldırıldı
 Muted posts cleared	Susturulan gönderiler temizlendi
 Reveal allowed mature content	İzin verilen yetişkin içeriğini göster

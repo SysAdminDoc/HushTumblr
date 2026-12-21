@@ -476,6 +476,17 @@ Stored only on this device for this Tumblr account. Tap a row to remove it. Up t
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	Это устройство хранит списки скрытых постов для восьми учётных записей. Когда девятая учётная запись скрывает пост, удаляется список, который дольше всех не менялся.
 Post	Пост
 Clear muted posts	Очистить скрытые посты
+Export JSON	Экспорт JSON
+Import JSON	Импорт JSON
+Import muted posts	Импорт скрытых постов
+Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Вставьте JSON, экспортированный из «Управление скрытыми постами». Записи добавятся в список этого аккаунта.
+Paste exported JSON	Вставьте экспортированный JSON
+That doesn't look like a valid muted posts backup.	Это не похоже на корректную копию скрытых постов.
+Copied %1$d muted entries as JSON for this account.	Скопировано скрытых записей в JSON для этого аккаунта: %1$d.
+Couldn't copy muted posts. Try again.	Не удалось скопировать скрытые посты. Попробуйте ещё раз.
+Imported %1$d muted entries for this account.	Импортировано скрытых записей для этого аккаунта: %1$d.
+All entries in that backup are already on this account's list.	Все записи из этой копии уже есть в списке этого аккаунта.
+Import would exceed the 500-entry limit for this account. Nothing was changed.	Импорт превысит лимит в 500 записей для этого аккаунта. Ничего не изменено.
 Post unmuted	Пост снова показывается
 Muted posts cleared	Скрытые посты очищены
 Reveal allowed mature content	Открывать разрешённый контент для взрослых

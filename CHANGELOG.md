@@ -48,6 +48,7 @@
 * HushTumblr now builds on Morphe patcher 2.9.1 (with ARSCLib `07bc67108b`), the one that comes with Morphe Manager 2.12.0 and Morphe Desktop 2.8.0. Update Manager to 2.12.0 or newer before you load these patches.
 * A blog's Comments tab keeps commented posts visible when Hide reblogs, Hide text posts or other feed post filters are on, while Hide ads still clears ads there.
 * New **Hide your own posts** switch under Hide your own reblogs on the Feed page, off by default. It hides both your own original posts and your own reblogs on the dashboard while keeping them on your blog, Drafts, Queue and single-post views.
+* Manage muted posts now offers account-scoped **Export JSON** and **Import JSON** actions with validation, merging and one-step Undo while keeping regular settings backups free of account data.
 
 ## 0.0.13 (2026-12-12)
 

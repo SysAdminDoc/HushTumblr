@@ -124,6 +124,21 @@ public final class RootPostMutes {
         }
     }
 
+    static final class ImportResult {
+        final Undo undo;
+        final int added;
+        final int alreadyPresent;
+        final boolean limitExceeded;
+        final boolean failed;
+        ImportResult(Undo undo, int added, int alreadyPresent, boolean limitExceeded, boolean failed) {
+            this.undo = undo;
+            this.added = added;
+            this.alreadyPresent = alreadyPresent;
+            this.limitExceeded = limitExceeded;
+            this.failed = failed;
+        }
+    }
+
     /** Always runs, including while paused, before the native account object starts persisting. */
     public static void beginAccountChange(Object account) {
         Long request = requestWindow.get();
@@ -369,6 +384,53 @@ public final class RootPostMutes {
     static void mute(Session target, String root, Consumer<Undo> done) { change(target, root, false, done); }
     static void remove(Session target, String root, Consumer<Undo> done) { change(target, root, true, done); }
     static void clear(Session target, Consumer<Undo> done) { change(target, null, true, done); }
+
+    /**
+     * Merges validated [incoming] entries into [target]'s private list on the worker, refusing
+     * writes across account switches or past {@link RootPostMuteStore#MAX_ROOTS} and returning a
+     * one-step {@link Undo} token whenever entries were added.
+     */
+    static void mergeImport(Session target, Set<String> incoming, Consumer<ImportResult> done) {
+        if (target == null || !current(target) || incoming == null || incoming.size() > RootPostMuteStore.MAX_ROOTS
+                || !incoming.stream().allMatch(RootPostMuteStore::validEntry)) {
+            finish(done, new ImportResult(null, 0, 0, false, true));
+            return;
+        }
+        if (!submit(() -> {
+            ImportResult result = new ImportResult(null, 0, 0, false, true);
+            synchronized (FILE_LOCK) {
+                Set<String> before = null;
+                if (current(target) && (store != null || load(target))) try {
+                    before = store.roots(target.account);
+                    LinkedHashSet<String> merged = new LinkedHashSet<>(before);
+                    int added = 0, existing = 0;
+                    for (String entry : incoming) {
+                        if (merged.add(entry)) added++;
+                        else existing++;
+                    }
+                    if (merged.size() > RootPostMuteStore.MAX_ROOTS) {
+                        result = new ImportResult(null, 0, existing, true, false);
+                    } else if (added == 0) {
+                        result = new ImportResult(null, 0, existing, false, false);
+                    } else if (current(target)) {
+                        RootPostMuteStore next = store.withRoots(target.account, merged);
+                        write(next);
+                        store = next;
+                        Undo undo = new Undo(target, before, ++revision, true);
+                        publish(target, merged);
+                        result = new ImportResult(undo, added, existing, false, false);
+                    }
+                } catch (Exception unavailable) {
+                    Undo recovery = null;
+                    if (before != null && (store == null || !before.equals(store.roots(target.account)))) {
+                        recovery = new Undo(target, before, ++revision, false);
+                    }
+                    result = new ImportResult(recovery, 0, 0, false, true);
+                }
+            }
+            finish(done, result);
+        })) finish(done, new ImportResult(null, 0, 0, false, true));
+    }
     private static void change(Session target, String root, boolean remove, Consumer<Undo> done) {
         if (target == null || !current(target) || !remove && !enabled() || root != null && !RootPostMuteStore.validEntry(root)) { finish(done, null); return; }
         if (!submit(() -> {

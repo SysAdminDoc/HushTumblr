@@ -465,6 +465,17 @@ Stored only on this device for this Tumblr account. Tap a row to remove it. Up t
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	Perangkat ini menyimpan daftar postingan yang dibisukan untuk delapan akun. Saat akun kesembilan membisukan postingan, daftar yang paling lama tidak berubah akan dihapus.
 Post	Postingan
 Clear muted posts	Hapus postingan yang dibisukan
+Export JSON	Ekspor JSON
+Import JSON	Impor JSON
+Import muted posts	Impor postingan yang dibisukan
+Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Tempel JSON yang diekspor dari Kelola postingan yang dibisukan. Entri digabungkan ke daftar akun ini.
+Paste exported JSON	Tempel JSON hasil ekspor
+That doesn't look like a valid muted posts backup.	Itu tidak tampak seperti cadangan postingan yang dibisukan yang valid.
+Copied %1$d muted entries as JSON for this account.	%1$d entri yang dibisukan disalin sebagai JSON untuk akun ini.
+Couldn't copy muted posts. Try again.	Tidak bisa menyalin postingan yang dibisukan. Coba lagi.
+Imported %1$d muted entries for this account.	%1$d entri yang dibisukan diimpor untuk akun ini.
+All entries in that backup are already on this account's list.	Semua entri di cadangan itu sudah ada di daftar akun ini.
+Import would exceed the 500-entry limit for this account. Nothing was changed.	Impor akan melebihi batas 500 entri untuk akun ini. Tidak ada yang diubah.
 Post unmuted	Postingan ditampilkan kembali
 Muted posts cleared	Postingan yang dibisukan dihapus
 Reveal allowed mature content	Tampilkan konten dewasa yang diizinkan

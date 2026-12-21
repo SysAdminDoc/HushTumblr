@@ -462,6 +462,17 @@ Stored only on this device for this Tumblr account. Tap a row to remove it. Up t
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	Este dispositivo mantém listas de posts silenciados para oito contas. Quando uma nona conta silencia um post, a lista que está há mais tempo sem mudanças é apagada.
 Post	Post
 Clear muted posts	Limpar posts silenciados
+Export JSON	Exportar JSON
+Import JSON	Importar JSON
+Import muted posts	Importar posts silenciados
+Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Cole o JSON exportado de Gerenciar posts silenciados. As entradas são mescladas à lista desta conta.
+Paste exported JSON	Cole o JSON exportado
+That doesn't look like a valid muted posts backup.	Isso não parece um backup válido de posts silenciados.
+Copied %1$d muted entries as JSON for this account.	%1$d entradas silenciadas copiadas como JSON para esta conta.
+Couldn't copy muted posts. Try again.	Não foi possível copiar os posts silenciados. Tente novamente.
+Imported %1$d muted entries for this account.	%1$d entradas silenciadas importadas para esta conta.
+All entries in that backup are already on this account's list.	Todas as entradas desse backup já estão na lista desta conta.
+Import would exceed the 500-entry limit for this account. Nothing was changed.	A importação passaria do limite de 500 entradas para esta conta. Nada foi alterado.
 Post unmuted	Post voltou a ser mostrado
 Muted posts cleared	Posts silenciados limpos
 Reveal allowed mature content	Revelar conteúdo adulto permitido

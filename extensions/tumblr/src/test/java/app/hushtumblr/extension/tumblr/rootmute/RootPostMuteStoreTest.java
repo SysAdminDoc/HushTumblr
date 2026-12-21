@@ -79,4 +79,25 @@ public class RootPostMuteStoreTest {
         String entry = "{\"account\":\"" + account + "\",\"roots\":[\"11\"]}";
         assertThrows(JSONException.class, () -> RootPostMuteStore.decode("{\"version\":1,\"accounts\":[" + entry + "," + entry + "]}"));
     }
+
+    @Test public void accountBackupRoundTripsValidEntriesAndRejectsInvalidSchemaSizeOrEntries() throws Exception {
+        Set<String> entries = new LinkedHashSet<>(java.util.List.of("11", "reblogs:art-blog", "originals:x9"));
+        String json = RootPostMuteStore.encodeAccountBackup(entries);
+        assertFalse("backup must never include account keys", json.contains(account));
+        assertEquals(entries, RootPostMuteStore.decodeAccountBackup(json));
+
+        for (String bad : new String[]{
+                null, "", "   ", "[]", "{}",
+                "{\"format\":\"other\",\"schema\":1,\"entries\":[]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":\"1\",\"entries\":[]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[],\"extra\":true}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\",\"11\"]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"bad-entry\"]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[11]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"" + " ".repeat(RootPostMuteStore.MAX_BACKUP_BYTES) + "\"]}"
+        }) {
+            assertThrows("should reject: " + bad, JSONException.class, () -> RootPostMuteStore.decodeAccountBackup(bad));
+        }
+    }
 }
