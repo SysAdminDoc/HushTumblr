@@ -438,24 +438,8 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                 message,
                 null, // No EditText.
                 null, // OK button text.
-                () -> {
-                    // OK button action. User confirmed, save to the Setting.
-                    Object valueBefore = setting.savedValue();
-                    updatePreference(pref, setting, true, false);
-
-                    // Update availability of other preferences that may be changed.
-                    updateUIAvailability();
-
-                    if (setting.rebootApp) {
-                        if (noteRestartPending(setting, valueBefore)) {
-                            showRestartDialog(context, setting.key);
-                        }
-                    }
-                },
-                () -> {
-                    // Cancel button action. Restore whatever the setting was before the change.
-                    updatePreference(pref, setting, true, true);
-                },
+                () -> confirmUserDialogChange(pref, setting),
+                () -> cancelUserDialogChange(pref, setting),
                 null, // No Neutral button.
                 null, // No Neutral button action.
                 true  // Dismiss dialog when onNeutralClick.
@@ -466,6 +450,45 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
         // Show the dialog.
         dialogPair.first.show();
+    }
+
+    /**
+     * The confirmation's OK. The row already wrote the change to the preferences file, and the
+     * Setting takes it now, under the lock every save takes. It's recorded as the Setting's saved
+     * edit like any other row change, which this path used to skip, so the next callback for the
+     * same value took it for someone else's write.
+     */
+    void confirmUserDialogChange(@NonNull Preference pref, @NonNull Setting<?> setting) {
+        Object valueBefore = setting.savedValue();
+        synchronized (Setting.class) {
+            updatePreference(pref, setting, true, false);
+            setting.noteSavedPreferenceChange();
+        }
+
+        // Update availability of other preferences that may be changed.
+        updateUIAvailability();
+
+        if (setting.rebootApp && noteRestartPending(setting, valueBefore)) {
+            showRestartDialog(getContext(), setting.key);
+        }
+    }
+
+    /**
+     * The confirmation's Cancel. The row already wrote the change, so the file goes back to the
+     * Setting's value along with the row. Putting back only the row left the change in the file,
+     * and the next start ran with what Cancel had turned down.
+     */
+    void cancelUserDialogChange(@NonNull Preference pref, @NonNull Setting<?> setting) {
+        boolean restored;
+        synchronized (Setting.class) {
+            try {
+                restored = restorePreferenceFromSetting(pref, setting, Setting.preferences.preferences);
+                if (restored) setting.noteSavedPreferenceChange();
+            } finally {
+                updatingPreference = false;
+            }
+        }
+        if (!restored) preferenceChangeFailed(pref, preferenceChangeRecoveryFailedMessage(getActivity()));
     }
 
     /**
