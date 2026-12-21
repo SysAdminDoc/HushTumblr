@@ -103,4 +103,33 @@ class PatchCategoriesTest {
         assertEquals("a taxonomy name no patch uses is a heading Manager would never show",
             emptyList<String>(), (taxonomy - used).sorted())
     }
+
+    /**
+     * The GitHub bug report form asks reporters which patches were in their build. Release checks
+     * verify it later, so catching drift here stops a new or renamed patch from landing on main
+     * without its checkbox.
+     */
+    @Test
+    fun `the bug report form lists every shipped patch once`() {
+        val form = File(RepoFiles.root, ".github/ISSUE_TEMPLATE/bug_report.yml")
+        assertTrue("could not find the bug report form under ${RepoFiles.root}", form.isFile)
+        val yaml = form.readText().replace("\r\n", "\n")
+        val section = Regex(
+            """^\s*id:\s*selected_patches\s*$.*?^\s*options:\s*$(.*?)(?=^\s*validations:|^\s*-\s*type:|\z)""",
+            setOf(RegexOption.MULTILINE, RegexOption.DOT_MATCHES_ALL),
+        ).find(yaml)
+        assertTrue("the bug report form has no selected_patches options list", section != null)
+        val formPatches = Regex("""^\s+-\s+(.+?)\s*$""", RegexOption.MULTILINE)
+            .findAll(section!!.groupValues[1])
+            .map { it.groupValues[1] }
+            .toList()
+        val duplicates = formPatches.groupingBy { it }.eachCount().filterValues { it > 1 }.keys.sorted()
+        assertEquals("bug_report.yml lists a patch more than once", emptyList<String>(), duplicates)
+        val catalogPatches = shippedPatches().map { it.get("name").asString }.sorted()
+        assertEquals(
+            "bug_report.yml selected_patches must match patches-list.json",
+            catalogPatches,
+            formPatches.sorted(),
+        )
+    }
 }
