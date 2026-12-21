@@ -228,10 +228,10 @@ android {
     // Tumblr's floor is green all the way to a phone, where it throws. NewApi reads the SDK_INT
     // guards; ObsoleteSdkInt catches a guard at or below the floor.
     lint {
-        checkOnly += "NewApi"
-        error += "NewApi"
-        checkOnly += "ObsoleteSdkInt"
-        error += "ObsoleteSdkInt"
+        for (id in listOf("NewApi", "ObsoleteSdkInt", "Recycle", "HandlerLeak", "StaticFieldLeak", "WrongThread", "DefaultLocale")) {
+            checkOnly += id
+            error += id
+        }
         abortOnError = true
     }
     testOptions {

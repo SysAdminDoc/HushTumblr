@@ -41,6 +41,7 @@
 * **Tooling:** Helpers nothing calls are gone from the shared library, along with a hidden app language setting no screen offered.
 * New **One notes count** switch on the Posts page, off by default. The footer under a post shows separate reply, reblog and like counts. With the switch on it shows the post's notes as one count beside the comment button instead, "467 notes", and the reblog and like buttons keep their icons without a number. Holding the reblog button still opens its menu, and **Hide note counts** wins when both are on.
 * Drafts, queued posts, inbox submissions, processing videos and posts under review stay visible even when Hide reblogs or other feed post filters are on. Those screens load through the same page parser as feeds, so Hide reblogs used to clear drafted reblogs out of Drafts.
+* **Tooling:** Android lint now also enforces `Recycle`, `HandlerLeak`, `StaticFieldLeak`, `WrongThread` and `DefaultLocale` as errors in both extensions. `VideoSaves` holds its download listener context and storage-prompt activity weakly so it can't leak a context or activity.
 
 ## 0.0.13 (2026-12-12)
 
