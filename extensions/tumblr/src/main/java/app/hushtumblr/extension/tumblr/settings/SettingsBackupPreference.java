@@ -209,6 +209,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             feedback.show(unseenResult);
             unseenResult = null;
         }
+        ROWS.removeIf(ref -> ref.get() == null);
         ROWS.add(new WeakReference<>(this));
         observeUndo();
         int running = runningAction;
@@ -219,6 +220,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
     @Override public boolean actsOnTap() { return rowAction == UNDO; }
 
     private static void observeUndo() {
+        if (Setting.preferences == null || Setting.preferences.preferences == null) return;
         SharedPreferences current = Setting.preferences.preferences;
         if (observedStore == current) return;
         if (observedStore != null) observedStore.unregisterOnSharedPreferenceChangeListener(undoListener);
@@ -266,6 +268,10 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
 
     private static void export(HushTumblrPreferenceFragment page, Uri uri) {
         Context context = appContext(page);
+        if (context == null) {
+            result(EXPORT, L10n.t("Couldn't save the settings file. Try again."));
+            return;
+        }
         Run run = start(EXPORT, L10n.t("Saving the settings file"));
         if (run == null) return;
         boolean accepted = Utils.runOnBackgroundThread(() -> {
@@ -323,6 +329,10 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
 
     private static void readForPreview(HushTumblrPreferenceFragment page, Uri uri) {
         Context context = appContext(page);
+        if (context == null) {
+            result(IMPORT, L10n.t("Couldn't open that file. Nothing was changed."));
+            return;
+        }
         Run run = start(IMPORT, L10n.t("Reading the settings file"));
         if (run == null) return;
         boolean accepted = Utils.runOnBackgroundThread(() -> {

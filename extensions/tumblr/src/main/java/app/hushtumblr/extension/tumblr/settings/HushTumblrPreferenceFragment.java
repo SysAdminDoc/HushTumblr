@@ -150,8 +150,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
     /** The Choose a font file row's key. What it chose is {@link TextSettings#APP_FONT_FILE}. */
     static final String FONT_FILE_ROW = "action_font_file";
     static final String PHONE_FONT_ROW = "action_phone_font";
-    /** The font picker's request. The settings file's two are in {@link SettingsBackupPreference}. */
-    static final int FONT_FILE = 7313;
+    /** The font picker's request. The settings file's actions are 7311..7313 in {@link SettingsBackupPreference}. */
+    static final int FONT_FILE = 7314;
     /**
      * One font file change at a time. Picks share the staged file, and a pick that ran alongside
      * another, or alongside going back to the phone's font, could leave a name saved over a mixed
@@ -193,7 +193,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
     @Nullable static Consumer<Runnable> editWorkerForTests;
     private static final java.util.concurrent.atomic.AtomicInteger pendingEdits =
             new java.util.concurrent.atomic.AtomicInteger();
+    /** Stop rescheduling saved-change refreshes if the worker pool stays full. */
+    static final int MAX_SAVED_REFRESH_RETRIES = 16;
     private static volatile boolean savedRefreshRetryScheduled;
+    private static int savedRefreshRetries;
 
     static boolean hasPendingEdits() {
         return pendingEdits.get() != 0 || savedRefreshRetryScheduled;
@@ -255,18 +258,29 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
 
     /** Wait for external writes and rollback off main before refreshing an app-owned row. */
     static void scheduleSavedChangeRefresh() {
-        if (hasPendingEdits()) return;
-        if (!submitEdit(() -> {
+        if (hasPendingEdits()) {
+            savedRefreshRetries = 0;
+            return;
+        }
+        if (submitEdit(() -> {
             synchronized (app.hushtumblr.extension.shared.settings.Setting.class) {
                 // The transaction that sent the notification must release its rollback lock.
             }
         }, false)) {
-            savedRefreshRetryScheduled = true;
-            Utils.runOnMainThreadDelayed(() -> {
-                savedRefreshRetryScheduled = false;
-                scheduleSavedChangeRefresh();
-            }, 250);
+            savedRefreshRetries = 0;
+            return;
         }
+        if (savedRefreshRetries >= MAX_SAVED_REFRESH_RETRIES) {
+            Logger.printInfo(() -> "Settings refresh skipped after " + savedRefreshRetries + " rejected attempts");
+            savedRefreshRetries = 0;
+            return;
+        }
+        savedRefreshRetries++;
+        savedRefreshRetryScheduled = true;
+        Utils.runOnMainThreadDelayed(() -> {
+            savedRefreshRetryScheduled = false;
+            scheduleSavedChangeRefresh();
+        }, 250);
     }
 
     /**
@@ -543,8 +557,11 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         manageMutedPosts = null;
         rememberWordsDraft();
         // The page's other dialogs are drawn over its window too, and would outlive it.
+        DescriptionInfo.dismissOpen();
         for (Dialog dialog : new ArrayList<>(shownDialogs)) dialog.dismiss();
         shownDialogs.clear();
+        tabOrderDialog = null;
+        tabOrderWaitStarted = 0;
         wordsDialog = null;
         wordsField = null;
     }
@@ -1560,6 +1577,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             setEditorBusy(dialog, true);
             lineSaysWhy[0] = false;
             spoken.busy(L10n.t("Saving changes"));
+            String[] outcome = new String[1];
             if (!submitEdit(() -> {
                 String error = null;
                 try {
@@ -1574,22 +1592,20 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     Logger.printInfo(() -> "Word list save failed", unavailable);
                     error = L10n.t("Couldn't save the words. Your earlier list is unchanged. Try again.");
                 }
-                String outcome = error;
-                Utils.runOnMainThreadNowOrLater(() -> {
-                    SettingsBackupPreference.refreshCurrentPage();
-                    if (wordsDialog != dialog || !dialog.isShowing() || !isAdded()) return;
-                    saving[0] = false;
-                    setEditorBusy(dialog, false);
-                    if (outcome != null) {
-                        showRefusal(spoken, feedback, outcome, lineSaysWhy);
-                        return;
-                    }
-                    spoken.cancel();
-                    row.setSummary(wordsSummary(setting.savedValue()));
-                    clearWordsDraft();
-                    dialog.dismiss();
-                    Utils.showToastShort(L10n.t("Words saved"));
-                });
+                outcome[0] = error;
+            }, () -> {
+                if (wordsDialog != dialog || !dialog.isShowing() || !isAdded()) return;
+                saving[0] = false;
+                setEditorBusy(dialog, false);
+                if (outcome[0] != null) {
+                    showRefusal(spoken, feedback, outcome[0], lineSaysWhy);
+                    return;
+                }
+                spoken.cancel();
+                row.setSummary(wordsSummary(setting.savedValue()));
+                clearWordsDraft();
+                dialog.dismiss();
+                Utils.showToastShort(L10n.t("Words saved"));
             })) {
                 saving[0] = false;
                 setEditorBusy(dialog, false);
@@ -2079,6 +2095,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
      * choice. The bar is built as Tumblr starts, so it shows after a restart.
      */
     private void showTabOrder(Context context, Preference row) {
+        if (tabOrderDialog != null && tabOrderDialog.isShowing()) return;
         if (hasPendingEdits()) {
             // The list reads the saved order, so it waits for the save in flight and then opens.
             if (tabOrderWaitStarted == 0) {
@@ -2262,6 +2279,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         // to the buttons. The tab taps check `saving` instead.
         // Under the list until the save answers. A save done within the frame replaces it unread.
         feedback.show(L10n.t("Saving changes"));
+        boolean[] outcome = {false};
         if (!submitEdit(() -> {
             boolean saved = false;
             try {
@@ -2273,19 +2291,17 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             } catch (SettingsBackup.Rejected | RuntimeException refused) {
                 // No draft or tab names belong in the log.
             }
-            boolean outcome = saved;
-            Utils.runOnMainThreadNowOrLater(() -> {
-                if (outcome && value.equals(tabOrderDraft)) {
-                    tabOrderDraft = null;
-                    tabOrderDraftBase = null;
-                }
-                SettingsBackupPreference.refreshCurrentPage();
-                if (!dialog.isShowing() || !isAdded() || !shownDialogs.contains(dialog)) return;
-                setEditorBusy(dialog, false);
-                if (!outcome) feedback.show(L10n.t("Couldn't save the tab order. Your earlier order is unchanged. Try again."));
-                else onRestartPendingChanged();
-                done.accept(outcome);
-            });
+            outcome[0] = saved;
+        }, () -> {
+            if (outcome[0] && value.equals(tabOrderDraft)) {
+                tabOrderDraft = null;
+                tabOrderDraftBase = null;
+            }
+            if (!dialog.isShowing() || !isAdded() || !shownDialogs.contains(dialog)) return;
+            setEditorBusy(dialog, false);
+            if (!outcome[0]) feedback.show(L10n.t("Couldn't save the tab order. Your earlier order is unchanged. Try again."));
+            else onRestartPendingChanged();
+            done.accept(outcome[0]);
         })) {
             setEditorBusy(dialog, false);
             feedback.show(L10n.t("Couldn't start that. Try again in a moment."));
@@ -2766,6 +2782,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                 saving = true;
                 super.setEnabled(false);
                 setSummary(L10n.t("Saving the setting"));
+                boolean[] success = {false};
                 boolean accepted = submitEdit(() -> {
                     boolean saved = false;
                     try {
@@ -2779,26 +2796,24 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     } catch (RuntimeException failure) {
                         Logger.printInfo(() -> "Settings switch save failed", failure);
                     }
-                    boolean success = saved;
-                    Utils.runOnMainThreadNowOrLater(() -> {
-                        saving = false;
-                        setSummary(summary);
-                        super.setEnabled(available);
-                        SettingsBackupPreference.refreshCurrentPage();
-                        if (!success) {
-                            String failed = String.valueOf(owner.preferenceChangeRecoveredMessage(getContext()));
-                            // Under the switch when its page is in view. Closed settings, or another
-                            // page, show the saved value and say this under it once it's back.
-                            unseenResult(getKey(), failed);
-                        }
-                        if (!ownsVisibleRow()) return;
-                        setChecked(setting.savedValue());
-                        owner.updateUIAvailability();
-                        owner.onRestartPendingChanged();
-                        if (success && restartPending.contains(setting.key)) {
-                            owner.restartOwed(getKey(), String.valueOf(restartMessage(getContext())));
-                        }
-                    });
+                    success[0] = saved;
+                }, () -> {
+                    saving = false;
+                    setSummary(summary);
+                    super.setEnabled(available);
+                    if (!success[0]) {
+                        String failed = String.valueOf(owner.preferenceChangeRecoveredMessage(getContext()));
+                        // Under the switch when its page is in view. Closed settings, or another
+                        // page, show the saved value and say this under it once it's back.
+                        unseenResult(getKey(), failed);
+                    }
+                    if (!ownsVisibleRow()) return;
+                    setChecked(setting.savedValue());
+                    owner.updateUIAvailability();
+                    owner.onRestartPendingChanged();
+                    if (success[0] && restartPending.contains(setting.key)) {
+                        owner.restartOwed(getKey(), String.valueOf(restartMessage(getContext())));
+                    }
                 });
                 if (!accepted) {
                     saving = false;

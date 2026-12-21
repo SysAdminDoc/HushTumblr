@@ -646,10 +646,10 @@ public final class SettingsDialog extends DialogFragment {
 
     /** Got it: the notice goes now and stays gone; Search moves up under the header. */
     void dismissRiskNotice() {
-        SettingsNavigation.RISK_NOTICE_DISMISSED.save(true);
         riskNotice.setVisibility(View.GONE);
         // The keys and a screen reader go on to Search, which now sits where the notice was.
         if (riskNotice.hasFocus() || !search.isInTouchMode()) search.requestFocus();
+        HushTumblrPreferenceFragment.submitEdit(() -> SettingsNavigation.RISK_NOTICE_DISMISSED.save(true));
     }
 
     /** Tells a screen reader [view] is a button. */
