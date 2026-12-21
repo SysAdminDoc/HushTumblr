@@ -23,6 +23,7 @@ package app.hushtumblr.extension.shared;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.Application;
 import android.app.Dialog;
 import android.app.DialogFragment;
 import android.content.ClipData;
@@ -93,7 +94,7 @@ public class Utils {
     @SuppressLint("StaticFieldLeak")
     static volatile Context context;
 
-    private static String versionName;
+    private static volatile String versionName;
     private static volatile long versionCode = -1;
     private static String applicationLabel;
     private static volatile String processName;
@@ -273,23 +274,34 @@ public class Utils {
         return false;
     }
 
+    private static final java.util.concurrent.atomic.AtomicInteger workerNumber =
+            new java.util.concurrent.atomic.AtomicInteger();
+
     /**
-     * General purpose pool for network calls and other background tasks.
-     * All tasks run at max thread priority.
+     * General purpose pool for network calls and other background tasks. Its threads run at normal
+     * priority and carry HushTumblr's name, so a thread dump or a diagnostic event says whose they
+     * are. All of them, the three core ones too, end after ten idle seconds: work comes in bursts,
+     * and idle threads kept for the life of Tumblr's process held memory for nothing.
      */
-    private static final ThreadPoolExecutor backgroundThreadPool = new ThreadPoolExecutor(
-            3,
-            6,
-            10,
-            TimeUnit.SECONDS,
-            new ArrayBlockingQueue<>(32),
-            r -> { // ThreadFactory
-                Thread t = new Thread(r);
-                t.setPriority(Thread.NORM_PRIORITY);
-                t.setDaemon(true);
-                return t;
-            },
-            new ThreadPoolExecutor.AbortPolicy());
+    private static final ThreadPoolExecutor backgroundThreadPool = newBackgroundThreadPool();
+
+    private static ThreadPoolExecutor newBackgroundThreadPool() {
+        ThreadPoolExecutor pool = new ThreadPoolExecutor(
+                3,
+                6,
+                10,
+                TimeUnit.SECONDS,
+                new ArrayBlockingQueue<>(32),
+                r -> { // ThreadFactory
+                    Thread t = new Thread(r, "HushTumblr-Worker-" + workerNumber.incrementAndGet());
+                    t.setPriority(Thread.NORM_PRIORITY);
+                    t.setDaemon(true);
+                    return t;
+                },
+                new ThreadPoolExecutor.AbortPolicy());
+        pool.allowCoreThreadTimeOut(true);
+        return pool;
+    }
 
     private static final java.util.concurrent.atomic.AtomicInteger backgroundTasksInFlight =
             new java.util.concurrent.atomic.AtomicInteger();
@@ -553,16 +565,36 @@ public class Utils {
     private static String currentProcessName() {
         String cached = processName;
         if (cached != null) return cached;
-        StringBuilder name = new StringBuilder();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            cached = Application.getProcessName();
+        } else {
+            cached = processNameFromCmdline();
+            if (cached == null) return null;
+        }
+        if (cached != null && !cached.isEmpty()) processName = cached;
+        return cached;
+    }
+
+    /**
+     * Before Android 9 the name is only in /proc. Read in one go: it used to be one read() call,
+     * each a trip into the kernel, per character.
+     */
+    @Nullable
+    static String processNameFromCmdline() {
+        byte[] buffer = new byte[128];
+        int length = 0;
         try (FileInputStream input = new FileInputStream("/proc/" + Process.myPid() + "/cmdline")) {
-            int value;
-            while ((value = input.read()) > 0) name.append((char) value);
+            int read;
+            while (length < buffer.length && (read = input.read(buffer, length, buffer.length - length)) > 0) {
+                length += read;
+            }
         } catch (Exception ignored) {
             return null;
         }
-        cached = name.toString();
-        if (!cached.isEmpty()) processName = cached;
-        return cached;
+        // The arguments are separated by NUL bytes, and the name is the first of them.
+        int end = 0;
+        while (end < length && buffer[end] != 0) end++;
+        return new String(buffer, 0, end, java.nio.charset.StandardCharsets.ISO_8859_1);
     }
 
     public static void setContext(Context appContext) {
@@ -575,17 +607,6 @@ public class Utils {
         // Before any hook reads a setting: whether this process runs with HushTumblr paused, and
         // the record that lets three crashed starts in a row turn safe mode on.
         HushTumblrPause.onProcessStart(appContext);
-        // Only now may a hook read one. See settingsReady().
-        settingsReady = true;
-
-        // Follow the activity rather than keeping the first one. The host recreates its main
-        // activity on a configuration change it does not swallow, and this hook runs again for
-        // the new one; holding the old instance left every overlay attaching to a window nobody
-        // is looking at, which isFinishing() does not report because a recreated activity is
-        // destroyed rather than finishing.
-        if (appContext instanceof Activity activity && getActivity() != activity) {
-            setActivity(activity);
-        }
 
         AppLanguage language = BaseSettings.MORPHE_LANGUAGE.get();
         if (language != AppLanguage.DEFAULT) {
@@ -598,6 +619,19 @@ public class Utils {
 
         setThemeLightColor(getThemeColor(getThemeLightColorResourceName(), Color.WHITE));
         setThemeDarkColor(getThemeColor(getThemeDarkColorResourceName(), Color.BLACK));
+        // Only now may a hook read one, with the context in its language and the theme's colors
+        // already set: a hook that saw the flag first used to draw with the default colors. See
+        // settingsReady().
+        settingsReady = true;
+
+        // Follow the activity rather than keeping the first one. The host recreates its main
+        // activity on a configuration change it does not swallow, and this hook runs again for
+        // the new one; holding the old instance left every overlay attaching to a window nobody
+        // is looking at, which isFinishing() does not report because a recreated activity is
+        // destroyed rather than finishing.
+        if (appContext instanceof Activity activity && getActivity() != activity) {
+            setActivity(activity);
+        }
     }
 
     public static void setClipboard(CharSequence text) {
@@ -867,7 +901,12 @@ public class Utils {
      * Automatically logs any exceptions the runnable throws.
      */
     public static void runOnMainThreadDelayed(Runnable runnable, long delayMillis) {
-        new Handler(Looper.getMainLooper()).postDelayed(() -> runAndLogFailure(runnable), delayMillis);
+        MainHandler.INSTANCE.postDelayed(() -> runAndLogFailure(runnable), delayMillis);
+    }
+
+    /** One Handler for every post: a new one per call was an allocation on every hook that posts. */
+    private static final class MainHandler {
+        static final Handler INSTANCE = new Handler(Looper.getMainLooper());
     }
 
     /**
