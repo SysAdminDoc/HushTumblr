@@ -150,7 +150,7 @@ public final class FeatureDexFixture {
      * capabilities are off.
      */
     private static final Set<String> ABSENT = Set.of("exploreHeaderAd", "longTrailRows", "longPostExpand", "readableCounts",
-            "forYouTab", "replyKeyboard");
+            "forYouTab", "replyKeyboard", "adSdkStartup", "liveRampStartup", "crashReports");
     private static final List<String> SMALL_CASES = new ArrayList<>();
     private static final String WRAPPED_TAGS = "Lcom/tumblr/ui/widget/PostCardWrappedTags;";
     private static final String TAG_LISTENER = "Lcom/tumblr/ui/widget/t$b;";
@@ -1161,6 +1161,8 @@ public final class FeatureDexFixture {
         // Against the SDK launch clean, the only one with Crashlytics in it.
         for (String variant : List.of("crash-good", "crash-missing", "crash-wrong-value")) {
             reset(); enable("disableAnalytics");
+            FLAGS.put("liveRampStartup", true);
+            FLAGS.put("crashReports", true);
             Map<String, List<Method>> classes = new LinkedHashMap<>(sdkClean);
             classes.putAll(hosts(true));
             featureSwitch(classes, true);
@@ -1823,9 +1825,13 @@ public final class FeatureDexFixture {
         for (String variant : List.of("good", "ads-only", "missing", "wrong-return", "not-first", "provider-not-first",
                 "context-inverted", "context-register", "fallback-null", "wrong-fallback", "false-capability", "liveramp-missing")) {
             reset(); enable("hideAds");
+            FLAGS.put("adSdkStartup", !variant.equals("false-capability"));
             boolean analytics = !variant.equals("ads-only");
-            if (analytics) enable("disableAnalytics");
-            if (variant.equals("false-capability")) FLAGS.put("adSdkStartup", false);
+            if (analytics) {
+                enable("disableAnalytics");
+                FLAGS.put("liveRampStartup", true);
+                FLAGS.put("crashReports", true);
+            }
             Map<String, List<Method>> classes = new LinkedHashMap<>(sdkClean);
             classes.putAll(hosts(true));
             timeline(classes, true);
