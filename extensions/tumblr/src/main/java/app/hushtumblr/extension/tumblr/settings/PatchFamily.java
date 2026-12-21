@@ -95,7 +95,8 @@ public enum PatchFamily {
             Settings.HIDE_JOIN_BUTTONS),
     TAG_BLOG_SEARCH(FamilyNames.TAG_BLOG_SEARCH, "tagBlogSearch", null, Settings.TAG_BLOG_SEARCH),
     HIDE_TUMBLRMART(FamilyNames.HIDE_TUMBLRMART, "hideTumblrMart", null, Settings.HIDE_TUMBLRMART),
-    HIDE_NOTE_COUNTS(FamilyNames.HIDE_NOTE_COUNTS, "hideNoteCounts", null, Settings.HIDE_NOTE_COUNTS),
+    HIDE_NOTE_COUNTS(FamilyNames.HIDE_NOTE_COUNTS, "hideNoteCounts", null, Settings.HIDE_NOTE_COUNTS,
+            Settings.ONE_NOTES_COUNT),
     HIDE_LIKE_BUTTON(FamilyNames.HIDE_LIKE_BUTTON, "hideLikeButton", null, Settings.HIDE_LIKE_BUTTON),
     HIDE_REBLOG_BUTTON(FamilyNames.HIDE_REBLOG_BUTTON, "hideReblogButton", null, Settings.HIDE_REBLOG_BUTTON),
     HIDE_COMMENT_BUTTON(FamilyNames.HIDE_COMMENT_BUTTON, "hideCommentButton", null, Settings.HIDE_COMMENT_BUTTON),
@@ -295,6 +296,8 @@ public enum PatchFamily {
         PREMIUM_DIAMOND(HIDE_TUMBLRMART, "premiumDiamond", "the Premium diamond"),
         TUMBLRMART_BUTTONS(HIDE_TUMBLRMART, "tumblrMartButtons", "TumblrMart buttons"),
         NOTE_COUNTS(HIDE_NOTE_COUNTS, "noteCounts", "Hide note counts"),
+        // The second switch of Hide note counts: the footer's counts shown as one.
+        NOTES_TOTAL(HIDE_NOTE_COUNTS, "notesTotal", "One notes count"),
         LIKE_BUTTON(HIDE_LIKE_BUTTON, "likeButton", "Hide the like button"),
         REBLOG_BUTTON(HIDE_REBLOG_BUTTON, "reblogButton", "Hide the reblog button"),
         COMMENT_BUTTON(HIDE_COMMENT_BUTTON, "commentButton", "Hide the comment button"),

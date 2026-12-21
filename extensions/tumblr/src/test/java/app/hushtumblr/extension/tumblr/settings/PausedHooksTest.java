@@ -332,6 +332,11 @@ public class PausedHooksTest {
                 () -> PostFooter.commentCount(5) == 0,
                 () -> !"5 likes".contentEquals(PostFooter.commentLikesDescription("5 likes")),
                 () -> replyDescriptionCleared(context)));
+        // The comment button's count under a post shows the post's notes instead (with Hide note
+        // counts off, since Hide note counts wins when both are on).
+        probes.put(Settings.ONE_NOTES_COUNT,
+                Collections.singletonList(() -> withoutSwitch(Settings.HIDE_NOTE_COUNTS,
+                        () -> !"5".equals(PostFooterForTests.commentTextWithNotes(467, "5")))));
         // The footer under a post leaves out a button. Each answer is kept until Tumblr restarts, so
         // each probe asks as a fresh start would.
         probes.put(Settings.HIDE_LIKE_BUTTON,
@@ -483,6 +488,13 @@ public class PausedHooksTest {
         dependency.save(true);
         try { return probe.changedTumblr(); }
         finally { dependency.save(saved); }
+    }
+
+    private static boolean withoutSwitch(BooleanSetting overrider, Probe probe) {
+        boolean saved = overrider.savedValue();
+        if (saved) overrider.save(false);
+        try { return probe.changedTumblr(); }
+        finally { if (saved) overrider.save(true); }
     }
 
     private static boolean caption(Context context, boolean gallery) {

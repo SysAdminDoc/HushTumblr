@@ -279,6 +279,7 @@ public class SettingsBackupTest {
                 Settings.TAG_BLOG_SEARCH,
                 Settings.HIDE_TUMBLRMART,
                 Settings.HIDE_NOTE_COUNTS,
+                Settings.ONE_NOTES_COUNT,
                 Settings.HIDE_LIKE_BUTTON,
                 Settings.HIDE_REBLOG_BUTTON,
                 Settings.HIDE_COMMENT_BUTTON,

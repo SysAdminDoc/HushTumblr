@@ -205,3 +205,6 @@ method Lcom/tumblr/ui/fragment/TimelineFragment;->hushApplyTimelineItems(Ljava/u
 method Lcom/tumblr/ui/fragment/TimelineFragment;->hushTimelineItems()Ljava/util/List; b9cee394d308a3a03268954a237d6769dc56b4a07d8ecc8779072ee4e1a063a6
 method Lof1;->hushRootId()Ljava/lang/String; dedd48086c7415a08b3787b678fb6e5c131a1d2c3d979b91822e597bd58eb2ca
 method Lof1;->hushBlogRule()Ljava/lang/String; d29276ee4bc17cc8cd6445504f73a2d6f81dc4cb5ad3ad95f1355d09b3da1f22
+
+[Hide note counts]
+method Lapp/hushtumblr/extension/tumblr/ui/PostFooter;->noteTotal(Ljava/lang/Object;Ljava/lang/Object;)I 7559f4a73d86f5c2959b47f66bb1e75e8bfec247e5fabedc349dde9e931f8358

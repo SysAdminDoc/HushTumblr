@@ -526,6 +526,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_tag_blog_search": return L10n.t("Tags open the blog's tag search");
             case "hushtumblr_hide_tumblrmart": return L10n.t("Hide the diamond and TumblrMart");
             case "hushtumblr_hide_note_counts": return L10n.t("Hide note counts");
+            case "hushtumblr_one_notes_count": return L10n.t("One notes count");
             case "hushtumblr_hide_like_button": return L10n.t("Hide the like button");
             case "hushtumblr_hide_reblog_button": return L10n.t("Hide the reblog button");
             case "hushtumblr_hide_comment_button": return L10n.t("Hide the comment button");

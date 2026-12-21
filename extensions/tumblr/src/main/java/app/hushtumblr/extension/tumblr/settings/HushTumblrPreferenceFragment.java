@@ -805,6 +805,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             patchToggle(posts, context, build, PatchFamily.HIDE_NOTE_COUNTS, Settings.HIDE_NOTE_COUNTS,
                     L10n.t("Hide note counts"), L10n.t("Takes the like, reblog and comment counts off the footer "
                         + "under posts and off a post's notes, and keeps the buttons."), SettingsIcons.BLOCK);
+            // Read as each footer is built (PostFooter), so it shows on the next post that scrolls in.
+            patchToggle(posts, context, build, PatchFamily.HIDE_NOTE_COUNTS, Settings.ONE_NOTES_COUNT,
+                    L10n.t("One notes count"), L10n.t("Shows a post's notes as one count beside the comment "
+                        + "button, in place of the separate reply, reblog and like counts."), SettingsIcons.POSTS);
             patchToggle(posts, context, build, PatchFamily.HIDE_LIKE_BUTTON, Settings.HIDE_LIKE_BUTTON,
                     L10n.t("Hide the like button"), L10n.t("Takes the like button out of the footer under posts, "
                         + "and the reactions off community posts."),

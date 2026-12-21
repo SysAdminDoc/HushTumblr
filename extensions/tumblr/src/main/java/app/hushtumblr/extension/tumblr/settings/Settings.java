@@ -314,6 +314,15 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_note_counts", FALSE);
 
     /**
+     * The footer under posts shows the post's notes as one count beside the comment button, in
+     * place of the separate reply, reblog and like counts (#34,
+     * {@link app.hushtumblr.extension.tumblr.ui.PostFooter}). Hide note counts wins when both are
+     * on. Read as each footer is built, so it needs no restart. Off to start.
+     */
+    public static final BooleanSetting ONE_NOTES_COUNT =
+            new BooleanSetting("hushtumblr_one_notes_count", FALSE);
+
+    /**
      * The footer under posts doesn't show the like button
      * ({@link app.hushtumblr.extension.tumblr.ui.PostFooter}). Off to start.
      */
