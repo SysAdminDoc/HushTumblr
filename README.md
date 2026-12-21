@@ -133,7 +133,8 @@ HushTumblr collects nothing and has no server. The release check is off until yo
 
 ## Help
 
-- **Android won't install it.** Uninstall stock Tumblr first. Updating a patched copy needs the same signing key.
+- **Android won't install it.** Uninstall stock Tumblr first. Check any Work Profile, Dual Apps, Second space or other user profile on the phone too, because a copy signed with a different key in another profile also blocks installation. Updating a patched copy needs the same signing key.
+- **Android blocks an unverified developer.** On phones where Android Developer Verification is active, enable Google's one-time Advanced flow under Android's **Developer options** (it has a 24-hour wait; keep it enabled so future updates install), or install the patched APK over ADB (`adb install`), which isn't subject to the check.
 - **Morphe Manager says the APK isn't supported.** It has to be the Tumblr 47.6.0.109 `.apkm` bundle with version code 1470600109.
 - **A switch seems to do nothing.** Feed filters work as pages load, so scroll or refresh. Tracking and ad changes wait for Tumblr to restart.
 - **A second Tumblr next to the regular one.** Turn on Expert mode in Morphe Manager and pick Morphe's Clone app patch along with HushTumblr's. Keep its `updatePermissions` and `updateProviders` options on. The copy installs beside your regular Tumblr under its own package name. Sign in to it with your email. `Fix push notifications` only works in the regular app, so don't count on notifications in the copy.
