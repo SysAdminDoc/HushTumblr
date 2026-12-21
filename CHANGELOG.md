@@ -43,6 +43,7 @@
 * Drafts, queued posts, inbox submissions, processing videos and posts under review stay visible even when Hide reblogs or other feed post filters are on. Those screens load through the same page parser as feeds, so Hide reblogs used to clear drafted reblogs out of Drafts.
 * **Tooling:** Android lint now also enforces `Recycle`, `HandlerLeak`, `StaticFieldLeak`, `WrongThread` and `DefaultLocale` as errors in both extensions. `VideoSaves` holds its download listener context and storage-prompt activity weakly so it can't leak a context or activity.
 * Settings edits, description sheets, Tab order and layout toggles are more resilient: switch/word/tab-order saves clear pending state before refreshing, saved-change retries stop at a cap and re-enable backup rows, description sheets replace one another and dismiss with the page, the font picker's request code no longer shares `7313` with Undo, launcher shortcut updates are serialized with a cached icon bitmap, and layout/notice toggles save off the main thread. `HushTumblrPreferenceFragment` delegates font, word list and tab-order editing to separate controllers.
+* **Tooling:** Removed the obsolete `GitHubPackages` Maven repository and `GITHUB_ACTOR`/`GITHUB_TOKEN` build prerequisite from Gradle, CI, `README.md` and release/pre-push scripts now that `software.morphe.patches` resolves from Gradle Plugin Portal and `morphe-patcher` from Maven Central.
 
 ## 0.0.13 (2026-12-12)
 

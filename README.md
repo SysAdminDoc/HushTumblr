@@ -170,7 +170,7 @@ A good file shows a good signature with that fingerprint. Then compare the hash 
 
 ## Build from source
 
-You need JDK 21, the Android SDK and a GitHub token with `read:packages` for the Morphe packages. Set `GITHUB_ACTOR` to your username and `GITHUB_TOKEN` to the token.
+You need JDK 21 and the Android SDK.
 
 ```powershell
 .\gradlew.bat :patches:generatePatchesList
