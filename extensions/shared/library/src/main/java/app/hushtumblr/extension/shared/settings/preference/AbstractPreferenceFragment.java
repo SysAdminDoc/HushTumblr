@@ -875,6 +875,10 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
+        // Closing settings ends the clear row's offer to put cleared diagnostics back, and lets
+        // go of the copy it kept. Turning the phone rebuilds the page and keeps both.
+        Activity activity = getActivity();
+        if (activity == null || !activity.isChangingConfigurations()) LogBufferManager.forgetClear();
         // A preference dialog's Save button click and the dialog's own close are two separate
         // posted messages, and the page can finish between them. The close still runs afterward
         // and persists to the preferences file, so unregistering here, as this used to, silently
