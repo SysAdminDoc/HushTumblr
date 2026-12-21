@@ -11,10 +11,16 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.ComponentCallbacks2;
+import android.content.Context;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 
 import org.junit.After;
 import org.junit.Before;
@@ -22,6 +28,8 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 
 import app.hushtumblr.extension.shared.SettingsContextRule;
@@ -77,12 +85,14 @@ public class SharperImagesTest {
         PatchFamilyForTests.inBuild(EnumSet.allOf(PatchFamily.class));
         PatchFamilyForTests.capabilities(EnumSet.allOf(PatchFamily.Capability.class));
         Settings.SHARPER_IMAGES.resetToDefault();
+        SharperImages.resetMemoryStateForTests();
         PauseForTests.resume();
         HookStatus.clear();
     }
 
     @After public void restore() {
         Settings.SHARPER_IMAGES.resetToDefault();
+        SharperImages.resetMemoryStateForTests();
         PatchFamilyForTests.inBuild(null);
         PatchFamilyForTests.capabilities(null);
         PauseForTests.resume();
@@ -209,5 +219,57 @@ public class SharperImagesTest {
         List<String> missing = HookStatus.missing(FamilyNames.SHARPER_IMAGES);
         assertEquals(missing.toString(), 1, missing.size());
         assertTrue(missing.get(0), missing.get(0).contains(SharperImages.STEP));
+    }
+
+    @Test public void lowRamDeviceEnforcesTighterStillAndGifCaps() {
+        Settings.SHARPER_IMAGES.save(true);
+        Application app = RuntimeEnvironment.getApplication();
+        ActivityManager am = (ActivityManager) app.getSystemService(Context.ACTIVITY_SERVICE);
+        Shadows.shadowOf(am).setIsLowRamDevice(true);
+        try {
+            Size highStill = photo(2048, 3072);
+            assertSame("stills cap at 1280x1920 on low-RAM devices", p1280,
+                    SharperImages.pick(Arrays.asList(highStill, p1280, p640), p640, 1024));
+            assertSame("over-cap still keeps Tumblr's pick", p1280,
+                    SharperImages.pick(Arrays.asList(highStill, p1280), p1280, 1024));
+            assertTrue(report(), report().contains(SharperImages.OVER_CAP + " 1"));
+
+            Size smallGif = gif(320, 240);
+            Size capGif = gif(640, 480);
+            Size bigGif = gif(1280, 960);
+            assertSame("GIFs cap at 640x480 on low-RAM devices", capGif,
+                    SharperImages.pick(Arrays.asList(bigGif, capGif, smallGif), smallGif, 640));
+        } finally {
+            Shadows.shadowOf(am).setIsLowRamDevice(false);
+        }
+    }
+
+    @Test public void memoryPressureCallbacksTightenCapsUntilWindowExpires() {
+        Settings.SHARPER_IMAGES.save(true);
+        AtomicLong clock = new AtomicLong(10_000L);
+        SharperImages.elapsedRealtimeForTests = clock::get;
+        Application app = RuntimeEnvironment.getApplication();
+        SharperImages.registerMemoryCallbacks(app);
+
+        Size highStill = photo(2048, 3072);
+        // Routine app switch (TRIM_MEMORY_UI_HIDDEN) does not throttle normal upgrades.
+        app.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN);
+        assertFalse(SharperImages.isMemoryConstrained());
+        assertSame(highStill, SharperImages.pick(Arrays.asList(highStill, p1280), p1280, 1280));
+
+        // Running critical or background trim activates tighter caps for the cooldown window.
+        app.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL);
+        assertTrue(SharperImages.isMemoryConstrained());
+        assertSame(p1280, SharperImages.pick(Arrays.asList(highStill, p1280), p1280, 1280));
+
+        // Advancing past the cooldown restores full caps.
+        clock.addAndGet(SharperImages.MEMORY_PRESSURE_WINDOW_MS);
+        assertFalse(SharperImages.isMemoryConstrained());
+        assertSame(highStill, SharperImages.pick(Arrays.asList(highStill, p1280), p1280, 1280));
+
+        // onLowMemory also triggers the memory-pressure window.
+        app.onLowMemory();
+        assertTrue(SharperImages.isMemoryConstrained());
+        assertSame(p1280, SharperImages.pick(Arrays.asList(highStill, p1280), p1280, 1280));
     }
 }

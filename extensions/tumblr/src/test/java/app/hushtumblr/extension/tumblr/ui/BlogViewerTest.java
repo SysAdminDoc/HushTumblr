@@ -10,6 +10,11 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.app.Application;
+import android.content.ComponentCallbacks2;
+
+import org.robolectric.RuntimeEnvironment;
+
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -62,6 +67,7 @@ public class BlogViewerTest {
         PatchFamilyForTests.capabilities(null);
         PauseForTests.resume();
         HookStatus.clear();
+        BlogViewerPages.resetMemoryCallbacksForTests();
         BlogPages.forget();
         BlogViewer.moreContent(null, null, null);
     }
@@ -262,6 +268,42 @@ public class BlogViewerTest {
     @Test public void anUnreadablePageIsAnEmptyAnswer() throws JSONException {
         JSONObject timeline = timeline(BlogPages.emptyViewerPage());
         assertEquals(0, timeline.getJSONArray("elements").length());
+    }
+
+    @Test public void trimMemoryEvictsOldestPagesOnLightTrimAndClearsOnCriticalOrBackground() throws JSONException {
+        BlogPages.forget();
+        StringBuilder posts = new StringBuilder();
+        for (int k = 1; k <= 120; k++) {
+            if (posts.length() > 0) posts.append(',');
+            posts.append("{\"object_type\":\"post\",\"id_string\":\"").append(2000 + k).append("\"}");
+        }
+        BlogPages.remember("/v2/blog/trim/posts", "{\"response\":{\"posts\":[" + posts + "]}}");
+        assertEquals(120, BlogPages.rememberedCount());
+
+        // Access post 2001 so it becomes most recently used and survives a light trim.
+        assertEquals("/v2/blog/trim/posts?hush_blog_viewer=2001", BlogPages.pageHolding("2001"));
+
+        Application app = RuntimeEnvironment.getApplication();
+        BlogViewerPages.registerMemoryCallbacks(app);
+        app.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN);
+        assertEquals(BlogPages.TRIMMED_REMEMBERED, BlogPages.rememberedCount());
+        assertEquals("recently accessed post stays after light trim",
+                "/v2/blog/trim/posts?hush_blog_viewer=2001", BlogPages.pageHolding("2001"));
+        assertNull("oldest unaccessed post is evicted", BlogPages.pageHolding("2002"));
+
+        app.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL);
+        assertEquals(0, BlogPages.rememberedCount());
+        assertNull(BlogPages.pageHolding("2001"));
+
+        BlogPages.remember("/v2/blog/trim/posts", "{\"response\":{\"posts\":[{\"object_type\":\"post\",\"id_string\":\"3001\"}]}}");
+        assertEquals(1, BlogPages.rememberedCount());
+        app.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_BACKGROUND);
+        assertEquals(0, BlogPages.rememberedCount());
+
+        BlogPages.remember("/v2/blog/trim/posts", "{\"response\":{\"posts\":[{\"object_type\":\"post\",\"id_string\":\"3002\"}]}}");
+        assertEquals(1, BlogPages.rememberedCount());
+        app.onLowMemory();
+        assertEquals(0, BlogPages.rememberedCount());
     }
 
     private static JSONObject timeline(String answer) throws JSONException {

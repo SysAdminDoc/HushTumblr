@@ -52,6 +52,8 @@ import app.hushtumblr.extension.shared.L10n;
 import app.hushtumblr.extension.shared.Logger;
 import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.settings.BooleanSetting;
+import app.hushtumblr.extension.tumblr.ui.BlogViewerPages;
+import app.hushtumblr.extension.tumblr.ui.SharperImages;
 import app.hushtumblr.extension.tumblr.ui.TextSize;
 import app.hushtumblr.extension.shared.settings.preference.ReopenSettingsAfterRestart;
 
@@ -162,6 +164,8 @@ public final class SettingsEntry {
                 callbacksRegistered = true;
             }
             TextSize.application(context);
+            if (PatchFamily.Capability.BLOG_VIEWER.installed()) BlogViewerPages.registerMemoryCallbacks(context);
+            if (PatchFamily.Capability.IMAGE_SIZES.installed()) SharperImages.registerMemoryCallbacks(context);
             // Before the settings are ready, reading the marker would load them with no context.
             if (Utils.settingsReady()) ReopenSettingsAfterRestart.reopenIfPending(SettingsEntry::reopenOn);
         } catch (Exception ex) {

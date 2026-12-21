@@ -5,9 +5,18 @@
  */
 package app.hushtumblr.extension.tumblr.ui;
 
+import android.app.Application;
+import android.content.ComponentCallbacks2;
+import android.content.Context;
+import android.content.res.Configuration;
+
+import androidx.annotation.Nullable;
+
 import java.io.IOException;
+import java.lang.ref.WeakReference;
 import java.util.List;
 
+import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
 import app.hushtumblr.extension.tumblr.settings.FamilyNames;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
@@ -28,8 +37,78 @@ import okhttp3.ResponseBody;
  */
 public final class BlogViewerPages implements Interceptor {
     private static final BlogViewerPages INSTANCE = new BlogViewerPages();
+    private static final Object MEMORY_CALLBACK_LOCK = new Object();
+    @Nullable
+    private static WeakReference<Context> memoryCallbackContext;
+    private static final ComponentCallbacks2 MEMORY_CALLBACKS = new ComponentCallbacks2() {
+        @Override
+        public void onTrimMemory(int level) {
+            BlogViewerPages.onTrimMemory(level);
+        }
+
+        @Override
+        public void onConfigurationChanged(Configuration newConfig) {
+        }
+
+        @Override
+        public void onLowMemory() {
+            BlogViewerPages.onLowMemory();
+        }
+    };
 
     private BlogViewerPages() {
+    }
+
+    /**
+     * Registers a {@link ComponentCallbacks2} listener on [context]'s application context so
+     * Android trim and low-memory callbacks evict cached blog viewer pages. Safe to call more than
+     * once and never throws.
+     */
+    public static void registerMemoryCallbacks(@Nullable Context context) {
+        if (context == null) return;
+        Context app = context.getApplicationContext();
+        Context candidate = app != null ? app : context;
+        if (!(candidate instanceof Application)) return;
+        synchronized (MEMORY_CALLBACK_LOCK) {
+            Context previous = memoryCallbackContext == null ? null : memoryCallbackContext.get();
+            if (previous == candidate) return;
+            if (previous != null) {
+                try {
+                    previous.unregisterComponentCallbacks(MEMORY_CALLBACKS);
+                } catch (Throwable ignored) {
+                }
+            }
+            try {
+                candidate.registerComponentCallbacks(MEMORY_CALLBACKS);
+                memoryCallbackContext = new WeakReference<>(candidate);
+            } catch (Throwable ignored) {
+                memoryCallbackContext = null;
+            }
+        }
+    }
+
+    /** Trims or clears cached blog viewer pages in response to {@link ComponentCallbacks2#onTrimMemory}. */
+    public static void onTrimMemory(int level) {
+        BlogPages.onTrimMemory(level);
+    }
+
+    /** Clears cached blog viewer pages in response to {@link ComponentCallbacks2#onLowMemory}. */
+    public static void onLowMemory() {
+        BlogPages.onLowMemory();
+    }
+
+    /** Unregisters the memory callback from any test application context. */
+    static void resetMemoryCallbacksForTests() {
+        synchronized (MEMORY_CALLBACK_LOCK) {
+            Context previous = memoryCallbackContext == null ? null : memoryCallbackContext.get();
+            memoryCallbackContext = null;
+            if (previous != null) {
+                try {
+                    previous.unregisterComponentCallbacks(MEMORY_CALLBACKS);
+                } catch (Throwable ignored) {
+                }
+            }
+        }
     }
 
     /**
@@ -39,6 +118,7 @@ public final class BlogViewerPages implements Interceptor {
     public static void install(OkHttpClient.Builder builder) {
         try {
             if (!PatchFamily.Capability.BLOG_VIEWER.installed()) return;
+            registerMemoryCallbacks(Utils.getContext());
             List<Interceptor> interceptors = builder.interceptors();
             for (Interceptor each : interceptors) if (each instanceof BlogViewerPages) return;
             interceptors.add(0, INSTANCE);

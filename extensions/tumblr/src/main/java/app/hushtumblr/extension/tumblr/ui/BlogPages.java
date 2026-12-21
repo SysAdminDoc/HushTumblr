@@ -5,6 +5,8 @@
  */
 package app.hushtumblr.extension.tumblr.ui;
 
+import android.content.ComponentCallbacks2;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -12,6 +14,7 @@ import org.json.JSONObject;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -38,6 +41,9 @@ final class BlogPages {
 
     /** How many posts the notes keep the page of, newest kept. A blog page holds about 20. */
     static final int REMEMBERED = 600;
+
+    /** How many posts stay cached after a light trim callback (UI hidden or running low). */
+    static final int TRIMMED_REMEMBERED = 64;
 
     /**
      * The screens whose posts are a blog's own, by the names Tumblr gives them: a blog's Posts tab,
@@ -234,6 +240,41 @@ final class BlogPages {
         if (id.isEmpty() || id.length() > 20) return false;
         for (int k = 0; k < id.length(); k++) if (id.charAt(k) < '0' || id.charAt(k) > '9') return false;
         return true;
+    }
+
+    /**
+     * Trims or clears the remembered blog pages in response to Android memory pressure. Critical
+     * or background trim clears the map completely; light trim keeps only the most recently seen
+     * {@link #TRIMMED_REMEMBERED} posts.
+     */
+    static void onTrimMemory(int level) {
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND
+                || level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL) {
+            forget();
+        } else if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+            synchronized (PAGES) {
+                int excess = PAGES.size() - TRIMMED_REMEMBERED;
+                if (excess <= 0) return;
+                Iterator<Map.Entry<String, String>> it = PAGES.entrySet().iterator();
+                while (excess > 0 && it.hasNext()) {
+                    it.next();
+                    it.remove();
+                    excess--;
+                }
+            }
+        }
+    }
+
+    /** Clears all remembered blog pages on low-memory callbacks. */
+    static void onLowMemory() {
+        forget();
+    }
+
+    /** Number of remembered post-to-page entries currently cached, for tests. */
+    static int rememberedCount() {
+        synchronized (PAGES) {
+            return PAGES.size();
+        }
     }
 
     /** Forgets every page, for tests. */

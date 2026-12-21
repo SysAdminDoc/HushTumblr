@@ -5,12 +5,20 @@
  */
 package app.hushtumblr.extension.tumblr.ui;
 
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.ComponentCallbacks2;
+import android.content.Context;
+import android.content.res.Configuration;
 import android.net.Uri;
+import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.LongSupplier;
 
 import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
@@ -47,6 +55,39 @@ public final class SharperImages {
      * frames decoded at its size, so its cap sits far below a still's.
      */
     static final long MAX_GIF_PIXELS = 1280L * 960L;
+    /** Tighter width cap enforced on low-RAM devices or during OS memory pressure. */
+    static final int LOW_RAM_MAX_WIDTH = 1280;
+    /** Tighter still-image pixel cap (~60% smaller decoded bitmap) under memory pressure. */
+    static final long LOW_RAM_MAX_PIXELS = 1280L * 1920L;
+    /** Tighter GIF pixel cap under memory pressure to avoid multi-frame OOM kills. */
+    static final long LOW_RAM_MAX_GIF_PIXELS = 640L * 480L;
+    /** How long a trim/low-memory signal keeps tighter caps active before resuming full caps. */
+    static final long MEMORY_PRESSURE_WINDOW_MS = 120_000L;
+
+    private static final Object MEMORY_CALLBACK_LOCK = new Object();
+    @Nullable
+    private static WeakReference<Context> memoryCallbackContext;
+    private static volatile long pressureUntilElapsedMs;
+    @Nullable
+    private static volatile Boolean cachedLowRamDevice;
+    @Nullable
+    static volatile LongSupplier elapsedRealtimeForTests;
+
+    private static final ComponentCallbacks2 MEMORY_CALLBACKS = new ComponentCallbacks2() {
+        @Override
+        public void onTrimMemory(int level) {
+            SharperImages.onTrimMemory(level);
+        }
+
+        @Override
+        public void onConfigurationChanged(Configuration newConfig) {
+        }
+
+        @Override
+        public void onLowMemory() {
+            SharperImages.onLowMemory();
+        }
+    };
 
     /** The step a failed pick is reported under. */
     static final String STEP = "image size";
@@ -65,6 +106,101 @@ public final class SharperImages {
     static final String OTHER_KIND = "larger only still or only animated";
 
     private SharperImages() {
+    }
+
+    /**
+     * Registers a {@link ComponentCallbacks2} listener on [context]'s application context so
+     * Android trim and low-memory callbacks tighten image upgrade caps under memory pressure.
+     */
+    public static void registerMemoryCallbacks(@Nullable Context context) {
+        if (context == null) return;
+        Context app = context.getApplicationContext();
+        Context candidate = app != null ? app : context;
+        if (!(candidate instanceof Application)) return;
+        synchronized (MEMORY_CALLBACK_LOCK) {
+            Context previous = memoryCallbackContext == null ? null : memoryCallbackContext.get();
+            if (previous == candidate) return;
+            if (previous != null) {
+                try {
+                    previous.unregisterComponentCallbacks(MEMORY_CALLBACKS);
+                } catch (Throwable ignored) {
+                }
+            }
+            try {
+                candidate.registerComponentCallbacks(MEMORY_CALLBACKS);
+                memoryCallbackContext = new WeakReference<>(candidate);
+            } catch (Throwable ignored) {
+                memoryCallbackContext = null;
+            }
+        }
+    }
+
+    /**
+     * Tightens image caps for {@link #MEMORY_PRESSURE_WINDOW_MS} on real memory-pressure trims
+     * (running low/critical or background/moderate/complete). {@code TRIM_MEMORY_UI_HIDDEN} alone
+     * reflects a routine app switch rather than RAM pressure and leaves full caps intact.
+     */
+    public static void onTrimMemory(int level) {
+        if (level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW
+                || level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL
+                || level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND) {
+            markMemoryPressure();
+        }
+    }
+
+    /** Tightens image caps for {@link #MEMORY_PRESSURE_WINDOW_MS} after {@code onLowMemory}. */
+    public static void onLowMemory() {
+        markMemoryPressure();
+    }
+
+    private static void markMemoryPressure() {
+        long now = elapsedMs();
+        pressureUntilElapsedMs = now + MEMORY_PRESSURE_WINDOW_MS;
+    }
+
+    private static long elapsedMs() {
+        LongSupplier clock = elapsedRealtimeForTests;
+        return clock != null ? clock.getAsLong() : SystemClock.elapsedRealtime();
+    }
+
+    /** True when running on a low-RAM device or inside a recent memory-pressure window. */
+    static boolean isMemoryConstrained() {
+        if (isLowRamDevice()) return true;
+        long until = pressureUntilElapsedMs;
+        return until > 0L && elapsedMs() < until;
+    }
+
+    private static boolean isLowRamDevice() {
+        Boolean cached = cachedLowRamDevice;
+        if (cached != null) return cached;
+        try {
+            Context context = Utils.getContext();
+            if (context == null) return false;
+            ActivityManager manager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+            if (manager == null) return false;
+            boolean lowRam = manager.isLowRamDevice();
+            cachedLowRamDevice = lowRam;
+            return lowRam;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /** Clears memory-pressure state and unregisters any test callback. */
+    static void resetMemoryStateForTests() {
+        pressureUntilElapsedMs = 0L;
+        cachedLowRamDevice = null;
+        elapsedRealtimeForTests = null;
+        synchronized (MEMORY_CALLBACK_LOCK) {
+            Context previous = memoryCallbackContext == null ? null : memoryCallbackContext.get();
+            memoryCallbackContext = null;
+            if (previous != null) {
+                try {
+                    previous.unregisterComponentCallbacks(MEMORY_CALLBACKS);
+                } catch (Throwable ignored) {
+                }
+            }
+        }
     }
 
     /**
@@ -113,8 +249,12 @@ public final class SharperImages {
         int pickedHeight = picked.getHeight();
         if (url == null || url.isEmpty() || pickedWidth <= 0 || pickedHeight <= 0) return new Pick(chosen, BLANK);
         boolean gif = animated(url);
-        long most = gif ? MAX_GIF_PIXELS : MAX_PIXELS;
-        long widest = Math.min(MAX_WIDTH, 2L * (width > 0 ? width : pickedWidth));
+        boolean constrained = isMemoryConstrained();
+        long maxWidth = constrained ? LOW_RAM_MAX_WIDTH : MAX_WIDTH;
+        long most = gif
+                ? (constrained ? LOW_RAM_MAX_GIF_PIXELS : MAX_GIF_PIXELS)
+                : (constrained ? LOW_RAM_MAX_PIXELS : MAX_PIXELS);
+        long widest = Math.min(maxWidth, 2L * (width > 0 ? width : pickedWidth));
         long pickedPixels = (long) pickedWidth * pickedHeight;
         boolean listed = false;
         boolean overCap = false;
@@ -176,6 +316,7 @@ public final class SharperImages {
 
     private static boolean on() {
         if (!Utils.settingsReady() || !PatchFamily.Capability.IMAGE_SIZES.installed()) return false;
+        registerMemoryCallbacks(Utils.getContext());
         HookStatus.invoked(FamilyNames.SHARPER_IMAGES);
         return Settings.SHARPER_IMAGES.get();
     }
