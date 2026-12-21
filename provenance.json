@@ -174,8 +174,11 @@
         "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/flags/**",
         "patches/src/main/kotlin/app/morphe/patches/tumblr/flags/**",
         "patches/src/main/kotlin/app/morphe/patches/tumblr/lookup/**",
+        "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/AppFontController.java",
         "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/SettingsHubRow.java",
+        "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/TabOrderEditor.java",
         "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/TextSettings.java",
+        "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/WordListEditor.java",
         "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/WordPreviewSection.java",
         "patches/src/main/kotlin/app/morphe/patches/tumblr/misc/settings/SettingsHubRow.kt",
         "patches/src/main/kotlin/app/morphe/patches/tumblr/misc/settings/HomeTabLongPress.kt"
