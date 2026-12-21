@@ -978,6 +978,10 @@ tasks {
         inputs.file(rootProject.file("patches-list.json"))
             .withPropertyName("patchList")
             .withPathSensitivity(PathSensitivity.RELATIVE)
+        // PatchCategoriesTest holds the GitHub bug report form's selected_patches list to the catalog.
+        inputs.file(rootProject.file(".github/ISSUE_TEMPLATE/bug_report.yml"))
+            .withPropertyName("bugReportForm")
+            .withPathSensitivity(PathSensitivity.RELATIVE)
         inputs.file(rootProject.file("provenance.json"))
             .withPropertyName("provenance")
             .withPathSensitivity(PathSensitivity.RELATIVE)
