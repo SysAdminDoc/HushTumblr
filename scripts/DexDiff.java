@@ -50,7 +50,9 @@ import com.android.tools.smali.dexlib2.iface.value.ShortEncodedValue;
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue;
 import com.android.tools.smali.dexlib2.iface.value.TypeEncodedValue;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -9257,10 +9259,57 @@ public class DexDiff {
         }
     }
 
+    private static final class BatchCache {
+        final Map<String, Map<String, String>> fingerprints = new HashMap<>();
+        final Map<String, Set<String>> dexEntries = new HashMap<>();
+        final Map<String, FeatureIndex> featureIndices = new HashMap<>();
+        final Map<String, List<Contract>> contracts = new HashMap<>();
+        final Map<String, RemovalAllowlist> allowlists = new HashMap<>();
+    }
+
     public static void main(String[] args) throws Exception {
+        if (args.length == 2 && args[0].equals("--batch")) {
+            runBatch(new File(args[1]));
+            return;
+        }
+        System.exit(runOne(args, null));
+    }
+
+    private static void runBatch(File manifest) throws Exception {
+        if (!manifest.isFile()) throw new IllegalArgumentException("Batch manifest not found: " + manifest);
+        BatchCache cache = new BatchCache();
+        PrintStream origOut = System.out;
+        PrintStream origErr = System.err;
+        for (String raw : Files.readAllLines(manifest.toPath(), StandardCharsets.UTF_8)) {
+            if (raw.isEmpty() || raw.startsWith("#")) continue;
+            String[] parts = raw.split("\t", -1);
+            if (parts.length < 5) throw new IllegalArgumentException("Malformed batch line: " + raw);
+            File outFile = new File(parts[0]);
+            String[] caseArgs = Arrays.copyOfRange(parts, 1, parts.length);
+            ByteArrayOutputStream captured = new ByteArrayOutputStream();
+            int exit;
+            try (PrintStream sink = new PrintStream(captured, true, StandardCharsets.UTF_8)) {
+                System.setOut(sink);
+                System.setErr(sink);
+                try {
+                    exit = runOne(caseArgs, cache);
+                } catch (Throwable failure) {
+                    failure.printStackTrace(sink);
+                    exit = 1;
+                } finally {
+                    System.setOut(origOut);
+                    System.setErr(origErr);
+                }
+            }
+            String text = "EXIT=" + exit + "\n" + captured.toString(StandardCharsets.UTF_8);
+            Files.writeString(outFile.toPath(), text, StandardCharsets.UTF_8);
+        }
+    }
+
+    private static int runOne(String[] args, BatchCache cache) throws Exception {
         if (args.length < 4 || args.length > 9 || args.length == 8) {
             System.err.println("usage: DexDiff <cleanApk> <patchedApk> <reportFile> <removalAllowlist> [<contracts> [<signedBase> [<selectedPatches> [<bundle> <dexDeltaAllowlist>]]]]");
-            System.exit(2);
+            return 2;
         }
         // The bundle the patched APK was patched with, whose extensions the classes it added have to
         // be, and what its patches may change beyond what the contracts validate (DexDelta).
@@ -9270,9 +9319,29 @@ public class DexDiff {
         File clean = new File(args[0]);
         File patched = new File(args[1]);
         File allowlistFile = new File(args[3]);
-        RemovalAllowlist allowlist = readRemovalAllowlist(allowlistFile);
+        RemovalAllowlist allowlist;
+        if (cache != null) {
+            String key = allowlistFile.getAbsolutePath();
+            allowlist = cache.allowlists.get(key);
+            if (allowlist == null) {
+                allowlist = readRemovalAllowlist(allowlistFile);
+                cache.allowlists.put(key, allowlist);
+            }
+        } else {
+            allowlist = readRemovalAllowlist(allowlistFile);
+        }
         File contractFile = args.length > 4 ? new File(args[4]) : null;
-        List<Contract> contracts = readContracts(contractFile);
+        List<Contract> contracts;
+        if (cache != null && contractFile != null) {
+            String key = contractFile.getAbsolutePath();
+            contracts = cache.contracts.get(key);
+            if (contracts == null) {
+                contracts = readContracts(contractFile);
+                cache.contracts.put(key, contracts);
+            }
+        } else {
+            contracts = readContracts(contractFile);
+        }
         // The base.apk whose signer was checked, when the clean side is the bundle's merge.
         File signedBase = args.length > 5 && !args[5].equals("-") ? new File(args[5]) : null;
         Set<String> selected = null;
@@ -9289,8 +9358,24 @@ public class DexDiff {
         List<String> baseMismatch = signedBase == null ? List.of() : rootDexMismatch(signedBase, clean);
 
         System.out.println("[diff] fingerprinting clean " + clean.getName());
-        Map<String, String> before = fingerprintAll(clean);
-        Set<String> beforeDexEntries = dexEntries(clean);
+        Map<String, String> before;
+        Set<String> beforeDexEntries;
+        if (cache != null) {
+            String key = clean.getAbsolutePath();
+            before = cache.fingerprints.get(key);
+            if (before == null) {
+                before = fingerprintAll(clean);
+                cache.fingerprints.put(key, before);
+            }
+            beforeDexEntries = cache.dexEntries.get(key);
+            if (beforeDexEntries == null) {
+                beforeDexEntries = dexEntries(clean);
+                cache.dexEntries.put(key, beforeDexEntries);
+            }
+        } else {
+            before = fingerprintAll(clean);
+            beforeDexEntries = dexEntries(clean);
+        }
         System.out.println("[diff] " + before.size() + " methods");
         System.out.println("[diff] fingerprinting patched " + patched.getName());
         Map<String, String> after = fingerprintAll(patched);
@@ -9403,7 +9488,16 @@ public class DexDiff {
         FeatureCheck check = null;
         if (contracts.stream().anyMatch(c -> c.kind.equals("family"))) {
             featurePatched = new FeatureIndex(patched);
-            featureClean = new FeatureIndex(clean);
+            if (cache != null) {
+                String key = clean.getAbsolutePath();
+                featureClean = cache.featureIndices.get(key);
+                if (featureClean == null) {
+                    featureClean = new FeatureIndex(clean);
+                    cache.featureIndices.put(key, featureClean);
+                }
+            } else {
+                featureClean = new FeatureIndex(clean);
+            }
             System.out.println("[diff] checking compiled family flags, capabilities and original fallbacks"
                     + (selected == null ? " (selection file not supplied)" : " against " + selected.size() + " selected patches"));
             check = new FeatureCheck(featureClean, featurePatched, selected);
@@ -9570,7 +9664,7 @@ public class DexDiff {
             report.close();
         }
         System.out.println("[diff] report written to " + args[2]);
-        System.exit(problems == 0 ? 0 : 1);
+        return problems == 0 ? 0 : 1;
     }
 
     /**
