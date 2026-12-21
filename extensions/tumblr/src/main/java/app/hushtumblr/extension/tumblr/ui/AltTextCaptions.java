@@ -64,18 +64,11 @@ public final class AltTextCaptions {
         }
     }
 
-    /**
-     * Puts [block]'s description under [holder]'s image. A caption this put under the same image
-     * before, still right below it, takes the new text in place; any other is removed, and so is the
-     * caption when there's nothing to show.
-     */
     private static void bind(Object holder, Object block, boolean gallery) {
-        TextView previous = null;
-        TextView shown = null;
         try {
             if (!(holder instanceof HushImageContainer)) return;
             View frame = ((HushImageContainer) holder).hushImageFrame();
-            previous = forget(frame);
+            clear(frame);
             if (frame == null || !Utils.settingsReady()) return;
             PatchFamily.Capability capability = gallery ? PatchFamily.Capability.GALLERY_ALT_TEXT_CAPTIONS
                     : PatchFamily.Capability.PHOTO_ALT_TEXT_CAPTIONS;
@@ -90,65 +83,39 @@ public final class AltTextCaptions {
             int imageIndex = parent.indexOfChild(frame);
             if (imageIndex < 0) return;
 
-            boolean reused = previous != null && previous.getParent() == parent
-                    && parent.indexOfChild(previous) == imageIndex + 1;
-            TextView caption = reused ? previous : newCaption(frame);
+            TextView caption = new TextView(frame.getContext());
             caption.setText(text);
+            caption.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             caption.setTextColor(captionColor(frame.getContext(), caption));
-            // Added only once it's whole, so a failure above never leaves an empty caption behind.
-            if (reused) caption.setLayoutParams(captionLayout(frame));
-            else parent.addView(caption, imageIndex + 1, captionLayout(frame));
+            caption.setGravity(Gravity.START);
+            caption.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+            caption.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+            caption.setLayoutDirection(View.LAYOUT_DIRECTION_INHERIT);
+            caption.setPaddingRelative(dp(frame, 12), dp(frame, 8), dp(frame, 12), dp(frame, 8));
+            caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            caption.setFocusable(false);
+            caption.setClickable(false);
+            caption.setLinksClickable(false);
+            caption.setAutoLinkMask(0);
+            LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (frame.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams imageLayout = (ViewGroup.MarginLayoutParams) frame.getLayoutParams();
+                layout.setMarginStart(imageLayout.getMarginStart());
+                layout.setMarginEnd(imageLayout.getMarginEnd());
+            }
+            parent.addView(caption, imageIndex + 1, layout);
             synchronized (CAPTIONS) { CAPTIONS.put(frame, new WeakReference<>(caption)); }
-            shown = caption;
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.VISIBLE_ALT_TEXT, "image caption", failure);
-        } finally {
-            if (previous != shown) remove(previous);
         }
-    }
-
-    /** A caption's own look, set once when it's made: everything but its text and color. */
-    private static TextView newCaption(View frame) {
-        TextView caption = new TextView(frame.getContext());
-        caption.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        caption.setGravity(Gravity.START);
-        caption.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
-        caption.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
-        caption.setLayoutDirection(View.LAYOUT_DIRECTION_INHERIT);
-        caption.setPaddingRelative(dp(frame, 12), dp(frame, 8), dp(frame, 12), dp(frame, 8));
-        caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        caption.setFocusable(false);
-        caption.setClickable(false);
-        caption.setLinksClickable(false);
-        caption.setAutoLinkMask(0);
-        return caption;
-    }
-
-    /** Full width under the image, with the image's own side margins. */
-    private static LinearLayout.LayoutParams captionLayout(View frame) {
-        LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        if (frame.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
-            ViewGroup.MarginLayoutParams imageLayout = (ViewGroup.MarginLayoutParams) frame.getLayoutParams();
-            layout.setMarginStart(imageLayout.getMarginStart());
-            layout.setMarginEnd(imageLayout.getMarginEnd());
-        }
-        return layout;
     }
 
     private static void clear(View frame) {
-        remove(forget(frame));
-    }
-
-    /** The caption last put under [frame], no longer tracked, or null. */
-    private static TextView forget(View frame) {
-        if (frame == null) return null;
+        if (frame == null) return;
         WeakReference<TextView> previous;
         synchronized (CAPTIONS) { previous = CAPTIONS.remove(frame); }
-        return previous == null ? null : previous.get();
-    }
-
-    private static void remove(TextView caption) {
+        TextView caption = previous == null ? null : previous.get();
         if (caption != null && caption.getParent() instanceof ViewGroup) {
             ((ViewGroup) caption.getParent()).removeView(caption);
         }

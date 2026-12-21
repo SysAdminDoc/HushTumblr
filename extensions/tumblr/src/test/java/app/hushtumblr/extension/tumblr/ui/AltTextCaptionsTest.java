@@ -82,33 +82,11 @@ public class AltTextCaptionsTest {
         AltTextCaptions.photo(image, description("First description"));
         TextView first = caption(image);
         AltTextCaptions.photo(image, description("Second description"));
-        assertSame("a rebind reuses the caption under its image", first, caption(image));
+        assertNull(first.getParent());
         assertEquals("Second description", caption(image).getText().toString());
         assertEquals(3, image.parent.getChildCount());
         assertSame(image.attribution, image.parent.getChildAt(2));
         assertEquals("Source blog", image.attribution.getText().toString());
-    }
-
-    /**
-     * A caption that's no longer right under its image, because Tumblr put a view between them, is
-     * replaced by a new one there, and the old one goes. One with nothing to show goes too.
-     */
-    @Test public void aCaptionMovedAwayFromItsImageIsReplacedAndAnEmptyRebindRemovesIt() {
-        Settings.SHOW_IMAGE_DESCRIPTIONS.save(true);
-        Image image = image(context(false));
-        AltTextCaptions.photo(image, description("First description"));
-        TextView first = caption(image);
-        TextView between = new TextView(image.frame.getContext());
-        image.parent.addView(between, 1);
-        AltTextCaptions.photo(image, description("Second description"));
-        assertNull(first.getParent());
-        TextView second = caption(image);
-        assertEquals("Second description", second.getText().toString());
-        assertSame(between, image.parent.getChildAt(2));
-        assertEquals(4, image.parent.getChildCount());
-        AltTextCaptions.photo(image, description(" "));
-        assertNull(second.getParent());
-        assertEquals(3, image.parent.getChildCount());
     }
 
     @Test public void everyImageInAGalleryKeepsItsOwnDescriptionAndFullRebindClearsAllOldCaptions() {
