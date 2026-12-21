@@ -123,6 +123,7 @@ final class DescriptionInfo {
     }
 
     /** The description in a dialog in the screen's colours, with one button that closes it. */
+    @Nullable
     static AlertDialog show(Context context, CharSequence title, CharSequence description) {
         return show(context, title, description, null);
     }
@@ -132,8 +133,11 @@ final class DescriptionInfo {
      * has one, between the title and the text. A row of choices has no text of its own, so its sheet
      * is the picture.
      */
+    @Nullable
     static AlertDialog show(Context context, CharSequence title, @Nullable CharSequence description,
                             @Nullable String key) {
+        Activity host = activityOf(context);
+        if (host != null && (host.isFinishing() || host.isDestroyed())) return null;
         Context themed = HushTumblrPreferenceFragment.themed(context);
         AlertDialog.Builder builder = new AlertDialog.Builder(themed)
                 .setTitle(title)
@@ -160,7 +164,7 @@ final class DescriptionInfo {
         openDialog = new WeakReference<>(null);
         if (shown == null || !shown.isShowing()) return;
         Activity host = activityOf(shown.getContext());
-        if (host != null && (host.isFinishing() || host.isDestroyed())) return;
+        if (host != null && host.isDestroyed()) return;
         try {
             shown.dismiss();
         } catch (IllegalArgumentException | IllegalStateException ignored) {

@@ -286,7 +286,7 @@ final class SettingsNavigation extends BaseAdapter {
         viewToggle.setOnPreferenceClickListener(row -> {
             boolean next = !CATEGORY_PAGES.get();
             HushTumblrPreferenceFragment.submitEdit(() -> CATEGORY_PAGES.save(next), () -> {
-                if (!closed && page.isAdded()) showHome();
+                if (!closed && page.isAdded() && route.isEmpty() && query.isEmpty()) showHome();
             });
             return true;
         });
@@ -296,7 +296,7 @@ final class SettingsNavigation extends BaseAdapter {
         gridToggle.setOnPreferenceClickListener(row -> {
             boolean next = !CATEGORY_GRID.get();
             HushTumblrPreferenceFragment.submitEdit(() -> CATEGORY_GRID.save(next), () -> {
-                if (!closed && page.isAdded()) showHome();
+                if (!closed && page.isAdded() && route.isEmpty() && query.isEmpty()) showHome();
             });
             return true;
         });

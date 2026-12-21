@@ -243,10 +243,11 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
 
     /** Wait for external writes and rollback off main before refreshing an app-owned row. */
     static void scheduleSavedChangeRefresh() {
-        if (hasPendingEdits()) {
+        if (pendingEdits.get() != 0) {
             savedRefreshRetries = 0;
             return;
         }
+        if (savedRefreshRetryScheduled) return;
         if (submitEdit(() -> {
             synchronized (app.hushtumblr.extension.shared.settings.Setting.class) {
                 // The transaction that sent the notification must release its rollback lock.
@@ -258,6 +259,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         if (savedRefreshRetries >= MAX_SAVED_REFRESH_RETRIES) {
             Logger.printInfo(() -> "Settings refresh skipped after " + savedRefreshRetries + " rejected attempts");
             savedRefreshRetries = 0;
+            SettingsBackupPreference.refreshCurrentPage();
             return;
         }
         savedRefreshRetries++;
