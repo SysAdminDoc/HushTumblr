@@ -128,7 +128,7 @@ public class SettingsBackupTest {
     private static List<Setting<?>> neverInAFile() {
         return Arrays.asList(BaseSettings.PAUSED, BaseSettings.SAFE_MODE, BaseSettings.DEBUG,
                 BaseSettings.DEBUG_LOG_FILTERS, BaseSettings.DEBUG_STACKTRACE, BaseSettings.DEBUG_TOAST_ON_ERROR,
-                BaseSettings.CAPTURE_JAVA_CRASHES, BaseSettings.MORPHE_LANGUAGE, BaseSettings.SHOW_MENU_ICONS,
+                BaseSettings.CAPTURE_JAVA_CRASHES, BaseSettings.SHOW_MENU_ICONS,
                 BaseSettings.FIRST_TIME_APP_LAUNCHED, BaseSettings.EXPERIMENTAL_APP_CONFIRMED,
                 BaseSettings.CHECK_ENVIRONMENT_WARNINGS_ISSUED);
     }

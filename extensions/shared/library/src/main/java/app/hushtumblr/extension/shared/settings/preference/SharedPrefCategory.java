@@ -126,13 +126,6 @@ public class SharedPrefCategory {
     /**
      * @param value a NULL parameter removes the value from the preferences
      */
-    public void saveFloatString(@NonNull String key, @Nullable Float value) {
-        saveObjectAsString(key, value);
-    }
-
-    /**
-     * @param value a NULL parameter removes the value from the preferences
-     */
     public void saveString(@NonNull String key, @Nullable String value) {
         saveObjectAsString(key, value);
     }

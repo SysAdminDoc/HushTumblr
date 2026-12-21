@@ -25,8 +25,6 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
 
 import androidx.annotation.Nullable;
 
@@ -113,16 +111,8 @@ public class ResourceUtils {
         return resourceId;
     }
 
-    public static int getAnimIdentifier(String name) {
-        return getIdentifier(ResourceType.ANIM, name);
-    }
-
     public static int getArrayIdentifier(String name) {
         return getIdentifier(ResourceType.ARRAY, name);
-    }
-
-    public static int getAttrIdentifier(String name) {
-        return getIdentifier(ResourceType.ATTR, name);
     }
 
     public static int getColorIdentifier(String name) {
@@ -141,36 +131,12 @@ public class ResourceUtils {
         return Utils.getResources().getColor(identifier);
     }
 
-    public static int getDimenIdentifier(String name) {
-        return getIdentifier(ResourceType.DIMEN, name);
-    }
-
     public static int getDrawableIdentifier(String name) {
         return getIdentifier(ResourceType.DRAWABLE, name);
     }
 
-    public static int getFontIdentifier(String name) {
-        return getIdentifier(ResourceType.FONT, name);
-    }
-
-    public static int getIdIdentifier(String name) {
-        return getIdentifier(ResourceType.ID, name);
-    }
-
     public static int getIntegerIdentifier(String name) {
         return getIdentifier(ResourceType.INTEGER, name);
-    }
-
-    public static int getLayoutIdentifier(String name) {
-        return getIdentifier(ResourceType.LAYOUT, name);
-    }
-
-    public static int getMenuIdentifier(String name) {
-        return getIdentifier(ResourceType.MENU, name);
-    }
-
-    public static int getMipmapIdentifier(String name) {
-        return getIdentifier(ResourceType.MIPMAP, name);
     }
 
     public static int getRawIdentifier(String name) {
@@ -179,23 +145,6 @@ public class ResourceUtils {
 
     public static int getStringIdentifier(String name) {
         return getIdentifier(ResourceType.STRING, name);
-    }
-
-    public static int getStyleIdentifier(String name) {
-        return getIdentifier(ResourceType.STYLE, name);
-    }
-
-    public static int getXmlIdentifier(String name) {
-        return getIdentifier(ResourceType.XML, name);
-    }
-
-    public static Animation getAnimation(String name) {
-        int identifier = getAnimIdentifier(name);
-        if (identifier == 0) {
-            handleException(ResourceType.ANIM, name);
-            identifier = android.R.anim.fade_in;
-        }
-        return AnimationUtils.loadAnimation(getActivityOrContext(), identifier);
     }
 
     public static float getDimension(String name) throws Resources.NotFoundException {
@@ -216,10 +165,6 @@ public class ResourceUtils {
         return getActivityOrContext().getDrawable(identifier);
     }
 
-    public static Drawable getDrawableOrThrow(String name) {
-        return checkResourceNotNull(getDrawable(name), ResourceType.DRAWABLE, name);
-    }
-
     @Nullable
     public static String getString(String name) {
         final int identifier = getStringIdentifier(name);
@@ -228,10 +173,6 @@ public class ResourceUtils {
             return name;
         }
         return getActivityOrContext().getString(identifier);
-    }
-
-    public static String getStringOrThrow(String name) {
-        return checkResourceNotNull(getString(name), ResourceType.STRING, name);
     }
 
     public static String[] getStringArray(String name) {
@@ -282,10 +223,4 @@ public class ResourceUtils {
         Logger.printException(() -> "R." + kind + "." + name + " is null");
     }
 
-    private static <T> T checkResourceNotNull(T resource, ResourceType type, String name) {
-        if (resource == null) {
-            throw new IllegalArgumentException("Could not find: " + type + " name: " + name);
-        }
-        return resource;
-    }
 }
