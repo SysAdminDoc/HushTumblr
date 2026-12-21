@@ -45,6 +45,7 @@
 * Settings edits, description sheets, Tab order and layout toggles are more resilient: switch/word/tab-order saves clear pending state before refreshing, saved-change retries stop at a cap and re-enable backup rows, description sheets replace one another and dismiss with the page, the font picker's request code no longer shares `7313` with Undo, launcher shortcut updates are serialized with a cached icon bitmap, and layout/notice toggles save off the main thread. `HushTumblrPreferenceFragment` delegates font, word list and tab-order editing to separate controllers.
 * **Tooling:** Removed the obsolete `GitHubPackages` Maven repository and `GITHUB_ACTOR`/`GITHUB_TOKEN` build prerequisite from Gradle, CI, `README.md` and release/pre-push scripts now that `software.morphe.patches` resolves from Gradle Plugin Portal and `morphe-patcher` from Maven Central.
 * **Tooling:** Added `DexDiff --batch` mode caching immutable clean-APK fingerprints, feature indices, contracts and allowlists across fixture cases, and batched the compiled family and bad-fixture sweeps in `scripts/test-injected-registers.ps1`.
+* HushTumblr now builds on Morphe patcher 2.9.1 (with ARSCLib `07bc67108b`), the one that comes with Morphe Manager 2.12.0 and Morphe Desktop 2.8.0. Update Manager to 2.12.0 or newer before you load these patches.
 
 ## 0.0.13 (2026-12-12)
 
