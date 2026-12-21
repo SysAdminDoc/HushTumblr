@@ -368,9 +368,10 @@ class PostFiltersFixtureTest {
             val context = PatchContexts.of(ExtensionDex.classes() + classes.values)
 
             postBridgePatch.execute(context)
+            postStateBridgePatch.execute(context)
             patch.execute(context)
 
-            for (bridge in POST_BRIDGES) {
+            for (bridge in POST_BRIDGES + POST_STATE_BRIDGE) {
                 val model = context.mutableClassDefBy(bridge.model)
                 val original = classes.getValue(bridge.model)
                 assertTrue("${build.name}: ${bridge.model} implements ${bridge.bridge}", bridge.bridge in model.interfaces)

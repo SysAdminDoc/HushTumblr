@@ -36,11 +36,4 @@ public interface HushPost {
     /** The id of the post this one reblogs, or null for an original post, under "reblogged_from_id". */
     @Nullable
     String hushRebloggedFrom();
-
-    /**
-     * The post's state ({@code PostState}, such as {@code PUBLISHED}, {@code DRAFT} or
-     * {@code QUEUED}), under "state". Typed as an object because the enum class is Tumblr's.
-     */
-    @Nullable
-    Object hushState();
 }

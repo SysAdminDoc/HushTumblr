@@ -221,8 +221,7 @@ public final class PostRules {
 
     /** Whether [payload] is an unpublished post (draft, queue, submission, processing or review). */
     static boolean isUnpublished(@Nullable Object payload) {
-        HushPost post = postOf(payload);
-        Object state = post == null ? null : post.hushState();
+        Object state = payload instanceof HushPostState ? ((HushPostState) payload).hushState() : null;
         return state instanceof Enum<?> && UNPUBLISHED_STATES.contains(((Enum<?>) state).name());
     }
 

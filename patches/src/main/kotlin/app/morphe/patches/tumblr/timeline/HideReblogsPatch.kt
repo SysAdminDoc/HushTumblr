@@ -25,7 +25,7 @@ val hideReblogsPatch = bytecodePatch(
     default = true,
 ) {
     category("Feed")
-    dependsOn(settingsPatch, tumblrExtensionPatch, timelineListHookPatch, postBridgePatch, communityPostBridgePatch)
+    dependsOn(settingsPatch, tumblrExtensionPatch, timelineListHookPatch, postBridgePatch, postStateBridgePatch, communityPostBridgePatch)
     compatibleWith(*AppCompatibilities.tumblr())
 
     execute {

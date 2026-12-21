@@ -100,6 +100,7 @@ public final class FeatureDexFixture {
     private static final String POST = "Lcom/tumblr/rumblr/model/post/Post;";
     private static final String SHORT_COMMUNITY_INFO = "Lcom/tumblr/rumblr/communities/ShortCommunityInfo;";
     private static final String COMMUNITY_POST = "Lapp/hushtumblr/extension/tumblr/timeline/HushCommunityPost;";
+    private static final String POST_STATE = "Lapp/hushtumblr/extension/tumblr/timeline/HushPostState;";
     private static final String HEADER = "Lcom/tumblr/rumblr/model/post/PostHeaderContext;";
     private static final String PAID_POST = BASE + "timeline/HushPaidPost;";
     private static final String TIMELINE_FILTER = BASE + "timeline/TimelineFilter;";
@@ -185,6 +186,7 @@ public final class FeatureDexFixture {
         List<String> interfaces = new ArrayList<>();
         if (owner.equals(POST) && methods.stream().anyMatch(m -> m.getName().equals("hushFollowed"))) interfaces.add(PAID_POST);
         if (owner.equals(POST) && methods.stream().anyMatch(m -> m.getName().equals("hushCommunity"))) interfaces.add(COMMUNITY_POST);
+        if (owner.equals(POST) && methods.stream().anyMatch(m -> m.getName().equals("hushState"))) interfaces.add(POST_STATE);
         if (methods.stream().anyMatch(m -> m.getName().equals("hushContent") || m.getName().equals("hushText")))
             interfaces.add(BASE + "timeline/" + (owner.equals(POST) ? "HushPost;" : owner.endsWith("ReblogTrail;") ? "HushTrail;" : "HushText;"));
         if (owner.equals(ACTIVITY_NOTIFICATION) && methods.stream().anyMatch(m -> m.getName().equals("hushNotificationType"))) interfaces.add(HUSH_ACTIVITY);
@@ -1360,11 +1362,11 @@ public final class FeatureDexFixture {
         }
         for (String owner : List.of(POST, REBLOG_TRAIL, TEXT_BLOCK)) {
             String face = BASE + "timeline/" + (owner.equals(POST) ? "HushPost;" : owner.equals(REBLOG_TRAIL) ? "HushTrail;" : "HushText;");
-            List<String> names = owner.equals(POST) ? List.of("hushContent", "hushTrail", "hushTags", "hushSummary", "hushRebloggedFrom", "hushState")
+            List<String> names = owner.equals(POST) ? List.of("hushContent", "hushTrail", "hushTags", "hushSummary", "hushRebloggedFrom")
                     : owner.equals(REBLOG_TRAIL) ? List.of("hushContent") : List.of("hushText");
             List<Method> model = new ArrayList<>(classes.get(owner)), bridge = new ArrayList<>();
             for (String name : names) {
-                String result = name.equals("hushState") ? OBJECT : name.equals("hushSummary") || name.equals("hushRebloggedFrom") || name.equals("hushText") ? STRING : LIST;
+                String result = name.equals("hushSummary") || name.equals("hushRebloggedFrom") || name.equals("hushText") ? STRING : LIST;
                 bridge.add(abstractMethod(face, name, result));
                 if (variant.equals("missing") && name.equals("hushTags") || variant.equals("missing-trail") && owner.equals(REBLOG_TRAIL)) continue;
                 String target = variant.equals("wrong-getter") && name.equals("hushTags") ? "original_hushTrail" : "original_" + name;
@@ -1374,13 +1376,17 @@ public final class FeatureDexFixture {
             classes.put(owner, model);
             classes.put(face, bridge);
         }
-        // Keep reblogs in communities: the community bridge hands the model's community back as an object.
+        // Keep reblogs in communities and unpublished post state: each bridge hands its model field back as an object.
         List<Method> post = new ArrayList<>(classes.get(POST));
         post.add(method(POST, "hushCommunity", OBJECT, false, 2, List.of(
                 invoke(Opcode.INVOKE_VIRTUAL, ref(POST, "original_hushCommunity", SHORT_COMMUNITY_INFO), 1),
                 new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0))));
+        post.add(method(POST, "hushState", OBJECT, false, 2, List.of(
+                invoke(Opcode.INVOKE_VIRTUAL, ref(POST, "original_hushState", OBJECT), 1),
+                new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0))));
         classes.put(POST, post);
         classes.put(COMMUNITY_POST, List.of(abstractMethod(COMMUNITY_POST, "hushCommunity", OBJECT)));
+        classes.put(POST_STATE, List.of(abstractMethod(POST_STATE, "hushState", OBJECT)));
     }
 
     private static void reviewPrompt(Map<String, List<Method>> classes, String variant) {

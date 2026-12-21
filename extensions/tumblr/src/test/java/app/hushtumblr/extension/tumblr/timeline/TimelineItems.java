@@ -493,8 +493,8 @@ public final class TimelineItems {
     }
 
     /** A post Tumblr's model would carry, as the post bridge patches make it. */
-    static class Post extends Item implements HushPost, HushPaidPost, HushFilteredPost, HushLikedPost, HushReblogSource,
-            HushCommunityPost {
+    static class Post extends Item implements HushPost, HushPostState, HushPaidPost, HushFilteredPost, HushLikedPost,
+            HushReblogSource, HushCommunityPost {
         private final List<?> content;
         private final List<?> trail;
         private final List<?> tags;
@@ -536,7 +536,7 @@ public final class TimelineItems {
         }
     }
 
-    private static class Item implements Timelineable {
+    static class Item implements Timelineable {
         private final TimelineObjectType type;
 
         Item(TimelineObjectType type) {

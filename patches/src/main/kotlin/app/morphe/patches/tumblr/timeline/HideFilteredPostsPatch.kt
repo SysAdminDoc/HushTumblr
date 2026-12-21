@@ -28,7 +28,7 @@ val hideFilteredPostsPatch = bytecodePatch(
     default = true,
 ) {
     category("Feed")
-    dependsOn(settingsPatch, tumblrExtensionPatch, timelineListHookPatch, filteredPostBridgePatch)
+    dependsOn(settingsPatch, tumblrExtensionPatch, timelineListHookPatch, filteredPostBridgePatch, postStateBridgePatch)
     compatibleWith(*AppCompatibilities.tumblr())
 
     execute {

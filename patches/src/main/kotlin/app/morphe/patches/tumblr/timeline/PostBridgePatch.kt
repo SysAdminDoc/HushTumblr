@@ -36,6 +36,7 @@ internal const val FILTERED = "Lcom/tumblr/rumblr/model/post/asset/Filtered;"
 
 /** The extension's interfaces the bridge makes them implement. */
 internal const val HUSH_POST = "$EXTENSION_PACKAGE/timeline/HushPost;"
+internal const val HUSH_POST_STATE = "$EXTENSION_PACKAGE/timeline/HushPostState;"
 internal const val HUSH_TRAIL = "$EXTENSION_PACKAGE/timeline/HushTrail;"
 internal const val HUSH_TEXT = "$EXTENSION_PACKAGE/timeline/HushText;"
 internal const val HUSH_PAID_POST = "$EXTENSION_PACKAGE/timeline/HushPaidPost;"
@@ -86,11 +87,16 @@ internal val POST_BRIDGES = listOf(
             BridgeGetter("hushTags", "tags", LIST),
             BridgeGetter("hushSummary", "summary", STRING),
             BridgeGetter("hushRebloggedFrom", "reblogged_from_id", STRING),
-            BridgeGetter("hushState", "state", OBJECT, POST_STATE),
         ),
     ),
     ModelBridge(REBLOG_TRAIL, HUSH_TRAIL, listOf(BridgeGetter("hushContent", "content", LIST))),
     ModelBridge(TEXT_BLOCK, HUSH_TEXT, listOf(BridgeGetter("hushText", "text", STRING))),
+)
+
+/** The post's state enum, so every feed post filter can leave drafts, queued posts and submissions alone. */
+internal val POST_STATE_BRIDGE = ModelBridge(
+    POST, HUSH_POST_STATE,
+    listOf(BridgeGetter("hushState", "state", OBJECT, POST_STATE)),
 )
 
 internal val PAID_POST_BRIDGE = ModelBridge(
@@ -161,6 +167,20 @@ internal val postBridgePatch = bytecodePatch {
         // Every getter is found before the first class changes, so a refusal leaves the APK as it was.
         val resolved = resolvePostBridges()
         resolved.forEach { addBridge(it) }
+    }
+}
+
+/**
+ * Makes Tumblr's `Post` implement the extension's `HushPostState`, so every feed post filter
+ * (including Hide filtered posts, Hide Featured posts and Mute posts locally when installed
+ * without the full post bridge) leaves drafts, queued posts, inbox submissions, processing videos
+ * and posts under review alone.
+ */
+internal val postStateBridgePatch = bytecodePatch {
+    dependsOn(tumblrExtensionPatch)
+
+    execute {
+        resolveBridges(listOf(POST_STATE_BRIDGE)).forEach { addBridge(it) }
     }
 }
 

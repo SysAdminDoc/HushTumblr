@@ -774,4 +774,26 @@ public class PostRulesTest {
             assertTrue("filtered for " + published, shown(post).isEmpty());
         }
     }
+
+    @Test
+    public void unpublishedFilteredPostStaysWithoutFullPostBridge() {
+        Settings.HIDE_FILTERED_POSTS.save(true);
+        class StateFilteredOnly extends TimelineItems.Item implements HushPostState, HushFilteredPost {
+            private final Object state;
+            StateFilteredOnly(Object state) {
+                super(com.tumblr.rumblr.model.TimelineObjectType.POST);
+                this.state = state;
+            }
+            @Override public Object hushState() { return state; }
+            @Override public Object hushFiltered() {
+                return new HushFiltered() {
+                    @Override public List<?> hushFilteredTags() { return Collections.singletonList("spoiler"); }
+                    @Override public List<?> hushFilteredContent() { return null; }
+                };
+            }
+        }
+        TimelineObject draft = new TimelineObject(new StateFilteredOnly(FakePostState.DRAFT), false);
+        TimelineObject published = new TimelineObject(new StateFilteredOnly(FakePostState.PUBLISHED), false);
+        assertEquals(Collections.singletonList(draft), shown(draft, published));
+    }
 }

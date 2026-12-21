@@ -35,6 +35,7 @@ import app.morphe.patches.tumblr.misc.extension.writeStub
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
 import app.morphe.patches.tumblr.timeline.POST
 import app.morphe.patches.tumblr.timeline.postJsonPresencePatch
+import app.morphe.patches.tumblr.timeline.postStateBridgePatch
 import app.morphe.patches.tumblr.timeline.timelineListHookPatch
 import app.morphe.util.ControlFlow
 import app.morphe.util.addInstructionsAtControlFlowLabel
@@ -88,7 +89,7 @@ val muteRootPostsPatch = bytecodePatch(
     default = true,
 ) {
     category("Feed")
-    dependsOn(settingsPatch, tumblrExtensionPatch, timelineListHookPatch, accountIdentityPatch, postJsonPresencePatch, dashboardPagePatch)
+    dependsOn(settingsPatch, tumblrExtensionPatch, timelineListHookPatch, accountIdentityPatch, postJsonPresencePatch, postStateBridgePatch, dashboardPagePatch)
     compatibleWith(*AppCompatibilities.tumblr())
     execute {
         requireStatusMethod("muteRootPosts")
