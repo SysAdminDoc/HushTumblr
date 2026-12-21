@@ -98,7 +98,7 @@ val lineBetweenPostsPatch = bytecodePatch(
         " Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
     default = true,
 ) {
-    category("Interface")
+    category("Appearance")
     dependsOn(settingsPatch, tumblrExtensionPatch)
     compatibleWith(*AppCompatibilities.tumblr())
     execute {

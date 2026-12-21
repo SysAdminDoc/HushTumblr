@@ -173,7 +173,7 @@ val fixHardToReadTextPatch = bytecodePatch(
         " words show over a bright header. On by default. Turn it off in Tumblr settings > HushTumblr > Interface.",
     default = true,
 ) {
-    category("Interface")
+    category("Appearance")
     dependsOn(settingsPatch, tumblrExtensionPatch)
     compatibleWith(*AppCompatibilities.tumblr())
 

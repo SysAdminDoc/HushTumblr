@@ -37,10 +37,12 @@ class PatchCategoriesTest {
      * the Hush family's, and Notifications and Posts match the HushTumblr settings pages that hold
      * their switches. Only the groups a shipped patch uses are here, since the last test refuses a
      * heading Manager would never show. Downloads came back with Share video links, which saves
-     * videos, when Posts filled up.
+     * videos, when Posts filled up; Appearance, Media, and Filtering split the full Interface,
+     * Navigation, Posts, and Feed groups so every group keeps headroom below the 15-patch scan cap.
      */
     private val taxonomy = setOf(
-        "Settings", "Ads", "Feed", "Posts", "Interface", "Navigation", "Privacy", "Notifications", "Updates", "Downloads",
+        "Settings", "Ads", "Feed", "Filtering", "Posts", "Appearance", "Media", "Interface",
+        "Navigation", "Privacy", "Notifications", "Updates", "Downloads",
     )
 
     /**

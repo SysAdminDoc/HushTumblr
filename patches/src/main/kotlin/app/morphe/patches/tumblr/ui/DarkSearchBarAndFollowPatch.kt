@@ -69,7 +69,7 @@ val darkSearchBarAndFollowPatch = bytecodePatch(
         " Tumblr settings > HushTumblr > Interface.",
     default = true,
 ) {
-    category("Navigation")
+    category("Appearance")
     dependsOn(settingsPatch, tumblrExtensionPatch)
     compatibleWith(*AppCompatibilities.tumblr())
 

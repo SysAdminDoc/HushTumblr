@@ -24,7 +24,7 @@ val hideReblogsPatch = bytecodePatch(
         " people made themselves. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
     default = true,
 ) {
-    category("Feed")
+    category("Filtering")
     dependsOn(settingsPatch, tumblrExtensionPatch, timelineListHookPatch, postBridgePatch, postStateBridgePatch, communityPostBridgePatch)
     compatibleWith(*AppCompatibilities.tumblr())
 

@@ -307,7 +307,7 @@ val darkBackgroundPatch = bytecodePatch(
         " Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
     default = true,
 ) {
-    category("Interface")
+    category("Appearance")
 
     // Written into a style, so it's chosen when patching, not in HushTumblr's settings.
     val backgroundOption by colorOption(

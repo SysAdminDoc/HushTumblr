@@ -78,7 +78,7 @@ val fullScreenStaysOnBlogPatch = bytecodePatch(
         " related posts from elsewhere. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one.",
     default = true,
 ) {
-    category("Navigation")
+    category("Media")
     dependsOn(settingsPatch, tumblrExtensionPatch)
     compatibleWith(*AppCompatibilities.tumblr())
     execute {

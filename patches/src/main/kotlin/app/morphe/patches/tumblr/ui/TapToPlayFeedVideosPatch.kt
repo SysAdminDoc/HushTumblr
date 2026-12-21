@@ -87,7 +87,7 @@ val tapToPlayFeedVideosPatch = bytecodePatch(
         "full screen. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
     default = true,
 ) {
-    category("Interface")
+    category("Media")
     dependsOn(settingsPatch, tumblrExtensionPatch)
     compatibleWith(*AppCompatibilities.tumblr())
 

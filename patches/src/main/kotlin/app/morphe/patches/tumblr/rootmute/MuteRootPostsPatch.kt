@@ -88,7 +88,7 @@ val muteRootPostsPatch = bytecodePatch(
         "On the dashboard the menu can also hide one blog's reblogs or its originals. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
     default = true,
 ) {
-    category("Feed")
+    category("Filtering")
     dependsOn(settingsPatch, tumblrExtensionPatch, timelineListHookPatch, accountIdentityPatch, postJsonPresencePatch, postStateBridgePatch, dashboardPagePatch)
     compatibleWith(*AppCompatibilities.tumblr())
     execute {

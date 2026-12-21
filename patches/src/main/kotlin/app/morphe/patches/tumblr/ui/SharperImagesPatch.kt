@@ -67,7 +67,7 @@ val sharperImagesPatch = bytecodePatch(
         " Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one.",
     default = true,
 ) {
-    category("Posts")
+    category("Media")
     dependsOn(settingsPatch, tumblrExtensionPatch)
     compatibleWith(*AppCompatibilities.tumblr())
     execute {

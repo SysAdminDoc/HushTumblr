@@ -27,7 +27,7 @@ val hideFilteredPostsPatch = bytecodePatch(
         " Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
     default = true,
 ) {
-    category("Feed")
+    category("Filtering")
     dependsOn(settingsPatch, tumblrExtensionPatch, timelineListHookPatch, filteredPostBridgePatch, postStateBridgePatch)
     compatibleWith(*AppCompatibilities.tumblr())
 
