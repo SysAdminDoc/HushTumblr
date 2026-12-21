@@ -1245,6 +1245,41 @@ public class TimelineFilterTest {
         assertEquals(Collections.singletonList(commentedReblog), shown);
     }
 
+    @Test
+    public void blogTagSearchHandlesMixedAdsAllAdsAndNullElementsWithHideAdsOn() {
+        Settings.HIDE_ADS.save(true);
+        TimelineObject firstPost = TimelineItems.post();
+        TimelineObject secondPost = TimelineItems.post();
+        TimelineObject geminiAd = TimelineItems.of(TimelineObjectType.GEMINI_AD);
+        TimelineObject singleLineCta = TimelineItems.of(TimelineObjectType.SINGLE_LINE_CTA);
+        TimelineObject sponsored = TimelineItems.sponsoredPost();
+        TimelineObject nullPayload = new TimelineObject(null, false);
+
+        // Mixed blog-tag search response including null elements and null-payload wrappers.
+        List<Object> mixed = Arrays.asList(firstPost, geminiAd, null, singleLineCta, secondPost, sponsored, nullPayload);
+        List<?> kept = TimelineItems.inBlogSearch(mixed);
+        assertEquals(Arrays.asList(firstPost, null, secondPost, nullPayload), kept);
+        assertFalse("no filter errors on mixed blog-tag search",
+                String.join("\n", HookStatus.report("")).contains("error"));
+
+        // Global tag page and search results with null elements stay crash-free too.
+        assertEquals(Arrays.asList(firstPost, null, secondPost),
+                TimelineItems.onATagPage(Arrays.asList(firstPost, geminiAd, null, singleLineCta, secondPost)));
+        assertEquals(Arrays.asList(firstPost, null, secondPost),
+                TimelineItems.inSearchResults(Arrays.asList(firstPost, geminiAd, null, singleLineCta, secondPost)));
+
+        // All-ads blog-tag search page empties cleanly and triggers pagination instead of throwing.
+        TimelinePaging.resetForTests();
+        List<?> allAds = TimelineItems.inBlogSearch(Arrays.asList(geminiAd, singleLineCta, sponsored));
+        assertEquals(Collections.emptyList(), allAds);
+        assertEquals(TimelinePaging.NEXT, TimelinePaging.onPage(new Object(), Load.PAGINATION, new Object(), true));
+
+        // Null and empty lists pass through untouched.
+        assertNull(TimelineItems.inBlogSearch(null));
+        assertEquals(Collections.emptyList(), TimelineItems.inBlogSearch(Collections.emptyList()));
+        assertEquals(Collections.singletonList(null), TimelineItems.inBlogSearch(Collections.singletonList(null)));
+    }
+
     /**
      * In a dashboard page each of [kinds] goes with [setting] on, and stays with it off, paused, or
      * without its patch's capability.

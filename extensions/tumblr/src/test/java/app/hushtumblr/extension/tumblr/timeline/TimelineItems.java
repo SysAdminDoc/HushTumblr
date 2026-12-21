@@ -25,6 +25,7 @@ import com.tumblr.rumblr.model.post.blocks.VideoBlock;
 import com.tumblr.rumblr.response.CommunityHubResponseJsonAdapter;
 import com.tumblr.rumblr.response.SearchResultsResponseJsonAdapter;
 import com.tumblr.rumblr.response.WrappedTimelineResponseJsonAdapter;
+import com.tumblr.rumblr.response.timeline.BlogSearchResponseJsonAdapter;
 import com.tumblr.rumblr.response.timeline.LikesResponseJsonAdapter;
 import com.tumblr.rumblr.response.timeline.PostsResponseJsonAdapter;
 import com.tumblr.rumblr.response.timeline.TimelineResponseJsonAdapter;
@@ -165,6 +166,15 @@ public final class TimelineItems {
     /** What the filter makes of [page] while Tumblr parses a page of a blog's Comments tab. */
     public static List<?> onBlogComments(List<?> page) {
         return TimelineResponseJsonAdapter.fromJson(() -> TimelineFilter.filter(page));
+    }
+
+    /**
+     * What the filter makes of [page] while Tumblr parses a blog tag/text search page
+     * ({@code BlogSearchResponse}), whose subclass constructor runs {@link TimelineFilter#filterKept}
+     * before handing the filtered list to {@code TimelineResponse.<init>}'s {@link TimelineFilter#filter}.
+     */
+    public static List<?> inBlogSearch(List<?> page) {
+        return BlogSearchResponseJsonAdapter.fromJson(() -> TimelineFilter.filter(TimelineFilter.filterKept(page)));
     }
 
     /** What the filter makes of [page] while Tumblr parses a page of likes. */
