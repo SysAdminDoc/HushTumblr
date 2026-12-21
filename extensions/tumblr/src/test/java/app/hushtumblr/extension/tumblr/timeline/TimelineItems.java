@@ -515,6 +515,7 @@ public final class TimelineItems {
         @Override public List<?> hushTags() { return tags; }
         @Override public String hushSummary() { return summary; }
         @Override public String hushRebloggedFrom() { return rebloggedFrom; }
+        @Override public Object hushState() { return null; }
         @Override public String hushHeaderIcon() { return null; }
         @Override public boolean hushFollowed() { return false; }
         @Override public boolean hushCanEdit() { return false; }

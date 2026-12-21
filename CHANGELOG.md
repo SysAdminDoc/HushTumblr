@@ -40,6 +40,7 @@
 * **Tooling:** Translations share one sorted key list, and each language loads the first time it's needed. The shared code's DEX is about 58 KB smaller, and a string lookup no longer rebuilds the phone's language list.
 * **Tooling:** Helpers nothing calls are gone from the shared library, along with a hidden app language setting no screen offered.
 * New **One notes count** switch on the Posts page, off by default. The footer under a post shows separate reply, reblog and like counts. With the switch on it shows the post's notes as one count beside the comment button instead, "467 notes", and the reblog and like buttons keep their icons without a number. Holding the reblog button still opens its menu, and **Hide note counts** wins when both are on.
+* Drafts, queued posts, inbox submissions, processing videos and posts under review stay visible even when Hide reblogs or other feed post filters are on. Those screens load through the same page parser as feeds, so Hide reblogs used to clear drafted reblogs out of Drafts.
 
 ## 0.0.13 (2026-12-12)
 

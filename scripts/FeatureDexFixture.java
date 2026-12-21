@@ -1226,8 +1226,9 @@ public final class FeatureDexFixture {
         getters.put("followed", ref(POST, "followed", "Z"));
         getters.put("can_edit", ref(POST, "editable", "Z"));
         getters.put("other_header", ref(POST, "otherHeader", HEADER));
-        for (String name : List.of("hushContent", "hushTrail", "hushTags", "hushSummary", "hushRebloggedFrom"))
-            getters.put(postKey(name), ref(POST, "original_" + name, name.equals("hushSummary") || name.equals("hushRebloggedFrom") ? STRING : LIST));
+        for (String name : List.of("hushContent", "hushTrail", "hushTags", "hushSummary", "hushRebloggedFrom", "hushState"))
+            getters.put(postKey(name), ref(POST, "original_" + name,
+                    name.equals("hushState") ? OBJECT : name.equals("hushSummary") || name.equals("hushRebloggedFrom") ? STRING : LIST));
         getters.put("community", ref(POST, "original_hushCommunity", SHORT_COMMUNITY_INFO));
         model(classes, POST, getters);
         model(classes, HEADER, Map.of("icon", ref(HEADER, "icon", STRING), "other_icon", ref(HEADER, "otherIcon", STRING)));
@@ -1344,6 +1345,7 @@ public final class FeatureDexFixture {
             case "hushTags" -> "tags";
             case "hushSummary" -> "summary";
             case "hushRebloggedFrom" -> "reblogged_from_id";
+            case "hushState" -> "state";
             case "hushText" -> "text";
             default -> throw new IllegalArgumentException(name);
         };
@@ -1358,11 +1360,11 @@ public final class FeatureDexFixture {
         }
         for (String owner : List.of(POST, REBLOG_TRAIL, TEXT_BLOCK)) {
             String face = BASE + "timeline/" + (owner.equals(POST) ? "HushPost;" : owner.equals(REBLOG_TRAIL) ? "HushTrail;" : "HushText;");
-            List<String> names = owner.equals(POST) ? List.of("hushContent", "hushTrail", "hushTags", "hushSummary", "hushRebloggedFrom")
+            List<String> names = owner.equals(POST) ? List.of("hushContent", "hushTrail", "hushTags", "hushSummary", "hushRebloggedFrom", "hushState")
                     : owner.equals(REBLOG_TRAIL) ? List.of("hushContent") : List.of("hushText");
             List<Method> model = new ArrayList<>(classes.get(owner)), bridge = new ArrayList<>();
             for (String name : names) {
-                String result = name.equals("hushSummary") || name.equals("hushRebloggedFrom") || name.equals("hushText") ? STRING : LIST;
+                String result = name.equals("hushState") ? OBJECT : name.equals("hushSummary") || name.equals("hushRebloggedFrom") || name.equals("hushText") ? STRING : LIST;
                 bridge.add(abstractMethod(face, name, result));
                 if (variant.equals("missing") && name.equals("hushTags") || variant.equals("missing-trail") && owner.equals(REBLOG_TRAIL)) continue;
                 String target = variant.equals("wrong-getter") && name.equals("hushTags") ? "original_hushTrail" : "original_" + name;

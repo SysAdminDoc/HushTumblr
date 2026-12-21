@@ -52,6 +52,14 @@ public final class PostRules {
             FamilyNames.HIDE_REBLOGS, FamilyNames.HIDE_VIDEO_POSTS, FamilyNames.HIDE_PHOTO_POSTS, FamilyNames.HIDE_TEXT_POSTS,
             FamilyNames.HIDE_POSTS_WITH_WORDS, FamilyNames.HIDE_FILTERED_POSTS)));
 
+    /**
+     * {@code PostState} names for posts Tumblr hasn't published to feeds: drafts, queued posts,
+     * inbox submissions, processing videos and flagged review posts (#35). Feed filters leave
+     * these alone so managing your own drafts and queue still shows every post.
+     */
+    static final Set<String> UNPUBLISHED_STATES = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "DRAFT", "QUEUED", "SUBMISSION", "TRANSCODING", "DISABLED")));
+
     enum Kind { VIDEO, PHOTO, TEXT }
 
     final boolean reblogs;
@@ -144,6 +152,7 @@ public final class PostRules {
      */
     @Nullable
     String removes(@Nullable Object payload) {
+        if (isUnpublished(payload)) return null;
         if (filtered && isFiltered(payload)) return FamilyNames.HIDE_FILTERED_POSTS;
         HushPost post = postOf(payload);
         if (post == null) return null;
@@ -208,6 +217,13 @@ public final class PostRules {
     @Nullable
     static HushPost postOf(@Nullable Object payload) {
         return payload instanceof HushPost ? (HushPost) payload : null;
+    }
+
+    /** Whether [payload] is an unpublished post (draft, queue, submission, processing or review). */
+    static boolean isUnpublished(@Nullable Object payload) {
+        HushPost post = postOf(payload);
+        Object state = post == null ? null : post.hushState();
+        return state instanceof Enum<?> && UNPUBLISHED_STATES.contains(((Enum<?>) state).name());
     }
 
     /** A reblog says which post it reblogs, and carries the posts before it in its trail. */

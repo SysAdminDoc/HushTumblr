@@ -27,6 +27,7 @@ private const val PATCH = "Post bridge"
 
 /** Tumblr's post, the trail entry of a reblog and a text block. Model classes, so R8 keeps their names. */
 internal const val POST = "Lcom/tumblr/rumblr/model/post/Post;"
+internal const val POST_STATE = "Lcom/tumblr/rumblr/model/post/PostState;"
 internal const val REBLOG_TRAIL = "Lcom/tumblr/rumblr/model/post/ReblogTrail;"
 internal const val TEXT_BLOCK = "Lcom/tumblr/rumblr/model/post/blocks/TextBlock;"
 internal const val POST_HEADER_CONTEXT = "Lcom/tumblr/rumblr/model/post/PostHeaderContext;"
@@ -85,6 +86,7 @@ internal val POST_BRIDGES = listOf(
             BridgeGetter("hushTags", "tags", LIST),
             BridgeGetter("hushSummary", "summary", STRING),
             BridgeGetter("hushRebloggedFrom", "reblogged_from_id", STRING),
+            BridgeGetter("hushState", "state", OBJECT, POST_STATE),
         ),
     ),
     ModelBridge(REBLOG_TRAIL, HUSH_TRAIL, listOf(BridgeGetter("hushContent", "content", LIST))),

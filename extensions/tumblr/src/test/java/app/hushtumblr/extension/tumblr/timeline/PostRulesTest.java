@@ -729,4 +729,49 @@ public class PostRulesTest {
         assertEquals(Collections.singletonList("a working 'timeline post' hook (it threw java.lang.IllegalStateException)"),
                 HookStatus.missing(FamilyNames.HIDE_TEXT_POSTS));
     }
+
+    private enum FakePostState { DRAFT, QUEUED, SUBMISSION, TRANSCODING, DISABLED, PUBLISHED, PRIVATE, UNKNOWN }
+
+    /**
+     * #35: Drafts, Queue, Inbox submissions, processing and review posts come through the same
+     * timeline constructors as feeds. Feed post filters leave unpublished posts alone while still
+     * filtering published, private, unknown and stateless posts.
+     */
+    @Test
+    public void unpublishedPostsStayEvenWhenPostFiltersMatch() {
+        Settings.HIDE_REBLOGS.save(true);
+        Settings.HIDE_TEXT_POSTS.save(true);
+        Settings.HIDE_PHOTO_POSTS.save(true);
+        Settings.HIDE_VIDEO_POSTS.save(true);
+        Settings.HIDE_POSTS_WITH_WORDS.save(true);
+        Settings.HIDE_FILTERED_POSTS.save(true);
+        TextSettings.HIDDEN_WORDS.save("spoiler");
+
+        for (FakePostState unpublished : new FakePostState[] {
+                FakePostState.DRAFT, FakePostState.QUEUED, FakePostState.SUBMISSION,
+                FakePostState.TRANSCODING, FakePostState.DISABLED}) {
+            TimelineObject post = new TimelineObject(new TimelineItems.Post(
+                    Collections.singletonList(new TextBlock("spoiler")),
+                    Collections.singletonList((HushTrail) () -> Collections.singletonList(new TextBlock("orig"))),
+                    Collections.singletonList("spoiler"), "spoiler", "100") {
+                @Override public Object hushState() { return unpublished; }
+                @Override public Object hushFiltered() {
+                    return new HushFiltered() {
+                        @Override public List<?> hushFilteredTags() { return Collections.singletonList("spoiler"); }
+                        @Override public List<?> hushFilteredContent() { return null; }
+                    };
+                }
+            }, false);
+            assertEquals("kept for " + unpublished, Collections.singletonList(post), shown(post));
+        }
+
+        for (FakePostState published : new FakePostState[] {
+                FakePostState.PUBLISHED, FakePostState.PRIVATE, FakePostState.UNKNOWN, null}) {
+            TimelineObject post = new TimelineObject(new TimelineItems.Post(
+                    Collections.singletonList(new TextBlock("hello")), null, null, null, "100") {
+                @Override public Object hushState() { return published; }
+            }, false);
+            assertTrue("filtered for " + published, shown(post).isEmpty());
+        }
+    }
 }
