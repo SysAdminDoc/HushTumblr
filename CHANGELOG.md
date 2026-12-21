@@ -30,6 +30,15 @@
 * **Tooling:** Jump targets, straight-line code, register writes, branch targets and the walk from a Moshi key to its getter each have one shared helper. The patches that kept their own copies call it now.
 * **Tooling:** Dead bytecode helpers, the unused privacy call planner and the empty Android stub module are gone. No patch calls the deprecated `addInstructionsWithLabels` any more, the patch list generator closes its class loader, and a hook label with a comment after it works.
 * **Tooling:** JUnit, apksig and ARSCLib for the tests are pinned in the version catalog. Both Bouncy Castle gates read the requests off the resolved graph, so they still check a build that reuses the configuration cache.
+* Diagnostic reports hide more of what could point back to you. Email addresses, sign-in tokens that stand alone, file paths on your phone's storage, blog names and ids, and reblog keys are taken out now, and so are keys whose names use a hyphen, like `X-API-Key`. A report with one very long line in it used to hang while saving, and now it doesn't.
+* Leaving Settings lets go of what Clear diagnostic data removed, so Undo only works while you're still there. Turning the phone keeps it.
+* Safe mode's start record and crash count are replaced in one step, so Tumblr dying halfway through writing one can't leave half a file behind.
+* **Tooling:** Logging no longer waits behind a clear or an undo that's writing to storage, the log buffer keeps a running count instead of walking itself, and a crash snapshot is built in one pass. The leftover native crash section from TikTok's crash library is gone from reports.
+* **Tooling:** Settings register safely from any thread, and a setting reads only its own key instead of copying the whole preferences file. An enum whose constants have bodies parses, and a switch keeps its new value when clearing the old default fails.
+* **Tooling:** Settings read as ready only after the theme's colors are set. Worker threads have names and end when idle, the process name comes from Android where it can, timestamps use `java.time` with the same output, and a resource id found once isn't looked up again.
+* **Tooling:** Cancel on a setting's confirmation prompt takes the change back out of the preferences file, and OK records it as that setting's own edit.
+* **Tooling:** Translations share one sorted key list, and each language loads the first time it's needed. The shared code's DEX is about 58 KB smaller, and a string lookup no longer rebuilds the phone's language list.
+* **Tooling:** Helpers nothing calls are gone from the shared library, along with a hidden app language setting no screen offered.
 
 ## 0.0.13 (2026-12-12)
 
