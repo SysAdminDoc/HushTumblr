@@ -3120,7 +3120,7 @@ public final class L10nTranslations {
                 // %1$s of your phone's text size. Tap to change.
                 + "%1$s dari ukuran teks ponselmu. Ketuk untuk mengubah.\037"
                 // %1$s. It was set when you patched, so Pause can't turn it off. To rule it out, patch again and leave out that patch.
-                + "%1$s. Ini diatur saat Anda menambal, jadi Jeda tidak dapat mematikannya. Untuk memastikan bukan ini penyebabnya, tambal ulang tanpa tambalan yang tertera dalam kurung setelahnya.\037"
+                + "%1$s. Ini diatur saat Anda menambal, jadi Jeda tidak dapat mematikannya. Untuk memastikan bukan ini penyebabnya, tambal ulang tanpa tambalan itu.\037"
                 // %1$s. Tap to change.
                 + "%1$s. Ketuk untuk mengubah.\037"
                 // %1$s. They were set when you patched, so Pause can't turn them off. To rule one out, patch again and leave out the patch in brackets after it.
