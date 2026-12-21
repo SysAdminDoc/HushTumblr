@@ -42,11 +42,16 @@ final class ReplyText {
             return "";
         }
         if (!readable(response.header("Content-Encoding"), body.contentLength())) return null;
-        // A peek leaves the reply's own bytes where they are, so a reply past the limit still goes on whole.
-        ResponseBody peeked = response.peekBody(MOST_BYTES + 1);
-        if (peeked.contentLength() > MOST_BYTES) return null;
-        String text = peeked.string();
-        response.close();
-        return text;
+        try {
+            // A peek leaves the reply's own bytes where they are, so a reply past the limit still goes on whole.
+            ResponseBody peeked = response.peekBody(MOST_BYTES + 1);
+            if (peeked.contentLength() > MOST_BYTES) return null;
+            String text = peeked.string();
+            response.close();
+            return text;
+        } catch (IOException | RuntimeException failure) {
+            response.close();
+            throw failure;
+        }
     }
 }
