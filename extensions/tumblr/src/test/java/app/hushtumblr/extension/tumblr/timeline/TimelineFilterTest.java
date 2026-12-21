@@ -68,6 +68,7 @@ public class TimelineFilterTest {
         PatchFamilyForTests.capabilities(null);
         Settings.HIDE_ADS.resetToDefault();
         Settings.KEEP_BLAZE_POSTS.resetToDefault();
+        Settings.HIDE_REBLOGS.resetToDefault();
         Settings.HIDE_TEXT_POSTS.resetToDefault();
         Settings.HIDE_POSTS_WITH_WORDS.resetToDefault();
         TextSettings.HIDDEN_WORDS.resetToDefault();
@@ -1223,6 +1224,25 @@ public class TimelineFilterTest {
         assertEquals(TimelinePaging.STOCK, TimelinePaging.onPage(null, Load.PAGINATION, next, true));
         assertEquals(TimelinePaging.STOCK, TimelinePaging.onPage(new Object(), null, next, true));
         assertEquals(TimelinePaging.STOCK, TimelinePaging.onPage(new Object(), "PAGINATION", next, true));
+    }
+
+    @Test
+    public void blogCommentsTabKeepsCommentedPostsAndStillRemovesAds() {
+        Settings.HIDE_ADS.save(true);
+        Settings.HIDE_REBLOGS.save(true);
+        Settings.HIDE_TEXT_POSTS.save(true);
+        Settings.HIDE_FEATURED_POSTS.save(true);
+
+        TimelineObject commentedReblog = new TimelineObject(new TimelineItems.Post(
+                Collections.singletonList(new TextBlock("commented text")),
+                Collections.singletonList((HushTrail) () -> Collections.singletonList(new TextBlock("orig"))),
+                null, null, "100") {
+            @Override public Object hushReplyPreview() { return new Object(); }
+        }, false);
+        TimelineObject ad = TimelineItems.of(TimelineObjectType.GEMINI_AD);
+
+        List<?> shown = TimelineItems.onBlogComments(Arrays.asList(commentedReblog, ad));
+        assertEquals(Collections.singletonList(commentedReblog), shown);
     }
 
     /**

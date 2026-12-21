@@ -137,8 +137,8 @@ mutation|suggestedBlogCards,suggestedCommunityCards,suggestedTagCards,followedTa
 # model>interface>method:key, one per bridge: each interface method calls the getter the model's
 # Moshi adapter writes under that key.
 mutation|reblogPosts,ownReblogPosts,videoPosts,photoPosts,textPosts,postWords|postBridge|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushPost;>hushContent:content,hushTrail:trail,hushTags:tags,hushSummary:summary,hushRebloggedFrom:reblogged_from_id|Lcom/tumblr/rumblr/model/post/ReblogTrail;>Lapp/hushtumblr/extension/tumblr/timeline/HushTrail;>hushContent:content|Lcom/tumblr/rumblr/model/post/blocks/TextBlock;>Lapp/hushtumblr/extension/tumblr/timeline/HushText;>hushText:text
-# The post's state enum, so feed post filters leave drafts, queued posts and submissions alone.
-mutation|reblogPosts,videoPosts,photoPosts,textPosts,postWords,filteredPosts,featuredPosts,rootPostMutes|postBridge|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushPostState;>hushState:state
+# The post's state enum and blog-Comments-tab reply preview, so feed post filters leave drafts, queued posts, submissions and blog Comments tab items alone.
+mutation|reblogPosts,videoPosts,photoPosts,textPosts,postWords,filteredPosts,featuredPosts,rootPostMutes|postBridge|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushPostState;>hushState:state,hushReplyPreview:reply_preview
 # The post's filtered note, which it hands back as an object, and the note's two lists.
 mutation|filteredPosts|postBridge|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushFilteredPost;>hushFiltered:filtered|Lcom/tumblr/rumblr/model/post/asset/Filtered;>Lapp/hushtumblr/extension/tumblr/timeline/HushFiltered;>hushFilteredTags:tags,hushFilteredContent:content
 # The post's liked state as Tumblr sent it.

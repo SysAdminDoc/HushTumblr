@@ -28,6 +28,7 @@ private const val PATCH = "Post bridge"
 /** Tumblr's post, the trail entry of a reblog and a text block. Model classes, so R8 keeps their names. */
 internal const val POST = "Lcom/tumblr/rumblr/model/post/Post;"
 internal const val POST_STATE = "Lcom/tumblr/rumblr/model/post/PostState;"
+internal const val POST_REPLY_PREVIEW = "Lcom/tumblr/rumblr/model/post/PostReplyPreview;"
 internal const val REBLOG_TRAIL = "Lcom/tumblr/rumblr/model/post/ReblogTrail;"
 internal const val TEXT_BLOCK = "Lcom/tumblr/rumblr/model/post/blocks/TextBlock;"
 internal const val POST_HEADER_CONTEXT = "Lcom/tumblr/rumblr/model/post/PostHeaderContext;"
@@ -93,10 +94,13 @@ internal val POST_BRIDGES = listOf(
     ModelBridge(TEXT_BLOCK, HUSH_TEXT, listOf(BridgeGetter("hushText", "text", STRING))),
 )
 
-/** The post's state enum, so every feed post filter can leave drafts, queued posts and submissions alone. */
+/** The post's state enum and blog-Comments-tab reply preview, so feed post filters leave drafts, queued posts, submissions and blog Comments tab items alone. */
 internal val POST_STATE_BRIDGE = ModelBridge(
     POST, HUSH_POST_STATE,
-    listOf(BridgeGetter("hushState", "state", OBJECT, POST_STATE)),
+    listOf(
+        BridgeGetter("hushState", "state", OBJECT, POST_STATE),
+        BridgeGetter("hushReplyPreview", "reply_preview", OBJECT, POST_REPLY_PREVIEW),
+    ),
 )
 
 internal val PAID_POST_BRIDGE = ModelBridge(

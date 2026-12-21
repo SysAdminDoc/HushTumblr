@@ -27,6 +27,7 @@ import com.tumblr.rumblr.response.SearchResultsResponseJsonAdapter;
 import com.tumblr.rumblr.response.WrappedTimelineResponseJsonAdapter;
 import com.tumblr.rumblr.response.timeline.LikesResponseJsonAdapter;
 import com.tumblr.rumblr.response.timeline.PostsResponseJsonAdapter;
+import com.tumblr.rumblr.response.timeline.TimelineResponseJsonAdapter;
 
 import android.os.Bundle;
 
@@ -159,6 +160,11 @@ public final class TimelineItems {
     /** What the filter makes of [page] while Tumblr parses a page of a blog's posts. */
     public static List<?> onABlog(List<?> page) {
         return PostsResponseJsonAdapter.fromJson(() -> TimelineFilter.filter(page));
+    }
+
+    /** What the filter makes of [page] while Tumblr parses a page of a blog's Comments tab. */
+    public static List<?> onBlogComments(List<?> page) {
+        return TimelineResponseJsonAdapter.fromJson(() -> TimelineFilter.filter(page));
     }
 
     /** What the filter makes of [page] while Tumblr parses a page of likes. */
@@ -516,6 +522,7 @@ public final class TimelineItems {
         @Override public String hushSummary() { return summary; }
         @Override public String hushRebloggedFrom() { return rebloggedFrom; }
         @Override public Object hushState() { return null; }
+        @Override public Object hushReplyPreview() { return null; }
         @Override public String hushHeaderIcon() { return null; }
         @Override public boolean hushFollowed() { return false; }
         @Override public boolean hushCanEdit() { return false; }

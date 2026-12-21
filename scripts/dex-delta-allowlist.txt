@@ -56,6 +56,7 @@ method Lcom/tumblr/rumblr/model/post/blocks/TextBlock;->hushText()Ljava/lang/Str
 
 [Hide Featured posts | Hide filtered posts | Hide photo posts | Hide posts with these words | Hide reblogs | Hide text posts | Hide video posts | Mute posts locally]
 implements Lcom/tumblr/rumblr/model/post/Post; Lapp/hushtumblr/extension/tumblr/timeline/HushPostState;
+method Lcom/tumblr/rumblr/model/post/Post;->hushReplyPreview()Ljava/lang/Object; 5c155f2cbccb434dc3f1ff3bb9485c0cc171cfe6b0131f94a50caa4219d04967
 method Lcom/tumblr/rumblr/model/post/Post;->hushState()Ljava/lang/Object; 27249fd14474178eb803aea7a22169be0ea2ba5e6cdba1f958c35f7c307049c5
 
 [Hide filtered posts]

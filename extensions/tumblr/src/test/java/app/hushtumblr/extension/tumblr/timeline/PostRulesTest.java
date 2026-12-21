@@ -785,6 +785,7 @@ public class PostRulesTest {
                 this.state = state;
             }
             @Override public Object hushState() { return state; }
+            @Override public Object hushReplyPreview() { return null; }
             @Override public Object hushFiltered() {
                 return new HushFiltered() {
                     @Override public List<?> hushFilteredTags() { return Collections.singletonList("spoiler"); }
@@ -795,5 +796,43 @@ public class PostRulesTest {
         TimelineObject draft = new TimelineObject(new StateFilteredOnly(FakePostState.DRAFT), false);
         TimelineObject published = new TimelineObject(new StateFilteredOnly(FakePostState.PUBLISHED), false);
         assertEquals(Collections.singletonList(draft), shown(draft, published));
+    }
+
+    @Test
+    public void commentTabPostsStayEvenWhenPostFiltersMatch() {
+        Settings.HIDE_REBLOGS.save(true);
+        Settings.HIDE_TEXT_POSTS.save(true);
+        Settings.HIDE_PHOTO_POSTS.save(true);
+        Settings.HIDE_VIDEO_POSTS.save(true);
+        Settings.HIDE_POSTS_WITH_WORDS.save(true);
+        Settings.HIDE_FILTERED_POSTS.save(true);
+        Settings.HIDE_OWN_REBLOGS.save(true);
+        TextSettings.HIDDEN_WORDS.save("spoiler");
+
+        TimelineObject commentedReblog = new TimelineObject(new TimelineItems.Post(
+                Collections.singletonList(new TextBlock("spoiler")),
+                Collections.singletonList((HushTrail) () -> Collections.singletonList(new TextBlock("orig"))),
+                Collections.singletonList("spoiler"), "spoiler", "100") {
+            @Override public Object hushState() { return FakePostState.PUBLISHED; }
+            @Override public Object hushReplyPreview() { return new Object(); }
+            @Override public boolean hushCanEdit() { return true; }
+            @Override public Object hushFiltered() {
+                return new HushFiltered() {
+                    @Override public List<?> hushFilteredTags() { return Collections.singletonList("spoiler"); }
+                    @Override public List<?> hushFilteredContent() { return null; }
+                };
+            }
+        }, false);
+        TimelineObject normalFeedReblog = new TimelineObject(new TimelineItems.Post(
+                Collections.singletonList(new TextBlock("hello")), null, null, null, "100") {
+            @Override public Object hushState() { return FakePostState.PUBLISHED; }
+        }, false);
+
+        assertEquals(Collections.singletonList(commentedReblog),
+                TimelineItems.onBlogComments(Arrays.asList(commentedReblog, normalFeedReblog)));
+        // Hide your own reblogs acts on the dashboard only, leaving a blog's Comments tab fragment alone.
+        Object commentsFragment = new Object();
+        assertEquals(Collections.singletonList(commentedReblog),
+                DashboardPosts.page(commentsFragment, Collections.singletonList(commentedReblog)));
     }
 }

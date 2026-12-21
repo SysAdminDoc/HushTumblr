@@ -538,7 +538,7 @@ public final class TimelineFilter {
         if (found == null) return false;
         try {
             Object payload = item.payload(found);
-            return !PostRules.isUnpublished(payload) && RootPostMutes.shouldHide(payload);
+            return !PostRules.isFeedFilterExempt(payload) && RootPostMutes.shouldHide(payload);
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.MUTE_ROOT_POSTS, "timeline item", failure);
             return false;
@@ -618,7 +618,7 @@ public final class TimelineFilter {
         if (found == null) return false;
         try {
             Object payload = item.payload(found);
-            if (PostRules.isUnpublished(payload) || !(payload instanceof HushPaidPost)
+            if (PostRules.isFeedFilterExempt(payload) || !(payload instanceof HushPaidPost)
                     || !FEATURED_ICON.equals(((HushPaidPost) payload).hushHeaderIcon())) return false;
             // The dismiss menu hangs off the timeline object, the post payload doesn't carry it.
             Object dismissal = read(item.item, "getDismissal");

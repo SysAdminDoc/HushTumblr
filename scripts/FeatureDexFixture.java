@@ -1228,9 +1228,10 @@ public final class FeatureDexFixture {
         getters.put("followed", ref(POST, "followed", "Z"));
         getters.put("can_edit", ref(POST, "editable", "Z"));
         getters.put("other_header", ref(POST, "otherHeader", HEADER));
-        for (String name : List.of("hushContent", "hushTrail", "hushTags", "hushSummary", "hushRebloggedFrom", "hushState"))
+        for (String name : List.of("hushContent", "hushTrail", "hushTags", "hushSummary", "hushRebloggedFrom", "hushState", "hushReplyPreview"))
             getters.put(postKey(name), ref(POST, "original_" + name,
-                    name.equals("hushState") ? OBJECT : name.equals("hushSummary") || name.equals("hushRebloggedFrom") ? STRING : LIST));
+                    name.equals("hushState") || name.equals("hushReplyPreview") ? OBJECT
+                            : name.equals("hushSummary") || name.equals("hushRebloggedFrom") ? STRING : LIST));
         getters.put("community", ref(POST, "original_hushCommunity", SHORT_COMMUNITY_INFO));
         model(classes, POST, getters);
         model(classes, HEADER, Map.of("icon", ref(HEADER, "icon", STRING), "other_icon", ref(HEADER, "otherIcon", STRING)));
@@ -1348,6 +1349,7 @@ public final class FeatureDexFixture {
             case "hushSummary" -> "summary";
             case "hushRebloggedFrom" -> "reblogged_from_id";
             case "hushState" -> "state";
+            case "hushReplyPreview" -> "reply_preview";
             case "hushText" -> "text";
             default -> throw new IllegalArgumentException(name);
         };
@@ -1384,9 +1386,14 @@ public final class FeatureDexFixture {
         post.add(method(POST, "hushState", OBJECT, false, 2, List.of(
                 invoke(Opcode.INVOKE_VIRTUAL, ref(POST, "original_hushState", OBJECT), 1),
                 new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0))));
+        post.add(method(POST, "hushReplyPreview", OBJECT, false, 2, List.of(
+                invoke(Opcode.INVOKE_VIRTUAL, ref(POST, "original_hushReplyPreview", OBJECT), 1),
+                new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0))));
         classes.put(POST, post);
         classes.put(COMMUNITY_POST, List.of(abstractMethod(COMMUNITY_POST, "hushCommunity", OBJECT)));
-        classes.put(POST_STATE, List.of(abstractMethod(POST_STATE, "hushState", OBJECT)));
+        classes.put(POST_STATE, List.of(
+                abstractMethod(POST_STATE, "hushState", OBJECT),
+                abstractMethod(POST_STATE, "hushReplyPreview", OBJECT)));
     }
 
     private static void reviewPrompt(Map<String, List<Method>> classes, String variant) {

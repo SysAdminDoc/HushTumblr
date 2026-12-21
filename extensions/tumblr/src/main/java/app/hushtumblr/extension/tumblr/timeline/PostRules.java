@@ -152,7 +152,7 @@ public final class PostRules {
      */
     @Nullable
     String removes(@Nullable Object payload) {
-        if (isUnpublished(payload)) return null;
+        if (isFeedFilterExempt(payload)) return null;
         if (filtered && isFiltered(payload)) return FamilyNames.HIDE_FILTERED_POSTS;
         HushPost post = postOf(payload);
         if (post == null) return null;
@@ -223,6 +223,16 @@ public final class PostRules {
     static boolean isUnpublished(@Nullable Object payload) {
         Object state = payload instanceof HushPostState ? ((HushPostState) payload).hushState() : null;
         return state instanceof Enum<?> && UNPUBLISHED_STATES.contains(((Enum<?>) state).name());
+    }
+
+    /** Whether [payload] is a commented post returned for a blog's Comments tab. */
+    static boolean isCommentTabPost(@Nullable Object payload) {
+        return payload instanceof HushPostState && ((HushPostState) payload).hushReplyPreview() != null;
+    }
+
+    /** Whether feed post filters leave [payload] alone (unpublished posts and blog Comments tab items). */
+    static boolean isFeedFilterExempt(@Nullable Object payload) {
+        return isUnpublished(payload) || isCommentTabPost(payload);
     }
 
     /** A reblog says which post it reblogs, and carries the posts before it in its trail. */
