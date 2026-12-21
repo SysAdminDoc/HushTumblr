@@ -36,6 +36,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import app.hushtumblr.extension.shared.Logger;
 import app.hushtumblr.extension.shared.StringRef;
@@ -137,13 +139,16 @@ public abstract class Setting<T> {
     /**
      * All settings that were instantiated.
      * When a new setting is created, it is automatically added to this list.
+     * <p>
+     * Settings classes load on whichever thread first reads one, so two can register at once,
+     * and a reader can walk the list while another class adds to it.
      */
-    private static final List<Setting<?>> SETTINGS = new ArrayList<>();
+    private static final List<Setting<?>> SETTINGS = new CopyOnWriteArrayList<>();
 
     /**
      * Map of setting path to setting object.
      */
-    private static final Map<String, Setting<?>> PATH_TO_SETTINGS = new HashMap<>();
+    private static final Map<String, Setting<?>> PATH_TO_SETTINGS = new ConcurrentHashMap<>();
 
     /**
      * The preferences file every setting is saved to. A constant, so code that runs before
@@ -158,7 +163,8 @@ public abstract class Setting<T> {
 
     @Nullable
     public static Setting<?> getSettingFromPath(String str) {
-        return PATH_TO_SETTINGS.get(str);
+        // A row with no key asks too, and the concurrent map refuses a null key.
+        return str == null ? null : PATH_TO_SETTINGS.get(str);
     }
 
     /**
@@ -172,9 +178,11 @@ public abstract class Setting<T> {
      * @return All settings that have been created, sorted by keys.
      */
     private static List<Setting<?>> allLoadedSettingsSorted() {
+        // A sorted copy. Sorting the shared list in place reordered it for every other reader.
+        List<Setting<?>> sorted = new ArrayList<>(SETTINGS);
         //noinspection ComparatorCombinators
-        Collections.sort(SETTINGS, (Setting<?> o1, Setting<?> o2) -> o1.key.compareTo(o2.key));
-        return allLoadedSettings();
+        Collections.sort(sorted, (Setting<?> o1, Setting<?> o2) -> o1.key.compareTo(o2.key));
+        return Collections.unmodifiableList(sorted);
     }
 
     /**
@@ -312,7 +320,7 @@ public abstract class Setting<T> {
 
         load();
         lastSavedValue = value;
-        lastSavedStoredValue = preferences.preferences.getAll().get(key);
+        lastSavedStoredValue = preferences.getStored(key);
     }
 
     /**
@@ -427,7 +435,7 @@ public abstract class Setting<T> {
             final T previousSaved;
             final Object previousStored;
             try {
-                previousStored = preferences.preferences.getAll().get(key);
+                previousStored = preferences.getStored(key);
                 previousSaved = storedValue();
             } catch (RuntimeException unreadable) {
                 Logger.printException(() -> "Could not read setting before save: " + key, unreadable);
@@ -444,7 +452,7 @@ public abstract class Setting<T> {
             value = newValue;
             try {
                 persistCurrentValue();
-                Object savedStored = preferences.preferences.getAll().get(key);
+                Object savedStored = preferences.getStored(key);
                 if (!previousSaved.equals(newValue)) savedWriteRevision++;
                 lastSavedValue = newValue;
                 lastSavedStoredValue = savedStored;
@@ -459,14 +467,14 @@ public abstract class Setting<T> {
                     failure.addSuppressed(rollbackFailure);
                 }
                 try {
-                    if (Objects.equals(previousStored, preferences.preferences.getAll().get(key))) {
+                    if (Objects.equals(previousStored, preferences.getStored(key))) {
                         value = previousValue;
                     } else {
                         load();
                         value = coerce(value);
                     }
                     lastSavedValue = storedValue();
-                    lastSavedStoredValue = preferences.preferences.getAll().get(key);
+                    lastSavedStoredValue = preferences.getStored(key);
                 } catch (RuntimeException unreadable) {
                     failure.addSuppressed(unreadable);
                 }
@@ -547,7 +555,7 @@ public abstract class Setting<T> {
         synchronized (Setting.class) {
             if (savedWritesInProgress != 0) return;
             T stored = storedValue();
-            Object raw = preferences.preferences.getAll().get(key);
+            Object raw = preferences.getStored(key);
             if (!stored.equals(coerce(lastSavedValue))) savedWriteRevision++;
             lastSavedValue = stored;
             lastSavedStoredValue = raw;
@@ -563,7 +571,7 @@ public abstract class Setting<T> {
     public final boolean isSavedPreferenceUnchanged() {
         synchronized (Setting.class) {
             return storedValue().equals(coerce(lastSavedValue))
-                    && Objects.equals(lastSavedStoredValue, preferences.preferences.getAll().get(key));
+                    && Objects.equals(lastSavedStoredValue, preferences.getStored(key));
         }
     }
 
@@ -686,7 +694,7 @@ public abstract class Setting<T> {
                         setting.value = setting.coerce(setting.value);
                     }
                     setting.lastSavedValue = setting.storedValue();
-                    setting.lastSavedStoredValue = preferences.preferences.getAll().get(setting.key);
+                    setting.lastSavedStoredValue = preferences.getStored(setting.key);
                 } catch (RuntimeException unreadable) {
                     setting.value = entry.getValue();
                     restored = false;
