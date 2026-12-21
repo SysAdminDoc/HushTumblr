@@ -25,7 +25,7 @@ import static app.hushtumblr.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.Dialog;
+import android.app.AlertDialog;
 import android.app.DialogFragment;
 import android.app.Fragment;
 import android.app.FragmentManager;
@@ -40,11 +40,14 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceManager;
 import android.preference.PreferenceScreen;
 import android.preference.SwitchPreference;
-import android.util.Pair;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.SpannedString;
+import android.text.TextUtils;
+import android.text.style.BulletSpan;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -64,7 +67,6 @@ import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.settings.BaseSettings;
 import app.hushtumblr.extension.shared.settings.BooleanSetting;
 import app.hushtumblr.extension.shared.settings.Setting;
-import app.hushtumblr.extension.shared.ui.CustomDialog;
 
 @SuppressWarnings("deprecation")
 public abstract class AbstractPreferenceFragment extends PreferenceFragment {
@@ -429,27 +431,56 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
         showingUserDialogMessage = true;
 
-        CharSequence message = BulletPointPreference.formatIntoBulletPoints(
+        CharSequence message = formatIntoBulletPoints(
                 Objects.requireNonNull(setting.userDialogMessage).toString());
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                confirmDialogTitle, // Title.
-                message,
-                null, // No EditText.
-                null, // OK button text.
-                () -> confirmUserDialogChange(pref, setting),
-                () -> cancelUserDialogChange(pref, setting),
-                null, // No Neutral button.
-                null, // No Neutral button action.
-                true  // Dismiss dialog when onNeutralClick.
-        );
+        AlertDialog dialog = new AlertDialog.Builder(context)
+                .setTitle(confirmDialogTitle)
+                .setMessage(message)
+                .setPositiveButton(android.R.string.ok, (d, which) -> confirmUserDialogChange(pref, setting))
+                .setNegativeButton(android.R.string.cancel, (d, which) -> cancelUserDialogChange(pref, setting))
+                .setCancelable(false)
+                .create();
 
-        dialogPair.first.setOnDismissListener(d -> showingUserDialogMessage = false);
-        dialogPair.first.setCancelable(false);
+        dialog.setOnDismissListener(d -> showingUserDialogMessage = false);
+        dialog.show();
+    }
 
-        // Show the dialog.
-        dialogPair.first.show();
+    /** Formats lines beginning with a bullet character into {@link BulletSpan}s. */
+    static CharSequence formatIntoBulletPoints(CharSequence source) {
+        final char bulletPoint = '•';
+        if (TextUtils.indexOf(source, bulletPoint) < 0) {
+            return source;
+        }
+
+        SpannableStringBuilder builder = new SpannableStringBuilder(source);
+        int lineStart = 0;
+        int length = builder.length();
+
+        while (lineStart < length) {
+            int lineEnd = TextUtils.indexOf(builder, '\n', lineStart);
+            if (lineEnd < 0) lineEnd = length;
+
+            if (lineEnd > lineStart && builder.charAt(lineStart) == bulletPoint) {
+                int deleteEnd = lineStart + 1;
+                if (deleteEnd < builder.length() && builder.charAt(deleteEnd) == ' ') {
+                    deleteEnd++;
+                }
+
+                builder.delete(lineStart, deleteEnd);
+                builder.setSpan(new BulletSpan(20),
+                        lineStart,
+                        lineEnd - (deleteEnd - lineStart),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+                length = builder.length();
+                lineEnd -= (deleteEnd - lineStart);
+            }
+
+            lineStart = lineEnd + 1;
+        }
+
+        return new SpannedString(builder);
     }
 
     /**

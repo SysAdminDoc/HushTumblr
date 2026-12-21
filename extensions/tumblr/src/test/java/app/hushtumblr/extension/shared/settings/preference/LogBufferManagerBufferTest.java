@@ -12,6 +12,9 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
 import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashSet;
 
 import app.hushtumblr.extension.shared.SettingsContextRule;
 import app.hushtumblr.extension.shared.Utils;
@@ -84,6 +87,15 @@ public class LogBufferManagerBufferTest {
         } finally {
             context.set(null, saved);
         }
+    }
+
+    @Test public void parseFilterCategoriesSplitsTrimsAndDropsEmptyEntries() {
+        assertEquals(Collections.emptySet(), LogBufferManager.parseFilterCategories(null));
+        assertEquals(Collections.emptySet(), LogBufferManager.parseFilterCategories("   "));
+        assertEquals(new LinkedHashSet<>(Collections.singletonList("all")),
+                LogBufferManager.parseFilterCategories("all"));
+        assertEquals(new LinkedHashSet<>(Arrays.asList("feed", "errors", "settings")),
+                LogBufferManager.parseFilterCategories(" feed , errors, , settings , "));
     }
 
     private static void log(String message) {

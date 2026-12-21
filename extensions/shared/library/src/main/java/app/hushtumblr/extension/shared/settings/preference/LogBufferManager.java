@@ -49,6 +49,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.Locale;
@@ -497,8 +498,21 @@ public final class LogBufferManager {
      * logged and no hook missing anything: those facts are what a bug report needs first (#16,
      * #18), and a report used to be withheld until Debug logging had caught something.
      */
+    /** Parses the comma-separated diagnostic filter setting into trimmed non-empty category tokens. */
+    static Set<String> parseFilterCategories(String value) {
+        Set<String> selected = new LinkedHashSet<>();
+        if (value == null || value.trim().isEmpty()) return selected;
+
+        for (String token : value.split(",")) {
+            String trimmed = token.trim();
+            if (!trimmed.isEmpty()) selected.add(trimmed);
+        }
+
+        return selected;
+    }
+
     private static Export buildExport() {
-        Set<String> selected = LogExportFilterPreference.parse(BaseSettings.DEBUG_LOG_FILTERS.get());
+        Set<String> selected = parseFilterCategories(BaseSettings.DEBUG_LOG_FILTERS.get());
         boolean includeAll = selected.isEmpty() || selected.contains("all");
         Context context = Utils.getContext();
         String crash = DiagnosticRedactor.redact(readCrashReport(context));

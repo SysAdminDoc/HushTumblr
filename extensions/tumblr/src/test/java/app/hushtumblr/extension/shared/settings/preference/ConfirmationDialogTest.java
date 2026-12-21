@@ -8,6 +8,8 @@ import static org.junit.Assert.assertTrue;
 import android.app.Activity;
 import android.app.Dialog;
 import android.preference.SwitchPreference;
+import android.text.Spanned;
+import android.text.style.BulletSpan;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -86,6 +88,15 @@ public class ConfirmationDialogTest {
         assertTrue(setting.persistedValue());
         assertEquals(revision + 1, setting.savedWriteRevision());
         assertTrue(setting.isSavedPreferenceUnchanged());
+    }
+
+    @Test public void bulletPointsFormatIntoSpansWithoutAlteringPlainText() {
+        assertEquals("plain message", AbstractPreferenceFragment.formatIntoBulletPoints("plain message"));
+        CharSequence formatted = AbstractPreferenceFragment.formatIntoBulletPoints("• First\n• Second");
+        assertTrue(formatted instanceof Spanned);
+        assertEquals("First\nSecond", formatted.toString());
+        BulletSpan[] spans = ((Spanned) formatted).getSpans(0, formatted.length(), BulletSpan.class);
+        assertEquals(2, spans.length);
     }
 
     private void click(int textId) {
