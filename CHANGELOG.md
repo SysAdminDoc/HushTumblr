@@ -54,6 +54,7 @@
 * **Hide reblogs of your posts** works on a real dashboard now. A post card doesn't keep the names of the blogs a reblog came through, so the switch had nothing to compare and left every reblog in place. The names are noted while the card is built.
 * **Tooling:** The patches build script is split up. The Bouncy Castle checks, the release bundle and the SBOM each have a file of their own, and the bundle that comes out is the same byte for byte.
 * **Tooling:** The tests that only tested the build and release scripts are gone, along with the fixtures and hook steps that ran them. The scripts themselves work as before.
+* Reveal allowed mature content stops the moment you turn mature content off in Tumblr's own settings. The saved answer from before could still open posts on the first screen the next time Tumblr started.
 
 ## 0.0.13 (2026-12-12)
 
