@@ -99,7 +99,7 @@ public class DashboardPostsTest {
 
     /** A card's wrapper, which noted [facts] of its post as it was built. */
     private static HushPostFacts wrapper(int facts) {
-        return () -> new PostNote(facts, null, null);
+        return () -> new PostNote(facts, null, null, null, null);
     }
 
     /** The wrapper Tumblr builds a card for [post] around, which keeps the note taken as it was built and not the post. */
@@ -110,16 +110,16 @@ public class DashboardPostsTest {
 
     /** What the dashboard page hook makes of [page] on [screen]. */
     private static List<?> shown(Object screen, List<?> page) {
-        return RootPostMutes.dashboardPage(screen, page);
+        return RootPostMutes.dashboardPage(screen, null, page);
     }
 
     @Test
     public void aPostsFactsSayWhatTheSwitchesAsk() {
         int text = DashboardPosts.TEXT, own = DashboardPosts.OWN;
         assertEquals(DashboardPosts.LIKED | text, DashboardPosts.facts(LIKED));
-        assertEquals(DashboardPosts.OWN_REBLOG | own | text, DashboardPosts.facts(YOUR_REBLOG));
+        assertEquals(DashboardPosts.OWN_REBLOG | own | text | DashboardPosts.ADDED, DashboardPosts.facts(YOUR_REBLOG));
         assertEquals(DashboardPosts.FOLLOWED | text, DashboardPosts.facts(FOLLOWED));
-        assertEquals("their reblog", text, DashboardPosts.facts(THEIR_REBLOG));
+        assertEquals("their reblog", text | DashboardPosts.ADDED, DashboardPosts.facts(THEIR_REBLOG));
         assertEquals("a post you made, not a reblog", own | text, DashboardPosts.facts(YOUR_POST));
         assertEquals("a photo post", 0, DashboardPosts.facts(PHOTO));
         assertEquals("a model without the bridges", 0, DashboardPosts.facts(new Object()));

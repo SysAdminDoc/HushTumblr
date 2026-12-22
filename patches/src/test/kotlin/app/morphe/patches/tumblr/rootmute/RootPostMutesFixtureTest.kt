@@ -126,11 +126,13 @@ class RootPostMutesFixtureTest {
             assertEquals("$FRAGMENT->getParentFragment()$FRAGMENT", exploreTab[0].methodRef().toString())
             assertEquals(1, (exploreTab[0] as FiveRegisterInstruction).registerC)
             assertEquals(EXPLORE_HOST, (exploreTab[2] as ReferenceInstruction).reference.toString())
-            // Blog rules filter the page at the head of its delivery: the fragment and the page in, the kept page back into the page's register.
+            // Blog rules filter the page at the head of its delivery: the fragment, the kind of load and the page in,
+            // the kept page back into the page's register.
             val delivery = page.delivery.instructionList()
             val (self, items) = page.delivery.implementation!!.registerCount.let { listOf(it - 6, it - 4) }
             assertEquals(DASHBOARD_PAGE, delivery[0].methodRef().toString())
-            assertEquals(listOf(self, items), (delivery[0] as FiveRegisterInstruction).let { listOf(it.registerC, it.registerD) })
+            assertEquals(listOf(3, self, self + 1, items),
+                (delivery[0] as FiveRegisterInstruction).let { listOf(it.registerCount, it.registerC, it.registerD, it.registerE) })
             assertEquals(Opcode.MOVE_RESULT_OBJECT to items, delivery[1].opcode to (delivery[1] as OneRegisterInstruction).registerA)
             val payload = context.mutableClassDefBy(ROOT_MENU).methods.single { it.name == "cardPayload" }.instructionList()
             assertEquals(listOf("Lwjk;->l()Lcom/tumblr/rumblr/model/Timelineable;", "$ROOT_TIMELINE_OBJECT->getData()Lcom/tumblr/rumblr/model/Timelineable;"),

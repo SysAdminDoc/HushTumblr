@@ -78,6 +78,8 @@ public final class DashboardPosts {
     static final int TEXT = 32;
     /** The post was made on a blog of yours, a reblog or not. */
     static final int OWN = 64;
+    /** The post is a reblog whose blogger added something of their own besides tags. */
+    static final int ADDED = 128;
 
     /**
      * The arguments Tumblr's dashboard host gives each tab it builds from the server's tab list:
@@ -96,22 +98,35 @@ public final class DashboardPosts {
      */
     public static PostNote note(@Nullable Object post) {
         int facts = facts(post);
-        String fromBlog = null, rootBlog = null;
+        String id = null, root = null, fromBlog = null, rootBlog = null;
         try {
+            if (post instanceof HushPostIds) {
+                HushPostIds ids = (HushPostIds) post;
+                id = known(ids.hushPostId());
+                root = known(ids.hushReblogRootId());
+                // Only a post that names no parent either is an original. A reblog Tumblr sent without its root goes back to nobody knows what.
+                if (root == null && known(ids.hushReblogParentId()) == null) root = id;
+            }
             if (post instanceof HushReblogSource) {
                 HushReblogSource source = (HushReblogSource) post;
                 fromBlog = source.hushRebloggedFromName();
                 rootBlog = source.hushRebloggedRootName();
             }
         } catch (Throwable unreadable) {
-            fromBlog = rootBlog = null;
+            id = root = fromBlog = rootBlog = null;
         }
-        return facts == 0 && fromBlog == null && rootBlog == null ? PostNote.NONE : new PostNote(facts, fromBlog, rootBlog);
+        return facts == 0 && id == null && fromBlog == null && rootBlog == null ? PostNote.NONE
+                : new PostNote(facts, id, root, fromBlog, rootBlog);
+    }
+
+    @Nullable
+    private static String known(@Nullable String id) {
+        return id == null || id.isEmpty() ? null : id;
     }
 
     /**
      * What [post] is, as {@link #LIKED}, {@link #OWN_REBLOG}, {@link #FOLLOWED}, {@link #COMMUNITY},
-     * {@link #JOINED}, {@link #TEXT} and {@link #OWN} bits. Anything that isn't a post, or can't be
+     * {@link #JOINED}, {@link #TEXT}, {@link #OWN} and {@link #ADDED} bits. Anything that isn't a post, or can't be
      * read, is none of them. Never throws.
      */
     static int facts(@Nullable Object post) {
@@ -121,7 +136,11 @@ public final class DashboardPosts {
             List<?> trail = value == null ? null : value.hushTrail();
             boolean own = PostRules.isOwn(post);
             if (own) facts |= OWN;
-            if (value != null && own && PostRules.isReblog(value, trail)) facts |= OWN_REBLOG;
+            if (value != null && PostRules.isReblog(value, trail)) {
+                if (own) facts |= OWN_REBLOG;
+                List<?> added = value.hushContent();
+                if (added != null && !added.isEmpty()) facts |= ADDED;
+            }
             if (post instanceof HushPaidPost && ((HushPaidPost) post).hushFollowed()) facts |= FOLLOWED;
             if (PostRules.isCommunityPost(post)) facts |= COMMUNITY;
             if (PostRules.isJoinedCommunityPost(post)) facts |= JOINED;
@@ -289,7 +308,7 @@ public final class DashboardPosts {
     }
 
     /** What [item] noted of its post: a card's wrapper says, and a model is read as it is. */
-    private static PostNote noteOf(@Nullable Object item) {
+    static PostNote noteOf(@Nullable Object item) {
         Object payload = item instanceof HushPostFacts || item instanceof HushLikedPost || item instanceof HushPaidPost
                 || item instanceof HushReblogSource ? item : RootPostMenu.cardPayload(item);
         if (!(payload instanceof HushPostFacts)) return note(payload);

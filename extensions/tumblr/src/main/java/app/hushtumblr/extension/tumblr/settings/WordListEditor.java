@@ -36,14 +36,14 @@ import app.hushtumblr.extension.shared.settings.StringSetting;
 import app.hushtumblr.extension.tumblr.timeline.PostRules;
 
 /**
- * Owns the Words to hide and Allowed words rows, editor dialog, draft retention and live preview
- * section for {@link HushTumblrPreferenceFragment}.
+ * Owns the Words to hide, Allowed words, allowed blogs and tag set rows, their editor dialog, draft
+ * retention and live preview section for {@link HushTumblrPreferenceFragment}.
  */
 @SuppressWarnings("deprecation")
 final class WordListEditor {
     private static final String WORDS_DRAFT_STATE = "hushtumblr_words_draft";
 
-    private enum Mode { HIDDEN_WORDS, ALLOWED_WORDS, REBLOG_ALLOWED_BLOGS }
+    private enum Mode { HIDDEN_WORDS, ALLOWED_WORDS, REBLOG_ALLOWED_BLOGS, TAG_SETS }
 
     private final HushTumblrPreferenceFragment page;
     @Nullable private AlertDialog wordsDialog;
@@ -63,6 +63,7 @@ final class WordListEditor {
         wordsDraft = savedInstanceState.getString(WORDS_DRAFT_STATE);
         String savedMode = savedInstanceState.getString(WORDS_DRAFT_STATE + "_mode");
         if (Mode.REBLOG_ALLOWED_BLOGS.name().equals(savedMode)) editingMode = Mode.REBLOG_ALLOWED_BLOGS;
+        else if (Mode.TAG_SETS.name().equals(savedMode)) editingMode = Mode.TAG_SETS;
         else if (Mode.ALLOWED_WORDS.name().equals(savedMode) || savedInstanceState.getBoolean(WORDS_DRAFT_STATE + "_allowed")) {
             editingMode = Mode.ALLOWED_WORDS;
         } else {
@@ -86,11 +87,13 @@ final class WordListEditor {
 
     boolean resumeIfPending() {
         if (!restoreWordsEditor || page.getContext() == null) return false;
-        String key = editingMode == Mode.REBLOG_ALLOWED_BLOGS
-                ? HushTumblrPreferenceFragment.REBLOG_ALLOWED_BLOGS_ROW
-                : editingMode == Mode.ALLOWED_WORDS
-                        ? HushTumblrPreferenceFragment.ALLOWED_WORDS_ROW
-                        : HushTumblrPreferenceFragment.HIDDEN_WORDS_ROW;
+        String key;
+        switch (editingMode) {
+            case REBLOG_ALLOWED_BLOGS: key = HushTumblrPreferenceFragment.REBLOG_ALLOWED_BLOGS_ROW; break;
+            case ALLOWED_WORDS: key = HushTumblrPreferenceFragment.ALLOWED_WORDS_ROW; break;
+            case TAG_SETS: key = HushTumblrPreferenceFragment.TAG_SETS_ROW; break;
+            default: key = HushTumblrPreferenceFragment.HIDDEN_WORDS_ROW;
+        }
         Preference row = page.findPreference(key);
         if (row != null) showWords(HushTumblrPreferenceFragment.themed(page.getContext()), row);
         return true;
@@ -146,19 +149,38 @@ final class WordListEditor {
         return row;
     }
 
+    /** The sets Quick tags offers on Tumblr's tag screen, one a line in the box. */
+    Preference tagSetsRow(Context context) {
+        HushTumblrPreferenceFragment.Row row = new HushTumblrPreferenceFragment.Row(context);
+        row.setKey(HushTumblrPreferenceFragment.TAG_SETS_ROW);
+        row.setTitle(L10n.t("Your tag sets"));
+        row.setPersistent(false);
+        row.setSummary(tagSetSummary(TextSettings.TAG_SETS.savedValue()));
+        row.setOnPreferenceClickListener(p -> {
+            showWords(context, p);
+            return true;
+        });
+        return row;
+    }
+
     private void showWords(Context context, Preference row) {
         if (wordsDialog != null && wordsDialog.isShowing()) return;
         Mode mode = HushTumblrPreferenceFragment.REBLOG_ALLOWED_BLOGS_ROW.equals(row.getKey())
                 ? Mode.REBLOG_ALLOWED_BLOGS
-                : HushTumblrPreferenceFragment.ALLOWED_WORDS_ROW.equals(row.getKey())
-                        ? Mode.ALLOWED_WORDS
-                        : Mode.HIDDEN_WORDS;
+                : HushTumblrPreferenceFragment.TAG_SETS_ROW.equals(row.getKey())
+                        ? Mode.TAG_SETS
+                        : HushTumblrPreferenceFragment.ALLOWED_WORDS_ROW.equals(row.getKey())
+                                ? Mode.ALLOWED_WORDS
+                                : Mode.HIDDEN_WORDS;
         editingMode = mode;
         boolean editingBlogs = mode == Mode.REBLOG_ALLOWED_BLOGS;
+        boolean editingTagSets = mode == Mode.TAG_SETS;
         boolean editingAllowedWords = mode == Mode.ALLOWED_WORDS;
+        String entries = editingBlogs ? L10n.t("One blog name a line")
+                : editingTagSets ? L10n.t("Name: tag, tag, tag") : L10n.t("One word or phrase a line");
         StringSetting setting = editingBlogs
                 ? TextSettings.REBLOG_ALLOWED_BLOGS
-                : editingAllowedWords ? TextSettings.ALLOWED_WORDS : TextSettings.HIDDEN_WORDS;
+                : editingTagSets ? TextSettings.TAG_SETS : editingAllowedWords ? TextSettings.ALLOWED_WORDS : TextSettings.HIDDEN_WORDS;
         EditText field = new EditText(context);
         field.setId(android.R.id.edit);
         field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
@@ -176,7 +198,7 @@ final class WordListEditor {
                     && (view.canScrollVertically(-1) || view.canScrollVertically(1)));
             return false;
         });
-        field.setHint(editingBlogs ? L10n.t("One blog name a line") : L10n.t("One word or phrase a line"));
+        field.setHint(entries);
         field.setText(wordsDraft == null ? setting.savedValue() : wordsDraft);
         if (wordsDraft != null) {
             field.setSelection(Math.min(wordsSelectionStart, field.length()),
@@ -189,6 +211,7 @@ final class WordListEditor {
         TextView explanation = new TextView(context);
         explanation.setText(editingBlogs
                 ? L10n.t("When reblogs are hidden, keep reblogs from these blogs. Other post filters still apply.")
+                : editingTagSets ? L10n.t("Each line is a set: its name, a colon, then its tags with commas between them.")
                 : editingAllowedWords
                         ? L10n.t("Allowed words keep a post when the word filter would hide it. Other filters still apply.")
                         : L10n.t("Match whole words or phrases in the fields you chose. Case doesn't matter."));
@@ -197,7 +220,7 @@ final class WordListEditor {
         explanation.setPaddingRelative(0, 0, 0, Math.round(12 * context.getResources().getDisplayMetrics().density));
         editor.addView(explanation);
         TextView label = new TextView(context);
-        label.setText(editingBlogs ? L10n.t("One blog name a line") : L10n.t("One word or phrase a line"));
+        label.setText(entries);
         label.setTextSize(13);
         label.setTextColor(ScreenColors.DEFAULT.heading);
         label.setLabelFor(android.R.id.edit);
@@ -212,7 +235,7 @@ final class WordListEditor {
         feedback.setPaddingRelative(0, Math.round(8 * context.getResources().getDisplayMetrics().density), 0, 0);
         SpokenLine spoken = new SpokenLine(feedback);
         editor.addView(feedback);
-        if (!editingBlogs) editor.addView(WordPreviewSection.build(context, editingAllowedWords, field));
+        if (!editingBlogs && !editingTagSets) editor.addView(WordPreviewSection.build(context, editingAllowedWords, field));
         ScreenColors.startSide(label);
         ScreenColors.startSide(field);
         ScreenColors.startSide(feedback);
@@ -280,6 +303,13 @@ final class WordListEditor {
                             L10n.t("Enter valid Tumblr blog names, one a line."), lineSaysWhy);
                     return;
                 }
+            } else if (editingTagSets) {
+                valueToSave = TagSets.validate(raw);
+                if (valueToSave == null) {
+                    showRefusal(spoken, feedback,
+                            L10n.t("Each line needs a name, a colon and up to 30 tags, like art: my art, sketches."), lineSaysWhy);
+                    return;
+                }
             } else {
                 valueToSave = raw;
             }
@@ -313,10 +343,12 @@ final class WordListEditor {
                     return;
                 }
                 spoken.cancel();
-                row.setSummary(editingBlogs ? blogSummary(setting.savedValue()) : summary(setting.savedValue()));
+                row.setSummary(editingBlogs ? blogSummary(setting.savedValue())
+                        : editingTagSets ? tagSetSummary(setting.savedValue()) : summary(setting.savedValue()));
                 clearDraft();
                 dialog.dismiss();
-                Utils.showToastShort(editingBlogs ? L10n.t("Blogs saved") : L10n.t("Words saved"));
+                Utils.showToastShort(editingBlogs ? L10n.t("Blogs saved")
+                        : editingTagSets ? L10n.t("Tag sets saved") : L10n.t("Words saved"));
             })) {
                 saving[0] = false;
                 HushTumblrPreferenceFragment.setEditorBusy(dialog, false);
@@ -362,6 +394,13 @@ final class WordListEditor {
         List<String> blogs = PostRules.blogList(saved);
         if (blogs.isEmpty()) return L10n.t("The list is empty. Tap to add blog names.");
         return L10n.f("Always shows reblogs from: %1$s", shown(blogs));
+    }
+
+    /** The tag sets row's summary: what the sets are called, or how to add the first. */
+    static String tagSetSummary(String saved) {
+        List<String> names = TagSets.names(saved);
+        if (names.isEmpty()) return L10n.t("The list is empty. Tap to add a set, or save one from the tag screen.");
+        return L10n.f("Your sets: %1$s", shown(names));
     }
 
     /**

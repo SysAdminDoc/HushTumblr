@@ -40,6 +40,7 @@ import app.hushtumblr.extension.shared.diagnostics.HookStatus;
 import app.hushtumblr.extension.shared.settings.HushTumblrPause;
 import app.hushtumblr.extension.shared.settings.PauseForTests;
 import app.hushtumblr.extension.tumblr.settings.FamilyNames;
+import app.hushtumblr.extension.tumblr.settings.HiddenWords;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.PatchFamilyForTests;
 import app.hushtumblr.extension.tumblr.settings.Settings;
@@ -391,6 +392,33 @@ public class PostRulesTest {
         assertTrue(PostRules.containsWord("cat", "cat"));
         assertFalse(PostRules.containsWord("cats", "cat"));
         assertFalse(PostRules.containsWord("bobcat", "cat"));
+    }
+
+    /** Chinese, Japanese and Thai have no space to find a word by, and Korean hangs particles on one. */
+    @Test @Config(sdk = {26, 36, 37})
+    public void aWordIsFoundInLanguagesThatPutNoSpacesBetweenWords() {
+        assertTrue(PostRules.containsWord("这里有剧透内容", "剧透"));
+        assertTrue(PostRules.containsWord("最新話のネタバレです", "ネタバレ"));
+        assertTrue(PostRules.containsWord("ネタバレー注意", "ネタバレー"));
+        assertTrue(PostRules.containsWord("ระวังสปอยล์หนัง", "สปอยล์"));
+        assertTrue(PostRules.containsWord("결말 스포일러를 봤어요", "스포일러"));
+        assertFalse("a Korean word starts after a space", PostRules.containsWord("호수박물관", "수박"));
+        // A word of a spaced script still has to be whole beside one that isn't.
+        assertTrue(PostRules.containsWord("我的cat照片", "cat"));
+        assertTrue(PostRules.containsWord("귀여운cat을", "cat"));
+        assertFalse(PostRules.containsWord("我的cats照片", "cat"));
+        // A tone mark changes the letter it sits on.
+        assertFalse(PostRules.containsWord("กา" + (char) 0x0E48, "กา"));
+    }
+
+    @Test
+    public void theCommasOfEastAsianKeyboardsSplitAListToo() {
+        assertEquals(Arrays.asList("剧透", "广告", "cat"), PostRules.wordList("剧透，广告、Cat"));
+        assertEquals("art-blog\ncurator", PostRules.validateBlogList("art-blog，@curator、"));
+        assertEquals(Arrays.asList("art-blog", "curator"), PostRules.blogList("art-blog、curator"));
+        assertEquals("tag two hides", WordPreview.Outcome.HIDDEN,
+                WordPreview.of("猫", "", EnumSet.of(PostRules.WordField.TAGS), example("", "", "犬、猫", "")).outcome);
+        assertNull("one entry can't hold a comma", HiddenWords.entry("犬、猫"));
     }
 
     @Test @Config(sdk = {26, 36, 37})

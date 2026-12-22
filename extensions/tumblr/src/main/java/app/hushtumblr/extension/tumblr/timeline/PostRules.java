@@ -443,7 +443,9 @@ public final class PostRules {
      * Whether [phrase] is in [text] with no word continuation before or after it, so "cat" finds
      * "Cat pics" and "my cat." but not "category". Both are in NFC and ROOT lower case.
      * Letters, Unicode digits, combining marks and connector punctuation such as underscores
-     * continue a word. Other punctuation and symbols, including emoji, separate words. This is
+     * continue a word. Other punctuation and symbols, including emoji, separate words. Chinese,
+     * Japanese, Thai and their like put no space between words, so a phrase in one of those
+     * scripts is found wherever it stands, and a Korean one with a particle on its end. This is
      * a code-point boundary policy, not language-specific segmentation.
      */
     static boolean containsWord(String text, String phrase) {
@@ -453,18 +455,47 @@ public final class PostRules {
             int at = text.indexOf(phrase, from);
             if (at < 0) return false;
             int end = at + phrase.length();
-            boolean starts = at == 0 || !continuesWord(text.codePointBefore(at));
-            boolean ends = end == text.length() || !continuesWord(text.codePointAt(end));
+            boolean starts = at == 0 || startsWord(text.codePointBefore(at), phrase.codePointAt(0));
+            boolean ends = end == text.length() || endsWord(phrase.codePointBefore(phrase.length()), text.codePointAt(end));
             if (starts && ends) return true;
             from = at + 1;
         }
     }
 
+    private static boolean startsWord(int before, int first) {
+        return !continuesWord(before) || unspaced(before) || unspaced(first) || hangul(before) != hangul(first);
+    }
+
+    private static boolean endsWord(int last, int after) {
+        if (!continuesWord(after)) return true;
+        // A mark belongs to the letter it follows, in every script.
+        return !isMark(after) && (unspaced(last) || unspaced(after) || hangul(last) || hangul(after));
+    }
+
     private static boolean continuesWord(int point) {
-        if (Character.isLetterOrDigit(point)) return true;
+        return Character.isLetterOrDigit(point) || isMark(point)
+                || Character.getType(point) == Character.CONNECTOR_PUNCTUATION;
+    }
+
+    private static boolean isMark(int point) {
         int type = Character.getType(point);
         return type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK
-                || type == Character.ENCLOSING_MARK || type == Character.CONNECTOR_PUNCTUATION;
+                || type == Character.ENCLOSING_MARK;
+    }
+
+    /** Whether [point] is of a script written with no space between words. */
+    private static boolean unspaced(int point) {
+        if (point < 0x0E00) return false;
+        Character.UnicodeScript script = Character.UnicodeScript.of(point);
+        return script == Character.UnicodeScript.HAN || script == Character.UnicodeScript.HIRAGANA
+                || script == Character.UnicodeScript.KATAKANA || script == Character.UnicodeScript.THAI
+                || script == Character.UnicodeScript.LAO || script == Character.UnicodeScript.KHMER
+                || script == Character.UnicodeScript.MYANMAR;
+    }
+
+    /** Korean puts spaces between words, and its particles straight on the end of one. */
+    private static boolean hangul(int point) {
+        return point >= 0x1100 && Character.UnicodeScript.of(point) == Character.UnicodeScript.HANGUL;
     }
 
     /**
@@ -479,6 +510,9 @@ public final class PostRules {
     private static String nfc(String text) {
         return Normalizer.isNormalized(text, Normalizer.Form.NFC) ? text : Normalizer.normalize(text, Normalizer.Form.NFC);
     }
+
+    /** What the typed lists are split at: a line break, or a comma, the ones East Asian keyboards type included. */
+    public static final String LIST_BREAKS = "[,，、\\n\\r]";
 
     /**
      * The phrases in [saved]: one a line or split by commas, trimmed, in NFC and ROOT lower case,
@@ -501,10 +535,10 @@ public final class PostRules {
     }
 
     /** [saved] parsed as {@link #wordList} does, without touching the saved lists' cache. */
-    static List<String> parseWords(@Nullable String saved) {
+    public static List<String> parseWords(@Nullable String saved) {
         if (saved == null || saved.trim().isEmpty()) return Collections.emptyList();
         Set<String> words = new LinkedHashSet<>();
-        for (String entry : saved.split("[,\\n\\r]")) {
+        for (String entry : saved.split(LIST_BREAKS)) {
             String word = matchingText(entry.trim());
             if (!word.isEmpty()) words.add(word);
         }
@@ -544,7 +578,7 @@ public final class PostRules {
         if (raw == null) return null;
         if (raw.trim().isEmpty()) return "";
         Set<String> blogs = new LinkedHashSet<>();
-        for (String entry : raw.split("[,\\n\\r]")) {
+        for (String entry : raw.split(LIST_BREAKS)) {
             String trimmed = entry.trim();
             if (trimmed.isEmpty()) continue;
             String normalized = normalizeBlogName(trimmed);
@@ -561,7 +595,7 @@ public final class PostRules {
     public static List<String> blogList(@Nullable String saved) {
         if (saved == null || saved.trim().isEmpty()) return Collections.emptyList();
         Set<String> blogs = new LinkedHashSet<>();
-        for (String entry : saved.split("[,\\n\\r]")) {
+        for (String entry : saved.split(LIST_BREAKS)) {
             String normalized = normalizeBlogName(entry);
             if (normalized != null) blogs.add(normalized);
         }

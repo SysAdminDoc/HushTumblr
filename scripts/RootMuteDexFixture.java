@@ -338,13 +338,13 @@ public final class RootMuteDexFixture {
         hooks.add(method(ROOT, "canonicalRoot", STRING, PUBLIC | STATIC, 6, code(integer(0, 0), returns(0)), STRING, STRING, STRING, LIST, "Z"));
         hooks.add(method(ROOT, "blogRule", STRING, PUBLIC | STATIC, 6, code(integer(0, 0), returns(0)), STRING, STRING, STRING, LIST, "Z"));
         // A feature hook reads a family control, here settings readiness, and hands the page back.
-        hooks.add(method(ROOT, "dashboardPage", LIST, PUBLIC | STATIC, 3, code(call(Opcode.INVOKE_STATIC, UTILS, "settingsReady", "Z", new int[0]),
-                AccountDexFixture.result(0, false), returns(2)), OBJECT, LIST));
+        hooks.add(method(ROOT, "dashboardPage", LIST, PUBLIC | STATIC, 4, code(call(Opcode.INVOKE_STATIC, UTILS, "settingsReady", "Z", new int[0]),
+                AccountDexFixture.result(0, false), returns(3)), OBJECT, OBJECT, LIST));
         classes.put(ROOT, clazz(ROOT, List.of(), List.of(), hooks));
         // Blog rules filter a dashboard page at the head of its delivery, before Tumblr or the paging question reads it.
         int self = fault.equals("wrong-dashboard-receiver") ? 4 : 3, at = fault.equals("late-dashboard-page") ? 2 : 0;
         if (!fault.equals("missing-dashboard-page")) edit(classes, LOCAL, "n4", body -> {
-            body.addAll(at, List.of(call(Opcode.INVOKE_STATIC, ROOT, "dashboardPage", LIST, new int[]{self, 5}, OBJECT, LIST), result(5)));
+            body.addAll(at, List.of(call(Opcode.INVOKE_STATIC, ROOT, "dashboardPage", LIST, new int[]{self, 4, 5}, OBJECT, OBJECT, LIST), result(5)));
             return body;
         });
         if (fault.equals("wrong-account-uuid")) edit(classes, AccountDexFixture.USER, "hushAccountId", body -> {

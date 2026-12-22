@@ -1091,6 +1091,20 @@ try {
             'feature-sdk-startup-liveramp-missing' { 'liveRamp(Landroid/content/ContentProvider;)Z has 0 calls' }
             'feature-activity-missing-hook' { 'has 0 calls' }
             'feature-activity-wrong-list' { "doesn't take what its rule hands it" }
+            'feature-activity-mutual-missing-item' { 'ReplyActivityNotification; doesn''t implement' }
+            'feature-activity-mutual-wrong-flag' { 'ReplyActivityNotification;->hushFromMutual' }
+            'feature-activity-muted-missing-item' { 'LikeRollupActivityNotification; doesn''t implement' }
+            'feature-activity-muted-wrong-flag' { 'ReplyActivityNotification;->hushPostMuted' }
+            'feature-activity-muted-wrong-post' { 'ReplyActivityNotification;->hushTargetPost' }
+            'feature-activity-mutual-missing-request' { 'request(Ljava/util/Map;)Ljava/util/Map; has 0 calls' }
+            'feature-activity-mutual-late-request' { 'request(Ljava/util/Map;)Ljava/util/Map; is not where its rule puts it' }
+            'feature-activity-mutual-lost-request' { "request(Ljava/util/Map;)Ljava/util/Map; doesn't take what its rule hands it" }
+            'feature-activity-mutual-missing-label' { 'label(Ljava/lang/String;)Ljava/lang/String; has 0 calls' }
+            'feature-activity-mutual-lost-label' { "doesn't take what its rule hands it" }
+            'feature-activity-paging-missing-empty' { 'showsEmpty(ZLjava/lang/String;)Z has 0 calls' }
+            'feature-activity-paging-lost-empty' { "showsEmpty(ZLjava/lang/String;)Z doesn't take what its rule hands it" }
+            'feature-activity-paging-missing-link' { 'nextPage(Ljava/lang/String;)Ljava/lang/String; has 0 calls' }
+            'feature-activity-paging-late-link' { 'nextPage(Ljava/lang/String;)Ljava/lang/String; is not where its rule puts it' }
             'feature-activity-push-hook' { 'changed on the excluded push-notification path' }
             'feature-activity-missing-bridge' { "doesn't extend the activity-notification type bridge" }
             'feature-activity-wrong-getter' { "doesn't return its activity type name with a null fallback" }

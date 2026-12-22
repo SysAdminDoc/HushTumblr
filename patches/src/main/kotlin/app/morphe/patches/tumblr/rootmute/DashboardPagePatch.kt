@@ -36,7 +36,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 private const val PATCH = "Dashboard page"
 internal const val HUSH_DASHBOARD_TIMELINE = "$EXTENSION_PACKAGE/rootmute/HushDashboardTimeline;"
-internal const val DASHBOARD_PAGE = "$ROOT_MUTES->dashboardPage(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;"
+internal const val DASHBOARD_PAGE = "$ROOT_MUTES->dashboardPage(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;"
 internal const val HUSH_POST_FACTS = "$EXTENSION_PACKAGE/timeline/HushPostFacts;"
 internal const val POST_NOTE = "$EXTENSION_PACKAGE/timeline/PostNote;"
 internal const val TAKE_POST_NOTE = "$EXTENSION_PACKAGE/timeline/DashboardPosts;->note(Ljava/lang/Object;)$POST_NOTE"
@@ -119,7 +119,7 @@ private fun BytecodePatchContext.pageDelivery(): MutableMethod {
         !method.isStatic() && method.returnType == "V" && method.implementation != null &&
             method.parameterTypes.map(CharSequence::toString) == listOf(MODE, LIST, PAGE_LINKS, "Ljava/util/Map;", "Z")
     }.orEmpty().only(PATCH, "the method a timeline fragment gets its loaded page through")
-    // Both registers the hook names go into four-bit operands, and nothing may jump past it.
+    // The registers the hook names go into four-bit operands, and nothing may jump past it.
     requireShape(PATCH, delivery.implementation!!.registerCount <= 16 && !delivery.isJumpTarget(0),
         "the page delivery can't take a filter at its head")
     return mutableOf(delivery)
@@ -201,7 +201,7 @@ internal fun BytecodePatchContext.applyDashboardPage(plan: DashboardPagePlan) {
             """)
         })
     }
-    plan.delivery.addInstructions(0, "invoke-static { p0, p2 }, $DASHBOARD_PAGE\nmove-result-object p2")
+    plan.delivery.addInstructions(0, "invoke-static { p0, p1, p2 }, $DASHBOARD_PAGE\nmove-result-object p2")
     writeStub(ROOT_MENU, "cardPayload", 2, """
         instance-of v0, p0, Ljgg;
         if-eqz v0, :timeline
