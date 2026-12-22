@@ -2273,6 +2273,63 @@ public class SettingsNavigationTest {
         pauseFromTheCardWithTheKeysOnARow(true, false, false, true, true);
     }
 
+    @Test public void undoingAPauseFromAPagesCardMovesAScreenReaderToTheRowUnderIt() {
+        undoWithAScreenReader("Pause, backup and diagnostics", false, BaseSettings.PAUSED.key);
+    }
+
+    /** The save can land before the reader is back on the button the press rebuilt. */
+    @Test public void undoingAPauseFromAPagesCardMovesAScreenReaderToTheRowUnderItWhenTheSaveLandsFirst() {
+        undoWithAScreenReader("Pause, backup and diagnostics", true, BaseSettings.PAUSED.key);
+    }
+
+    @Test public void undoingAPauseFromTheHomeCardMovesAScreenReaderToTheRowUnderIt() {
+        undoWithAScreenReader(null, false, null);
+        undoWithAScreenReader(null, true, null);
+    }
+
+    /** Undo on the card of [name], or on home's. The reader ends up on [key], or on the row that was second. */
+    private void undoWithAScreenReader(String name, boolean saveFirst, String key) {
+        BaseSettings.PAUSED.save(true);
+        recreate();
+        if (name != null) page.navigation.navigate(name);
+        android.view.accessibility.AccessibilityManager a11y = controller.get().getSystemService(android.view.accessibility.AccessibilityManager.class);
+        org.robolectric.Shadows.shadowOf(a11y).setEnabled(true);
+        org.robolectric.Shadows.shadowOf(a11y).setTouchExplorationEnabled(true);
+        showWindow();
+        layout(dialog.getView());
+        android.widget.Button undo = name == null ? statusAction() : pageAction();
+        assertEquals("Undo", undo.getText().toString());
+        int card = name == null ? 0 : position(SettingsNavigation.PAGE_STATUS);
+        Preference under = (Preference) list().getItemAtPosition(card + 1);
+        if (key != null) assertEquals(key, under.getKey());
+        List<Runnable> writes = new ArrayList<>();
+        if (saveFirst) HushTumblrPreferenceFragment.editWorkerForTests = writes::add;
+        try {
+            // Held frames keep the list from laying out the press until the save is in.
+            org.robolectric.shadows.ShadowChoreographer.setPaused(saveFirst);
+            assertTrue(undo.performAccessibilityAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null));
+            assertTrue(undo.performAccessibilityAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK, null));
+            for (Runnable write : writes) write.run();
+            writes.clear();
+            ShadowLooper.idleMainLooper();
+            for (int frame = 0; saveFirst && frame < 6; frame++) {
+                org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(16));
+            }
+        } finally {
+            org.robolectric.shadows.ShadowChoreographer.setPaused(false);
+            HushTumblrPreferenceFragment.editWorkerForTests = Runnable::run;
+        }
+        layout(dialog.getView());
+        ShadowLooper.idleMainLooper();
+        layout(dialog.getView());
+        ShadowLooper.idleMainLooper();
+        assertFalse(BaseSettings.PAUSED.savedValue());
+        assertSame("the card is gone", under, list().getItemAtPosition(card));
+        View reader = readerFocus(list());
+        assertNotNull("the screen reader left the list", reader);
+        assertSame(under, list().getItemAtPosition(list().getPositionForView(reader)));
+    }
+
     private void pauseFromTheCardWithTheKeysOnARow(boolean reader, boolean saveLater) {
         pauseFromTheCardWithTheKeysOnARow(reader, saveLater, false, false);
     }

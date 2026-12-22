@@ -55,6 +55,7 @@
 * **Tooling:** The patches build script is split up. The Bouncy Castle checks, the release bundle and the SBOM each have a file of their own, and the bundle that comes out is the same byte for byte.
 * **Tooling:** The tests that only tested the build and release scripts are gone, along with the fixtures and hook steps that ran them. The scripts themselves work as before.
 * Reveal allowed mature content stops the moment you turn mature content off in Tumblr's own settings. The saved answer from before could still open posts on the first screen the next time Tumblr started.
+* TalkBack keeps its place in the settings after you press Undo on the pause card. The card goes away when you do, and TalkBack used to jump up to the Back button instead of reading the next row.
 
 ## 0.0.13 (2026-12-12)
 
