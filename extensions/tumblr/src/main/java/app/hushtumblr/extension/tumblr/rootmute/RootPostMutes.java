@@ -412,13 +412,17 @@ public final class RootPostMutes {
                         result = new ImportResult(null, 0, existing, true, false);
                     } else if (added == 0) {
                         result = new ImportResult(null, 0, existing, false, false);
-                    } else if (current(target)) {
-                        RootPostMuteStore next = store.withRoots(target.account, merged);
-                        write(next);
-                        store = next;
-                        Undo undo = new Undo(target, before, ++revision, true);
-                        publish(target, merged);
-                        result = new ImportResult(undo, added, existing, false, false);
+                    } else {
+                        synchronized (ACCOUNT_LOCK) {
+                            if (current(target)) {
+                                RootPostMuteStore next = store.withRoots(target.account, merged);
+                                write(next);
+                                store = next;
+                                Undo undo = new Undo(target, before, ++revision, true);
+                                publish(target, merged);
+                                result = new ImportResult(undo, added, existing, false, false);
+                            }
+                        }
                     }
                 } catch (Exception unavailable) {
                     Undo recovery = null;

@@ -9,12 +9,16 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
+
+import app.hushtumblr.extension.shared.settings.SettingsJson;
 
 /** A bounded private document. It is never registered as a setting or included in a report. */
 final class RootPostMuteStore {
@@ -24,6 +28,8 @@ final class RootPostMuteStore {
     static final String BACKUP_FORMAT = "hushtumblr-muted-posts";
     static final int BACKUP_SCHEMA = 1;
     static final int MAX_BACKUP_BYTES = 64 * 1024;
+    private static final SettingsJson.Limits BACKUP_LIMITS = new SettingsJson.Limits(
+            4, MAX_ROOTS + 16, 128, MAX_ROOTS, MAX_BACKUP_BYTES);
     private final LinkedHashMap<String, Set<String>> accounts;
 
     RootPostMuteStore() { accounts = new LinkedHashMap<>(); }
@@ -110,18 +116,25 @@ final class RootPostMuteStore {
                 .put("schema", BACKUP_SCHEMA)
                 .put("entries", array)
                 .toString();
-        if (json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > MAX_BACKUP_BYTES) throw invalid();
+        if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BACKUP_BYTES) throw invalid();
         return json;
     }
 
     /**
-     * Validates an account-scoped JSON backup before anything touches storage: size envelope, exact
-     * format and schema version, bounded entry count, valid root IDs / blog rules, and no duplicates.
+     * Validates an account-scoped JSON backup before anything touches storage: size envelope, strict
+     * bounded JSON syntax (no duplicate keys, trailing data, or deep nesting), exact format and
+     * schema version, bounded entry count, valid root IDs / blog rules, and no duplicates.
      */
     static Set<String> decodeAccountBackup(String text) throws JSONException {
         if (text == null || text.trim().isEmpty()) throw invalid();
-        if (text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > MAX_BACKUP_BYTES) throw invalid();
-        JSONObject document = new JSONObject(text);
+        byte[] utf8 = text.getBytes(StandardCharsets.UTF_8);
+        if (utf8.length > MAX_BACKUP_BYTES) throw invalid();
+        JSONObject document;
+        try {
+            document = SettingsJson.parseObject(utf8, BACKUP_LIMITS);
+        } catch (IOException malformed) {
+            throw invalid();
+        }
         if (document.length() != 3) throw invalid();
         Object format = document.opt("format");
         Object schema = document.opt("schema");

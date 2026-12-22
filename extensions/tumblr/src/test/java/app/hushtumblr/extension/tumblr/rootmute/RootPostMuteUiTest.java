@@ -1045,6 +1045,19 @@ public class RootPostMuteUiTest {
         ShadowLooper.idleMainLooper();
         assertEquals(java.util.Set.of("11", "reblogs:art-blog"), RootPostMutes.capture().roots);
 
+        // Non-mutating Export and no-op Import clear any previous Undo button instead of leaving it stale.
+        importBtn.performClick();
+        ShadowLooper.idleMainLooper();
+        AlertDialog mergeAgain = ShadowAlertDialog.getLatestAlertDialog();
+        ((android.widget.EditText) mergeAgain.getWindow().getDecorView().findViewWithTag("root_mute_import_input"))
+                .setText(incoming);
+        mergeAgain.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowLooper.idleMainLooper();
+        assertEquals(View.VISIBLE, undo.getVisibility());
+        exportBtn.performClick();
+        ShadowLooper.idleMainLooper();
+        assertEquals("Export must clear previous Undo", View.GONE, undo.getVisibility());
+
         // Account switch while import dialog is open closes both dialogs and refuses writes.
         importBtn.performClick();
         ShadowLooper.idleMainLooper();

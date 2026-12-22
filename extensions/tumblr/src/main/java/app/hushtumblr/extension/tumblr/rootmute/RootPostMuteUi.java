@@ -401,12 +401,15 @@ final class RootPostMuteUi {
                 String json = RootPostMuteStore.encodeAccountBackup(current.roots);
                 ClipboardManager clipboard = (ClipboardManager) owner.getSystemService(Context.CLIPBOARD_SERVICE);
                 if (clipboard == null) {
+                    feedback.clearUndo();
                     feedback.message(L10n.t("Couldn't copy muted posts. Try again."));
                     return;
                 }
                 clipboard.setPrimaryClip(ClipData.newPlainText(L10n.t("Manage muted posts"), json));
+                feedback.clearUndo();
                 feedback.message(L10n.f("Copied %1$d muted entries as JSON for this account.", current.roots.size()));
             } catch (JSONException | RuntimeException failed) {
+                feedback.clearUndo();
                 feedback.message(L10n.t("Couldn't copy muted posts. Try again."));
             }
         }
@@ -466,11 +469,16 @@ final class RootPostMuteUi {
                     setBusy(false);
                     refreshRows();
                     if (result.limitExceeded) {
+                        feedback.clearUndo();
                         feedback.message(L10n.t("Import would exceed the 500-entry limit for this account. Nothing was changed."));
                     } else if (result.failed) {
                         if (result.undo != null) feedback.offer(L10n.t("Couldn't update muted posts. Try again."), result.undo);
-                        else feedback.message(L10n.t("Couldn't update muted posts. Try again."));
+                        else {
+                            feedback.clearUndo();
+                            feedback.message(L10n.t("Couldn't update muted posts. Try again."));
+                        }
                     } else if (result.added == 0) {
+                        feedback.clearUndo();
                         feedback.message(L10n.t("All entries in that backup are already on this account's list."));
                     } else {
                         feedback.offer(L10n.f("Imported %1$d muted entries for this account.", result.added), result.undo);

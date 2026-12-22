@@ -95,9 +95,17 @@ public class RootPostMuteStoreTest {
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\",\"11\"]}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"bad-entry\"]}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[11]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\"],\"entries\":[\"22\"]}",
+                "{\"format\":\"other\",\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\"]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\"]} trailing",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\"]}{\"extra\":true}",
+                "{format:'hushtumblr-muted-posts';schema=0x1;entries:['11']}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1.0,\"entries\":[\"11\"]}",
+                "{\"a\":" + "[".repeat(4000) + "]".repeat(4000) + "}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"" + " ".repeat(RootPostMuteStore.MAX_BACKUP_BYTES) + "\"]}"
         }) {
-            assertThrows("should reject: " + bad, JSONException.class, () -> RootPostMuteStore.decodeAccountBackup(bad));
+            assertThrows("should reject: " + (bad == null ? "null" : bad.substring(0, Math.min(80, bad.length()))),
+                    JSONException.class, () -> RootPostMuteStore.decodeAccountBackup(bad));
         }
     }
 }
