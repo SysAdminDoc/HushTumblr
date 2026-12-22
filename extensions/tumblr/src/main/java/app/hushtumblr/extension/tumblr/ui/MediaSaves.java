@@ -27,6 +27,7 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -42,14 +43,20 @@ import app.hushtumblr.extension.tumblr.settings.TextSettings;
  * itself, so Android 10 and newer ask for no storage permission. Android 8 and 9 need Tumblr's own
  * storage permission, which Tumblr asks for when it saves a photo, so a save there without it asks
  * first and goes ahead once it's allowed. With a folder of your own picked ({@link SaveFolder}),
- * a finished file is copied there and its Download copy removed. If Tumblr is closed before that,
- * or the folder can't be written, the file stays in Download. A file that was saved before and is
+ * a finished file is copied there at once and its Download copy removed a little later. If Tumblr is
+ * closed before that, or the folder can't be written, the file stays in Download. A file that was saved before and is
  * still there isn't fetched again. A toast says when everything is in, or that it failed.
  */
 final class MediaSaves {
     /** Only Android's download service can send this, so no other app can fake a finished save. */
     static final String SENDER_PERMISSION = "android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS";
     static final int PERMISSION_REQUEST = 0x4855;
+    /**
+     * How long a file that's in the folder stays in Download. After Android's download service says a
+     * file is in, it still has one update of the file's gallery entry to make. A file removed before
+     * that crashes the service, and Android closes Tumblr with it.
+     */
+    static final long LEAVES_DOWNLOADS_AFTER_MS = 15_000;
 
     /** What's being saved, which patch asked and what the toasts say about it. [folder] is null for Downloads. */
     enum Kind {
@@ -137,6 +144,8 @@ final class MediaSaves {
 
     /** Saves still downloading, by DownloadManager id. Also the lock for everything below. */
     private static final Map<Long, Save> SAVES = new HashMap<>();
+    /** Files in the folder whose Download copy is about to go, by DownloadManager id, so it doesn't count as saved there. */
+    private static final Set<Long> LEAVING = new HashSet<>();
     /** Batches still being handed over, which keep the listener though nothing is downloading yet. */
     private static int opening;
     private static WeakReference<Context> listening;
@@ -273,10 +282,13 @@ final class MediaSaves {
                 | DownloadManager.STATUS_RUNNING | DownloadManager.STATUS_PENDING | DownloadManager.STATUS_PAUSED))) {
             while (rows != null && rows.moveToNext()) {
                 String address = rows.getString(rows.getColumnIndexOrThrow(DownloadManager.COLUMN_URI));
+                long id = rows.getLong(rows.getColumnIndexOrThrow(DownloadManager.COLUMN_ID));
+                synchronized (SAVES) {
+                    if (LEAVING.contains(id)) continue;
+                }
                 if (rows.getInt(rows.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) != DownloadManager.STATUS_SUCCESSFUL) {
                     earlier.put(address, false);
-                } else if (!earlier.containsKey(address)
-                        && stillThere(manager, rows.getLong(rows.getColumnIndexOrThrow(DownloadManager.COLUMN_ID)))) {
+                } else if (!earlier.containsKey(address) && stillThere(manager, id)) {
                     earlier.put(address, true);
                 }
             }
@@ -439,7 +451,7 @@ final class MediaSaves {
                 : batch.kind.saved(strayed ? null : batch.folderName));
     }
 
-    /** Copies a finished file into the folder and takes it out of Downloads. False leaves it there. */
+    /** Copies a finished file into the folder and lets it leave Downloads soon after. False leaves it there. */
     private static boolean moveToFolder(Context app, long id, Save save) {
         try {
             DownloadManager manager = manager(app);
@@ -447,11 +459,33 @@ final class MediaSaves {
                          new ParcelFileDescriptor.AutoCloseInputStream(manager.openDownloadedFile(id))) {
                 SaveFolder.copyIn(app, save.batch.folder, save.item.name, save.item.mime, file);
             }
-            manager.remove(id);
+            synchronized (SAVES) {
+                LEAVING.add(id);
+            }
+            leaveDownloadsSoon(manager, save.batch.kind, id);
             return true;
         } catch (Throwable failure) {
             HookStatus.threw(save.batch.kind.family, save.batch.kind.what + " to folder", failure);
             return false;
+        }
+    }
+
+    /** See {@link #LEAVES_DOWNLOADS_AFTER_MS}. With no worker free by then it waits as long again. */
+    private static void leaveDownloadsSoon(DownloadManager manager, Kind kind, long id) {
+        Utils.runOnMainThreadDelayed(() -> {
+            if (!Utils.runOnBackgroundThread(() -> leaveDownloads(manager, kind, id))) leaveDownloadsSoon(manager, kind, id);
+        }, LEAVES_DOWNLOADS_AFTER_MS);
+    }
+
+    private static void leaveDownloads(DownloadManager manager, Kind kind, long id) {
+        try {
+            manager.remove(id);
+        } catch (Throwable failure) {
+            HookStatus.threw(kind.family, kind.what + " leaving Downloads", failure);
+        } finally {
+            synchronized (SAVES) {
+                LEAVING.remove(id);
+            }
         }
     }
 
@@ -478,6 +512,7 @@ final class MediaSaves {
     static void forgetForTests() {
         synchronized (SAVES) {
             SAVES.clear();
+            LEAVING.clear();
             opening = 0;
             listening = null;
         }

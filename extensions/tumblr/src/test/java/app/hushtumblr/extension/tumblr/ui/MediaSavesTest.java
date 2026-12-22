@@ -129,7 +129,27 @@ public class MediaSavesTest {
         assertEquals(new TreeSet<>(Arrays.asList("one.jpg", "two.png")), FakeFolder.names());
         assertEquals("first", FakeFolder.read("one.jpg"));
         assertEquals("second", FakeFolder.read("two.png"));
+        assertEquals("their Downloads copies wait for Android's last update of them", 2, downloads().getRequestCount());
+        later(MediaSaves.LEAVES_DOWNLOADS_AFTER_MS - 1);
+        assertEquals(2, downloads().getRequestCount());
+        later(1);
         assertEquals("their Downloads copies are gone", 0, downloads().getRequestCount());
+        assertEquals(new TreeSet<>(Arrays.asList("one.jpg", "two.png")), FakeFolder.names());
+    }
+
+    /** With the folder turned off again, a copy about to leave Downloads isn't what the person asked for. */
+    @Test public void aCopyAboutToGoDoesntCountAsSaved() throws Exception {
+        pickFolder();
+        save(MediaSaves.Kind.PHOTOS, ONE);
+        FakeFolder.downloaded(0, "first");
+        finish(0, DownloadManager.STATUS_SUCCESSFUL);
+        TextSettings.SAVE_FOLDER.resetToDefault();
+        save(MediaSaves.Kind.PHOTOS, ONE);
+        assertEquals("Saving photos to Downloads", ShadowToast.getTextOfLatestToast());
+        assertEquals(2, downloads().getRequestCount());
+        later(MediaSaves.LEAVES_DOWNLOADS_AFTER_MS);
+        assertEquals("only the first one goes", 1, downloads().getRequestCount());
+        assertNotNull(downloads().getRequest(1));
     }
 
     @Test public void savedVideosGoToTheFolderToo() throws Exception {
@@ -228,6 +248,11 @@ public class MediaSavesTest {
     private static void settle() throws Exception {
         Utils.awaitBackgroundTasksForTests();
         ShadowLooper.idleMainLooper();
+    }
+
+    private static void later(long ms) throws Exception {
+        ShadowLooper.idleMainLooper(ms, java.util.concurrent.TimeUnit.MILLISECONDS);
+        settle();
     }
 
     private static ShadowDownloadManager downloads() {
