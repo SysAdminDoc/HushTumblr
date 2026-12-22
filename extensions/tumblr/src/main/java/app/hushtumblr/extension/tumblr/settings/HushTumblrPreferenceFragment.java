@@ -746,6 +746,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             patchToggle(posts, context, build, PatchFamily.SHARPER_IMAGES, Settings.SHARPER_IMAGES,
                     L10n.t("Sharper images"),
                     L10n.t("Loads images in posts at a higher resolution. Uses more data."), SettingsIcons.SEARCH);
+            patchToggle(posts, context, build, PatchFamily.SHARPER_IMAGES, Settings.PAUSE_FEED_GIFS,
+                    L10n.t("Pause feed GIFs"),
+                    L10n.t("Loads a still frame for animated GIFs in feeds when Tumblr has one. Full-screen view still animates."),
+                    SettingsIcons.POSTS);
             patchToggle(posts, context, build, PatchFamily.COLLAPSE_LONG_POSTS, Settings.COLLAPSE_LONG_POSTS,
                     L10n.t("Collapse long posts"),
                     L10n.t("Cuts long posts with a Read more row, at the length below. Tap it to open the whole post."),

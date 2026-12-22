@@ -140,7 +140,7 @@ public enum PatchFamily {
     FULL_SCREEN_STAYS_ON_BLOG(FamilyNames.FULL_SCREEN_STAYS_ON_BLOG, "fullScreenStaysOnBlog", null,
             Settings.FULL_SCREEN_STAYS_ON_BLOG),
     TAP_TO_PLAY_FEED_VIDEOS(FamilyNames.TAP_TO_PLAY_FEED_VIDEOS, "tapToPlayFeedVideos", null, Settings.TAP_TO_PLAY_FEED_VIDEOS),
-    SHARPER_IMAGES(FamilyNames.SHARPER_IMAGES, "sharperImages", null, Settings.SHARPER_IMAGES),
+    SHARPER_IMAGES(FamilyNames.SHARPER_IMAGES, "sharperImages", null, Settings.SHARPER_IMAGES, Settings.PAUSE_FEED_GIFS),
     COLLAPSE_LONG_POSTS(FamilyNames.COLLAPSE_LONG_POSTS, "collapseLongPosts", null, Settings.COLLAPSE_LONG_POSTS,
             Settings.LONG_POSTS_SKIP_PHOTOS),
     UNFOLD_LONG_TEXT(FamilyNames.UNFOLD_LONG_TEXT, "unfoldLongText", null, Settings.UNFOLD_LONG_TEXT),

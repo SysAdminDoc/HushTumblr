@@ -459,8 +459,9 @@ public class PausedHooksTest {
             @Override public int hushPlayInPlace() { return 1; }
             @Override public void hushPausePlayback() { }
         }) != 0));
-        // Tumblr's 640 pick of an image becomes its listed 1280 copy.
+        // Tumblr's 640 pick of an image becomes its listed 1280 copy, and a feed GIF swaps to its still poster.
         probes.put(Settings.SHARPER_IMAGES, Collections.singletonList(PausedHooksTest::sharperPick));
+        probes.put(Settings.PAUSE_FEED_GIFS, Collections.singletonList(PausedHooksTest::pauseFeedGifPick));
         // A long post keeps its first rows above Tumblr's Read more row, and a long trail entry gets a cut.
         probes.put(Settings.COLLAPSE_LONG_POSTS, Arrays.asList(() -> LongPosts.post(new Object(), true, longRows()) != null,
                 PausedHooksTest::trailCut));
@@ -541,6 +542,15 @@ public class PausedHooksTest {
     private static boolean sharperPick() {
         HushPhotoSize picked = photoSize(640, 960);
         return SharperImages.pick(Arrays.asList(photoSize(1280, 1920), picked), picked, 640) != picked;
+    }
+
+    private static boolean pauseFeedGifPick() {
+        HushPhotoSize picked = new HushPhotoSize() {
+            @Override public String getUrl() { return "https://64.media.tumblr.com/abc/s400x300/anim.gif"; }
+            @Override public int getWidth() { return 400; }
+            @Override public int getHeight() { return 300; }
+        };
+        return SharperImages.pick(Arrays.asList(photoSize(400, 300), picked), picked, 400) != picked;
     }
 
     /** Twenty paragraphs of about five lines each, a post of a couple of screens. */

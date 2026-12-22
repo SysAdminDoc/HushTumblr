@@ -664,3 +664,6 @@ Hide the HushTumblr shortcut	Sembunyikan pintasan HushTumblr
 Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Menghapus pengaturan HushTumblr dari menu yang terbuka saat kamu menekan lama ikon Tumblr. Logo Tumblr, tab Beranda, dan pengaturan Tumblr tetap membuka layar ini.
 Hide people shortcuts	Sembunyikan pintasan orang
 Takes the people Tumblr adds out of the menu that opens when you long-press Tumblr's icon. They leave the share sheet's suggestions too.	Menghapus orang yang ditambahkan Tumblr dari menu yang terbuka saat kamu menekan lama ikon Tumblr. Mereka juga hilang dari saran di menu berbagi.
+# context: switch under Sharper images on the Posts page that loads a still frame for animated GIFs in feeds
+Pause feed GIFs	Jeda GIF di beranda
+Loads a still frame for animated GIFs in feeds when Tumblr has one. Full-screen view still animates.	Memuat gambar diam untuk GIF animasi di beranda saat Tumblr menyediakannya. Tampilan layar penuh tetap bergerak.

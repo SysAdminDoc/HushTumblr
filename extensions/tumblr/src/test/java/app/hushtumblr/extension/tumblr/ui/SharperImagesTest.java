@@ -85,6 +85,7 @@ public class SharperImagesTest {
         PatchFamilyForTests.inBuild(EnumSet.allOf(PatchFamily.class));
         PatchFamilyForTests.capabilities(EnumSet.allOf(PatchFamily.Capability.class));
         Settings.SHARPER_IMAGES.resetToDefault();
+        Settings.PAUSE_FEED_GIFS.resetToDefault();
         SharperImages.resetMemoryStateForTests();
         PauseForTests.resume();
         HookStatus.clear();
@@ -92,6 +93,7 @@ public class SharperImagesTest {
 
     @After public void restore() {
         Settings.SHARPER_IMAGES.resetToDefault();
+        Settings.PAUSE_FEED_GIFS.resetToDefault();
         SharperImages.resetMemoryStateForTests();
         PatchFamilyForTests.inBuild(null);
         PatchFamilyForTests.capabilities(null);
@@ -271,5 +273,80 @@ public class SharperImagesTest {
         app.onLowMemory();
         assertTrue(SharperImages.isMemoryConstrained());
         assertSame(p1280, SharperImages.pick(Arrays.asList(highStill, p1280), p1280, 1280));
+    }
+
+    @Test public void pauseFeedGifsStartsOffAndSwapsGifForStillPoster() {
+        assertFalse(Settings.PAUSE_FEED_GIFS.get());
+        Size animated400 = gif(400, 300);
+        Size still400 = photo(400, 300);
+        Size still800 = photo(800, 600);
+        List<Size> mixed = Arrays.asList(still800, still400, animated400);
+        assertSame(animated400, SharperImages.pick(mixed, animated400, 400));
+
+        Settings.PAUSE_FEED_GIFS.save(true);
+        assertSame("loads matching still poster up to requested width when Sharper images is off",
+                still400, SharperImages.pick(mixed, animated400, 400));
+        assertTrue(report(), report().contains(SharperImages.GIF_PAUSED + " 1"));
+        assertSame("leaves regular still photos unchanged when Sharper images is off",
+                p640, SharperImages.pick(sizes, p640, 640));
+
+        Settings.SHARPER_IMAGES.save(true);
+        assertSame("loads sharper still poster up to 2x width when both switches are on",
+                still800, SharperImages.pick(mixed, animated400, 400));
+        assertSame("regular still photos still upgrade when both switches are on",
+                p1280, SharperImages.pick(sizes, p640, 640));
+    }
+
+    @Test public void pauseFeedGifsFallsBackSafelyWhenNoStillCandidateQualifies() {
+        Settings.PAUSE_FEED_GIFS.save(true);
+        Size animated400 = gif(400, 300);
+        Size animated800 = gif(800, 600);
+        Size wrongShapeStill = photo(75, 75);
+        Size overCapStill = photo(2400, 1800);
+        assertSame("only GIFs listed keeps Tumblr's pick",
+                animated400, SharperImages.pick(Arrays.asList(animated800, animated400), animated400, 400));
+        assertSame("wrong-shape still crop is ignored",
+                animated400, SharperImages.pick(Arrays.asList(wrongShapeStill, animated400), animated400, 400));
+        assertSame("over-cap still is ignored",
+                animated400, SharperImages.pick(Arrays.asList(overCapStill, animated400), animated400, 400));
+        assertTrue(report(), report().contains(SharperImages.NO_STILL_POSTER + " 3"));
+
+        Size widerStill640 = photo(640, 480);
+        assertSame("uses smallest in-cap still if all posters exceed requested width",
+                widerStill640, SharperImages.pick(Arrays.asList(photo(1280, 960), widerStill640, animated400), animated400, 400));
+
+        Size unlistedGif = new Size("https://64.media.tumblr.com/other/s400x300/xyz.gif", 400, 300);
+        assertSame("unlisted GIF keeps Tumblr's pick",
+                unlistedGif, SharperImages.pick(Arrays.asList(photo(400, 300), animated400), unlistedGif, 400));
+        assertTrue(report(), report().contains(SharperImages.NOT_LISTED + " 1"));
+    }
+
+    @Test public void pauseFeedGifsRespectsPauseCapabilityAndMemoryCaps() {
+        Settings.PAUSE_FEED_GIFS.save(true);
+        Size animated400 = gif(400, 300);
+        Size still400 = photo(400, 300);
+        List<Size> mixed = Arrays.asList(still400, animated400);
+        for (HushTumblrPause.Reason reason : HushTumblrPause.Reason.values()) {
+            if (reason == HushTumblrPause.Reason.NONE) continue;
+            PauseForTests.pause(reason);
+            assertSame(reason.name(), animated400, SharperImages.pick(mixed, animated400, 400));
+            PauseForTests.resume();
+        }
+        PatchFamilyForTests.capabilities(EnumSet.noneOf(PatchFamily.Capability.class));
+        assertSame(animated400, SharperImages.pick(mixed, animated400, 400));
+        PatchFamilyForTests.capabilities(EnumSet.allOf(PatchFamily.Capability.class));
+
+        Application app = RuntimeEnvironment.getApplication();
+        ActivityManager am = (ActivityManager) app.getSystemService(Context.ACTIVITY_SERVICE);
+        Shadows.shadowOf(am).setIsLowRamDevice(true);
+        try {
+            Size highStill = photo(1600, 1200);
+            Size lowRamStill = photo(1280, 960);
+            Settings.SHARPER_IMAGES.save(true);
+            assertSame("low-RAM caps still poster at 1280 wide", lowRamStill,
+                    SharperImages.pick(Arrays.asList(highStill, lowRamStill, animated400), animated400, 800));
+        } finally {
+            Shadows.shadowOf(am).setIsLowRamDevice(false);
+        }
     }
 }

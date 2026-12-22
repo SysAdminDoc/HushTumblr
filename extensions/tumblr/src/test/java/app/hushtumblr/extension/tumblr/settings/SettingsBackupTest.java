@@ -322,6 +322,7 @@ public class SettingsBackupTest {
                 Settings.FULL_SCREEN_STAYS_ON_BLOG,
                 Settings.TAP_TO_PLAY_FEED_VIDEOS,
                 Settings.SHARPER_IMAGES,
+                Settings.PAUSE_FEED_GIFS,
                 Settings.COLLAPSE_LONG_POSTS,
                 Settings.LONG_POSTS_SKIP_PHOTOS,
                 Settings.UNFOLD_LONG_TEXT,

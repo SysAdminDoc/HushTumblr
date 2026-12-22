@@ -96,6 +96,8 @@ public final class SharperImages {
     // never an address.
     static final String UPGRADED = "upgraded";
     static final String GIF_UPGRADED = "GIF upgraded";
+    static final String GIF_PAUSED = "GIF paused";
+    static final String NO_STILL_POSTER = "no still poster";
     static final String ALREADY_LARGEST = "pick already the largest";
     static final String NOT_LISTED = "pick not among the sizes";
     static final String NO_SIZES = "no sizes";
@@ -211,8 +213,16 @@ public final class SharperImages {
      */
     public static Object pick(@Nullable List<?> sizes, @Nullable Object chosen, int width) {
         try {
-            if (chosen == null || !on()) return chosen;
-            Pick pick = choose(sizes, chosen, width);
+            if (chosen == null || !Utils.settingsReady() || !PatchFamily.Capability.IMAGE_SIZES.installed()) return chosen;
+            registerMemoryCallbacks(Utils.getContext());
+            HookStatus.invoked(FamilyNames.SHARPER_IMAGES);
+            boolean sharper = Settings.SHARPER_IMAGES.get();
+            boolean pauseGifs = Settings.PAUSE_FEED_GIFS.get();
+            if (!sharper && !pauseGifs) return chosen;
+            if (!sharper && (!(chosen instanceof HushPhotoSize) || !isAnimatedUrl(((HushPhotoSize) chosen).getUrl()))) {
+                return chosen;
+            }
+            Pick pick = choose(sizes, chosen, width, sharper, pauseGifs);
             HookStatus.counted(FamilyNames.SHARPER_IMAGES, pick.outcome);
             return pick.size;
         } catch (Throwable failure) {
@@ -240,6 +250,10 @@ public final class SharperImages {
      * counted by why.
      */
     static Pick choose(@Nullable List<?> sizes, Object chosen, int width) {
+        return choose(sizes, chosen, width, true, false);
+    }
+
+    static Pick choose(@Nullable List<?> sizes, Object chosen, int width, boolean sharper, boolean pauseGifs) {
         // Tumblr answers its own empty size when an image lists none, so this goes first.
         if (sizes == null || sizes.isEmpty()) return new Pick(chosen, NO_SIZES);
         if (!(chosen instanceof HushPhotoSize)) return new Pick(chosen, UNREADABLE);
@@ -251,9 +265,14 @@ public final class SharperImages {
         boolean gif = animated(url);
         boolean constrained = isMemoryConstrained();
         long maxWidth = constrained ? LOW_RAM_MAX_WIDTH : MAX_WIDTH;
+        long maxStillPixels = constrained ? LOW_RAM_MAX_PIXELS : MAX_PIXELS;
+        if (gif && pauseGifs) {
+            return chooseStillPoster(sizes, chosen, url, pickedWidth, pickedHeight, width, sharper, maxWidth, maxStillPixels);
+        }
+        if (!sharper) return new Pick(chosen, ALREADY_LARGEST);
         long most = gif
                 ? (constrained ? LOW_RAM_MAX_GIF_PIXELS : MAX_GIF_PIXELS)
-                : (constrained ? LOW_RAM_MAX_PIXELS : MAX_PIXELS);
+                : maxStillPixels;
         long widest = Math.min(maxWidth, 2L * (width > 0 ? width : pickedWidth));
         long pickedPixels = (long) pickedWidth * pickedHeight;
         boolean listed = false;
@@ -295,6 +314,54 @@ public final class SharperImages {
         return new Pick(chosen, overCap ? OVER_CAP : otherShape ? OTHER_SHAPE : otherKind ? OTHER_KIND : ALREADY_LARGEST);
     }
 
+    /**
+     * Picks a still poster candidate from [sizes] for an animated GIF, matching its shape and
+     * staying within the still-image memory caps. Prefers the largest still up to the target width
+     * (requested width, or 2x when Sharper images is also on), falling back to the smallest still
+     * within caps if all posters are wider, or [chosen] itself when no still candidate qualifies.
+     */
+    private static Pick chooseStillPoster(List<?> sizes, Object chosen, String url, int pickedWidth,
+                                          int pickedHeight, int width, boolean sharper,
+                                          long maxWidth, long maxStillPixels) {
+        long baseWidth = width > 0 ? width : pickedWidth;
+        long targetWidth = sharper ? Math.min(maxWidth, 2L * baseWidth) : Math.min(maxWidth, baseWidth);
+        boolean listed = false;
+        Object bestAtOrUnder = null;
+        long bestAtOrUnderPixels = -1L;
+        Object smallestOver = null;
+        long smallestOverPixels = Long.MAX_VALUE;
+        for (Object candidate : sizes) {
+            if (!(candidate instanceof HushPhotoSize)) continue;
+            HushPhotoSize size = (HushPhotoSize) candidate;
+            String candidateUrl = size.getUrl();
+            if (candidateUrl == null || candidateUrl.isEmpty()) continue;
+            if (url.equals(candidateUrl)) listed = true;
+            if (animated(candidateUrl)) continue;
+            int candidateWidth = size.getWidth();
+            int candidateHeight = size.getHeight();
+            if (candidateWidth <= 0 || candidateHeight <= 0) continue;
+            long pixels = (long) candidateWidth * candidateHeight;
+            if (candidateWidth > maxWidth || pixels > maxStillPixels) continue;
+            if (!sameShape(candidateWidth, candidateHeight, pickedWidth, pickedHeight)) continue;
+            if (candidateWidth <= targetWidth) {
+                if (pixels > bestAtOrUnderPixels) {
+                    bestAtOrUnder = candidate;
+                    bestAtOrUnderPixels = pixels;
+                }
+            } else if (pixels < smallestOverPixels) {
+                smallestOver = candidate;
+                smallestOverPixels = pixels;
+            }
+        }
+        if (!listed) return new Pick(chosen, NOT_LISTED);
+        Object poster = bestAtOrUnder != null ? bestAtOrUnder : smallestOver;
+        return poster != null ? new Pick(poster, GIF_PAUSED) : new Pick(chosen, NO_STILL_POSTER);
+    }
+
+    private static boolean isAnimatedUrl(@Nullable String address) {
+        return address != null && !address.isEmpty() && animated(address);
+    }
+
     /** Whether [address] is a GIF's, by its path's ending; its query doesn't count. */
     static boolean animated(String address) {
         String path = Uri.parse(address).getPath();
@@ -312,12 +379,5 @@ public final class SharperImages {
         long one = (long) width * otherHeight;
         long other = (long) otherWidth * height;
         return Math.abs(one - other) * 50 <= Math.max(one, other);
-    }
-
-    private static boolean on() {
-        if (!Utils.settingsReady() || !PatchFamily.Capability.IMAGE_SIZES.installed()) return false;
-        registerMemoryCallbacks(Utils.getContext());
-        HookStatus.invoked(FamilyNames.SHARPER_IMAGES);
-        return Settings.SHARPER_IMAGES.get();
     }
 }

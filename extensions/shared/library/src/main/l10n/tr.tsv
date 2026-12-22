@@ -664,3 +664,6 @@ Hide the HushTumblr shortcut	HushTumblr kısayolunu gizle
 Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Tumblr simgesine uzun bastığında açılan menüden HushTumblr ayarlarını kaldırır. Tumblr logosu, Ana sayfa sekmesi ve Tumblr'ın ayarları bu ekranı açmaya devam eder.
 Hide people shortcuts	Kişi kısayollarını gizle
 Takes the people Tumblr adds out of the menu that opens when you long-press Tumblr's icon. They leave the share sheet's suggestions too.	Tumblr'ın eklediği kişileri, Tumblr simgesine uzun bastığında açılan menüden kaldırır. Paylaşım menüsündeki önerilerden de çıkarlar.
+# context: switch under Sharper images on the Posts page that loads a still frame for animated GIFs in feeds
+Pause feed GIFs	Akıştaki GIF'leri duraklat
+Loads a still frame for animated GIFs in feeds when Tumblr has one. Full-screen view still animates.	Tumblr sunduğunda akışlardaki hareketli GIF'ler için sabit bir kare yükler. Tam ekranda yine hareket ederler.

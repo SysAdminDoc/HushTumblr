@@ -55,6 +55,12 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting FULL_SCREEN_STAYS_ON_BLOG = new BooleanSetting("hushtumblr_full_screen_stays_on_blog", FALSE);
     public static final BooleanSetting TAP_TO_PLAY_FEED_VIDEOS = new BooleanSetting("hushtumblr_tap_to_play_feed_videos", FALSE);
     public static final BooleanSetting SHARPER_IMAGES = new BooleanSetting("hushtumblr_sharper_images", FALSE);
+    /**
+     * Loads a still poster frame for animated GIFs in feeds when Tumblr supplies one, while
+     * full-screen view still animates ({@link app.hushtumblr.extension.tumblr.ui.SharperImages}).
+     * Read with each image size pick, so it needs no restart.
+     */
+    public static final BooleanSetting PAUSE_FEED_GIFS = new BooleanSetting("hushtumblr_pause_feed_gifs", FALSE);
     public static final BooleanSetting COLLAPSE_LONG_POSTS = new BooleanSetting("hushtumblr_collapse_long_posts", FALSE);
     /**
      * An option of {@link #COLLAPSE_LONG_POSTS} (#28): photos stop counting toward the length, so a

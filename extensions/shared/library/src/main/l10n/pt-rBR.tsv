@@ -661,3 +661,6 @@ Hide the HushTumblr shortcut	Ocultar o atalho do HushTumblr
 Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Tira as configurações do HushTumblr do menu que abre quando você toca e segura o ícone do Tumblr. O logo do Tumblr, a aba Início e as configurações do Tumblr continuam abrindo esta tela.
 Hide people shortcuts	Ocultar atalhos de pessoas
 Takes the people Tumblr adds out of the menu that opens when you long-press Tumblr's icon. They leave the share sheet's suggestions too.	Tira as pessoas que o Tumblr adiciona do menu que abre quando você toca e segura o ícone do Tumblr. Elas também saem das sugestões do menu de compartilhamento.
+# context: switch under Sharper images on the Posts page that loads a still frame for animated GIFs in feeds
+Pause feed GIFs	Pausar GIFs nos feeds
+Loads a still frame for animated GIFs in feeds when Tumblr has one. Full-screen view still animates.	Carrega uma imagem estática para GIFs animados nos feeds quando o Tumblr fornece uma. Em tela cheia eles continuam animados.

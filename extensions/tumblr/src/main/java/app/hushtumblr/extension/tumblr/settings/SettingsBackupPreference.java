@@ -573,6 +573,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_full_screen_stays_on_blog": return L10n.t("Full screen stays on the blog");
             case "hushtumblr_tap_to_play_feed_videos": return L10n.t("Tap to play feed videos");
             case "hushtumblr_sharper_images": return L10n.t("Sharper images");
+            case "hushtumblr_pause_feed_gifs": return L10n.t("Pause feed GIFs");
             case "hushtumblr_collapse_long_posts": return L10n.t("Collapse long posts");
             case "hushtumblr_long_posts_skip_photos": return L10n.t("Don't count photos");
             case "hushtumblr_unfold_long_text": return L10n.t("Unfold long text");
