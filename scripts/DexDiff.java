@@ -4521,7 +4521,8 @@ public class DexDiff {
         void dashboardPages(Contract c) {
             if (users(c).stream().noneMatch(this::flag)) return;
             String root = c.strings.get(0), menu = c.strings.get(1), post = c.strings.get(2), wrapper = c.strings.get(3),
-                    timeline = c.strings.get(4), timelineObject = c.strings.get(5), factsHook = c.strings.get(6), factsFace = c.strings.get(7);
+                    timeline = c.strings.get(4), timelineObject = c.strings.get(5), factsHook = c.strings.get(6), factsFace = c.strings.get(7),
+                    note = factsHook.substring(factsHook.indexOf(')') + 1);
             String list = "Ljava/util/List;", payload = "Lcom/tumblr/rumblr/model/Timelineable;";
             String pageReason = "root dashboard page hook changed", cardReason = "root callback bridge changed", factsReason = "dashboard post facts changed";
             for (String type : List.of(post, wrapper, timeline, timelineObject, "Lwjk;")) preserveClass(type);
@@ -4530,18 +4531,18 @@ public class DexDiff {
             if (!dashboardPage(timeline, root, list)) fail(pageReason);
             if (!rootCardStub(menu, timelineObject, payload)) fail(cardReason);
 
-            String factsField = wrapper + "->hushPostFacts:I";
-            Method getter = actual(wrapper + "->hushPostFacts()I");
+            String factsField = wrapper + "->hushPostFacts:" + note;
+            Method getter = actual(wrapper + "->hushPostFacts()" + note);
             List<Instruction> gb = getter == null ? List.of() : instructions(getter);
             boolean facts = implementsBridge(wrapper, factsFace)
-                    && hasField(patched, wrapper, "hushPostFacts", "I", AccessFlags.PRIVATE.getValue() | AccessFlags.FINAL.getValue(), AccessFlags.STATIC.getValue())
-                    && !hasField(clean, wrapper, "hushPostFacts", "I", 0, 0) && getter != null && !isStatic(getter) && AccessFlags.PUBLIC.isSet(getter.getAccessFlags())
-                    && gb.size() == 2 && fieldIs(gb.get(0), Opcode.IGET, factsField, 0, parameter(getter, -1)) && movesTo(gb.get(1), 0, Opcode.RETURN);
+                    && hasField(patched, wrapper, "hushPostFacts", note, AccessFlags.PRIVATE.getValue() | AccessFlags.FINAL.getValue(), AccessFlags.STATIC.getValue())
+                    && !hasField(clean, wrapper, "hushPostFacts", note, 0, 0) && getter != null && !isStatic(getter) && AccessFlags.PUBLIC.isSet(getter.getAccessFlags())
+                    && gb.size() == 2 && fieldIs(gb.get(0), Opcode.IGET_OBJECT, factsField, 0, parameter(getter, -1)) && movesTo(gb.get(1), 0, Opcode.RETURN_OBJECT);
             Method constructor = nativeMethod(wrapper + "-><init>(" + post + ")V", factsReason);
             if (constructor == null) facts = false;
             else {
                 Method m = actual(constructor);
-                // The facts read only the post they're handed. The switches are read where the page is filtered.
+                // The note reads only the post they're handed. The switches are read where the page is filtered.
                 featureControls = false;
                 List<Integer> sites = calls(m, factsHook, 1);
                 featureControls = true;
@@ -4550,14 +4551,14 @@ public class DexDiff {
                 boolean injected = at >= 1 && !isStatic(constructor) && constructor.getImplementation().getRegisterCount() == 9
                         && callIs(get(instructions(constructor), 0), Opcode.INVOKE_DIRECT, "Ljava/lang/Object;-><init>()V", 7)
                         && callIs(get(body, at), Opcode.INVOKE_STATIC, factsHook, 8)
-                        && movesTo(get(body, at + 1), scratch, Opcode.MOVE_RESULT) && scratch >= 0 && scratch < 7 && deadAt(constructor, 1, scratch)
-                        && fieldIs(get(body, at + 2), Opcode.IPUT, factsField, scratch, 7);
+                        && movesTo(get(body, at + 1), scratch, Opcode.MOVE_RESULT_OBJECT) && scratch >= 0 && scratch < 7 && deadAt(constructor, 1, scratch)
+                        && fieldIs(get(body, at + 2), Opcode.IPUT_OBJECT, factsField, scratch, 7);
                 if (injected) { remove(m, at, at + 3); anchor(m, at, 1, factsReason); fallthroughOnly(constructor, 1, factsReason); }
                 facts &= injected;
             }
             ClassDef wrapperClass = patched.classes.get(wrapper);
             if (wrapperClass != null) for (Method m : wrapperClass.getMethods()) for (Instruction i : instructions(m))
-                if (i.getOpcode() == Opcode.IPUT && factsField.equals(String.valueOf(reference(i)))
+                if (i.getOpcode() == Opcode.IPUT_OBJECT && factsField.equals(String.valueOf(reference(i)))
                         && (constructor == null || !m.toString().equals(constructor.toString()))) facts = false;
             if (!facts) fail(factsReason);
         }

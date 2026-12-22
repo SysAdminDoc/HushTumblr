@@ -51,6 +51,7 @@
 * Manage muted posts now offers account-scoped **Export JSON** and **Import JSON** actions with validation, merging and one-step Undo while keeping regular settings backups free of account data.
 * New **Pause feed GIFs** switch under Sharper images on the Posts page, off by default. It loads a still poster frame for animated GIFs in feeds when Tumblr supplies one while keeping full-screen view animated.
 * New **Always show reblogs from these blogs** list under Hide reblogs on the Feed page, persisted in settings backups, so reblogs from listed blogs stay visible while other post filters still apply.
+* **Hide reblogs of your posts** works on a real dashboard now. A post card doesn't keep the names of the blogs a reblog came through, so the switch had nothing to compare and left every reblog in place. The names are noted while the card is built.
 
 ## 0.0.13 (2026-12-12)
 
