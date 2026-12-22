@@ -901,7 +901,9 @@ public final class FeatureDexFixture {
             build.add(new ImmutableInstruction21c(Opcode.SGET, 1, new ImmutableFieldReference(label.substring(0, label.indexOf("->")), label.substring(label.indexOf("->") + 2), "I")));
             boolean hooked = !variant.equals("clean") && !(variant.equals("missing-menu") && n == 1);
             count.add(new ImmutableInstruction21c(Opcode.SGET_OBJECT, 0, where));
-            count.add(new ImmutableInstruction22t(Opcode.IF_NE, 3, 0, hooked ? 11 : 7));
+            count.add(new ImmutableInstruction22t(Opcode.IF_NE, 3, 0, hooked ? 12 : 8));
+            // A number that isn't the count, for "wrong-count" to hand over.
+            count.add(new ImmutableInstruction11n(Opcode.CONST_4, 0, 0));
             count.add(invoke(Opcode.INVOKE_INTERFACE, ref(counts, "of" + row, "I"), 2));
             count.add(new ImmutableInstruction11x(Opcode.MOVE_RESULT, 1));
             // "swapped-menu" sends Home's count through the Activity switch and the other way round.

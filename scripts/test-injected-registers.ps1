@@ -966,6 +966,20 @@ try {
         'feature-activity-missing-bridge' = $false
         'feature-activity-wrong-getter' = $false
         'feature-activity-wrong-null-target' = $false
+        'feature-activity-mutual-missing-item' = $false
+        'feature-activity-mutual-wrong-flag' = $false
+        'feature-activity-mutual-missing-request' = $false
+        'feature-activity-mutual-late-request' = $false
+        'feature-activity-mutual-lost-request' = $false
+        'feature-activity-mutual-missing-label' = $false
+        'feature-activity-mutual-lost-label' = $false
+        'feature-activity-muted-missing-item' = $false
+        'feature-activity-muted-wrong-flag' = $false
+        'feature-activity-muted-wrong-post' = $false
+        'feature-activity-paging-missing-empty' = $false
+        'feature-activity-paging-lost-empty' = $false
+        'feature-activity-paging-missing-link' = $false
+        'feature-activity-paging-late-link' = $false
     }
     foreach ($family in $families) {
         if ($family.Caps.Count -eq 0) {
