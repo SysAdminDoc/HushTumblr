@@ -112,7 +112,8 @@ function Get-SourcesNewerThanBundle {
         the patches module and its submodules (patches/src/main, patches/<submodule>/src/main,
         the compile-only stubs among them, whose constants can be inlined into patch code), the
         sources of every extension module (extensions/<module>/src/main and
-        extensions/<module>/<submodule>/src/main), the Gradle files that shape them, the R8
+        extensions/<module>/<submodule>/src/main), the Gradle files that shape them (the scripts
+        in patches/gradle that patches/build.gradle.kts applies among them), the R8
         rules (*.pro at extensions/ and in each module, extensions/proguard-rules.pro being the
         one every extension's R8 step reads), and NOTICE, which :extensions:tumblr compiles
         into the payload for its Licenses row. Build output is never under src/main, so it is not
@@ -144,7 +145,8 @@ function Get-SourcesNewerThanBundle {
     }
     foreach ($dir in $moduleDirs) {
         $sourceRoots += Join-Path $dir.FullName 'src/main'
-        $gradleFiles += Join-Path $dir.FullName 'build.gradle.kts'
+        $gradleFiles += @(Get-ChildItem -LiteralPath $dir.FullName -File -Filter '*.gradle.kts' |
+            ForEach-Object FullName)
         $ruleDirs += $dir.FullName
     }
     foreach ($dir in $ruleDirs) {
@@ -2610,7 +2612,7 @@ function Get-BundleSignature {
         The MorpheSig1 signature in a bundle's zip comment, or $null when it has none.
     .DESCRIPTION
         The comment is "MorpheSig1 <public key> <signature>", both Base64, written by the build
-        (patches/build.gradle.kts signBundle, the same bytes PatchBundleSignature.sign writes).
+        (patches/gradle/release-bundle.gradle.kts signBundle, the same bytes PatchBundleSignature.sign writes).
         This reads the shape only. The build verifies its own signature before it keeps it, and
         Morphe's patcher verifies it again when a Manager loads the bundle.
     #>

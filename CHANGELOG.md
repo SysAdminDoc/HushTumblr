@@ -52,6 +52,8 @@
 * New **Pause feed GIFs** switch under Sharper images on the Posts page, off by default. It loads a still poster frame for animated GIFs in feeds when Tumblr supplies one while keeping full-screen view animated.
 * New **Always show reblogs from these blogs** list under Hide reblogs on the Feed page, persisted in settings backups, so reblogs from listed blogs stay visible while other post filters still apply.
 * **Hide reblogs of your posts** works on a real dashboard now. A post card doesn't keep the names of the blogs a reblog came through, so the switch had nothing to compare and left every reblog in place. The names are noted while the card is built.
+* **Tooling:** The patches build script is split up. The Bouncy Castle checks, the release bundle and the SBOM each have a file of their own, and the bundle that comes out is the same byte for byte.
+* **Tooling:** The tests that only tested the build and release scripts are gone, along with the fixtures and hook steps that ran them. The scripts themselves work as before.
 
 ## 0.0.13 (2026-12-12)
 
