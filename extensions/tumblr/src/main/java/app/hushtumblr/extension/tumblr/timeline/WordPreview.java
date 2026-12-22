@@ -132,6 +132,12 @@ public final class WordPreview {
             return null;
         }
 
+        @Nullable
+        @Override
+        public String hushBlogName() {
+            return null;
+        }
+
         private static List<?> blocks(@Nullable String text) {
             if (text == null || text.isEmpty()) return Collections.emptyList();
             HushText block = () -> text;

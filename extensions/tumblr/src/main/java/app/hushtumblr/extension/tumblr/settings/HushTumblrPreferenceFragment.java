@@ -142,6 +142,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
     /** The Words to hide row's key. The list itself is {@link TextSettings#HIDDEN_WORDS}. */
     static final String HIDDEN_WORDS_ROW = "action_hidden_words";
     static final String ALLOWED_WORDS_ROW = "action_allowed_words";
+    static final String REBLOG_ALLOWED_BLOGS_ROW = "action_reblog_allowed_blogs";
     static final String TAB_ORDER_ROW = "action_tab_order";
     /** The Collapsed post length row's key. What it picked is {@link TextSettings#LONG_POST_SIZE}. */
     static final String LONG_POST_SIZE_ROW = "action_long_post_size";
@@ -560,6 +561,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         if (words != null) words.setSummary(wordsSummary(TextSettings.HIDDEN_WORDS.savedValue()));
         Preference allowed = findPreference(ALLOWED_WORDS_ROW);
         if (allowed != null) allowed.setSummary(wordsSummary(TextSettings.ALLOWED_WORDS.savedValue()));
+        Preference reblogBlogs = findPreference(REBLOG_ALLOWED_BLOGS_ROW);
+        if (reblogBlogs != null) reblogBlogs.setSummary(WordListEditor.blogSummary(TextSettings.REBLOG_ALLOWED_BLOGS.savedValue()));
         Preference tabs = findPreference(TAB_ORDER_ROW);
         if (tabs != null) tabs.setSummary(tabOrderSummary(TextSettings.TAB_ORDER.savedValue()));
         Preference size = findPreference(LONG_POST_SIZE_ROW);
@@ -664,6 +667,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Keep reblogs in communities"),
                     L10n.t("When reblogs are hidden, keep ones shared to a community. Other post filters still apply."),
                     SettingsIcons.BLOCK);
+            if (build.contains(PatchFamily.HIDE_REBLOGS)) {
+                feed.addPreference(mark(wordListEditor.reblogAllowedBlogsRow(context), SettingsIcons.BLOCK));
+            }
             patchToggle(feed, context, build, PatchFamily.HIDE_OWN_REBLOGS, Settings.HIDE_OWN_REBLOGS,
                     L10n.t("Hide your own reblogs"), L10n.t("Takes the reblogs you made out of your dashboard. "
                         + "Your blog and the rest of Tumblr still show them."), SettingsIcons.BLOCK);

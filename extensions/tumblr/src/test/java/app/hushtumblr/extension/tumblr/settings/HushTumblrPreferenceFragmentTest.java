@@ -242,6 +242,7 @@ public class HushTumblrPreferenceFragmentTest {
         Map<String, PatchFamily> editors = new LinkedHashMap<>();
         editors.put(HushTumblrPreferenceFragment.HIDDEN_WORDS_ROW, PatchFamily.HIDE_POSTS_WITH_WORDS);
         editors.put(HushTumblrPreferenceFragment.ALLOWED_WORDS_ROW, PatchFamily.HIDE_POSTS_WITH_WORDS);
+        editors.put(HushTumblrPreferenceFragment.REBLOG_ALLOWED_BLOGS_ROW, PatchFamily.HIDE_REBLOGS);
         editors.put(HushTumblrPreferenceFragment.TAB_ORDER_ROW, PatchFamily.REORDER_TABS);
         editors.put(HushTumblrPreferenceFragment.FONT_FILE_ROW, PatchFamily.APP_FONT);
         editors.put(HushTumblrPreferenceFragment.PHONE_FONT_ROW, PatchFamily.APP_FONT);

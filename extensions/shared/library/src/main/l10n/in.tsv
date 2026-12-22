@@ -667,3 +667,11 @@ Takes the people Tumblr adds out of the menu that opens when you long-press Tumb
 # context: switch under Sharper images on the Posts page that loads a still frame for animated GIFs in feeds
 Pause feed GIFs	Jeda GIF di beranda
 Loads a still frame for animated GIFs in feeds when Tumblr has one. Full-screen view still animates.	Memuat gambar diam untuk GIF animasi di beranda saat Tumblr menyediakannya. Tampilan layar penuh tetap bergerak.
+# context: row under Hide reblogs on the Feed page to keep reblogs from listed blogs
+Always show reblogs from these blogs	Selalu tampilkan reblog dari blog ini
+One blog name a line	Satu nama blog per baris
+When reblogs are hidden, keep reblogs from these blogs. Other post filters still apply.	Saat reblog disembunyikan, tetap tampilkan reblog dari blog ini. Filter postingan lain tetap berlaku.
+Enter valid Tumblr blog names, one a line.	Masukkan nama blog Tumblr yang valid, satu per baris.
+Blogs saved	Blog disimpan
+The list is empty. Tap to add blog names.	Daftar kosong. Ketuk untuk menambahkan nama blog.
+Always shows reblogs from: %1$s	Selalu menampilkan reblog dari: %1$s

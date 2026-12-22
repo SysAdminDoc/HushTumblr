@@ -667,3 +667,11 @@ Takes the people Tumblr adds out of the menu that opens when you long-press Tumb
 # context: switch under Sharper images on the Posts page that loads a still frame for animated GIFs in feeds
 Pause feed GIFs	GIFs im Feed pausieren
 Loads a still frame for animated GIFs in feeds when Tumblr has one. Full-screen view still animates.	Lädt für animierte GIFs in Feeds ein Standbild, wenn Tumblr eines anbietet. Im Vollbild werden sie weiter animiert.
+# context: row under Hide reblogs on the Feed page to keep reblogs from listed blogs
+Always show reblogs from these blogs	Reblogs dieser Blogs immer anzeigen
+One blog name a line	Ein Blogname pro Zeile
+When reblogs are hidden, keep reblogs from these blogs. Other post filters still apply.	Wenn Reblogs ausgeblendet sind, werden Reblogs dieser Blogs behalten. Andere Beitragsfilter gelten weiterhin.
+Enter valid Tumblr blog names, one a line.	Gib gültige Tumblr-Blognamen ein, einen pro Zeile.
+Blogs saved	Blogs gespeichert
+The list is empty. Tap to add blog names.	Die Liste ist leer. Tippe, um Blognamen hinzuzufügen.
+Always shows reblogs from: %1$s	Zeigt Reblogs immer an von: %1$s

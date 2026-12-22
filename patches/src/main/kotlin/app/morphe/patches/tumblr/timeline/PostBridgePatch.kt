@@ -88,6 +88,7 @@ internal val POST_BRIDGES = listOf(
             BridgeGetter("hushTags", "tags", LIST),
             BridgeGetter("hushSummary", "summary", STRING),
             BridgeGetter("hushRebloggedFrom", "reblogged_from_id", STRING),
+            BridgeGetter("hushBlogName", "blog_name", STRING),
         ),
     ),
     ModelBridge(REBLOG_TRAIL, HUSH_TRAIL, listOf(BridgeGetter("hushContent", "content", LIST))),

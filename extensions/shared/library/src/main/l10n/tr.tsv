@@ -667,3 +667,11 @@ Takes the people Tumblr adds out of the menu that opens when you long-press Tumb
 # context: switch under Sharper images on the Posts page that loads a still frame for animated GIFs in feeds
 Pause feed GIFs	Akıştaki GIF'leri duraklat
 Loads a still frame for animated GIFs in feeds when Tumblr has one. Full-screen view still animates.	Tumblr sunduğunda akışlardaki hareketli GIF'ler için sabit bir kare yükler. Tam ekranda yine hareket ederler.
+# context: row under Hide reblogs on the Feed page to keep reblogs from listed blogs
+Always show reblogs from these blogs	Bu blogların yeniden bloglamalarını her zaman göster
+One blog name a line	Her satıra bir blog adı
+When reblogs are hidden, keep reblogs from these blogs. Other post filters still apply.	Yeniden bloglamalar gizliyken bu blogların yeniden bloglamalarını gösterir. Diğer gönderi filtreleri geçerli kalır.
+Enter valid Tumblr blog names, one a line.	Her satıra bir tane olacak şekilde geçerli Tumblr blog adları girin.
+Blogs saved	Bloglar kaydedildi
+The list is empty. Tap to add blog names.	Liste boş. Blog adları eklemek için dokunun.
+Always shows reblogs from: %1$s	Yeniden bloglamaları her zaman gösterilenler: %1$s

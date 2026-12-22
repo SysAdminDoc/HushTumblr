@@ -887,6 +887,7 @@ public class PausedHooksTest {
             return option == Settings.KEEP_TAGGED_REBLOGS || option == Settings.KEEP_REBLOGS_WITH_CONTENT
                     || option == Settings.KEEP_COMMUNITY_REBLOGS ? "100" : null;
         }
+        @Override public String hushBlogName() { return null; }
     }
 
     /**

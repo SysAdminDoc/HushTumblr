@@ -52,6 +52,7 @@ import app.hushtumblr.extension.shared.settings.Setting;
 import app.hushtumblr.extension.shared.settings.SettingsJson;
 import app.hushtumblr.extension.shared.settings.StringSetting;
 import app.hushtumblr.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.hushtumblr.extension.tumblr.timeline.PostRules;
 import app.hushtumblr.extension.tumblr.ui.BottomBarTabs;
 
 /**
@@ -208,6 +209,7 @@ public final class SettingsBackup {
     static final List<StringSetting> TEXT_ALLOWLIST = Collections.unmodifiableList(Arrays.asList(
             TextSettings.HIDDEN_WORDS,
             TextSettings.ALLOWED_WORDS,
+            TextSettings.REBLOG_ALLOWED_BLOGS,
             TextSettings.TAB_ORDER,
             TextSettings.LONG_POST_SIZE,
             TextSettings.TEXT_SIZE_PERCENT));
@@ -598,6 +600,9 @@ public final class SettingsBackup {
     private static String asRead(StringSetting setting, String value) {
         if (setting == TextSettings.LONG_POST_SIZE && textValue(setting, value) == null) return setting.defaultValue;
         if (setting == TextSettings.TEXT_SIZE_PERCENT && textValue(setting, value) == null) return setting.defaultValue;
+        if (setting == TextSettings.REBLOG_ALLOWED_BLOGS) {
+            return String.join("\n", PostRules.blogList(value));
+        }
         return value;
     }
 
@@ -630,6 +635,7 @@ public final class SettingsBackup {
         if (!(value instanceof String)) return null;
         String text = (String) value;
         if (setting == TextSettings.HIDDEN_WORDS || setting == TextSettings.ALLOWED_WORDS) return text.trim();
+        if (setting == TextSettings.REBLOG_ALLOWED_BLOGS) return PostRules.validateBlogList(text);
         if (setting == TextSettings.LONG_POST_SIZE) return TextSettings.LONG_POST_SIZES.contains(text) ? text : null;
         if (setting == TextSettings.TEXT_SIZE_PERCENT) return TextSettings.TEXT_SIZES.contains(text) ? text : null;
         if (setting == TextSettings.TAB_ORDER) {

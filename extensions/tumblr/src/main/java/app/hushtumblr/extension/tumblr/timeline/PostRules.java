@@ -18,6 +18,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
 
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
 import app.hushtumblr.extension.shared.settings.BooleanSetting;
@@ -62,10 +63,14 @@ public final class PostRules {
 
     enum Kind { VIDEO, PHOTO, TEXT }
 
+    /** Tumblr blog-name pattern (lowercase ASCII letters, digits, hyphens, up to 64 chars). */
+    private static final Pattern BLOG_NAME = Pattern.compile("[a-z0-9-]{1,64}");
+
     final boolean reblogs;
     final boolean keepTaggedReblogs;
     final boolean keepReblogsWithContent;
     final boolean keepCommunityReblogs;
+    final Set<String> reblogAllowedBlogs;
     final boolean video;
     final boolean photo;
     final boolean text;
@@ -81,10 +86,19 @@ public final class PostRules {
     PostRules(boolean reblogs, boolean keepTaggedReblogs, boolean keepReblogsWithContent,
               boolean keepCommunityReblogs, boolean video, boolean photo, boolean text, List<String> words, List<String> allowedWords, boolean wordsCurrentText,
               boolean wordsReblogTrail, boolean wordsTags, boolean wordsSummary, boolean filtered) {
+        this(reblogs, keepTaggedReblogs, keepReblogsWithContent, keepCommunityReblogs, Collections.emptySet(),
+                video, photo, text, words, allowedWords, wordsCurrentText, wordsReblogTrail, wordsTags, wordsSummary, filtered);
+    }
+
+    PostRules(boolean reblogs, boolean keepTaggedReblogs, boolean keepReblogsWithContent,
+              boolean keepCommunityReblogs, Set<String> reblogAllowedBlogs, boolean video, boolean photo, boolean text,
+              List<String> words, List<String> allowedWords, boolean wordsCurrentText,
+              boolean wordsReblogTrail, boolean wordsTags, boolean wordsSummary, boolean filtered) {
         this.reblogs = reblogs;
         this.keepTaggedReblogs = keepTaggedReblogs;
         this.keepReblogsWithContent = keepReblogsWithContent;
         this.keepCommunityReblogs = keepCommunityReblogs;
+        this.reblogAllowedBlogs = reblogAllowedBlogs;
         this.video = video;
         this.photo = photo;
         this.text = text;
@@ -105,6 +119,8 @@ public final class PostRules {
     private static volatile Parsed parsed;
     @Nullable
     private static volatile Parsed allowedParsed;
+    @Nullable
+    private static volatile ParsedBlogs allowedBlogsParsed;
 
     /** The post switches on now, or null when none is. Throws for TimelineFilter to report. */
     @Nullable
@@ -123,9 +139,10 @@ public final class PostRules {
                 Settings.HIDE_FILTERED_POSTS);
         if (!reblogs && !video && !photo && !text && words.isEmpty() && !filtered) return null;
         List<String> allowed = words.isEmpty() ? Collections.emptyList() : cachedWordList(TextSettings.ALLOWED_WORDS.get(), true);
+        Set<String> allowedBlogs = reblogs ? cachedBlogSet(TextSettings.REBLOG_ALLOWED_BLOGS.get()) : Collections.emptySet();
         return new PostRules(reblogs, reblogs && Settings.KEEP_TAGGED_REBLOGS.get(),
                 reblogs && Settings.KEEP_REBLOGS_WITH_CONTENT.get(),
-                reblogs && Settings.KEEP_COMMUNITY_REBLOGS.get(), video, photo, text,
+                reblogs && Settings.KEEP_COMMUNITY_REBLOGS.get(), allowedBlogs, video, photo, text,
                 words, allowed, current, trail, tags, summary, filtered);
     }
 
@@ -160,7 +177,8 @@ public final class PostRules {
                 ? post.hushTrail() : null;
         if (reblogs && isReblog(post, trail) && !(keepTaggedReblogs && hasCurrentTags(post))
                 && !(keepReblogsWithContent && hasCurrentContent(post))
-                && !(keepCommunityReblogs && isCommunityPost(payload))) return FamilyNames.HIDE_REBLOGS;
+                && !(keepCommunityReblogs && isCommunityPost(payload))
+                && !isAllowedReblogBlog(post)) return FamilyNames.HIDE_REBLOGS;
         if (video || photo || text) {
             Kind kind = kindOf(post, trail);
             if (video && kind == Kind.VIDEO) return FamilyNames.HIDE_VIDEO_POSTS;
@@ -493,6 +511,72 @@ public final class PostRules {
         return Collections.unmodifiableList(new ArrayList<>(words));
     }
 
+    private boolean isAllowedReblogBlog(HushPost post) {
+        if (reblogAllowedBlogs.isEmpty()) return false;
+        String blog = normalizeBlogName(post.hushBlogName());
+        return blog != null && reblogAllowedBlogs.contains(blog);
+    }
+
+    /**
+     * Normalizes a Tumblr blog name: trims whitespace, lowercases, strips optional leading '@' and
+     * optional trailing ".tumblr.com", and validates against Tumblr's hostname rules. Returns null
+     * if blank or malformed.
+     */
+    @Nullable
+    public static String normalizeBlogName(@Nullable String raw) {
+        if (raw == null) return null;
+        String name = raw.trim().toLowerCase(Locale.ROOT);
+        if (name.startsWith("@")) name = name.substring(1).trim();
+        if (name.endsWith(".tumblr.com")) name = name.substring(0, name.length() - ".tumblr.com".length()).trim();
+        if (name.isEmpty() || name.startsWith("-") || name.endsWith("-") || !BLOG_NAME.matcher(name).matches()) {
+            return null;
+        }
+        return name;
+    }
+
+    /**
+     * Validates a blog-allowlist string (newline or comma separated) as saved by its editor or read
+     * from a settings backup. Returns the canonical newline-joined lowercased list (empty string if
+     * no entries), or null if any non-blank token is not a valid Tumblr blog name.
+     */
+    @Nullable
+    public static String validateBlogList(@Nullable String raw) {
+        if (raw == null) return null;
+        if (raw.trim().isEmpty()) return "";
+        Set<String> blogs = new LinkedHashSet<>();
+        for (String entry : raw.split("[,\\n\\r]")) {
+            String trimmed = entry.trim();
+            if (trimmed.isEmpty()) continue;
+            String normalized = normalizeBlogName(trimmed);
+            if (normalized == null) return null;
+            blogs.add(normalized);
+        }
+        return String.join("\n", blogs);
+    }
+
+    /**
+     * Valid normalized blog names in [saved], deduplicated in order. Malformed entries are ignored
+     * so corrupted preferences never throw during feed filtering.
+     */
+    public static List<String> blogList(@Nullable String saved) {
+        if (saved == null || saved.trim().isEmpty()) return Collections.emptyList();
+        Set<String> blogs = new LinkedHashSet<>();
+        for (String entry : saved.split("[,\\n\\r]")) {
+            String normalized = normalizeBlogName(entry);
+            if (normalized != null) blogs.add(normalized);
+        }
+        return Collections.unmodifiableList(new ArrayList<>(blogs));
+    }
+
+    private static Set<String> cachedBlogSet(@Nullable String saved) {
+        if (saved == null || saved.trim().isEmpty()) return Collections.emptySet();
+        ParsedBlogs last = allowedBlogsParsed;
+        if (last != null && last.saved.equals(saved)) return last.blogs;
+        Set<String> blogs = Collections.unmodifiableSet(new LinkedHashSet<>(blogList(saved)));
+        allowedBlogsParsed = new ParsedBlogs(saved, blogs);
+        return blogs;
+    }
+
     private static final class Parsed {
         final String saved;
         final List<String> words;
@@ -500,6 +584,16 @@ public final class PostRules {
         Parsed(String saved, List<String> words) {
             this.saved = saved;
             this.words = words;
+        }
+    }
+
+    private static final class ParsedBlogs {
+        final String saved;
+        final Set<String> blogs;
+
+        ParsedBlogs(String saved, Set<String> blogs) {
+            this.saved = saved;
+            this.blogs = blogs;
         }
     }
 }

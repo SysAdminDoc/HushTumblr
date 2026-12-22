@@ -581,6 +581,45 @@ public class SettingsBackupTest {
         assertEquals("20", TextSettings.LONG_POST_SIZE.persistedValue());
     }
 
+    @Test
+    public void reblogAllowedBlogsExportsImportsValidatesAndSupportsUndo() throws Exception {
+        TextSettings.REBLOG_ALLOWED_BLOGS.save("art-blog\ncurator");
+        String file = SettingsBackup.create();
+        assertEquals("art-blog\ncurator",
+                new JSONObject(file).getJSONObject("text").get(TextSettings.REBLOG_ALLOWED_BLOGS.key));
+
+        TextSettings.REBLOG_ALLOWED_BLOGS.save("");
+        SettingsBackup.Snapshot snapshot = SettingsBackup.parse(file);
+        assertEquals(0, snapshot.unknown);
+        assertTrue(snapshot.skipped.isEmpty());
+        assertEquals(1, SettingsBackup.apply(snapshot));
+        assertEquals("art-blog\ncurator", TextSettings.REBLOG_ALLOWED_BLOGS.persistedValue());
+        assertEquals(SettingsBackup.UndoResult.UNDONE, SettingsBackup.undo());
+        assertEquals("", TextSettings.REBLOG_ALLOWED_BLOGS.persistedValue());
+        SettingsBackup.discardUndo();
+
+        // Case-insensitive and trimmed entries normalize cleanly on import.
+        JSONObject normalized = new JSONObject(file);
+        normalized.getJSONObject("text").put(TextSettings.REBLOG_ALLOWED_BLOGS.key, " @Art-Blog.tumblr.com , CURATOR ");
+        snapshot = SettingsBackup.parse(normalized.toString());
+        assertTrue(snapshot.skipped.isEmpty());
+        SettingsBackup.apply(snapshot);
+        assertEquals("art-blog\ncurator", TextSettings.REBLOG_ALLOWED_BLOGS.persistedValue());
+        SettingsBackup.discardUndo();
+
+        // Malformed blog names are skipped without blocking the rest of the backup.
+        for (Object badValue : new Object[]{"not a blog!", "-bad", "bad-", 42, JSONObject.NULL}) {
+            JSONObject bad = new JSONObject(file);
+            bad.getJSONObject("text").put(TextSettings.REBLOG_ALLOWED_BLOGS.key, badValue);
+            snapshot = SettingsBackup.parse(bad.toString());
+            assertEquals(String.valueOf(badValue),
+                    Collections.singletonList(TextSettings.REBLOG_ALLOWED_BLOGS), snapshot.skipped);
+            SettingsBackup.apply(snapshot);
+            assertEquals("art-blog\ncurator", TextSettings.REBLOG_ALLOWED_BLOGS.persistedValue());
+            SettingsBackup.discardUndo();
+        }
+    }
+
     /**
      * #23: the text size goes out and comes back, reads in the preview as a percentage, and only a
      * size its row offers imports.
