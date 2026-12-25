@@ -660,6 +660,18 @@ your folder	votre dossier
 This phone has no folder picker, so files keep going to Downloads.	Ce téléphone n'a pas de sélecteur de dossiers, les fichiers continuent donc d'aller dans Téléchargements.
 Couldn't open the folder picker. Try again.	Impossible d'ouvrir le sélecteur de dossiers. Réessayez.
 Couldn't use that folder. Try another one.	Impossible d'utiliser ce dossier. Essayez-en un autre.
+# context: a row title in Pause, backup and diagnostics, and the title of its list: a copy of the settings file kept in a folder the person picks, updated after each change.
+Auto-export settings	Exporter les réglages automatiquement
+# context: the Auto-export settings row while it's off.
+Keeps a copy of your settings in a folder you pick and updates it after every change, so they survive an uninstall. Tap to pick a folder.	Garde une copie de vos réglages dans le dossier de votre choix et la met à jour après chaque changement, pour qu'ils survivent à une désinstallation. Appuyez pour choisir un dossier.
+# context: %1$s is a folder's name, %2$s the copy's file name, hushtumblr-settings-auto.json.
+Your settings are copied to %1$s as %2$s after every change. Tap to change.	Vos réglages sont copiés dans %1$s sous le nom %2$s après chaque changement. Appuyez pour changer.
+# context: %1$s is the name of a folder that's gone or that Android closed to Tumblr.
+Tumblr can't write to %1$s anymore, so your settings aren't being copied. Tap to pick a folder again.	Tumblr ne peut plus écrire dans %1$s, vos réglages ne sont donc pas copiés. Appuyez pour choisir à nouveau un dossier.
+# context: %1$s is a folder's name. The last automatic copy of the settings file couldn't be written there.
+The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.	La dernière copie dans %1$s n'a pas été enregistrée. Vérifiez que le dossier existe toujours, ou appuyez pour en choisir un autre.
+# context: the Auto-export settings row, on a phone without Android's folder picker.
+This phone has no folder picker, so there's no folder to copy your settings to.	Ce téléphone n'a pas de sélecteur de dossiers, il n'y a donc aucun dossier où copier vos réglages.
 # context: a choice in Tumblr's own photo menu, under Download photo. %1$d is 2 or more.
 Download all %1$d photos	Télécharger les %1$d photos
 # context: %1$s is a folder's name.

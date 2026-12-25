@@ -1859,7 +1859,7 @@ public class SettingsBackupTest {
             assertEquals("application/json", started.intent.getType());
             assertTrue(started.intent.hasCategory(Intent.CATEGORY_OPENABLE));
             String name = started.intent.getStringExtra(Intent.EXTRA_TITLE);
-            assertTrue("the picker would suggest " + name, name.matches("hushtumblr-settings-\\d{8}-\\d{6}\\.json"));
+            assertTrue("the picker would suggest " + name, name.matches("hushtumblr-settings-(\\S+-)?\\d{8}-\\d{6}\\.json"));
 
             Uri uri = SettingsFileProvider.put(AUTHORITY, "export.json", new byte[0]);
             shadowOf(activity).receiveResult(started.intent, Activity.RESULT_OK, new Intent().setData(uri));
@@ -1869,6 +1869,17 @@ public class SettingsBackupTest {
             assertEquals(SettingsBackup.create(), new String(SettingsFileProvider.get(uri), StandardCharsets.UTF_8));
             assertTrue(page.findPreference(EXPORT_ROW).isEnabled());
         }
+    }
+
+    /** A file's name says which HushTumblr and which Tumblr wrote it. */
+    @Test
+    public void anExportsNameCarriesBothVersions() {
+        assertEquals("hushtumblr-settings-0.0.14-tumblr-47.7.0.108-20261225-101500.json",
+                SettingsBackupPreference.exportName("0.0.14", "47.7.0.108", "20261225-101500"));
+        assertEquals("hushtumblr-settings-0.0.14_dev-tumblr-47.7.0.108-20261225-101500.json",
+                SettingsBackupPreference.exportName("0.0.14 dev", "47.7.0.108", "20261225-101500"));
+        assertEquals("hushtumblr-settings-20261225-101500.json",
+                SettingsBackupPreference.exportName("", null, "20261225-101500"));
     }
 
     /** What Export writes is what Import takes back, through both pickers, every switch included. */

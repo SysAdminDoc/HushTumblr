@@ -167,6 +167,12 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
     /** The folder picker's request, one past {@link #FONT_FILE}. */
     static final int SAVE_FOLDER = 7315;
 
+    /** The Auto-export settings row's key. What it picked is {@link TextSettings#AUTO_EXPORT_FOLDER}. */
+    static final String AUTO_EXPORT_ROW = "action_auto_export";
+
+    /** Its folder picker's request, one past {@link #SAVE_FOLDER}. */
+    static final int AUTO_EXPORT = 7316;
+
     /** Thrown by the next initialize() and then cleared: how a test reaches the recovery page. */
     static volatile RuntimeException failNextInitialization;
 
@@ -187,7 +193,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
 
     private final WordListEditor wordListEditor = new WordListEditor(this);
     private final AppFontController appFontController = new AppFontController(this);
-    private final SaveFolderController saveFolderController = new SaveFolderController(this);
+    private final SaveFolderController saveFolderController = SaveFolderController.saves(this);
+    private final SaveFolderController autoExportController = SaveFolderController.autoExport(this);
     private final TabOrderEditor tabOrderEditor = new TabOrderEditor(this);
 
     @Nullable static Consumer<Runnable> editWorkerForTests;
@@ -560,7 +567,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         // Picked or cancelled, a screen reader goes back to the row that opened the picker.
         if (navigation != null) {
             navigation.focusOnReturn(requestCode == FONT_FILE ? FONT_FILE_ROW : requestCode == SAVE_FOLDER ? SAVE_FOLDER_ROW
-                    : SettingsBackupPreference.rowFor(requestCode));
+                    : requestCode == AUTO_EXPORT ? AUTO_EXPORT_ROW : SettingsBackupPreference.rowFor(requestCode));
         }
         if (requestCode == FONT_FILE) {
             appFontController.onFontFilePicked(resultCode, data);
@@ -568,6 +575,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         }
         if (requestCode == SAVE_FOLDER) {
             saveFolderController.onFolderPicked(resultCode, data);
+            return;
+        }
+        if (requestCode == AUTO_EXPORT) {
+            autoExportController.onFolderPicked(resultCode, data);
             return;
         }
         SettingsBackupPreference.onResult(this, requestCode, resultCode, data);
@@ -594,6 +605,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         if (textSize != null) textSize.setSummary(textSizeSummary(TextSettings.TEXT_SIZE_PERCENT.savedValue()));
         Preference saveFolder = findPreference(SAVE_FOLDER_ROW);
         if (saveFolder != null) saveFolder.setSummary(SaveFolderController.summary(getContext()));
+        Preference autoExport = findPreference(AUTO_EXPORT_ROW);
+        if (autoExport != null) autoExport.setSummary(SaveFolderController.autoExportSummary(getContext()));
         String font = TextSettings.APP_FONT_FILE.savedValue();
         Preference fontFile = findPreference(FONT_FILE_ROW);
         if (fontFile != null) fontFile.setSummary(AppFontController.fontFileSummary(font));
@@ -1155,6 +1168,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         hushtumblr.addPreference(mark(new BackupRow(this, context, SettingsBackupPreference.UNDO,
                 L10n.t("Undo import"),
                 L10n.t("There's no import to undo.")), SettingsIcons.UPDATES));
+        hushtumblr.addPreference(mark(autoExportController.row(context), SettingsIcons.EXPORT));
         // Debug logging also fills the exported report and turns on error toasts (Logger).
         hushtumblr.addPreference(mark(toggle(context, BaseSettings.DEBUG, L10n.t("Debug logging"),
                 L10n.t("Record patch activity and show errors for a bug report. Leave off during normal use.")), SettingsIcons.BUG));

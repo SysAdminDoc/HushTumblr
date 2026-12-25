@@ -659,6 +659,18 @@ your folder	sua pasta
 This phone has no folder picker, so files keep going to Downloads.	Este celular não tem seletor de pastas, então os arquivos continuam indo para Downloads.
 Couldn't open the folder picker. Try again.	Não foi possível abrir o seletor de pastas. Tente de novo.
 Couldn't use that folder. Try another one.	Não foi possível usar essa pasta. Tente outra.
+# context: a row title in Pause, backup and diagnostics, and the title of its list: a copy of the settings file kept in a folder the person picks, updated after each change.
+Auto-export settings	Exportar configurações automaticamente
+# context: the Auto-export settings row while it's off.
+Keeps a copy of your settings in a folder you pick and updates it after every change, so they survive an uninstall. Tap to pick a folder.	Mantém uma cópia das suas configurações na pasta que você escolher e a atualiza a cada mudança, para que elas sobrevivam a uma desinstalação. Toque para escolher uma pasta.
+# context: %1$s is a folder's name, %2$s the copy's file name, hushtumblr-settings-auto.json.
+Your settings are copied to %1$s as %2$s after every change. Tap to change.	Suas configurações são copiadas para %1$s como %2$s a cada mudança. Toque para mudar.
+# context: %1$s is the name of a folder that's gone or that Android closed to Tumblr.
+Tumblr can't write to %1$s anymore, so your settings aren't being copied. Tap to pick a folder again.	O Tumblr não consegue mais gravar em %1$s, então suas configurações não estão sendo copiadas. Toque para escolher uma pasta de novo.
+# context: %1$s is a folder's name. The last automatic copy of the settings file couldn't be written there.
+The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.	A última cópia em %1$s não foi salva. Confira se a pasta ainda existe ou toque para escolher outra.
+# context: the Auto-export settings row, on a phone without Android's folder picker.
+This phone has no folder picker, so there's no folder to copy your settings to.	Este celular não tem seletor de pastas, então não há uma pasta para onde copiar suas configurações.
 # context: a choice in Tumblr's own photo menu, under Download photo. %1$d is 2 or more.
 Download all %1$d photos	Baixar todas as %1$d fotos
 # context: %1$s is a folder's name.

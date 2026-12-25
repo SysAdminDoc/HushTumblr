@@ -662,6 +662,18 @@ your folder	tu carpeta
 This phone has no folder picker, so files keep going to Downloads.	Este teléfono no tiene selector de carpetas, así que los archivos siguen yendo a Descargas.
 Couldn't open the folder picker. Try again.	No se pudo abrir el selector de carpetas. Inténtalo de nuevo.
 Couldn't use that folder. Try another one.	No se pudo usar esa carpeta. Prueba con otra.
+# context: a row title in Pause, backup and diagnostics, and the title of its list: a copy of the settings file kept in a folder the person picks, updated after each change.
+Auto-export settings	Exportar configuración automáticamente
+# context: the Auto-export settings row while it's off.
+Keeps a copy of your settings in a folder you pick and updates it after every change, so they survive an uninstall. Tap to pick a folder.	Guarda una copia de tu configuración en la carpeta que elijas y la actualiza tras cada cambio, para que no se pierda al desinstalar. Toca para elegir una carpeta.
+# context: %1$s is a folder's name, %2$s the copy's file name, hushtumblr-settings-auto.json.
+Your settings are copied to %1$s as %2$s after every change. Tap to change.	Tu configuración se copia en %1$s como %2$s después de cada cambio. Toca para cambiarlo.
+# context: %1$s is the name of a folder that's gone or that Android closed to Tumblr.
+Tumblr can't write to %1$s anymore, so your settings aren't being copied. Tap to pick a folder again.	Tumblr ya no puede escribir en %1$s, así que tu configuración no se está copiando. Toca para elegir una carpeta de nuevo.
+# context: %1$s is a folder's name. The last automatic copy of the settings file couldn't be written there.
+The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.	La última copia en %1$s no se guardó. Comprueba que la carpeta sigue ahí o toca para elegir otra.
+# context: the Auto-export settings row, on a phone without Android's folder picker.
+This phone has no folder picker, so there's no folder to copy your settings to.	Este teléfono no tiene selector de carpetas, así que no hay ninguna carpeta donde copiar tu configuración.
 # context: a choice in Tumblr's own photo menu, under Download photo. %1$d is 2 or more.
 Download all %1$d photos	Descargar las %1$d fotos
 # context: %1$s is a folder's name.

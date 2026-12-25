@@ -82,6 +82,13 @@ public final class TextSettings {
     public static final StringSetting SAVE_FOLDER = new StringSetting("hushtumblr_save_folder", "");
 
     /**
+     * The folder {@link AutoExport} keeps a copy of the settings file in, written the same way as
+     * {@link #SAVE_FOLDER}. Empty means auto-export is off. It stays out of a settings file for the
+     * same reason: Android opens a folder to an app on one phone only.
+     */
+    public static final StringSetting AUTO_EXPORT_FOLDER = new StringSetting("hushtumblr_auto_export_folder", "");
+
+    /**
      * How big {@link Settings#TEXT_SIZE} makes Tumblr's text, as a percentage of the phone's font size:
      * one of {@link #TEXT_SIZES}. A change waits for a restart while the switch is on.
      */

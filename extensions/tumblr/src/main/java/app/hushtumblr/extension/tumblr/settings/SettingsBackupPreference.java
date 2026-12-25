@@ -228,9 +228,33 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
         current.registerOnSharedPreferenceChangeListener(undoListener);
     }
 
-    /** A readable, sortable name for the file, stamped in UTC like the diagnostic report. */
+    /**
+     * A readable, sortable name for the file, with the HushTumblr and Tumblr versions that wrote it
+     * and a UTC stamp like the diagnostic report's.
+     */
     static String suggestedExportName() {
-        return "hushtumblr-settings-" + LogBufferManager.fileTimestamp() + ".json";
+        return exportName(Utils.getPatchesReleaseVersion(), Utils.getAppVersionName(), LogBufferManager.fileTimestamp());
+    }
+
+    static String exportName(@Nullable String hushTumblr, @Nullable String tumblr, String stamp) {
+        StringBuilder name = new StringBuilder("hushtumblr-settings-");
+        String hush = namePart(hushTumblr);
+        if (!hush.isEmpty()) name.append(hush).append('-');
+        String host = namePart(tumblr);
+        if (!host.isEmpty()) name.append("tumblr-").append(host).append('-');
+        return name.append(stamp).append(".json").toString();
+    }
+
+    /** [version] in ASCII letters, digits and dots, the rest as underscores, so every file app keeps the name as given. */
+    private static String namePart(@Nullable String version) {
+        if (version == null) return "";
+        StringBuilder part = new StringBuilder(version.length());
+        for (int i = 0; i < version.length(); i++) {
+            char c = version.charAt(i);
+            boolean plain = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.';
+            part.append(plain ? c : '_');
+        }
+        return part.toString();
     }
 
     private static void pickFile(HushTumblrPreferenceFragment page, int action) {

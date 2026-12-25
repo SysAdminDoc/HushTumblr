@@ -673,6 +673,18 @@ your folder	вашу папку
 This phone has no folder picker, so files keep going to Downloads.	На этом телефоне нет выбора папок, поэтому файлы по-прежнему попадают в «Загрузки».
 Couldn't open the folder picker. Try again.	Не удалось открыть выбор папки. Попробуйте ещё раз.
 Couldn't use that folder. Try another one.	Не удалось использовать эту папку. Попробуйте другую.
+# context: a row title in Pause, backup and diagnostics, and the title of its list: a copy of the settings file kept in a folder the person picks, updated after each change.
+Auto-export settings	Автоэкспорт настроек
+# context: the Auto-export settings row while it's off.
+Keeps a copy of your settings in a folder you pick and updates it after every change, so they survive an uninstall. Tap to pick a folder.	Хранит копию ваших настроек в выбранной папке и обновляет её после каждого изменения, чтобы они пережили удаление приложения. Нажмите, чтобы выбрать папку.
+# context: %1$s is a folder's name, %2$s the copy's file name, hushtumblr-settings-auto.json.
+Your settings are copied to %1$s as %2$s after every change. Tap to change.	После каждого изменения настройки копируются в %1$s как %2$s. Нажмите, чтобы изменить.
+# context: %1$s is the name of a folder that's gone or that Android closed to Tumblr.
+Tumblr can't write to %1$s anymore, so your settings aren't being copied. Tap to pick a folder again.	Tumblr больше не может записывать в %1$s, поэтому настройки не копируются. Нажмите, чтобы снова выбрать папку.
+# context: %1$s is a folder's name. The last automatic copy of the settings file couldn't be written there.
+The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.	Последнюю копию в %1$s сохранить не удалось. Проверьте, что папка ещё на месте, или нажмите, чтобы выбрать другую.
+# context: the Auto-export settings row, on a phone without Android's folder picker.
+This phone has no folder picker, so there's no folder to copy your settings to.	На этом телефоне нет выбора папок, поэтому некуда копировать настройки.
 # context: a choice in Tumblr's own photo menu, under Download photo. %1$d is 2 or more.
 Download all %1$d photos	Скачать все фото (%1$d)
 # context: %1$s is a folder's name.

@@ -662,6 +662,18 @@ your folder	foldermu
 This phone has no folder picker, so files keep going to Downloads.	Ponsel ini tidak punya pemilih folder, jadi file tetap masuk ke Download.
 Couldn't open the folder picker. Try again.	Tidak dapat membuka pemilih folder. Coba lagi.
 Couldn't use that folder. Try another one.	Folder itu tidak bisa dipakai. Coba yang lain.
+# context: a row title in Pause, backup and diagnostics, and the title of its list: a copy of the settings file kept in a folder the person picks, updated after each change.
+Auto-export settings	Ekspor pengaturan otomatis
+# context: the Auto-export settings row while it's off.
+Keeps a copy of your settings in a folder you pick and updates it after every change, so they survive an uninstall. Tap to pick a folder.	Menyimpan salinan pengaturanmu di folder yang kamu pilih dan memperbaruinya setiap kali ada perubahan, jadi pengaturan tetap aman saat aplikasi dicopot. Ketuk untuk memilih folder.
+# context: %1$s is a folder's name, %2$s the copy's file name, hushtumblr-settings-auto.json.
+Your settings are copied to %1$s as %2$s after every change. Tap to change.	Pengaturanmu disalin ke %1$s sebagai %2$s setiap kali ada perubahan. Ketuk untuk mengubah.
+# context: %1$s is the name of a folder that's gone or that Android closed to Tumblr.
+Tumblr can't write to %1$s anymore, so your settings aren't being copied. Tap to pick a folder again.	Tumblr tidak bisa lagi menulis ke %1$s, jadi pengaturanmu tidak disalin. Ketuk untuk memilih folder lagi.
+# context: %1$s is a folder's name. The last automatic copy of the settings file couldn't be written there.
+The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.	Salinan terakhir ke %1$s gagal disimpan. Pastikan foldernya masih ada, atau ketuk untuk memilih folder lain.
+# context: the Auto-export settings row, on a phone without Android's folder picker.
+This phone has no folder picker, so there's no folder to copy your settings to.	Ponsel ini tidak punya pemilih folder, jadi tidak ada folder untuk menyalin pengaturanmu.
 # context: a choice in Tumblr's own photo menu, under Download photo. %1$d is 2 or more.
 Download all %1$d photos	Unduh semua %1$d foto
 # context: %1$s is a folder's name.

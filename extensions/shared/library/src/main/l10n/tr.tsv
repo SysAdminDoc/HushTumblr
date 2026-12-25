@@ -662,6 +662,18 @@ your folder	senin klasörün
 This phone has no folder picker, so files keep going to Downloads.	Bu telefonda klasör seçici yok, bu yüzden dosyalar İndirilenler klasörüne gitmeye devam ediyor.
 Couldn't open the folder picker. Try again.	Klasör seçici açılamadı. Tekrar dene.
 Couldn't use that folder. Try another one.	Bu klasör kullanılamadı. Başka birini dene.
+# context: a row title in Pause, backup and diagnostics, and the title of its list: a copy of the settings file kept in a folder the person picks, updated after each change.
+Auto-export settings	Ayarları otomatik dışa aktar
+# context: the Auto-export settings row while it's off.
+Keeps a copy of your settings in a folder you pick and updates it after every change, so they survive an uninstall. Tap to pick a folder.	Ayarlarının bir kopyasını seçtiğin klasörde tutar ve her değişiklikten sonra günceller, böylece uygulamayı kaldırsan da kaybolmazlar. Klasör seçmek için dokun.
+# context: %1$s is a folder's name, %2$s the copy's file name, hushtumblr-settings-auto.json.
+Your settings are copied to %1$s as %2$s after every change. Tap to change.	Ayarların her değişiklikten sonra %2$s adıyla %1$s klasörüne kopyalanır. Değiştirmek için dokun.
+# context: %1$s is the name of a folder that's gone or that Android closed to Tumblr.
+Tumblr can't write to %1$s anymore, so your settings aren't being copied. Tap to pick a folder again.	Tumblr artık %1$s klasörüne yazamıyor, bu yüzden ayarların kopyalanmıyor. Yeniden klasör seçmek için dokun.
+# context: %1$s is a folder's name. The last automatic copy of the settings file couldn't be written there.
+The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.	Son kopya %1$s klasörüne kaydedilemedi. Klasörün hâlâ orada olup olmadığına bak ya da başka bir klasör seçmek için dokun.
+# context: the Auto-export settings row, on a phone without Android's folder picker.
+This phone has no folder picker, so there's no folder to copy your settings to.	Bu telefonda klasör seçici yok, bu yüzden ayarlarını kopyalayacak bir klasör seçilemiyor.
 # context: a choice in Tumblr's own photo menu, under Download photo. %1$d is 2 or more.
 Download all %1$d photos	%1$d fotoğrafın tümünü indir
 # context: %1$s is a folder's name.

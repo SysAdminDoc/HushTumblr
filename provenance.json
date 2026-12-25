@@ -179,6 +179,7 @@
         "patches/src/main/kotlin/app/morphe/patches/tumblr/flags/**",
         "patches/src/main/kotlin/app/morphe/patches/tumblr/lookup/**",
         "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/AppFontController.java",
+        "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/AutoExport.java",
         "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/HiddenWords.java",
         "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/SaveFolderController.java",
         "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/SettingsHubRow.java",

@@ -660,6 +660,18 @@ your folder	所选文件夹
 This phone has no folder picker, so files keep going to Downloads.	此手机没有文件夹选择器，因此文件仍会存放到“下载”.
 Couldn't open the folder picker. Try again.	无法打开文件夹选择器。请重试.
 Couldn't use that folder. Try another one.	无法使用该文件夹。请换一个试试.
+# context: a row title in Pause, backup and diagnostics, and the title of its list: a copy of the settings file kept in a folder the person picks, updated after each change.
+Auto-export settings	自动导出设置
+# context: the Auto-export settings row while it's off.
+Keeps a copy of your settings in a folder you pick and updates it after every change, so they survive an uninstall. Tap to pick a folder.	在你选择的文件夹中保留一份设置副本，每次更改后都会更新，卸载后设置也不会丢失。点按即可选择文件夹.
+# context: %1$s is a folder's name, %2$s the copy's file name, hushtumblr-settings-auto.json.
+Your settings are copied to %1$s as %2$s after every change. Tap to change.	每次更改后，设置都会以“%2$s”为名复制到“%1$s”。点按即可更改.
+# context: %1$s is the name of a folder that's gone or that Android closed to Tumblr.
+Tumblr can't write to %1$s anymore, so your settings aren't being copied. Tap to pick a folder again.	Tumblr 无法再写入“%1$s”，因此设置没有被复制。点按可重新选择文件夹.
+# context: %1$s is a folder's name. The last automatic copy of the settings file couldn't be written there.
+The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.	上一次复制到“%1$s”未能保存。请检查该文件夹是否还在，或点按选择其他文件夹.
+# context: the Auto-export settings row, on a phone without Android's folder picker.
+This phone has no folder picker, so there's no folder to copy your settings to.	此手机没有文件夹选择器，因此无法选择用于复制设置的文件夹.
 # context: a choice in Tumblr's own photo menu, under Download photo. %1$d is 2 or more.
 Download all %1$d photos	下载全部 %1$d 张图片
 # context: %1$s is a folder's name.
