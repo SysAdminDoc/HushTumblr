@@ -52,6 +52,8 @@ final class WordListEditor {
     @Nullable private String wordsDraft;
     private int wordsSelectionStart;
     private int wordsSelectionEnd;
+    /** The field had focus when the draft was kept, so a rebuilt editor gives it focus again. */
+    private boolean wordsFocused;
     private boolean restoreWordsEditor;
     private Mode editingMode = Mode.HIDDEN_WORDS;
 
@@ -73,6 +75,7 @@ final class WordListEditor {
         }
         wordsSelectionStart = savedInstanceState.getInt(WORDS_DRAFT_STATE + "_start");
         wordsSelectionEnd = savedInstanceState.getInt(WORDS_DRAFT_STATE + "_end");
+        wordsFocused = savedInstanceState.getBoolean(WORDS_DRAFT_STATE + "_focused");
         restoreWordsEditor = wordsDraft != null;
     }
 
@@ -84,6 +87,7 @@ final class WordListEditor {
             outState.putBoolean(WORDS_DRAFT_STATE + "_allowed", editingMode == Mode.ALLOWED_WORDS);
             outState.putInt(WORDS_DRAFT_STATE + "_start", wordsSelectionStart);
             outState.putInt(WORDS_DRAFT_STATE + "_end", wordsSelectionEnd);
+            outState.putBoolean(WORDS_DRAFT_STATE + "_focused", wordsFocused);
         }
     }
 
@@ -302,6 +306,9 @@ final class WordListEditor {
         wordsDialog = dialog;
         wordsField = field;
         restoreWordsEditor = false;
+        // A rebuilt editor would hand focus to its scrolling body, and the draft would look let go
+        // of. Its caret was put back above; one tap on the focused field brings the keyboard.
+        if (wordsDraft != null && wordsFocused) field.requestFocus();
         dialog.setOnDismissListener(ignored -> {
             page.shownDialogs.remove(dialog);
             spoken.cancel();
@@ -408,11 +415,13 @@ final class WordListEditor {
         wordsDraft = wordsField.getText().toString();
         wordsSelectionStart = Math.max(0, wordsField.getSelectionStart());
         wordsSelectionEnd = Math.max(0, wordsField.getSelectionEnd());
+        wordsFocused = wordsField.isFocused();
         restoreWordsEditor = true;
     }
 
     private void clearDraft() {
         wordsDraft = null;
+        wordsFocused = false;
         restoreWordsEditor = false;
     }
 
