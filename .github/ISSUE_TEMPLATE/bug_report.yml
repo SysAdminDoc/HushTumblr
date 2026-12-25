@@ -33,6 +33,7 @@ body:
       options:
         - Morphe Manager (the Android app)
         - morphe-desktop (on a computer)
+        - A ready-made APK from another site
         - Something else
     validations:
       required: true
@@ -40,7 +41,7 @@ body:
     id: manager_version
     attributes:
       label: Its version
-      description: Morphe Manager shows its version in its own settings. If you picked "Something else", name the program too.
+      description: Morphe Manager shows its version in its own settings. If you picked "Something else", name the program too. For a ready-made APK, say which site it came from.
       placeholder: Morphe Manager 2.12.0
     validations:
       required: true
