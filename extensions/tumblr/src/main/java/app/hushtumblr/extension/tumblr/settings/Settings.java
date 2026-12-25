@@ -249,6 +249,12 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting PAUSE_ANIMATED_AVATARS =
             new BooleanSetting("hushtumblr_pause_animated_avatars", FALSE, true);
+    /**
+     * The badge icons Tumblr draws after a blog's name in post headers, replies and messages are
+     * left out ({@link app.hushtumblr.extension.tumblr.ui.NameBadges}). Read each time a name is
+     * drawn, so it needs no restart. Off to start.
+     */
+    public static final BooleanSetting HIDE_NAME_BADGES = new BooleanSetting("hushtumblr_hide_name_badges", FALSE);
     /** Swaps Tumblr's own font as fonts load. Tumblr keeps what it loaded for as long as it runs. */
     public static final BooleanSetting APP_FONT = new BooleanSetting("hushtumblr_app_font", FALSE, true);
     /** Text size (#23): the size itself is {@link TextSettings#TEXT_SIZE_PERCENT}. Read as each screen opens. */

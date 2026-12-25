@@ -313,7 +313,8 @@ public class DexDiff {
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
-            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 3), Map.entry("postTextSelection", 3));
+            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 3), Map.entry("postTextSelection", 3),
+            Map.entry("nameBadges", 3));
 
     /**
      * A start-call, next-call, sole-call or once-call line: its method reference, the next-call's
@@ -8714,6 +8715,46 @@ public class DexDiff {
         }
 
         /**
+         * Hide badges beside names. Tumblr's badge helper is the class of the one static
+         * (accessories, limit) List: that list of badge pictures asks [hook] first thing and returns
+         * an empty list on true, and the class's one static (accessories) Z that doesn't read the
+         * list, the header check, asks it first thing and answers false on true. A clean target
+         * without the helper has nothing to hook and its capability stays off.
+         */
+        void nameBadges(Contract c) {
+            String hook = c.strings.get(0), accessories = c.strings.get(1), limit = c.strings.get(2);
+            String listShape = "(" + accessories + limit + ")Ljava/util/List;", checkShape = "(" + accessories + ")Z";
+            List<Method> lists = new ArrayList<>();
+            for (Method m : tumblrMethods()) if (isStatic(m) && descriptor(m).equals(listShape)) lists.add(m);
+            Method icons = unique(lists, "the list of badge pictures after a name");
+            ClassDef helper = icons == null ? null : clean.classes.get(icons.getDefiningClass());
+            List<Method> checks = new ArrayList<>();
+            if (helper != null) for (Method m : helper.getMethods()) {
+                if (!isStatic(m) || m.getImplementation() == null || !descriptor(m).equals(checkShape)) continue;
+                boolean reads = false;
+                for (Instruction i : instructions(m)) reads |= String.valueOf(called(i)).equals(String.valueOf(icons));
+                if (!reads) checks.add(m);
+            }
+            Method header = helper == null ? null : unique(checks, "the check whether a post's header shows badges");
+            boolean found = icons != null && header != null;
+            if (found) {
+                Tail empty = (body, from) -> {
+                    Instruction moved = get(body, from + 1);
+                    return body.get(from).getOpcode() == Opcode.INVOKE_STATIC
+                            && String.valueOf(reference(body.get(from))).equals("Ljava/util/Collections;->emptyList()Ljava/util/List;")
+                            && moved != null && moved.getOpcode() == Opcode.MOVE_RESULT_OBJECT
+                            && movesTo(get(body, from + 2), firstRegister(moved), Opcode.RETURN_OBJECT);
+                };
+                Tail no = (body, from) -> body.get(from).getOpcode() == Opcode.CONST_4
+                        && ((NarrowLiteralInstruction) body.get(from)).getNarrowLiteral() == 0
+                        && movesTo(get(body, from + 1), firstRegister(body.get(from)), Opcode.RETURN);
+                found = guardFirst(icons, hook, List.of(), 3, empty);
+                found &= guardFirst(header, hook, List.of(), 2, no);
+            }
+            capability(c.callee, found);
+        }
+
+        /**
          * The field of [owner] that [body] keeps the view [id] names in: looked up with findViewById
          * right after the id is read, cast or not, and stored before its register holds anything
          * else. Null when the body reads the id other than once or doesn't keep the view so.
@@ -9286,6 +9327,7 @@ public class DexDiff {
                     case "forYouTab": forYouTab(c); break;
                     case "dashboardTabRow": dashboardTabRow(c); break;
                     case "postTextSelection": postTextSelection(c); break;
+                    case "nameBadges": nameBadges(c); break;
                     case "replyKeyboard": replyKeyboard(c); break;
                     case "storeButtons": storeButtons(c); break;
                     case "blazeButtons": blazeButtons(c); break;

@@ -154,11 +154,11 @@ public final class FeatureDexFixture {
     private static final Map<String, Boolean> FLAGS = new LinkedHashMap<>();
     /**
      * No fixture dex carries Explore's header presenter, the reblog trail entry, the Read more
-     * binder, the footer's count, the dashboard's tabs, a notes screen's arguments or a post text's
-     * gesture listener, so those capabilities are off.
+     * binder, the footer's count, the dashboard's tabs, a notes screen's arguments, a post text's
+     * gesture listener or the badge helper, so those capabilities are off.
      */
     private static final Set<String> ABSENT = Set.of("exploreHeaderAd", "longTrailRows", "longPostExpand", "readableCounts",
-            "forYouTab", "replyKeyboard", "adSdkStartup", "liveRampStartup", "crashReports", "postTextSelection");
+            "forYouTab", "replyKeyboard", "adSdkStartup", "liveRampStartup", "crashReports", "postTextSelection", "nameBadges");
     private static final List<String> SMALL_CASES = new ArrayList<>();
     private static final String WRAPPED_TAGS = "Lcom/tumblr/ui/widget/PostCardWrappedTags;";
     private static final String TAG_CHIP = "Lcom/tumblr/ui/widget/TagChip;";

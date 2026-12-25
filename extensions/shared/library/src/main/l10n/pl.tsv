@@ -263,6 +263,9 @@ Draws a thin line in the gap between posts, so it's easier to see where one ends
 # context: a switch on the Interface page. Tumblr sells moving avatars; this shows the still version of them.
 Pause animated avatars	Zatrzymaj animowane awatary
 Shows a still picture for blogs with a moving avatar.	Pokazuje nieruchomy obraz przy blogach z ruchomym awatarem.
+# context: the Hide badges beside names switch on the Interface page, and its summary. Badges are the small pictures Tumblr shows after a blog's name; use Tumblr's own word for them (its user_badges string: Abzeichen, distintivos, badges, lencana, バッジ, 배지, odznaki, selos, значки, rozetler, 徽章).
+Hide badges beside names	Ukryj odznaki przy nazwach
+Leaves the badges out after blog names in posts, replies and messages. A blog's own page still shows its badges.	Usuwa odznaki za nazwami blogów w postach, komentarzach i wiadomościach. Strona bloga nadal pokazuje jego odznaki.
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	Rozmiar tekstu
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Powiększa lub zmniejsza tekst Tumblra względem rozmiaru czcionki w telefonie. Wybierz rozmiar poniżej.

@@ -126,6 +126,7 @@ import app.hushtumblr.extension.tumblr.ui.ReadableText;
 import app.hushtumblr.extension.tumblr.ui.ReadableTextTest;
 import app.hushtumblr.extension.tumblr.ui.ReaderName;
 import app.hushtumblr.extension.tumblr.ui.ReplyKeyboard;
+import app.hushtumblr.extension.tumblr.ui.NameBadges;
 import app.hushtumblr.extension.tumblr.ui.SelectableTextForTests;
 import app.hushtumblr.extension.tumblr.ui.TagPress;
 import app.hushtumblr.extension.tumblr.ui.TextSizeForTests;
@@ -291,6 +292,8 @@ public class PausedHooksTest {
         probes.put(Settings.LINE_BETWEEN_POSTS, Collections.singletonList(() -> PostLines.paintsGaps(0) == 1));
         probes.put(Settings.PAUSE_ANIMATED_AVATARS, Collections.singletonList(
                 () -> !FeatureSwitches.isEnabled(FeatureSwitchesTest.flag("ANIMATED_AVATARS"), true)));
+        // Tumblr's badge helper hears that a name has no badges.
+        probes.put(Settings.HIDE_NAME_BADGES, Collections.singletonList(NameBadges::hidden));
         probes.put(Settings.APP_FONT, Collections.singletonList(AppFontForTests::swapsAFont));
         // Tumblr's screenshot watcher answers off.
         probes.put(Settings.TURN_OFF_SCREENSHOT_SHARING, Collections.singletonList(

@@ -252,6 +252,9 @@ Draws a thin line in the gap between posts, so it's easier to see where one ends
 # context: a switch on the Interface page. Tumblr sells moving avatars; this shows the still version of them.
 Pause animated avatars	움직이는 아바타 멈추기
 Shows a still picture for blogs with a moving avatar.	움직이는 아바타를 쓰는 블로그를 정지된 이미지로 보여 줘요.
+# context: the Hide badges beside names switch on the Interface page, and its summary. Badges are the small pictures Tumblr shows after a blog's name; use Tumblr's own word for them (its user_badges string: Abzeichen, distintivos, badges, lencana, バッジ, 배지, odznaki, selos, значки, rozetler, 徽章).
+Hide badges beside names	이름 옆 배지 숨기기
+Leaves the badges out after blog names in posts, replies and messages. A blog's own page still shows its badges.	포스트, 댓글, 메시지에서 블로그 이름 뒤의 배지를 숨겨요. 블로그 페이지에서는 배지가 그대로 보여요.
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	텍스트 크기
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	기기의 글꼴 크기 설정에 따른 것보다 Tumblr 텍스트를 더 크거나 작게 만들어요. 크기는 아래에서 고르세요.

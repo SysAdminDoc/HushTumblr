@@ -127,6 +127,7 @@ final class Sketches {
         // Feed: the one filter that leaves the posts where they are.
         toggle(Settings.DIM_SEEN_POSTS, Sketches::dimSeenPosts);
         toggle(Settings.PAUSE_ANIMATED_AVATARS, Sketches::pauseAnimatedAvatars);
+        toggle(Settings.HIDE_NAME_BADGES, Sketches::hideNameBadges);
         // Interface: text and colors.
         toggle(Settings.TEXT_SIZE, Sketches::biggerText);
         BY_KEY.put(HushTumblrPreferenceFragment.TEXT_SIZE_ROW, new Sketch(Sketches::textSizeRange,
@@ -541,6 +542,16 @@ final class Sketches {
         for (int i = 1; i <= 2; i++) {
             p.outline(4 - i * 1.4f, middle - 3.5f - i * 1.4f, 11 + i * 1.4f, middle + 3.5f + i * 1.4f, 2.4f, 0.6f, p.accent);
         }
+    }
+
+    /** A badge after the blog's name in the post's header, in the accent, then the name alone in its place. */
+    private static void hideNameBadges(Phone p, boolean on) {
+        Post post = p.post();
+        post.follow = 0;
+        dashboardWith(p, post);
+        if (on) return;
+        float middle = STATUS + Phone.HEADER + 2 + 6;
+        p.shape(p.accent, 37.5f, middle - 2.6f, 40.1f, middle, 37.5f, middle + 2.6f, 34.9f, middle);
     }
 
     /** The screen that tags a post: its tags and suggestions, then a row of whole sets in the accent between them. */

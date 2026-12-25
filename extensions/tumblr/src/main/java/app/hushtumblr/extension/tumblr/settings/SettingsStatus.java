@@ -107,6 +107,8 @@ public final class SettingsStatus {
     public static boolean lineBetweenPosts() { return false; }
     public static boolean postLine() { return false; }
     public static boolean pauseAnimatedAvatars() { return false; }
+    public static boolean hideNameBadges() { return false; }
+    public static boolean nameBadges() { return false; }
     public static boolean animatedAvatarFlags() { return false; }
     public static boolean appFont() { return false; }
     public static boolean fontChoice() { return false; }

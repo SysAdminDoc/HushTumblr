@@ -265,6 +265,9 @@ Draws a thin line in the gap between posts, so it's easier to see where one ends
 # context: a switch on the Interface page. Tumblr sells moving avatars; this shows the still version of them.
 Pause animated avatars	Останавливать анимированные аватары
 Shows a still picture for blogs with a moving avatar.	Показывает неподвижную картинку у блогов с движущимся аватаром.
+# context: the Hide badges beside names switch on the Interface page, and its summary. Badges are the small pictures Tumblr shows after a blog's name; use Tumblr's own word for them (its user_badges string: Abzeichen, distintivos, badges, lencana, バッジ, 배지, odznaki, selos, значки, rozetler, 徽章).
+Hide badges beside names	Скрыть значки рядом с именами
+Leaves the badges out after blog names in posts, replies and messages. A blog's own page still shows its badges.	Убирает значки после названий блогов в постах, ответах и сообщениях. На странице самого блога значки остаются.
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	Размер текста
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Делает текст в Tumblr крупнее или мельче, чем задано размером шрифта телефона. Размер выбирается ниже.

@@ -114,6 +114,7 @@ public final class SettingsBackup {
             Settings.HIDE_GIFT_MESSAGE_POPUPS,
             Settings.LINE_BETWEEN_POSTS,
             Settings.PAUSE_ANIMATED_AVATARS,
+            Settings.HIDE_NAME_BADGES,
             Settings.APP_FONT,
             Settings.TEXT_SIZE,
             Settings.MORE_IMAGES_PER_POST,

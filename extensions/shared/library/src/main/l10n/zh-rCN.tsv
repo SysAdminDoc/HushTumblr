@@ -252,6 +252,9 @@ Draws a thin line in the gap between posts, so it's easier to see where one ends
 # context: a switch on the Interface page. Tumblr sells moving avatars; this shows the still version of them.
 Pause animated avatars	暂停动态头像
 Shows a still picture for blogs with a moving avatar.	对使用动态头像的博客显示静态图片.
+# context: the Hide badges beside names switch on the Interface page, and its summary. Badges are the small pictures Tumblr shows after a blog's name; use Tumblr's own word for them (its user_badges string: Abzeichen, distintivos, badges, lencana, バッジ, 배지, odznaki, selos, значки, rozetler, 徽章).
+Hide badges beside names	隐藏名称旁的徽章
+Leaves the badges out after blog names in posts, replies and messages. A blog's own page still shows its badges.	不在帖子、回复和私信中的博客名称后显示徽章。博客自己的页面仍会显示其徽章.
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	文字大小
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	在手机字体大小的基础上，将 Tumblr 的文字调大或调小。在下方选择大小.

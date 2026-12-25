@@ -1004,6 +1004,11 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             patchToggle(ui, context, build, PatchFamily.PAUSE_ANIMATED_AVATARS, Settings.PAUSE_ANIMATED_AVATARS,
                     L10n.t("Pause animated avatars"),
                     L10n.t("Shows a still picture for blogs with a moving avatar."), SettingsIcons.INTERFACE);
+            // Read each time a name is drawn (NameBadges), so it needs no restart.
+            patchToggle(ui, context, build, PatchFamily.HIDE_NAME_BADGES, Settings.HIDE_NAME_BADGES,
+                    L10n.t("Hide badges beside names"),
+                    L10n.t("Leaves the badges out after blog names in posts, replies and messages. A blog's own page still shows its badges."),
+                    SettingsIcons.INTERFACE);
             patchToggle(ui, context, build, PatchFamily.APP_FONT, Settings.APP_FONT, L10n.t("App font"),
                     L10n.t("Replaces Tumblr's own font with your phone's font, or a font file you choose below. Fonts a post's author picked stay as they are."),
                     SettingsIcons.INTERFACE);
