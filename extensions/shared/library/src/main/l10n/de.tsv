@@ -421,6 +421,10 @@ Reorder the bottom bar	Untere Leiste neu ordnen
 Puts the bottom bar's tabs in the order set below.	Ordnet die Tabs der unteren Leiste in der unten gewählten Reihenfolge an.
 Start on another tab	Mit einem anderen Tab starten
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	Öffnet Tumblr auf dem unten gewählten Tab, wenn du es über sein Symbol startest. Links und Benachrichtigungen führen weiterhin an ihr Ziel.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	Dashboard-Position wiederherstellen
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	Wenn Android oder ein Stoppen erzwingen Tumblr beendet, öffnet „Folge ich“ beim Beitrag, den du gerade gelesen hast, statt oben. Nur die ID dieses Beitrags wird gespeichert, auf deinem Handy.
+Couldn't find your place, so Following starts at the top.	Deine Stelle wurde nicht gefunden, daher startet „Folge ich“ oben.
 Start tab	Start-Tab
 Couldn't save the tab. Try again.	Der Tab konnte nicht gespeichert werden. Versuche es noch einmal.
 Tab order	Tab-Reihenfolge

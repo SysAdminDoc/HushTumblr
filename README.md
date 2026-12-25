@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 84 patches.
+There are 85 patches.
 
 | Patch | What it does |
 |---|---|
@@ -117,6 +117,7 @@ There are 84 patches.
 | `Remember the comment sort` | Opens every post's replies sorted the way you picked last, instead of Best first each time. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Reorder the bottom bar` | Puts the bottom bar's tabs in an order you pick, from a list in its settings. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Start on another tab` | Opens Tumblr on the tab you pick instead of the dashboard when you start it from its icon. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
+| `Restore the dashboard position` | After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. It looks through 3 pages at most, then starts at the top and tells you. Only that post's id is kept, on your phone. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Reveal allowed mature content` | Removes mature-content covers only when Tumblr explicitly allows them for the signed-in adult account. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one. |
 | `Sanitize sharing links` | Links you share or copy from Tumblr leave out the ?source=share tag Tumblr adds to them, and still open the same post or blog. On by default. Turn it off in Tumblr settings > HushTumblr > Privacy. |
 | `Select post text` | Touch and hold a word in a post to select its text, then copy, share or translate it. Links and taps work as before. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |

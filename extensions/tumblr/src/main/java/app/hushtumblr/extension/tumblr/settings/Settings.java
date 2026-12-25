@@ -114,6 +114,11 @@ public class Settings extends BaseSettings {
      * ({@link app.hushtumblr.extension.tumblr.timeline.OpenExactReblog}). Off to start.
      */
     public static final BooleanSetting OPEN_EXACT_REBLOG = new BooleanSetting("hushtumblr_open_exact_reblog", FALSE);
+    /**
+     * Following opens at the post that was at its top when Tumblr was ended
+     * ({@link app.hushtumblr.extension.tumblr.timeline.DashboardPlace}). Off to start.
+     */
+    public static final BooleanSetting RESTORE_DASHBOARD_PLACE = new BooleanSetting("hushtumblr_restore_dashboard_place", FALSE);
     /** Unfold long text (#24). Read as each post, description and caption is bound, so it needs no restart. */
     public static final BooleanSetting UNFOLD_LONG_TEXT = new BooleanSetting("hushtumblr_unfold_long_text", FALSE);
     /**

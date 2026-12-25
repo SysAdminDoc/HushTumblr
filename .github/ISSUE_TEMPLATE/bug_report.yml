@@ -139,6 +139,7 @@ body:
         - Remember the comment sort
         - Remove ad tracking permissions
         - Reorder the bottom bar
+        - Restore the dashboard position
         - Reveal allowed mature content
         - Sanitize sharing links
         - Select post text

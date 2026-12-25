@@ -45,6 +45,7 @@ public final class FamilyNames {
     public static final String NO_REPLY_KEYBOARD = "Open replies without the keyboard";
     public static final String REMEMBER_COMMENT_SORT = "Remember the comment sort";
     public static final String OPEN_EXACT_REBLOG = "Open the exact reblog";
+    public static final String RESTORE_DASHBOARD_PLACE = "Restore the dashboard position";
     public static final String SHOW_POST_TIMESTAMPS = "Show post timestamps";
     public static final String HIDE_ADS = "Hide ads";
     public static final String DISABLE_ANALYTICS = "Disable analytics";

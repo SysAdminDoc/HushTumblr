@@ -421,6 +421,10 @@ Reorder the bottom bar	Alt çubuğu yeniden sırala
 Puts the bottom bar's tabs in the order set below.	Alt çubuktaki sekmeleri aşağıda seçilen sıraya koyar.
 Start on another tab	Başka bir sekmede başla
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	Tumblr'ı simgesinden başlattığında aşağıda seçilen sekmede açar. Bağlantılar ve bildirimler yine kendi hedeflerini açar.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	Pano konumunu geri yükle
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	Android veya durmaya zorlama Tumblr'ı kapattığında Takip Edilenler en üst yerine okuduğun gönderide açılır. Yalnızca o gönderinin kimliği telefonunda saklanır.
+Couldn't find your place, so Following starts at the top.	Kaldığın yer bulunamadı, bu yüzden Takip Edilenler en üstten başlıyor.
 Start tab	Başlangıç sekmesi
 Couldn't save the tab. Try again.	Sekme kaydedilemedi. Tekrar dene.
 Tab order	Sekme sırası

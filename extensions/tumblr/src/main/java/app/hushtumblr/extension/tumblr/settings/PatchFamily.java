@@ -164,6 +164,7 @@ public enum PatchFamily {
     NO_REPLY_KEYBOARD(FamilyNames.NO_REPLY_KEYBOARD, "noReplyKeyboard", null, Settings.NO_REPLY_KEYBOARD),
     REMEMBER_COMMENT_SORT(FamilyNames.REMEMBER_COMMENT_SORT, "rememberCommentSort", null, Settings.REMEMBER_COMMENT_SORT),
     OPEN_EXACT_REBLOG(FamilyNames.OPEN_EXACT_REBLOG, "openExactReblog", null, Settings.OPEN_EXACT_REBLOG),
+    RESTORE_DASHBOARD_PLACE(FamilyNames.RESTORE_DASHBOARD_PLACE, "restoreDashboardPlace", null, Settings.RESTORE_DASHBOARD_PLACE),
     MUTE_ROOT_POSTS(FamilyNames.MUTE_ROOT_POSTS, "muteRootPosts", null, Settings.MUTE_ROOT_POSTS),
     SHOW_MUTUAL_MARKERS(FamilyNames.SHOW_MUTUAL_MARKERS, "showMutualMarkers", null, Settings.SHOW_MUTUAL_MARKERS),
     REVEAL_ALLOWED_MATURE_CONTENT(FamilyNames.REVEAL_ALLOWED_MATURE_CONTENT, "revealAllowedMatureContent", null,
@@ -237,6 +238,7 @@ public enum PatchFamily {
 
     /** The families the Interface page holds. The page and its home row both read this. */
     static final Set<PatchFamily> INTERFACE_PAGE = Collections.unmodifiableSet(EnumSet.of(REORDER_TABS, START_TAB,
+            RESTORE_DASHBOARD_PLACE,
             HIDE_NOTIFICATIONS_TAB, HIDE_EXPLORE_TAB, HIDE_FOR_YOU_TAB, HIDE_DASHBOARD_TAB_ROW, HIDE_SIDE_MENU, DARK_BACKGROUND,
             HIDE_UNREAD_DOTS, HIDE_TUMBLRMART,
             TURN_OFF_SCREENSHOT_SHARING, SKIP_REVIEW_PROMPTS, HIDE_BLOG_NOTIFICATION_REMINDERS,
@@ -279,6 +281,7 @@ public enum PatchFamily {
         REPLY_KEYBOARD(NO_REPLY_KEYBOARD, "replyKeyboard", "Open replies without the keyboard"),
         COMMENT_SORT_FLAGS(REMEMBER_COMMENT_SORT, "commentSortFlags", "Remember the comment sort"),
         EXACT_REBLOG(OPEN_EXACT_REBLOG, "exactReblog", "Open the exact reblog"),
+        DASHBOARD_PLACE(RESTORE_DASHBOARD_PLACE, "dashboardPlace", "Restore the dashboard position"),
         NATIVE_POST_TIMESTAMPS(SHOW_POST_TIMESTAMPS, "nativePostTimestamps", "Show post timestamps"),
         ACTIVITY_NOTIFICATION_LIST(FILTER_ACTIVITY_NOTIFICATIONS, "activityNotificationList", "Filter activity notifications"),
         MUTUAL_ACTIVITY(FILTER_ACTIVITY_NOTIFICATIONS, "mutualActivity", "Activity only from mutuals"),

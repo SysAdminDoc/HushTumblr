@@ -421,6 +421,10 @@ Reorder the bottom bar	Atur ulang bilah bawah
 Puts the bottom bar's tabs in the order set below.	Menyusun tab di bilah bawah sesuai urutan yang diatur di bawah.
 Start on another tab	Mulai di tab lain
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	Membuka Tumblr di tab yang dipilih di bawah saat kamu memulainya dari ikonnya. Tautan dan notifikasi tetap membuka tujuannya.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	Pulihkan posisi dasbor
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	Saat Android atau paksa berhenti menutup Tumblr, Mengikuti terbuka di postingan yang sedang kamu baca, bukan di atas. Hanya ID postingan itu yang disimpan, di ponselmu.
+Couldn't find your place, so Following starts at the top.	Posisimu tidak ditemukan, jadi Mengikuti mulai dari atas.
 Start tab	Tab awal
 Couldn't save the tab. Try again.	Tidak dapat menyimpan tab. Coba lagi.
 Tab order	Urutan tab

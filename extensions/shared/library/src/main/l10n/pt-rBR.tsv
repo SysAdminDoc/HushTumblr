@@ -418,6 +418,10 @@ Reorder the bottom bar	Reordenar a barra de baixo
 Puts the bottom bar's tabs in the order set below.	Coloca as abas da barra de baixo na ordem escolhida abaixo.
 Start on another tab	Começar em outra aba
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	Abre o Tumblr na aba escolhida abaixo quando você o inicia pelo ícone. Links e notificações continuam abrindo o destino deles.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	Restaurar a posição do dashboard
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	Quando o Android ou um forçar parada fecha o Tumblr, Seguindo abre no post que você estava lendo em vez do topo. Só o ID desse post fica guardado, no seu celular.
+Couldn't find your place, so Following starts at the top.	Não deu para achar onde você parou, então Seguindo começa do topo.
 Start tab	Aba inicial
 Couldn't save the tab. Try again.	Não foi possível salvar a aba. Tente de novo.
 Tab order	Ordem das abas

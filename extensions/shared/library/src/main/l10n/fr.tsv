@@ -419,6 +419,10 @@ Reorder the bottom bar	Réorganiser la barre du bas
 Puts the bottom bar's tabs in the order set below.	Range les onglets de la barre du bas dans l'ordre défini ci-dessous.
 Start on another tab	Démarrer sur un autre onglet
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	Ouvre Tumblr sur l'onglet choisi ci-dessous quand vous le lancez depuis son icône. Les liens et les notifications s'ouvrent toujours au bon endroit.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	Restaurer la position du dashboard
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	Quand Android ou un arrêt forcé ferme Tumblr, Abonnements s'ouvre sur le billet que vous lisiez au lieu du haut. Seul l'identifiant de ce billet est gardé, sur votre téléphone.
+Couldn't find your place, so Following starts at the top.	Impossible de retrouver où vous en étiez, Abonnements reprend en haut.
 Start tab	Onglet de démarrage
 Couldn't save the tab. Try again.	Impossible d'enregistrer l'onglet. Réessayez.
 Tab order	Ordre des onglets

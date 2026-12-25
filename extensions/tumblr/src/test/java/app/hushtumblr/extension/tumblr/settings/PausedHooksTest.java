@@ -476,6 +476,8 @@ public class PausedHooksTest {
                 () -> !FeatureSwitches.isEnabled(FeatureSwitchesTest.flag("NON_STICKY_COMMENT_SORT"), true)));
         // A tap on the name a post was reblogged from opens that reblog, not the blog.
         probes.put(Settings.OPEN_EXACT_REBLOG, Collections.singletonList(TimelineItems::aReblogNameOpensTheReblog));
+        // A new Following list goes looking for the post that was at its top.
+        probes.put(Settings.RESTORE_DASHBOARD_PLACE, Collections.singletonList(TimelineItems::aFollowingListSeeksItsPlace));
         // For you is left out of the dashboard's row of tabs.
         probes.put(Settings.HIDE_FOR_YOU_TAB, Collections.singletonList(() -> DashboardTabs.hidden(new Object() {
             @Override public String toString() {

@@ -419,6 +419,10 @@ Reorder the bottom bar	하단 바 순서 바꾸기
 Puts the bottom bar's tabs in the order set below.	하단 바의 탭을 아래에서 정한 순서로 배치해요.
 Start on another tab	다른 탭에서 시작
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	아이콘으로 Tumblr를 시작하면 아래에서 고른 탭을 열어요. 링크와 알림은 원래대로 해당 화면을 열어요.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	대시보드 위치 복원
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	Android나 강제 중지로 Tumblr가 종료되면 ‘팔로잉’이 맨 위 대신 읽던 포스트에서 열려요. 그 포스트의 ID만 휴대폰에 저장돼요.
+Couldn't find your place, so Following starts at the top.	읽던 위치를 찾지 못해 ‘팔로잉’을 맨 위부터 보여 줘요.
 Start tab	시작 탭
 Couldn't save the tab. Try again.	탭을 저장하지 못했어요. 다시 시도해 주세요.
 Tab order	탭 순서

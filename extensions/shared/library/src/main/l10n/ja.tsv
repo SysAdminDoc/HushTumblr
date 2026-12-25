@@ -419,6 +419,10 @@ Reorder the bottom bar	下部バーを並べ替え
 Puts the bottom bar's tabs in the order set below.	下部バーのタブを、下で設定した順序に並べます.
 Start on another tab	別のタブから始める
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	アイコンからTumblrを起動したときに、下で選んだタブを開きます。リンクや通知からは、これまでどおりそれぞれの画面が開きます.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	ダッシュボードの位置を復元
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	Androidや強制停止でTumblrが終了しても、「フォロー中」は一番上ではなく読んでいた投稿から開きます。保存されるのはその投稿のIDだけで、スマートフォン内に残ります.
+Couldn't find your place, so Following starts at the top.	読んでいた位置が見つからなかったため、「フォロー中」を一番上から表示します.
 Start tab	開始タブ
 Couldn't save the tab. Try again.	タブを保存できませんでした。もう一度お試しください.
 Tab order	タブの順序

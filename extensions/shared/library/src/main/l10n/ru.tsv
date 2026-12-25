@@ -432,6 +432,10 @@ Reorder the bottom bar	Свой порядок нижней панели
 Puts the bottom bar's tabs in the order set below.	Располагает вкладки нижней панели в порядке, заданном ниже.
 Start on another tab	Открывать на другой вкладке
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	Открывает Tumblr на вкладке, выбранной ниже, когда вы запускаете его со значка. Ссылки и уведомления по-прежнему ведут туда, куда должны.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	Восстанавливать место в ленте
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	Когда Android или принудительная остановка закрывает Tumblr, вкладка «Подписки» открывается на посте, который вы читали, а не сверху. Хранится только ID этого поста, на вашем телефоне.
+Couldn't find your place, so Following starts at the top.	Не удалось найти, где вы остановились, поэтому «Подписки» открываются сверху.
 Start tab	Начальная вкладка
 Couldn't save the tab. Try again.	Не удалось сохранить вкладку. Попробуйте ещё раз.
 Tab order	Порядок вкладок

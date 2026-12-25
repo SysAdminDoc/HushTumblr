@@ -112,6 +112,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.NO_REPLY_KEYBOARD, "Open replies without the keyboard");
         ROW_TITLES.put(PatchFamily.REMEMBER_COMMENT_SORT, "Remember the comment sort");
         ROW_TITLES.put(PatchFamily.OPEN_EXACT_REBLOG, "Open the exact reblog");
+        ROW_TITLES.put(PatchFamily.RESTORE_DASHBOARD_PLACE, "Restore the dashboard position");
         ROW_TITLES.put(PatchFamily.FIX_HARD_TO_READ_TEXT, "Fix hard-to-read text");
         ROW_TITLES.put(PatchFamily.PLAIN_POST_TEXT, "Plain post text");
         ROW_TITLES.put(PatchFamily.FILL_READER_NAME, "Fill in Y/N");

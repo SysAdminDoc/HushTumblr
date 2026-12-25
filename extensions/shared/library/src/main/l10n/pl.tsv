@@ -430,6 +430,10 @@ Reorder the bottom bar	Zmień kolejność dolnego paska
 Puts the bottom bar's tabs in the order set below.	Układa karty dolnego paska w kolejności ustawionej poniżej.
 Start on another tab	Zaczynaj na innej karcie
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	Otwiera Tumblra na karcie wybranej poniżej, gdy uruchamiasz go z ikony. Linki i powiadomienia nadal otwierają się tam, dokąd prowadzą.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	Przywracaj pozycję na dashboardzie
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	Gdy Android lub wymuszone zatrzymanie zamknie Tumblra, karta Obserwowane otworzy się na poście, który czytałeś, a nie na górze. Zapisywany jest tylko identyfikator tego posta, na Twoim telefonie.
+Couldn't find your place, so Following starts at the top.	Nie znaleziono miejsca, w którym skończyłeś, więc Obserwowane zaczyna się od góry.
 Start tab	Karta startowa
 Couldn't save the tab. Try again.	Nie udało się zapisać karty. Spróbuj ponownie.
 Tab order	Kolejność kart

@@ -448,6 +448,26 @@ public final class TimelineItems {
         }
     }
 
+    /** Tumblr's load types by the names its enum gives them. */
+    public enum Load { AUTO_REFRESH, PAGINATION, USER_REFRESH }
+
+    /** The dashboard's Following tab: a dashboard fragment whose arguments name no server tab. */
+    public static Tab followingTab() {
+        return new Tab(null, null, true);
+    }
+
+    /** PausedHooksTest's probe for Restore the dashboard position: a new Following list goes looking for the post kept. */
+    public static boolean aFollowingListSeeksItsPlace() {
+        DashboardPlace.restartForTests(true);
+        try {
+            DashboardPlace.keepForTests("1001");
+            RootPostMutes.dashboardPage(followingTab(), Load.AUTO_REFRESH, Arrays.asList(cardOf("1002"), cardOf("1001")));
+            return DashboardPlace.seeking();
+        } finally {
+            DashboardPlace.restartForTests(true);
+        }
+    }
+
     private static boolean withARebloggedPost(java.util.function.BooleanSupplier probe) {
         MatureAccountsForTests.reset();
         RebloggedPosts.restartForTests(true);

@@ -962,6 +962,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open "
                         + "where they lead."), SettingsIcons.INTERFACE);
             if (build.contains(PatchFamily.START_TAB)) ui.addPreference(mark(startTabRow(context), SettingsIcons.INTERFACE));
+            patchToggle(ui, context, build, PatchFamily.RESTORE_DASHBOARD_PLACE, Settings.RESTORE_DASHBOARD_PLACE,
+                    L10n.t("Restore the dashboard position"),
+                    L10n.t("After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. "
+                        + "Only that post's id is kept, on your phone."), SettingsIcons.INTERFACE);
             // One patch, a switch per tab's badge. Read each time Tumblr's unread counts come in
             // (BottomBar), so they need no restart.
             patchToggle(ui, context, build, PatchFamily.HIDE_UNREAD_DOTS, Settings.HIDE_DASHBOARD_COUNT,

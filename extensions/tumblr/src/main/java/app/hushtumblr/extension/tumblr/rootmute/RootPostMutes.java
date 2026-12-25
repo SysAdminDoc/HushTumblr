@@ -31,6 +31,7 @@ import app.hushtumblr.extension.shared.diagnostics.HookStatus;
 import app.hushtumblr.extension.tumblr.settings.FamilyNames;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.Settings;
+import app.hushtumblr.extension.tumblr.timeline.DashboardPlace;
 import app.hushtumblr.extension.tumblr.timeline.DashboardPosts;
 import app.hushtumblr.extension.tumblr.timeline.RebloggedPosts;
 import app.hushtumblr.extension.tumblr.timeline.RepeatedReblogs;
@@ -359,7 +360,9 @@ public final class RootPostMutes {
         if (kept != null && !kept.isEmpty()) kept = RepeatedReblogs.page(fragment, kept);
         if (kept != null && !kept.isEmpty()) kept = RebloggedPosts.page(fragment, kept);
         // Last, so a reblog that was seen still stands in for the repeats of it.
-        return kept == null || kept.isEmpty() ? kept : SeenPosts.page(fragment, load, kept);
+        List<?> shown = kept == null || kept.isEmpty() ? kept : SeenPosts.page(fragment, load, kept);
+        DashboardPlace.page(fragment, load, shown);
+        return shown;
     }
 
     /** [items] without the posts a blog rule takes off a dashboard screen. Never throws. */

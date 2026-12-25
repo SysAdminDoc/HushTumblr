@@ -636,6 +636,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_no_reply_keyboard": return L10n.t("Open replies without the keyboard");
             case "hushtumblr_remember_comment_sort": return L10n.t("Remember the comment sort");
             case "hushtumblr_open_exact_reblog": return L10n.t("Open the exact reblog");
+            case "hushtumblr_restore_dashboard_place": return L10n.t("Restore the dashboard position");
             case "hushtumblr_mute_root_posts": return L10n.t("Mute posts locally");
             case "hushtumblr_reveal_allowed_mature_content": return L10n.t("Reveal allowed mature content");
             case "hushtumblr_show_mutual_markers": return L10n.t("Show mutual markers");

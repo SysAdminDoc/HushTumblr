@@ -419,6 +419,10 @@ Reorder the bottom bar	调整底部栏顺序
 Puts the bottom bar's tabs in the order set below.	按下方设置的顺序排列底部栏的标签页.
 Start on another tab	启动时打开其他标签页
 Opens Tumblr on the tab picked below when you start it from its icon. Links and notifications still open where they lead.	从图标启动 Tumblr 时，打开下方选择的标签页。链接和通知仍会打开各自对应的页面.
+# context: a switch on the Interface page and the toast it shows. Following is the dashboard tab; use the name the For you rows above give it. A force stop is Android's Force stop button in app info.
+Restore the dashboard position	恢复仪表板位置
+After Android or a force stop ends Tumblr, Following opens at the post you were reading instead of the top. Only that post's id is kept, on your phone.	当 Android 或强行停止结束 Tumblr 后，“关注”会从你正在读的帖子打开，而不是从顶部。只在你的手机上保存那条帖子的 ID.
+Couldn't find your place, so Following starts at the top.	找不到你上次看到的位置，所以“关注”从顶部开始.
 Start tab	启动标签页
 Couldn't save the tab. Try again.	无法保存该标签页。请重试.
 Tab order	标签页顺序
