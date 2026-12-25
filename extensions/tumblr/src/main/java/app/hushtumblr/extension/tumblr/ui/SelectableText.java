@@ -7,6 +7,8 @@ package app.hushtumblr.extension.tumblr.ui;
 
 import android.os.Build;
 import android.os.Bundle;
+import android.text.Selection;
+import android.text.Spannable;
 import android.text.Spanned;
 import android.text.method.MovementMethod;
 import android.text.style.ClickableSpan;
@@ -86,6 +88,14 @@ public final class SelectableText {
 
     /** The paragraphs made selectable here, each with what Tumblr had set on it. */
     private static final Map<TextView, Kept> made = new WeakHashMap<>();
+
+    /**
+     * Views above a paragraph that blocked focus for everything inside them, let through while a
+     * paragraph is made selectable. The dashboard's post list sits in one (its fragment layout says
+     * {@code blocksDescendants}), and without focus Android refuses a selection: "TextView does not
+     * support text selection".
+     */
+    private static final Map<ViewGroup, Boolean> opened = new WeakHashMap<>();
 
     /** Puts a paragraph back as Tumblr made it when it leaves the screen. */
     private static final View.OnAttachStateChangeListener LEFT = new View.OnAttachStateChangeListener() {
@@ -188,6 +198,7 @@ public final class SelectableText {
         int[] word = word(shown, offset, text.getTextLocale());
         if (word == null) return false;
         makeSelectable(text);
+        openFocus(text);
         ViewGroup list = enclosingList(text);
         boolean started = false;
         try {
@@ -199,11 +210,16 @@ public final class SelectableText {
             range.putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, word[0]);
             range.putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, word[1]);
             // Android's own route to a selection with its handles and toolbar on a selectable text.
-            started = text.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, range) && text.hasSelection();
+            // Without focus it only paints the word and never shows handles or a toolbar.
+            started = text.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, range)
+                    && text.hasSelection() && text.isFocused();
         } finally {
             hold(list, false);
         }
         if (!started) {
+            // Nothing half done stays behind: no painted word, and Tumblr's own long press runs.
+            CharSequence now = text.getText();
+            if (now instanceof Spannable) Selection.removeSelection((Spannable) now);
             restore(text);
             return false;
         }
@@ -278,6 +294,30 @@ public final class SelectableText {
         text.setClickable(kept.clickable);
         text.setLongClickable(kept.longClickable);
         text.setFocusableInTouchMode(kept.focusableInTouchMode);
+        if (made.isEmpty()) closeFocus(text);
+    }
+
+    /**
+     * Lets focus through every view above {@code text} that blocks it for its insides, until the
+     * last selectable paragraph goes back ({@link #closeFocus}). Only the paragraph asks for focus.
+     */
+    private static void openFocus(TextView text) {
+        for (ViewParent parent = text.getParent(); parent instanceof ViewGroup; parent = parent.getParent()) {
+            ViewGroup group = (ViewGroup) parent;
+            if (group.getDescendantFocusability() == ViewGroup.FOCUS_BLOCK_DESCENDANTS) {
+                group.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+                opened.put(group, Boolean.TRUE);
+            }
+        }
+    }
+
+    /** Blocks focus again where {@link #openFocus} let it through, and takes it off {@code text}. */
+    private static void closeFocus(TextView text) {
+        if (opened.isEmpty()) return;
+        for (ViewGroup group : opened.keySet()) group.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+        opened.clear();
+        // Nothing under those views kept focus in Tumblr's own app, so the paragraph doesn't either.
+        if (text.isFocused()) text.clearFocus();
     }
 
     /** Whether {@code text} was made selectable here and hasn't been put back yet. */

@@ -16,6 +16,7 @@ import android.text.Spanned;
 import android.text.method.MovementMethod;
 import android.text.style.URLSpan;
 import android.view.MotionEvent;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import org.junit.After;
@@ -86,6 +87,27 @@ public class SelectableTextTest {
         assertFalse(text.isTextSelectable());
         assertSame(tumblrs, text.getMovementMethod());
         assertEquals(clickable, text.isClickable());
+    }
+
+    @Test
+    public void onTheDashboardTheWordTakesFocusAndTheListBlocksFocusAgainAfter() {
+        Settings.SELECT_POST_TEXT.save(true);
+        TextView text = SelectableTextForTests.dashboardPostText("A quiet morning by the lake");
+        ViewGroup fragment = (ViewGroup) text.getParent().getParent();
+        long downTime = SystemClock.uptimeMillis();
+        MotionEvent down = SelectableTextForTests.at(text, 4, MotionEvent.ACTION_DOWN, downTime);
+
+        SelectableText.touch(null, text, down);
+        assertTrue(SelectableText.longPress(down));
+        assertTrue("Android shows handles and a toolbar only on a focused text", text.isFocused());
+        assertEquals("quiet", text.getText().subSequence(text.getSelectionStart(), text.getSelectionEnd()).toString());
+        SelectableText.touch(null, text, SelectableTextForTests.at(text, 4, MotionEvent.ACTION_UP, downTime));
+
+        long tapTime = downTime + 2000;
+        assertTrue(SelectableText.touch(null, text, SelectableTextForTests.at(text, 12, MotionEvent.ACTION_DOWN, tapTime)));
+        assertFalse(text.hasSelection());
+        assertFalse(text.isFocused());
+        assertEquals("the list is back to how Tumblr made it", ViewGroup.FOCUS_BLOCK_DESCENDANTS, fragment.getDescendantFocusability());
     }
 
     @Test

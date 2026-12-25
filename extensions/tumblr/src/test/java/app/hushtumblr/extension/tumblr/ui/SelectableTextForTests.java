@@ -12,7 +12,9 @@ import android.text.SpannableString;
 import android.text.method.LinkMovementMethod;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import org.robolectric.Robolectric;
@@ -28,6 +30,18 @@ public final class SelectableTextForTests {
      * and a link movement method, laid out in an activity.
      */
     static TextView postText(CharSequence shown) {
+        return laidOut(shown, false);
+    }
+
+    /**
+     * A post's paragraph on the dashboard: the same text view, in a list whose fragment layout
+     * blocks focus for everything inside it ({@code blocksDescendants} in Tumblr's {@code fragment_post_list}).
+     */
+    static TextView dashboardPostText(CharSequence shown) {
+        return laidOut(shown, true);
+    }
+
+    private static TextView laidOut(CharSequence shown, boolean blockingList) {
         Activity activity = Robolectric.buildActivity(Activity.class).setup().visible().get();
         TextView text = new TextView(activity);
         text.setId(View.generateViewId());
@@ -35,7 +49,14 @@ public final class SelectableTextForTests {
         text.setMovementMethod(LinkMovementMethod.getInstance());
         FrameLayout frame = new FrameLayout(activity);
         frame.addView(text, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
-        activity.setContentView(frame);
+        if (blockingList) {
+            RelativeLayout fragment = new RelativeLayout(activity);
+            fragment.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+            fragment.addView(frame);
+            activity.setContentView(fragment);
+        } else {
+            activity.setContentView(frame);
+        }
         Shadows.shadowOf(Looper.getMainLooper()).idle();
         SelectableText.useTextIdForTests(text.getId());
         return text;
