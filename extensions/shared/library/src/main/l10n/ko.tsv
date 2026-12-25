@@ -754,6 +754,8 @@ tabs across the top	화면 위쪽의 탭
 opening a cut post in place	잘린 포스트를 그 자리에서 펼치기
 LiveRamp at launch	시작할 때 실행되는 LiveRamp
 Crashlytics at launch	시작할 때 실행되는 Crashlytics
+# context: a part of Disable analytics named in "This build handles %1$s. It's missing the parts for %2$s."; the record of what you view and tap that Tumblr keeps and sends to its own servers
+Tumblr's own event log	Tumblr 자체 이벤트 로그
 # context: the Try it on a post part of the Words to hide and Allowed words editors. Post text, Reblog trail text, Tags and Summary label its fields and fill the field names in the result lines (%2$s and %4$s). %1$s in the Not matched line is a Match switch's title, %1$s and %3$s in the result lines are the matched words.
 Try it on a post	포스트로 시험해 보기
 Nothing you type here is saved.	여기에 입력한 내용은 저장되지 않아요.

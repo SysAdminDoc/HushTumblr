@@ -30,7 +30,7 @@ no-call Landroid/content/pm/ShortcutManager;->removeAllDynamicShortcuts()V outsi
 # installed flag is checked against the selected patches. Every installed and capability flag
 # SettingsStatus compiles needs a line here, and every capability a mutation rule.
 family|hideAds|Hide ads|timelineAds,paidPostHeader,adSdkStartup,exploreHeaderAd
-family|disableAnalytics|Disable analytics|analyticsFlags,liveRampStartup,crashReports
+family|disableAnalytics|Disable analytics|analyticsFlags,liveRampStartup,crashReports,krakenEvents
 family|hideAdvertisingId|Hide advertising ID|advertisingId
 family|sanitizeSharingLinks|Sanitize sharing links|shareLinkTag
 family|stripPhotoLocation|Strip photo location|photoUploads
@@ -188,6 +188,9 @@ mutation|liveRampStartup|sdkStartup|Lcom/liveramp/ats/LRInitProvider;->onCreate(
 # Tumblr's launch setup hands the hook the value it turns Crashlytics collection on with, found by the
 # key it tags reports with. A build without Crashlytics has nothing to keep off.
 mutation|crashReports|crashReports|Lapp/hushtumblr/extension/tumblr/privacy/SdkStartup;->crashReports(Landroid/content/Context;Z)Z|Lcom/google/firebase/crashlytics/FirebaseCrashlytics;->setCrashlyticsCollectionEnabled(Z)V|Device_Year_Class
+# Tumblr's own event log asks first where an event is queued (found by the queue's name and the
+# tracker type) and where a batch is posted (found by its empty-flush log line and the upload call).
+mutation|krakenEvents|krakenEvents|Lapp/hushtumblr/extension/tumblr/privacy/KrakenEvents;->dropEvent()Z|Lapp/hushtumblr/extension/tumblr/privacy/KrakenEvents;->holdUpload()Z|kraken_event_queue|Lcom/tumblr/analytics/littlesister/payload/kraken/LittleSisterTracker;|Attempting to flush 0 elements|Lcom/tumblr/analytics/littlesister/network/LittleSisterService;->sendKrakenEvents(Ljava/lang/String;Lcom/tumblr/analytics/littlesister/payload/kraken/LittleSisterPayload;)Lretrofit2/Call;
 # Optional prompt decisions. The shared gift renderer must hand over its instance key so crab tips stay native.
 mutation|blogNotificationReminder|blogNotificationReminder|Lapp/hushtumblr/extension/tumblr/ui/OptionalNudges;->hideBlogNotificationReminder()Z|blog_notify_enabled
 mutation|giftMessagePopup|giftMessagePopup|Lapp/hushtumblr/extension/tumblr/ui/OptionalNudges;->hideGiftMessage(Ljava/lang/String;)Z|key_has_seen_ad_free_browsing_gift_popup|key_has_seen_summon_crabs_popup

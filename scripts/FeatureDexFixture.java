@@ -155,10 +155,10 @@ public final class FeatureDexFixture {
     /**
      * No fixture dex carries Explore's header presenter, the reblog trail entry, the Read more
      * binder, the footer's count, the dashboard's tabs, a notes screen's arguments, a post text's
-     * gesture listener or the badge helper, so those capabilities are off.
+     * gesture listener, the badge helper or Tumblr's event log, so those capabilities are off.
      */
     private static final Set<String> ABSENT = Set.of("exploreHeaderAd", "longTrailRows", "longPostExpand", "readableCounts",
-            "forYouTab", "replyKeyboard", "adSdkStartup", "liveRampStartup", "crashReports", "postTextSelection", "nameBadges", "filteredCoverTags");
+            "forYouTab", "replyKeyboard", "adSdkStartup", "liveRampStartup", "crashReports", "krakenEvents", "postTextSelection", "nameBadges", "filteredCoverTags");
     private static final List<String> SMALL_CASES = new ArrayList<>();
     private static final String WRAPPED_TAGS = "Lcom/tumblr/ui/widget/PostCardWrappedTags;";
     private static final String TAG_CHIP = "Lcom/tumblr/ui/widget/TagChip;";

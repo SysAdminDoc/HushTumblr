@@ -304,7 +304,7 @@ public class DexDiff {
             Map.entry("answers", 4), Map.entry("settings", 3), Map.entry("firebaseCertificate", 1), Map.entry("activityNotifications", 7), Map.entry("mutualActivity", 4), Map.entry("activityPaging", 3),
             Map.entry("settingsRow", 3), Map.entry("featureSwitch", 4), Map.entry("timelineList", 7), Map.entry("timelinePaging", 5),
             Map.entry("timelineCarousel", 3), Map.entry("paidPostBridge", 7), Map.entry("postJsonPresence", 3), Map.entry("imageDescriptions", 10), Map.entry("reviewPrompt", 3),
-            Map.entry("crashReports", 3), Map.entry("blogNotificationReminder", 2), Map.entry("giftMessagePopup", 3), Map.entry("postLine", 6), Map.entry("videoLinkPress", 6), Map.entry("feedVideoTap", 4), Map.entry("fullScreenVideoFit", 2), Map.entry("imageSizes", 4), Map.entry("longPostRows", 6), Map.entry("exploreHeaderAd", 4), Map.entry("shareLinkTag", 5), Map.entry("longTrailRows", 4), Map.entry("longPostExpand", 17), Map.entry("fontChoice", 6),
+            Map.entry("crashReports", 3), Map.entry("krakenEvents", 6), Map.entry("blogNotificationReminder", 2), Map.entry("giftMessagePopup", 3), Map.entry("postLine", 6), Map.entry("videoLinkPress", 6), Map.entry("feedVideoTap", 4), Map.entry("fullScreenVideoFit", 2), Map.entry("imageSizes", 4), Map.entry("longPostRows", 6), Map.entry("exploreHeaderAd", 4), Map.entry("shareLinkTag", 5), Map.entry("longTrailRows", 4), Map.entry("longPostExpand", 17), Map.entry("fontChoice", 6),
             Map.entry("followButton", 7), Map.entry("tagBlogLinks", 8), Map.entry("footerButton", 3), Map.entry("postTags", 6),
             Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6), Map.entry("exactReblog", 4),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
@@ -5415,6 +5415,29 @@ public class DexDiff {
         }
 
         /**
+         * Tumblr's own event log: the one instance method taking its tracker type in the class that
+         * names the event queue, where every event is queued, and the one run() that logs an empty
+         * flush and calls the upload, where a batch is posted. Each asks its hook first thing and
+         * returns at once on true.
+         */
+        void krakenEvents(Contract c) {
+            String drop = c.strings.get(0), hold = c.strings.get(1), queue = c.strings.get(2), tracker = c.strings.get(3),
+                    log = c.strings.get(4), send = c.strings.get(5);
+            List<Method> records = new ArrayList<>();
+            for (ClassDef owner : clean.classesHolding(queue)) for (Method m : owner.getMethods())
+                if (!isStatic(m) && descriptor(m).equals("(" + tracker + ")V")) records.add(m);
+            List<Method> uploads = new ArrayList<>();
+            for (Method m : clean.holding(log)) if (!isStatic(m) && m.getName().equals("run") && descriptor(m).equals("()V")
+                    && callSites(instructions(m), send).size() == 1) uploads.add(m);
+            Method record = unique(records, "the place Tumblr's event log queues an event");
+            Method upload = unique(uploads, "the place Tumblr's event log posts a batch");
+            boolean ok = record != null && upload != null;
+            ok = ok && guardFirst(record, drop, List.of(), 1, RETURN_NOTHING);
+            ok = ok && guardFirst(upload, hold, List.of(), 1, RETURN_NOTHING);
+            capability(c.callee, ok);
+        }
+
+        /**
          * [hook] asked first thing in [old]'s patched copy for its context parameter, which goes back
          * into that parameter: on null the method returns at once (null for an object result, or
          * what [fallback] makes when there is one), and otherwise Tumblr's own code runs on the
@@ -9518,6 +9541,7 @@ public class DexDiff {
                     case "reviewPrompt": reviewPrompt(c); break;
                     case "sdkStartup": sdkStartup(c); break;
                     case "crashReports": crashReports(c); break;
+                    case "krakenEvents": krakenEvents(c); break;
                     case "blogNotificationReminder": blogNotificationReminder(c); break;
                     case "giftMessagePopup": giftMessagePopup(c); break;
                     case "postLine": postLine(c); break;

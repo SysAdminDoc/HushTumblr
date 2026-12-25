@@ -166,7 +166,7 @@ public final class L10nTranslations {
     }
 
     private static String[] keys() {
-        String[] keys = new String[721];
+        String[] keys = new String[722];
         keys0(keys);
         return keys;
     }
@@ -815,87 +815,88 @@ public final class L10nTranslations {
         keys[640] = "Tumblr's data export is separate from Export settings. To get a copy of your personal data, sign in on Tumblr's website with the account you're already using and ask for it in Settings, under Privacy. Tumblr's apps can't make that request. Exporting a blog's posts is a different Tumblr feature with its own help article.";
         keys[641] = "Tumblr's order";
         keys[642] = "Tumblr's original signature is added to the app";
-        keys[643] = "Tumblr's own settings";
-        keys[644] = "Tumblr's own switch for hiding the date on every post.";
-        keys[645] = "Tumblr's terms don't allow changed versions of its app like this one, but so far we haven't seen any reports of Tumblr accounts being suspended or banned for using HushTumblr. Switches with a red ! change what the app tells Automattic, the company behind Tumblr, so it can see when they're on.";
-        keys[646] = "Tumblr's web addresses are selected for this app in Android's settings, so their links open here.";
-        keys[647] = "TumblrMart buttons";
-        keys[648] = "Turn off screenshot sharing";
-        keys[649] = "Turns off every HushTumblr switch except Debug logging the next time Tumblr starts. What you chose when you patched stays, and your choices are saved.";
-        keys[650] = "Turns the white Follow button at the top of a blog dark.";
-        keys[651] = "Turns the white search bar on Explore dark.";
-        keys[652] = "Type part of a post above to see what the word filter does with it.";
-        keys[653] = "Undo";
-        keys[654] = "Undo ended because a saved setting changed.";
-        keys[655] = "Undo import";
-        keys[656] = "Undoing import";
-        keys[657] = "Unfold long text";
-        keys[658] = "Unmute post";
-        keys[659] = "Unmute post %1$s";
-        keys[660] = "Unmute posts or clear this account's private list";
-        keys[661] = "Until you resume, every switch but Debug logging acts as if it were off. Changes made when you patched stay in.";
-        keys[662] = "Update instructions";
-        keys[663] = "Updates";
-        keys[664] = "Updating muted posts";
-        keys[665] = "Use one line of up to 40 characters.";
-        keys[666] = "Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.";
-        keys[667] = "Use the phone's font";
-        keys[668] = "Uses your phone's font. Tap to pick a .ttf or .otf file.";
-        keys[669] = "Using %1$s. Tap to pick another.";
-        keys[670] = "Version";
-        keys[671] = "Version %1$s for Tumblr %2$s";
-        keys[672] = "Version, help and project details";
-        keys[673] = "Video link";
-        keys[674] = "Video link copied";
-        keys[675] = "Video saved to %1$s";
-        keys[676] = "Video saved to Downloads";
-        keys[677] = "Visible image descriptions";
-        keys[678] = "What to do";
-        keys[679] = "When ads are hidden, keep posts people paid to promote with Blaze. Other ads and post filters still apply.";
-        keys[680] = "When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.";
-        keys[681] = "When reblogs are hidden, keep ones shared to a community. Other post filters still apply.";
-        keys[682] = "When reblogs are hidden, keep ones where the reblogger added something of their own. Other post filters still apply.";
-        keys[683] = "When reblogs are hidden, keep ones with tags. Other post filters still apply.";
-        keys[684] = "When reblogs are hidden, keep reblogs from these blogs. Other post filters still apply.";
-        keys[685] = "When repeated reblogs are hidden, hide the ones where the blogger added something as well.";
-        keys[686] = "When several blogs you follow reblog the same post, your dashboard shows the first one and skips the rest until you refresh. Reblogs with something added stay.";
-        keys[687] = "When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.";
-        keys[688] = "When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.";
-        keys[689] = "Whether Following puts the best posts first, and which suggested posts Tumblr adds to your dashboard.";
-        keys[690] = "Whether GIFs and videos play by themselves: always, only on Wi-Fi or never.";
-        keys[691] = "Which activity sends you a notification, for every blog or for one.";
-        keys[692] = "With Dim seen posts on, a refresh leaves them out. Posts still there from your last visit stay dimmed until you refresh.";
-        keys[693] = "With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.";
-        keys[694] = "Words saved";
-        keys[695] = "Words to hide";
-        keys[696] = "Y/N shows as %1$s";
-        keys[697] = "Y/N, y/n and (Y/N) standing alone in post text show as this name. Leave it empty to turn it off.";
-        keys[698] = "You have the newest HushTumblr release.";
-        keys[699] = "You have those tags as %1$s";
-        keys[700] = "You paused HushTumblr.";
-        keys[701] = "Your choice is saved, but this build doesn't include the patch for it.";
-        keys[702] = "Your choices are saved. Tap Resume, then restart Tumblr.";
-        keys[703] = "Your name for Y/N";
-        keys[704] = "Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.";
-        keys[705] = "Your sets: %1$s";
-        keys[706] = "Your settings already match that file, so nothing will change.";
-        keys[707] = "Your settings are copied to %1$s as %2$s after every change. Tap to change.";
-        keys[708] = "Your switches are working.";
-        keys[709] = "Your tag sets";
-        keys[710] = "ad networks at launch";
-        keys[711] = "counts under a post";
-        keys[712] = "gallery image descriptions";
-        keys[713] = "long reblog trail entries";
-        keys[714] = "opening a cut post in place";
-        keys[715] = "photo image descriptions";
-        keys[716] = "reblogged before";
-        keys[717] = "tabs across the top";
-        keys[718] = "the Premium diamond";
-        keys[719] = "the side menu's rows";
-        keys[720] = "your folder";
+        keys[643] = "Tumblr's own event log";
+        keys[644] = "Tumblr's own settings";
+        keys[645] = "Tumblr's own switch for hiding the date on every post.";
+        keys[646] = "Tumblr's terms don't allow changed versions of its app like this one, but so far we haven't seen any reports of Tumblr accounts being suspended or banned for using HushTumblr. Switches with a red ! change what the app tells Automattic, the company behind Tumblr, so it can see when they're on.";
+        keys[647] = "Tumblr's web addresses are selected for this app in Android's settings, so their links open here.";
+        keys[648] = "TumblrMart buttons";
+        keys[649] = "Turn off screenshot sharing";
+        keys[650] = "Turns off every HushTumblr switch except Debug logging the next time Tumblr starts. What you chose when you patched stays, and your choices are saved.";
+        keys[651] = "Turns the white Follow button at the top of a blog dark.";
+        keys[652] = "Turns the white search bar on Explore dark.";
+        keys[653] = "Type part of a post above to see what the word filter does with it.";
+        keys[654] = "Undo";
+        keys[655] = "Undo ended because a saved setting changed.";
+        keys[656] = "Undo import";
+        keys[657] = "Undoing import";
+        keys[658] = "Unfold long text";
+        keys[659] = "Unmute post";
+        keys[660] = "Unmute post %1$s";
+        keys[661] = "Unmute posts or clear this account's private list";
+        keys[662] = "Until you resume, every switch but Debug logging acts as if it were off. Changes made when you patched stay in.";
+        keys[663] = "Update instructions";
+        keys[664] = "Updates";
+        keys[665] = "Updating muted posts";
+        keys[666] = "Use one line of up to 40 characters.";
+        keys[667] = "Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.";
+        keys[668] = "Use the phone's font";
+        keys[669] = "Uses your phone's font. Tap to pick a .ttf or .otf file.";
+        keys[670] = "Using %1$s. Tap to pick another.";
+        keys[671] = "Version";
+        keys[672] = "Version %1$s for Tumblr %2$s";
+        keys[673] = "Version, help and project details";
+        keys[674] = "Video link";
+        keys[675] = "Video link copied";
+        keys[676] = "Video saved to %1$s";
+        keys[677] = "Video saved to Downloads";
+        keys[678] = "Visible image descriptions";
+        keys[679] = "What to do";
+        keys[680] = "When ads are hidden, keep posts people paid to promote with Blaze. Other ads and post filters still apply.";
+        keys[681] = "When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.";
+        keys[682] = "When reblogs are hidden, keep ones shared to a community. Other post filters still apply.";
+        keys[683] = "When reblogs are hidden, keep ones where the reblogger added something of their own. Other post filters still apply.";
+        keys[684] = "When reblogs are hidden, keep ones with tags. Other post filters still apply.";
+        keys[685] = "When reblogs are hidden, keep reblogs from these blogs. Other post filters still apply.";
+        keys[686] = "When repeated reblogs are hidden, hide the ones where the blogger added something as well.";
+        keys[687] = "When several blogs you follow reblog the same post, your dashboard shows the first one and skips the rest until you refresh. Reblogs with something added stay.";
+        keys[688] = "When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.";
+        keys[689] = "When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.";
+        keys[690] = "Whether Following puts the best posts first, and which suggested posts Tumblr adds to your dashboard.";
+        keys[691] = "Whether GIFs and videos play by themselves: always, only on Wi-Fi or never.";
+        keys[692] = "Which activity sends you a notification, for every blog or for one.";
+        keys[693] = "With Dim seen posts on, a refresh leaves them out. Posts still there from your last visit stay dimmed until you refresh.";
+        keys[694] = "With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.";
+        keys[695] = "Words saved";
+        keys[696] = "Words to hide";
+        keys[697] = "Y/N shows as %1$s";
+        keys[698] = "Y/N, y/n and (Y/N) standing alone in post text show as this name. Leave it empty to turn it off.";
+        keys[699] = "You have the newest HushTumblr release.";
+        keys[700] = "You have those tags as %1$s";
+        keys[701] = "You paused HushTumblr.";
+        keys[702] = "Your choice is saved, but this build doesn't include the patch for it.";
+        keys[703] = "Your choices are saved. Tap Resume, then restart Tumblr.";
+        keys[704] = "Your name for Y/N";
+        keys[705] = "Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.";
+        keys[706] = "Your sets: %1$s";
+        keys[707] = "Your settings already match that file, so nothing will change.";
+        keys[708] = "Your settings are copied to %1$s as %2$s after every change. Tap to change.";
+        keys[709] = "Your switches are working.";
+        keys[710] = "Your tag sets";
+        keys[711] = "ad networks at launch";
+        keys[712] = "counts under a post";
+        keys[713] = "gallery image descriptions";
+        keys[714] = "long reblog trail entries";
+        keys[715] = "opening a cut post in place";
+        keys[716] = "photo image descriptions";
+        keys[717] = "reblogged before";
+        keys[718] = "tabs across the top";
+        keys[719] = "the Premium diamond";
+        keys[720] = "the side menu's rows";
+        keys[721] = "your folder";
     }
 
-    /** de, 711 rows. */
+    /** de, 712 rows. */
     private static final class De {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -2184,6 +2185,8 @@ public final class L10nTranslations {
                 + "Reihenfolge von Tumblr\037"
                 // Tumblr's original signature is added to the app
                 + "Die originale Signatur von Tumblr wurde der App hinzugef\u00fcgt\037"
+                // Tumblr's own event log
+                + "Tumblrs eigenes Ereignisprotokoll\037"
                 // Tumblr's own settings
                 + "Tumblrs eigene Einstellungen\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -2342,7 +2345,7 @@ public final class L10nTranslations {
                 + "deinem Ordner"));
     }
 
-    /** es, 711 rows. */
+    /** es, 712 rows. */
     private static final class Es {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -3631,6 +3634,8 @@ public final class L10nTranslations {
                 + "Orden de Tumblr\037"
                 // Tumblr's original signature is added to the app
                 + "La firma original de Tumblr se a\u00f1adi\u00f3 a la app\037"
+                // Tumblr's own event log
+                + "el registro de eventos propio de Tumblr\037"
                 // Tumblr's own settings
                 + "Configuraci\u00f3n propia de Tumblr\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -3789,7 +3794,7 @@ public final class L10nTranslations {
                 + "tu carpeta"));
     }
 
-    /** fr, 711 rows. */
+    /** fr, 712 rows. */
     private static final class Fr {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -5078,6 +5083,8 @@ public final class L10nTranslations {
                 + "Ordre de Tumblr\037"
                 // Tumblr's original signature is added to the app
                 + "La signature d'origine de Tumblr est ajout\u00e9e \u00e0 l'appli\037"
+                // Tumblr's own event log
+                + "le journal d'\u00e9v\u00e9nements de Tumblr\037"
                 // Tumblr's own settings
                 + "Les r\u00e9glages de Tumblr\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -5236,7 +5243,7 @@ public final class L10nTranslations {
                 + "votre dossier"));
     }
 
-    /** in, 711 rows. */
+    /** in, 712 rows. */
     private static final class In {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -6525,6 +6532,8 @@ public final class L10nTranslations {
                 + "Urutan Tumblr\037"
                 // Tumblr's original signature is added to the app
                 + "Tanda tangan asli Tumblr ditambahkan ke aplikasi\037"
+                // Tumblr's own event log
+                + "log peristiwa milik Tumblr sendiri\037"
                 // Tumblr's own settings
                 + "Pengaturan Tumblr sendiri\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -6683,7 +6692,7 @@ public final class L10nTranslations {
                 + "foldermu"));
     }
 
-    /** ja, 711 rows. */
+    /** ja, 712 rows. */
     private static final class Ja {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -7972,6 +7981,8 @@ public final class L10nTranslations {
                 + "Tumblr\u306e\u9806\u5e8f\037"
                 // Tumblr's original signature is added to the app
                 + "Tumblr\u306e\u5143\u306e\u7f72\u540d\u3092\u30a2\u30d7\u30ea\u306b\u8ffd\u52a0\u3057\u3066\u3044\u307e\u3059\037"
+                // Tumblr's own event log
+                + "Tumblr\u72ec\u81ea\u306e\u30a4\u30d9\u30f3\u30c8\u30ed\u30b0\037"
                 // Tumblr's own settings
                 + "Tumblr\u672c\u4f53\u306e\u8a2d\u5b9a\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -8130,7 +8141,7 @@ public final class L10nTranslations {
                 + "\u9078\u629e\u3057\u305f\u30d5\u30a9\u30eb\u30c0"));
     }
 
-    /** ko, 711 rows. */
+    /** ko, 712 rows. */
     private static final class Ko {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -9419,6 +9430,8 @@ public final class L10nTranslations {
                 + "Tumblr \uae30\ubcf8 \uc21c\uc11c\037"
                 // Tumblr's original signature is added to the app
                 + "Tumblr\uc758 \uc6d0\ubcf8 \uc11c\uba85\uc774 \uc571\uc5d0 \ucd94\uac00\ub410\uc5b4\uc694\037"
+                // Tumblr's own event log
+                + "Tumblr \uc790\uccb4 \uc774\ubca4\ud2b8 \ub85c\uadf8\037"
                 // Tumblr's own settings
                 + "Tumblr \uc790\uccb4 \uc124\uc815\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -9577,7 +9590,7 @@ public final class L10nTranslations {
                 + "\ub0b4 \ud3f4\ub354"));
     }
 
-    /** pl, 721 rows. */
+    /** pl, 722 rows. */
     private static final class Pl {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -10866,6 +10879,8 @@ public final class L10nTranslations {
                 + "Kolejno\u015b\u0107 Tumblra\037"
                 // Tumblr's original signature is added to the app
                 + "Do aplikacji dodano oryginalny podpis Tumblra\037"
+                // Tumblr's own event log
+                + "w\u0142asny dziennik zdarze\u0144 Tumblra\037"
                 // Tumblr's own settings
                 + "W\u0142asne ustawienia Tumblra\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -11024,7 +11039,7 @@ public final class L10nTranslations {
                 + "wybrany folder"));
     }
 
-    /** pt-rBR, 711 rows. */
+    /** pt-rBR, 712 rows. */
     private static final class Pt_rBR {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -12313,6 +12328,8 @@ public final class L10nTranslations {
                 + "Ordem do Tumblr\037"
                 // Tumblr's original signature is added to the app
                 + "A assinatura original do Tumblr foi adicionada ao app\037"
+                // Tumblr's own event log
+                + "o registro de eventos do pr\u00f3prio Tumblr\037"
                 // Tumblr's own settings
                 + "Configura\u00e7\u00f5es do pr\u00f3prio Tumblr\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -12471,7 +12488,7 @@ public final class L10nTranslations {
                 + "sua pasta"));
     }
 
-    /** ru, 721 rows. */
+    /** ru, 722 rows. */
     private static final class Ru {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -13760,6 +13777,8 @@ public final class L10nTranslations {
                 + "\u041f\u043e\u0440\u044f\u0434\u043e\u043a Tumblr\037"
                 // Tumblr's original signature is added to the app
                 + "\u0412 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0430 \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u0430\u044f \u043f\u043e\u0434\u043f\u0438\u0441\u044c Tumblr\037"
+                // Tumblr's own event log
+                + "\u0441\u043e\u0431\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 \u0436\u0443\u0440\u043d\u0430\u043b \u0441\u043e\u0431\u044b\u0442\u0438\u0439 Tumblr\037"
                 // Tumblr's own settings
                 + "\u0421\u043e\u0431\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 Tumblr\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -13918,7 +13937,7 @@ public final class L10nTranslations {
                 + "\u0432\u0430\u0448\u0443 \u043f\u0430\u043f\u043a\u0443"));
     }
 
-    /** tr, 711 rows. */
+    /** tr, 712 rows. */
     private static final class Tr {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -15207,6 +15226,8 @@ public final class L10nTranslations {
                 + "Tumblr'\u0131n s\u0131ras\u0131\037"
                 // Tumblr's original signature is added to the app
                 + "Tumblr'\u0131n orijinal imzas\u0131 uygulamaya eklendi\037"
+                // Tumblr's own event log
+                + "Tumblr'\u0131n kendi olay g\u00fcnl\u00fc\u011f\u00fc\037"
                 // Tumblr's own settings
                 + "Tumblr'\u0131n kendi ayarlar\u0131\037"
                 // Tumblr's own switch for hiding the date on every post.
@@ -15365,7 +15386,7 @@ public final class L10nTranslations {
                 + "senin klas\u00f6r\u00fcn"));
     }
 
-    /** zh-rCN, 711 rows. */
+    /** zh-rCN, 712 rows. */
     private static final class Zh_rCN {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -16654,6 +16675,8 @@ public final class L10nTranslations {
                 + "Tumblr \u7684\u987a\u5e8f\037"
                 // Tumblr's original signature is added to the app
                 + "\u5df2\u5728\u5e94\u7528\u4e2d\u52a0\u5165 Tumblr \u7684\u539f\u59cb\u7b7e\u540d\037"
+                // Tumblr's own event log
+                + "Tumblr \u81ea\u5df1\u7684\u4e8b\u4ef6\u65e5\u5fd7\037"
                 // Tumblr's own settings
                 + "Tumblr \u81ea\u5e26\u7684\u8bbe\u7f6e\037"
                 // Tumblr's own switch for hiding the date on every post.

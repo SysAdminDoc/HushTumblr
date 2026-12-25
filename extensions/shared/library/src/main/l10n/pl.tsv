@@ -765,6 +765,8 @@ tabs across the top	karty u góry ekranu
 opening a cut post in place	otwieranie skróconego posta na miejscu
 LiveRamp at launch	LiveRamp przy uruchamianiu
 Crashlytics at launch	Crashlytics przy uruchamianiu
+# context: a part of Disable analytics named in "This build handles %1$s. It's missing the parts for %2$s."; the record of what you view and tap that Tumblr keeps and sends to its own servers
+Tumblr's own event log	własny dziennik zdarzeń Tumblra
 # context: the Try it on a post part of the Words to hide and Allowed words editors. Post text, Reblog trail text, Tags and Summary label its fields and fill the field names in the result lines (%2$s and %4$s). %1$s in the Not matched line is a Match switch's title, %1$s and %3$s in the result lines are the matched words.
 Try it on a post	Wypróbuj na poście
 Nothing you type here is saved.	Nic, co tu wpiszesz, nie jest zapisywane.
