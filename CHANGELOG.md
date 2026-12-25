@@ -3,6 +3,7 @@
 ## Unreleased
 
 * The patches move from 47.5.0.107 to Tumblr 47.7.0.108, the newest release. Every patch applies to it, so that's the version to patch.
+* Hide ads also keeps the display.io ad network from starting. Tumblr started it every time the app opened, before any of its ad switches were read, and it reached out to display.io's server even with Hide ads on.
 * **Tooling:** The release walk knows the new settings pages. It used to take every category page for the settings home, since each page keeps the search box, and failed all ten. A screen dump that comes back empty while Tumblr is busy is tried again too, and a fix to the walk can now land between a release's cut and its publish.
 * **Tooling:** Each unit test run empties its temporary folder first. The test JVMs left unpacked class files there on every run (5,497 had piled up here), and Morphe's settings plugin walks that folder before every build, so builds took longer to start the more piled up.
 * **Tooling:** The build runs on Morphe's 2.3.1 Gradle plugin. It keeps 2.3.0's Android Gradle Plugin 9.5.3 and Kotlin 2.4.21 and only lets its tasks run under Gradle's configuration cache. The new jar, module and marker pom checksums match the Gradle Plugin Portal's published ones.
