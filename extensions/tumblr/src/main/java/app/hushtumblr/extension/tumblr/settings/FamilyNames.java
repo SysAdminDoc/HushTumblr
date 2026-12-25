@@ -93,6 +93,7 @@ public final class FamilyNames {
     public static final String HIDE_REBLOGS_OF_YOURS = "Hide reblogs of your posts";
     public static final String HIDE_REPEATED_REBLOGS = "Hide repeated reblogs";
     public static final String DIM_SEEN_POSTS = "Dim seen posts";
+    public static final String MARK_REBLOGGED_POSTS = "Mark posts you already reblogged";
     public static final String HIDE_LIKED_POSTS = "Hide liked posts";
     public static final String HIDE_FOLLOWED_IN_FOR_YOU = "Hide followed blogs in For you";
     public static final String HIDE_VIDEO_POSTS = "Hide video posts";

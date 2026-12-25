@@ -503,6 +503,18 @@ Nothing to clear yet.	Nie ma jeszcze czego czyścić.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	Zapomina posty oznaczone na tym telefonie jako obejrzane (%1$s).
 Seen posts cleared. Tap again to put them back.	Wyczyszczono obejrzane posty. Stuknij ponownie, aby je przywrócić.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	Oznaczaj już zreblogowane posty
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	Post zreblogowany z tego telefonu, a także każdy inny reblog tego posta, ma podświetlony przycisk reblogu, a TalkBack odczytuje go jako już zreblogowany. Lista zostaje na tym telefonie, maksymalnie 5000 postów.
+Hide posts you already reblogged	Ukrywaj już zreblogowane posty
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	Przy włączonej opcji „Oznaczaj już zreblogowane posty” znikają z kokpitu przy następnym wczytaniu. Twoje własne posty i reblogi zostają.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	Zapomnij zreblogowane posty
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	Zapomina posty oznaczone na tym telefonie jako zreblogowane (%1$s).
+Reblogged posts forgotten. Tap again to put them back.	Zapomniano zreblogowane posty. Stuknij ponownie, aby je przywrócić.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	już zreblogowany
 Hide liked posts	Ukryj polubione posty
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	Usuwa z kokpitu posty, które już lubisz. Nadal widać je w Twoich polubieniach i w reszcie Tumblra.
 Hide followed blogs in For you	Ukryj obserwowane blogi na karcie Dla Ciebie

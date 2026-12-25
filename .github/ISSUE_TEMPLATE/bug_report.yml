@@ -73,6 +73,7 @@ body:
         - Collapse long posts
         - Dark background color
         - Dim seen posts
+        - Mark posts you already reblogged
         - Disable analytics
         - Disable update prompts
         - Download all photos

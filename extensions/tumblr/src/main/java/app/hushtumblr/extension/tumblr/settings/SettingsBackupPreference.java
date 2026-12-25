@@ -599,6 +599,8 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_hide_repeats_with_comments": return L10n.t("Hide repeats with comments too");
             case "hushtumblr_dim_seen_posts": return L10n.t("Dim seen posts");
             case "hushtumblr_hide_seen_posts": return L10n.t("Hide seen posts instead");
+            case "hushtumblr_mark_reblogged_posts": return L10n.t("Mark posts you already reblogged");
+            case "hushtumblr_hide_reblogged_posts": return L10n.t("Hide posts you already reblogged");
             case "hushtumblr_hide_liked_posts": return L10n.t("Hide liked posts");
             case "hushtumblr_hide_followed_in_for_you": return L10n.t("Hide followed blogs in For you");
             case "hushtumblr_hide_notification_likes": return L10n.t("Hide likes");

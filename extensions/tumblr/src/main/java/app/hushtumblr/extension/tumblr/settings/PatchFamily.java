@@ -118,6 +118,8 @@ public enum PatchFamily {
     HIDE_REPEATED_REBLOGS(FamilyNames.HIDE_REPEATED_REBLOGS, "hideRepeatedReblogs", null,
             Settings.HIDE_REPEATED_REBLOGS, Settings.HIDE_REPEATS_WITH_COMMENTS),
     DIM_SEEN_POSTS(FamilyNames.DIM_SEEN_POSTS, "dimSeenPosts", null, Settings.DIM_SEEN_POSTS, Settings.HIDE_SEEN_POSTS),
+    MARK_REBLOGGED_POSTS(FamilyNames.MARK_REBLOGGED_POSTS, "markRebloggedPosts", null, Settings.MARK_REBLOGGED_POSTS,
+            Settings.HIDE_REBLOGGED_POSTS),
     HIDE_LIKED_POSTS(FamilyNames.HIDE_LIKED_POSTS, "hideLikedPosts", null, Settings.HIDE_LIKED_POSTS),
     HIDE_FOLLOWED_IN_FOR_YOU(FamilyNames.HIDE_FOLLOWED_IN_FOR_YOU, "hideFollowedInForYou", null,
             Settings.HIDE_FOLLOWED_IN_FOR_YOU),
@@ -196,7 +198,7 @@ public enum PatchFamily {
      * patch whose later switches are options of its first, such as Keep Blaze posts under Hide ads.
      */
     public List<BooleanSetting> enablers() {
-        return this == HIDE_ADS || this == HIDE_REBLOGS || this == HIDE_REPEATED_REBLOGS || this == DIM_SEEN_POSTS
+        return this == HIDE_ADS || this == HIDE_REBLOGS || this == HIDE_REPEATED_REBLOGS || this == DIM_SEEN_POSTS || this == MARK_REBLOGGED_POSTS
                 || this == HIDE_POSTS_WITH_WORDS || this == COLLAPSE_LONG_POSTS || this == SAVE_ALL_PHOTOS ? switches.subList(0, 1) : switches;
     }
 
@@ -227,7 +229,7 @@ public enum PatchFamily {
     /** The families the Feed page holds. The page and its home row both read this. */
     static final Set<PatchFamily> FEED_PAGE = Collections.unmodifiableSet(EnumSet.of(HIDE_FILTERED_POSTS,
             SHOW_FILTERED_POST_TAGS, HIDE_POSTS_WITH_WORDS, HIDE_TEXT_POSTS, HIDE_PHOTO_POSTS, HIDE_VIDEO_POSTS, HIDE_LIKED_POSTS, HIDE_OWN_REBLOGS,
-            HIDE_REBLOGS_OF_YOURS, HIDE_REPEATED_REBLOGS, DIM_SEEN_POSTS, HIDE_FOLLOWED_IN_FOR_YOU,
+            HIDE_REBLOGS_OF_YOURS, HIDE_REPEATED_REBLOGS, DIM_SEEN_POSTS, MARK_REBLOGGED_POSTS, HIDE_FOLLOWED_IN_FOR_YOU,
             HIDE_REBLOGS, HIDE_WATCH_IT_ROWS, HIDE_FEATURED_POSTS,
             HIDE_FOLLOWED_TAGS_ROW, HIDE_SUGGESTED_TAGS, HIDE_SUGGESTED_COMMUNITIES, HIDE_SUGGESTED_BLOGS, HIDE_AD_FREE_BANNER, HIDE_ADS,
             MUTE_ROOT_POSTS));
@@ -338,6 +340,7 @@ public enum PatchFamily {
         REBLOGS_OF_YOURS(HIDE_REBLOGS_OF_YOURS, "reblogsOfYours", "Hide reblogs of your posts"),
         REPEATED_REBLOGS(HIDE_REPEATED_REBLOGS, "repeatedReblogs", "Hide repeated reblogs"),
         SEEN_POSTS(DIM_SEEN_POSTS, "seenPosts", "Dim seen posts"),
+        REBLOGGED_POSTS(MARK_REBLOGGED_POSTS, "rebloggedPosts", "Mark posts you already reblogged"),
         LIKED_POSTS(HIDE_LIKED_POSTS, "likedPosts", "Hide liked posts"),
         FOLLOWED_IN_FOR_YOU(HIDE_FOLLOWED_IN_FOR_YOU, "followedInForYou", "Hide followed blogs in For you"),
         VIDEO_POSTS(HIDE_VIDEO_POSTS, "videoPosts", "Hide video posts"),

@@ -494,6 +494,18 @@ Nothing to clear yet.	Henüz temizlenecek bir şey yok.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	Bu telefonun görüldü olarak işaretlediği %1$s gönderiyi unutur.
 Seen posts cleared. Tap again to put them back.	Görülen gönderiler temizlendi. Geri getirmek için yeniden dokun.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	Zaten yeniden blogladığın gönderileri işaretle
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	Bu telefondan yeniden blogladığın bir gönderi ve onun her başka yeniden blogu, yeniden bloglama düğmesini vurgulu gösterir. TalkBack de onu daha önce yeniden bloglanmış olarak okur. Liste bu telefonda kalır, en fazla 5.000 gönderi.
+Hide posts you already reblogged	Zaten yeniden blogladığın gönderileri gizle
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	Zaten yeniden blogladığın gönderileri işaretle açıkken bu gönderiler panonun bir sonraki yüklemesinde çıkarılır. Kendi gönderilerin ve yeniden blogların kalır.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	Yeniden bloglanan gönderileri unut
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	Bu telefonun yeniden bloglandı olarak işaretlediği %1$s gönderiyi unutur.
+Reblogged posts forgotten. Tap again to put them back.	Yeniden bloglanan gönderiler unutuldu. Geri getirmek için yeniden dokun.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	daha önce yeniden bloglandı
 Hide liked posts	Beğenilen gönderileri gizle
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	Zaten beğendiğin gönderileri panondan kaldırır. Beğenilerin ve Tumblr'ın geri kalanı onları göstermeye devam eder.
 Hide followed blogs in For you	Senin için sekmesinde takip edilen blogları gizle

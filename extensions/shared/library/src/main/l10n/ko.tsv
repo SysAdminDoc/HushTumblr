@@ -492,6 +492,18 @@ Nothing to clear yet.	아직 지울 내용이 없어요.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	이 기기에서 본 것으로 표시한 포스트 %1$s개의 기록을 지워요.
 Seen posts cleared. Tap again to put them back.	본 포스트 기록을 지웠어요. 되돌리려면 다시 탭하세요.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	이미 리블로그한 포스트 표시
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	이 기기에서 리블로그한 포스트와 같은 포스트의 다른 리블로그는 리블로그 버튼이 강조되고, TalkBack이 이미 리블로그했다고 읽어 줘요. 목록은 이 기기에만 남고 최대 5,000개예요.
+Hide posts you already reblogged	이미 리블로그한 포스트 숨기기
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	‘이미 리블로그한 포스트 표시’가 켜져 있을 때 다음에 대시보드를 불러오면 빠져요. 내 포스트와 리블로그는 그대로 있어요.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	리블로그한 포스트 기록 지우기
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	이 기기에서 리블로그한 것으로 표시한 포스트 %1$s개의 기록을 지워요.
+Reblogged posts forgotten. Tap again to put them back.	리블로그한 포스트 기록을 지웠어요. 되돌리려면 다시 탭하세요.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	이미 리블로그함
 Hide liked posts	좋아요한 포스트 숨기기
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	이미 좋아요를 누른 포스트를 대시보드에서 숨겨요. 내 좋아요 목록과 Tumblr의 다른 곳에서는 계속 보여요.
 Hide followed blogs in For you	‘내 취향’에서 팔로우하는 블로그 숨기기

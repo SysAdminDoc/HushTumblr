@@ -492,6 +492,18 @@ Nothing to clear yet.	暂无可清除的内容.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	清除此手机标记为看过的 %1$s 个帖子的记录.
 Seen posts cleared. Tap again to put them back.	看过的帖子记录已清除。再次点按即可恢复.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	标记已转发过的帖子
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	你在这台手机上转发过的帖子，以及同一帖子的其他转发，转发按钮会高亮显示，TalkBack 也会读出“已转发过”。列表只保存在这台手机上，最多 5,000 个帖子.
+Hide posts you already reblogged	隐藏已转发过的帖子
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	开启“标记已转发过的帖子”时，下次加载首页时不再显示这些帖子。你自己的帖子和转发会保留.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	清除已转发帖子记录
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	清除此手机标记为已转发的 %1$s 个帖子的记录.
+Reblogged posts forgotten. Tap again to put them back.	已转发帖子记录已清除。再次点按即可恢复.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	已转发过
 Hide liked posts	隐藏喜欢过的帖子
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	从首页移除你已经喜欢过的帖子。你的喜欢列表和 Tumblr 的其他位置仍会显示.
 Hide followed blogs in For you	在“为你”中隐藏已关注的博客

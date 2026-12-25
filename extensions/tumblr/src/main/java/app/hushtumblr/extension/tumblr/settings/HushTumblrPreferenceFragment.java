@@ -105,6 +105,7 @@ import app.hushtumblr.extension.shared.settings.preference.LogBufferManager;
 import app.hushtumblr.extension.shared.settings.preference.ReopenSettingsAfterRestart;
 import app.hushtumblr.extension.tumblr.rootmute.RootPostMutePreference;
 import app.hushtumblr.extension.tumblr.timeline.PostRules;
+import app.hushtumblr.extension.tumblr.timeline.RebloggedPosts;
 import app.hushtumblr.extension.tumblr.ui.AppFont;
 import app.hushtumblr.extension.tumblr.ui.BottomBarTabs;
 import app.hushtumblr.extension.tumblr.ui.TextSize;
@@ -155,6 +156,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
     static final String START_TAB_ROW = "action_start_tab";
     /** The Clear seen posts row's key. It stores nothing: {@link SeenPosts} keeps the list. */
     static final String CLEAR_SEEN_POSTS = "action_clear_seen_posts";
+    /** The Forget reblogged posts row's key. It stores nothing: {@link RebloggedPosts} keeps the list. */
+    static final String CLEAR_REBLOGGED_POSTS = "action_clear_reblogged_posts";
     /** The Text size row's key. What it picked is {@link TextSettings#TEXT_SIZE_PERCENT}. */
     static final String TEXT_SIZE_ROW = "action_text_size";
     /** The Choose a font file row's key. What it chose is {@link TextSettings#APP_FONT_FILE}. */
@@ -737,6 +740,15 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("With Dim seen posts on, a refresh leaves them out. Posts still there from your last visit stay dimmed "
                         + "until you refresh."), SettingsIcons.BLOCK);
             if (build.contains(PatchFamily.DIM_SEEN_POSTS)) feed.addPreference(mark(clearSeenRow(context), SettingsIcons.DELETE));
+            patchToggle(feed, context, build, PatchFamily.MARK_REBLOGGED_POSTS, Settings.MARK_REBLOGGED_POSTS,
+                    L10n.t("Mark posts you already reblogged"),
+                    L10n.t("A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and "
+                        + "TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most."), SettingsIcons.FEED);
+            patchToggle(feed, context, build, PatchFamily.MARK_REBLOGGED_POSTS, Settings.HIDE_REBLOGGED_POSTS,
+                    L10n.t("Hide posts you already reblogged"),
+                    L10n.t("With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. "
+                        + "Your own posts and reblogs stay."), SettingsIcons.BLOCK);
+            if (build.contains(PatchFamily.MARK_REBLOGGED_POSTS)) feed.addPreference(mark(clearRebloggedRow(context), SettingsIcons.DELETE));
             patchToggle(feed, context, build, PatchFamily.HIDE_LIKED_POSTS, Settings.HIDE_LIKED_POSTS,
                     L10n.t("Hide liked posts"), L10n.t("Takes the posts you've already liked out of your dashboard. "
                         + "Your likes and the rest of Tumblr still show them."), SettingsIcons.BLOCK);
@@ -1725,6 +1737,30 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         boolean back = SeenPosts.canPutBack();
         row.setSummary(back ? L10n.t("Seen posts cleared. Tap again to put them back.") : count == 0 ? L10n.t("Nothing to clear yet.")
                 : L10n.f("Forgets the %1$s posts this phone has marked as seen.", NumberFormat.getIntegerInstance().format(count)));
+        row.setEnabled(back || count > 0);
+    }
+
+    /** Empties the list Mark posts you already reblogged keeps, at once. Until another reblog, the next tap brings it back. */
+    private static Preference clearRebloggedRow(Context context) {
+        Row row = new Row(context);
+        row.setKey(CLEAR_REBLOGGED_POSTS);
+        row.setTitle(L10n.t("Forget reblogged posts"));
+        row.setPersistent(false);
+        row.actsAtOnce = true;
+        showReblogged(row);
+        row.setOnPreferenceClickListener(p -> {
+            RebloggedPosts.clearOrPutBack();
+            showReblogged(row);
+            return true;
+        });
+        return row;
+    }
+
+    private static void showReblogged(Preference row) {
+        int count = RebloggedPosts.remembered();
+        boolean back = RebloggedPosts.canPutBack();
+        row.setSummary(back ? L10n.t("Reblogged posts forgotten. Tap again to put them back.") : count == 0 ? L10n.t("Nothing to clear yet.")
+                : L10n.f("Forgets the %1$s posts this phone has marked as reblogged.", NumberFormat.getIntegerInstance().format(count)));
         row.setEnabled(back || count > 0);
     }
 

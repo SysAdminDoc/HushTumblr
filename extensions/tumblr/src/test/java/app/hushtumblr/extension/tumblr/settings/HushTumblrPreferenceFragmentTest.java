@@ -141,6 +141,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.HIDE_REBLOGS_OF_YOURS, "Hide reblogs of your posts");
         ROW_TITLES.put(PatchFamily.HIDE_REPEATED_REBLOGS, "Hide repeated reblogs");
         ROW_TITLES.put(PatchFamily.DIM_SEEN_POSTS, "Dim seen posts");
+        ROW_TITLES.put(PatchFamily.MARK_REBLOGGED_POSTS, "Mark posts you already reblogged");
         ROW_TITLES.put(PatchFamily.HIDE_LIKED_POSTS, "Hide liked posts");
         ROW_TITLES.put(PatchFamily.HIDE_FOLLOWED_IN_FOR_YOU, "Hide followed blogs in For you");
         ROW_TITLES.put(PatchFamily.HIDE_VIDEO_POSTS, "Hide video posts");
@@ -264,6 +265,7 @@ public class HushTumblrPreferenceFragmentTest {
         editors.put(HushTumblrPreferenceFragment.TEXT_SIZE_ROW, PatchFamily.TEXT_SIZE);
         editors.put(HushTumblrPreferenceFragment.START_TAB_ROW, PatchFamily.START_TAB);
         editors.put(HushTumblrPreferenceFragment.CLEAR_SEEN_POSTS, PatchFamily.DIM_SEEN_POSTS);
+        editors.put(HushTumblrPreferenceFragment.CLEAR_REBLOGGED_POSTS, PatchFamily.MARK_REBLOGGED_POSTS);
         editors.put(HushTumblrPreferenceFragment.SAVE_FOLDER_ROW, PatchFamily.SAVE_ALL_PHOTOS);
         editors.put("hushtumblr_manage_root_mutes", PatchFamily.MUTE_ROOT_POSTS);
 

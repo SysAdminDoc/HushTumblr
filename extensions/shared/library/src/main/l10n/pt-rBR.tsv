@@ -491,6 +491,18 @@ Nothing to clear yet.	Nada para limpar ainda.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	Esquece os %1$s posts que este celular marcou como vistos.
 Seen posts cleared. Tap again to put them back.	Posts vistos limpos. Toque de novo para recuperá-los.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	Marcar posts que você já reblogou
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	Um post que você reblogou deste celular, e qualquer outro reblog dele, mostra o botão de reblog aceso, e o TalkBack o lê como já reblogado. A lista fica neste celular, com no máximo 5.000 posts.
+Hide posts you already reblogged	Ocultar posts que você já reblogou
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	Com Marcar posts que você já reblogou ativado, eles somem do seu painel na próxima vez que ele carregar. Seus próprios posts e reblogs ficam.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	Esquecer posts reblogados
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	Esquece os %1$s posts que este celular marcou como reblogados.
+Reblogged posts forgotten. Tap again to put them back.	Posts reblogados esquecidos. Toque de novo para recuperá-los.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	já reblogado
 Hide liked posts	Ocultar posts curtidos
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	Tira do seu painel os posts que você já curtiu. Suas curtidas e o resto do Tumblr continuam mostrando esses posts.
 Hide followed blogs in For you	Ocultar blogs seguidos em Para você

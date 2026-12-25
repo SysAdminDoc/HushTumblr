@@ -505,6 +505,18 @@ Nothing to clear yet.	Пока нечего очищать.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	Забывает посты, отмеченные на этом телефоне как просмотренные (%1$s).
 Seen posts cleared. Tap again to put them back.	Список просмотренных очищен. Нажмите ещё раз, чтобы вернуть его.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	Отмечать посты, которые вы уже реблогнули
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	Пост, который вы реблогнули с этого телефона, и любой другой реблог этого поста показывают кнопку реблога подсвеченной, а TalkBack читает его как уже реблогнутый. Список хранится на этом телефоне, не больше 5000 постов.
+Hide posts you already reblogged	Скрывать посты, которые вы уже реблогнули
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	Если включено «Отмечать посты, которые вы уже реблогнули», при следующей загрузке ленты их не будет. Ваши собственные посты и реблоги остаются.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	Забыть реблогнутые посты
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	Забывает посты, отмеченные на этом телефоне как реблогнутые (%1$s).
+Reblogged posts forgotten. Tap again to put them back.	Реблогнутые посты забыты. Нажмите ещё раз, чтобы вернуть их.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	уже реблогнут
 Hide liked posts	Скрывать понравившиеся посты
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	Убирает из вашей ленты посты, которым вы уже поставили «Нравится». В ваших отметках «Нравится» и в остальном Tumblr они по-прежнему видны.
 Hide followed blogs in For you	Скрывать подписки в «Для вас»

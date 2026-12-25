@@ -124,9 +124,10 @@ final class Sketches {
         toggle(Settings.FIT_FULL_SCREEN_VIDEOS, Sketches::fitFullScreenVideos);
         toggle(Settings.HIDE_MORE_POSTS_LIKE_THIS, Sketches::hideMorePostsLikeThis);
         toggle(Settings.LINE_BETWEEN_POSTS, Sketches::lineBetweenPosts);
-        // Feed: the one filter that leaves the posts where they are.
+        // Feed: the switches that leave the posts where they are.
         toggle(Settings.DIM_SEEN_POSTS, Sketches::dimSeenPosts);
         toggle(Settings.SHOW_FILTERED_POST_TAGS, Sketches::filteredPostTags);
+        toggle(Settings.MARK_REBLOGGED_POSTS, Sketches::markRebloggedPosts);
         toggle(Settings.PAUSE_ANIMATED_AVATARS, Sketches::pauseAnimatedAvatars);
         toggle(Settings.HIDE_NAME_BADGES, Sketches::hideNameBadges);
         // Interface: text and colors.
@@ -517,6 +518,13 @@ final class Sketches {
     }
 
     /** Three posts, then the first two dimmed, with the one that's new in the accent. */
+    /** A reblog of a post you reblogged before, its reblog button plain, then lit in the accent. */
+    private static void markRebloggedPosts(Phone p, boolean on) {
+        Post post = p.post();
+        if (on) post.reblog = p.accent;
+        dashboardWith(p, post);
+    }
+
     private static void dimSeenPosts(Phone p, boolean on) {
         p.statusBar();
         float top = p.header(STATUS, 0, 0) + 2, at = top, seen = top;

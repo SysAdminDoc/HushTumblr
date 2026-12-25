@@ -544,6 +544,19 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_seen_posts", FALSE);
 
     /**
+     * A post you reblogged from this phone, and any other reblog of the same post, shows its reblog
+     * button lit and reads to TalkBack as reblogged before ({@link
+     * app.hushtumblr.extension.tumblr.timeline.RebloggedPosts}). The posts it remembers are kept on
+     * the phone, 5,000 at most. Off to start.
+     */
+    public static final BooleanSetting MARK_REBLOGGED_POSTS =
+            new BooleanSetting("hushtumblr_mark_reblogged_posts", FALSE);
+
+    /** With Mark posts you already reblogged on, the dashboard leaves those posts out. Off to start. */
+    public static final BooleanSetting HIDE_REBLOGGED_POSTS =
+            new BooleanSetting("hushtumblr_hide_reblogged_posts", FALSE);
+
+    /**
      * Posts the signed-in account had liked when Tumblr sent them leave each page of the dashboard
      * and the feeds that load like it. Likes and blog pages keep them
      * ({@link app.hushtumblr.extension.tumblr.timeline.PostRules}).

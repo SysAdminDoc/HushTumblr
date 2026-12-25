@@ -494,6 +494,18 @@ Nothing to clear yet.	Belum ada yang bisa dihapus.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	Melupakan %1$s postingan yang ditandai sudah dilihat di ponsel ini.
 Seen posts cleared. Tap again to put them back.	Daftar yang sudah dilihat dihapus. Ketuk lagi untuk mengembalikannya.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	Tandai postingan yang sudah kamu reblog
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	Postingan yang kamu reblog dari ponsel ini, dan reblog lain dari postingan yang sama, menampilkan tombol reblog yang menyala, dan TalkBack membacanya sebagai sudah di-reblog. Daftarnya tetap di ponsel ini, paling banyak 5.000 postingan.
+Hide posts you already reblogged	Sembunyikan postingan yang sudah kamu reblog
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	Saat Tandai postingan yang sudah kamu reblog aktif, postingan itu tidak muncul di dasbor saat dimuat berikutnya. Postingan dan reblog milikmu sendiri tetap ada.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	Lupakan postingan yang di-reblog
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	Melupakan %1$s postingan yang ditandai sudah di-reblog di ponsel ini.
+Reblogged posts forgotten. Tap again to put them back.	Postingan yang di-reblog dilupakan. Ketuk lagi untuk mengembalikannya.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	sudah di-reblog sebelumnya
 Hide liked posts	Sembunyikan postingan yang disukai
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	Menghapus postingan yang sudah kamu sukai dari dasbor. Daftar sukamu dan bagian lain Tumblr tetap menampilkannya.
 Hide followed blogs in For you	Sembunyikan blog yang diikuti di Untuk Anda

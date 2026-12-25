@@ -178,6 +178,8 @@ public final class SettingsStatus {
     public static boolean repeatedReblogs() { return false; }
     public static boolean dimSeenPosts() { return false; }
     public static boolean seenPosts() { return false; }
+    public static boolean markRebloggedPosts() { return false; }
+    public static boolean rebloggedPosts() { return false; }
     public static boolean hideLikedPosts() { return false; }
     public static boolean likedPosts() { return false; }
     public static boolean hideFollowedInForYou() { return false; }

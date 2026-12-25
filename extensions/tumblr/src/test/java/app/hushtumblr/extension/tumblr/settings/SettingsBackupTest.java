@@ -303,6 +303,8 @@ public class SettingsBackupTest {
                 Settings.HIDE_REPEATS_WITH_COMMENTS,
                 Settings.DIM_SEEN_POSTS,
                 Settings.HIDE_SEEN_POSTS,
+                Settings.MARK_REBLOGGED_POSTS,
+                Settings.HIDE_REBLOGGED_POSTS,
                 Settings.HIDE_LIKED_POSTS,
                 Settings.HIDE_FOLLOWED_IN_FOR_YOU,
                 Settings.HIDE_NOTIFICATION_LIKES,

@@ -416,6 +416,38 @@ public final class TimelineItems {
         }
     }
 
+    /** PausedHooksTest's probe for Mark posts you already reblogged, signed in with one post reblogged before. */
+    public static boolean aRebloggedPostLightsUp() {
+        return withARebloggedPost(() -> RebloggedPosts.marked(0, cardOf("1001"), "1001") != 0);
+    }
+
+    /** PausedHooksTest's probe for Hide posts you already reblogged, with Mark posts you already reblogged on. */
+    public static boolean aDashboardLosesARebloggedPost() {
+        boolean marks = app.hushtumblr.extension.tumblr.settings.Settings.MARK_REBLOGGED_POSTS.savedValue();
+        app.hushtumblr.extension.tumblr.settings.Settings.MARK_REBLOGGED_POSTS.save(true);
+        try {
+            return withARebloggedPost(() -> {
+                HushDashboardTimeline dashboard = () -> true;
+                return RootPostMutes.dashboardPage(dashboard, null, Arrays.asList(cardOf("1001"), cardOf("1002"))).size() == 1;
+            });
+        } finally {
+            app.hushtumblr.extension.tumblr.settings.Settings.MARK_REBLOGGED_POSTS.save(marks);
+        }
+    }
+
+    private static boolean withARebloggedPost(java.util.function.BooleanSupplier probe) {
+        MatureAccountsForTests.reset();
+        RebloggedPosts.restartForTests(true);
+        try {
+            MatureAccountsForTests.commit(accountWithBlogs("me"));
+            RebloggedPosts.rememberForTests("1001");
+            return probe.getAsBoolean();
+        } finally {
+            RebloggedPosts.restartForTests(true);
+            MatureAccountsForTests.restore();
+        }
+    }
+
     /** A post made of [blocks], whose id is [id]. */
     public static TimelineObject postWithId(String id, Object... blocks) {
         return new TimelineObject(new Post(Arrays.asList(blocks), null, null, null, null) {

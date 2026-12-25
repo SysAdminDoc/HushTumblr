@@ -494,6 +494,18 @@ Nothing to clear yet.	Aún no hay nada que borrar.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	Olvida las %1$s publicaciones que este teléfono marcó como vistas.
 Seen posts cleared. Tap again to put them back.	Publicaciones vistas borradas. Toca otra vez para recuperarlas.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	Marcar publicaciones que ya reblogueaste
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	Una publicación que reblogueaste desde este teléfono, y cualquier otro reblog de ella, muestra su botón de reblog resaltado, y TalkBack la lee como ya reblogueada. La lista se queda en este teléfono, con 5000 publicaciones como máximo.
+Hide posts you already reblogged	Ocultar publicaciones que ya reblogueaste
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	Con Marcar publicaciones que ya reblogueaste activado, no aparecen en tu panel la próxima vez que cargue. Tus propias publicaciones y reblogs se quedan.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	Olvidar publicaciones reblogueadas
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	Olvida las %1$s publicaciones que este teléfono marcó como reblogueadas.
+Reblogged posts forgotten. Tap again to put them back.	Publicaciones reblogueadas olvidadas. Toca otra vez para recuperarlas.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	ya reblogueada
 Hide liked posts	Ocultar publicaciones que te gustan
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	Quita de tu panel las publicaciones que ya te gustaron. Tus Me gusta y el resto de Tumblr las siguen mostrando.
 Hide followed blogs in For you	Ocultar blogs que sigues en A tu medida

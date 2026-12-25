@@ -492,6 +492,18 @@ Nothing to clear yet.	Rien à effacer pour l'instant.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	Oublie les billets que ce téléphone a marqués comme vus (%1$s).
 Seen posts cleared. Tap again to put them back.	Billets déjà vus effacés. Appuyez à nouveau pour les rétablir.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	Marquer les billets déjà reblogués
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	Un billet que vous avez reblogué depuis ce téléphone, et tout autre reblog de ce billet, affiche son bouton de reblog en surbrillance, et TalkBack l'annonce comme déjà reblogué. La liste reste sur ce téléphone, 5 000 billets au plus.
+Hide posts you already reblogged	Masquer les billets déjà reblogués
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	Quand « Marquer les billets déjà reblogués » est activé, ils sont retirés de votre tableau de bord au prochain chargement. Vos propres billets et reblogs restent.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	Oublier les billets reblogués
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	Oublie les billets que ce téléphone a marqués comme reblogués (%1$s).
+Reblogged posts forgotten. Tap again to put them back.	Billets reblogués oubliés. Appuyez à nouveau pour les rétablir.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	déjà reblogué
 Hide liked posts	Masquer les billets aimés
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	Retire de votre tableau de bord les billets que vous avez déjà aimés. Ils restent visibles dans vos coups de cœur et dans le reste de Tumblr.
 Hide followed blogs in For you	Masquer les blogs suivis dans Pour vous

@@ -494,6 +494,18 @@ Nothing to clear yet.	Noch nichts zu löschen.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	Vergisst die %1$s Beiträge, die dieses Telefon als gesehen markiert hat.
 Seen posts cleared. Tap again to put them back.	Gesehene Beiträge gelöscht. Tippe noch einmal, um sie wiederherzustellen.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	Bereits rebloggte Beiträge markieren
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	Ein Beitrag, den du auf diesem Telefon rebloggt hast, und jeder andere Reblog davon zeigt seinen Reblog-Button hervorgehoben, und TalkBack liest ihn als bereits rebloggt vor. Die Liste bleibt auf diesem Telefon, höchstens 5.000 Beiträge.
+Hide posts you already reblogged	Bereits rebloggte Beiträge ausblenden
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	Wenn Bereits rebloggte Beiträge markieren an ist, fehlen sie beim nächsten Laden in deinem Dashboard. Deine eigenen Beiträge und Reblogs bleiben.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	Rebloggte Beiträge vergessen
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	Vergisst die %1$s Beiträge, die dieses Telefon als rebloggt markiert hat.
+Reblogged posts forgotten. Tap again to put them back.	Rebloggte Beiträge vergessen. Tippe noch einmal, um sie wiederherzustellen.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	bereits rebloggt
 Hide liked posts	Gelikte Beiträge ausblenden
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	Entfernt Beiträge, die du schon geliked hast, aus deinem Dashboard. Deine Likes und der Rest von Tumblr zeigen sie weiterhin.
 Hide followed blogs in For you	Gefolgte Blogs in „Für dich“ ausblenden

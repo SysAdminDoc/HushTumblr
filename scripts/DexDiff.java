@@ -306,7 +306,7 @@ public class DexDiff {
             Map.entry("timelineCarousel", 3), Map.entry("paidPostBridge", 7), Map.entry("postJsonPresence", 3), Map.entry("imageDescriptions", 10), Map.entry("reviewPrompt", 3),
             Map.entry("crashReports", 3), Map.entry("blogNotificationReminder", 2), Map.entry("giftMessagePopup", 3), Map.entry("postLine", 6), Map.entry("videoLinkPress", 6), Map.entry("feedVideoTap", 4), Map.entry("fullScreenVideoFit", 2), Map.entry("imageSizes", 4), Map.entry("longPostRows", 6), Map.entry("exploreHeaderAd", 4), Map.entry("shareLinkTag", 5), Map.entry("longTrailRows", 4), Map.entry("longPostExpand", 17), Map.entry("fontChoice", 6),
             Map.entry("followButton", 7), Map.entry("tagBlogLinks", 8), Map.entry("footerButton", 3), Map.entry("postTags", 6),
-            Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3),
+            Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("textScale", 4),
@@ -8219,6 +8219,128 @@ public class DexDiff {
             capability(c.callee, found);
         }
 
+        /**
+         * Mark posts you already reblogged. The class holding [strings 4] keeps Tumblr's reblogged ids:
+         * its (String)V that adds to the set hands the id to [strings 0] first thing, the one that
+         * removes from it to [strings 1]. The one static method returning the footer's reblog state
+         * that asks the set's (String)Z hands the answer, the post (its card or, on the way, its model:
+         * nothing else is ever written there) and the id asked about to [strings 2] right after,
+         * the answer moved back. The reblog button, right after it reads [strings 5] as text, moves
+         * its state into a free local, reads the state's lit flag (the getter of the field its
+         * constructor keeps its first boolean in) and hands it and the label to [strings 3], the
+         * label moved back.
+         */
+        void rebloggedPosts(Contract c) {
+            List<String> hooks = c.strings;
+            String key = hooks.get(4), labelName = hooks.get(5), string = "Ljava/lang/String;", set = "Ljava/util/HashSet;";
+            // Signing out clears the key too, from a class that keeps no set of its own.
+            Set<String> owners = new HashSet<>();
+            for (Method m : clean.holding(key)) for (Method k : clean.classes.get(m.getDefiningClass()).getMethods())
+                if (!isStatic(k) && k.getImplementation() != null && k.getReturnType().equals("Z")
+                        && instructions(k).stream().anyMatch(i -> isCall(i, set, "contains", "(Ljava/lang/Object;)Z"))) owners.add(m.getDefiningClass());
+            boolean found = owners.size() == 1;
+            if (!found) fail("Tumblr's reblogged post ids aren't kept in one class");
+            Method noted = null, undone = null, asked = null;
+            if (found) {
+                List<Method> adds = new ArrayList<>(), removes = new ArrayList<>(), asks = new ArrayList<>();
+                for (Method m : clean.classes.get(owners.iterator().next()).getMethods()) {
+                    if (isStatic(m) || m.getImplementation() == null) continue;
+                    String shape = descriptor(m);
+                    for (Instruction i : instructions(m)) {
+                        if (shape.equals("(" + string + ")V") && isCall(i, set, "add", "(Ljava/lang/Object;)Z")) adds.add(m);
+                        if (shape.equals("(" + string + ")V") && isCall(i, set, "remove", "(Ljava/lang/Object;)Z")) removes.add(m);
+                        if (shape.equals("(" + string + ")Z") && isCall(i, set, "contains", "(Ljava/lang/Object;)Z")) asks.add(m);
+                    }
+                }
+                noted = unique(adds, "the method that adds a reblogged post id");
+                undone = unique(removes, "the method that removes a reblogged post id");
+                asked = unique(asks, "the method that asks for a reblogged post id");
+                found = noted != null && undone != null && asked != null;
+            }
+            if (found) {
+                found &= hookAt(noted, actual(noted), 0, hooks.get(0), List.of(parameter(noted, 0)), -1, List.of(parameter(noted, 0)));
+                found &= hookAt(undone, actual(undone), 0, hooks.get(1), List.of(parameter(undone, 0)), -1, List.of(parameter(undone, 0)));
+            }
+            Method button = found ? footerControl(FOOTER_CONTROLS + "ReblogEngagement") : null;
+            String state = button == null || button.getParameterTypes().isEmpty() ? null : button.getParameterTypes().get(0).toString();
+            String getter = state == null ? null : litGetter(state);
+            if (getter == null) found = false;
+            if (found) {
+                String asks = asked.toString();
+                List<Method> builders = new ArrayList<>();
+                for (Method m : tumblrMethods()) if (isStatic(m) && m.getReturnType().equals(state)
+                        && instructions(m).stream().anyMatch(i -> asks.equals(String.valueOf(reference(i))))) builders.add(m);
+                Method old = unique(builders, "the method that builds the reblog button's state");
+                List<Instruction> was = old == null ? List.of() : instructions(old);
+                List<Integer> calls = new ArrayList<>();
+                for (int k = 0; k < was.size(); k++) if (asks.equals(String.valueOf(reference(was.get(k))))) calls.add(k);
+                Instruction moved = calls.size() == 1 ? get(was, calls.get(0) + 1) : null;
+                if (moved == null || moved.getOpcode() != Opcode.MOVE_RESULT) { fail("the reblog state doesn't keep its one answer in " + old); found = false; }
+                else {
+                    int call = calls.get(0), result = firstRegister(moved), id = arguments(was.get(call)).get(1), post = parameter(old, 0);
+                    for (int k = 0; k < call; k++) if (writes(was.get(k), post) && was.get(k).getOpcode() != Opcode.MOVE_RESULT_OBJECT
+                            && was.get(k).getOpcode() != Opcode.CHECK_CAST) { fail("the reblog state's post can be something else in " + old); found = false; }
+                    if (found) found = hookAt(old, actual(old), call + 2, hooks.get(2), List.of(result, post, id), result, List.of(result, post, id));
+                }
+            }
+            if (found) {
+                List<Instruction> was = instructions(button);
+                List<Integer> reads = new ArrayList<>();
+                for (int k = 0; k < was.size(); k++) if (was.get(k).getOpcode() == Opcode.SGET && reference(was.get(k)) instanceof FieldReference f
+                        && f.getName().equals(labelName)) reads.add(k);
+                int text = reads.size() == 1 ? firstIndex(was, reads.get(0) + 1, i -> i.getOpcode() == Opcode.MOVE_RESULT_OBJECT) : -1;
+                MethodReference reader = text > 0 ? called(was.get(text - 1)) : null;
+                if (reader == null || !reader.getReturnType().equals(string)) { fail("the reblog button doesn't read its label as text in " + button); found = false; }
+                else {
+                    Method m = actual(button);
+                    int cleanAt = text + 1, label = firstRegister(was.get(text)), shown = parameter(button, 0);
+                    List<Integer> sites = calls(m, hooks.get(3), 1);
+                    List<Instruction> body = instructions(m);
+                    int at = sites.size() == 1 ? sites.get(0) : -1;
+                    Instruction copy = get(body, at - 3);
+                    int scratch = copy instanceof TwoRegisterInstruction t ? t.getRegisterA() : -1;
+                    found = at >= 3 && copy.getOpcode() == Opcode.MOVE_OBJECT_FROM16 && ((TwoRegisterInstruction) copy).getRegisterB() == shown
+                            && scratch >= 0 && scratch < parameter(m, -1) && scratch != label && deadAt(button, cleanAt, scratch)
+                            && !writtenBetween(was, 0, cleanAt, shown)
+                            && callIs(body.get(at - 2), Opcode.INVOKE_VIRTUAL, getter, scratch)
+                            && movesTo(body.get(at - 1), scratch, Opcode.MOVE_RESULT)
+                            && callIs(body.get(at), Opcode.INVOKE_STATIC, hooks.get(3), label, scratch)
+                            && movesTo(get(body, at + 1), label, Opcode.MOVE_RESULT_OBJECT);
+                    if (!found) fail("the reblog button doesn't hand over its label and lit flag in " + m);
+                    else {
+                        remove(m, at - 3, at + 2);
+                        anchor(m, at - 3, cleanAt, hooks.get(3));
+                        fallthroughOnly(button, cleanAt, hooks.get(3));
+                        vouch(m, at - 3, List.of(shown));
+                        vouch(m, at - 2, List.of(scratch));
+                        vouch(m, at, List.of(label, scratch));
+                    }
+                }
+            }
+            capability(c.callee, found);
+        }
+
+        /** The getter of the clean class [state] answering the first boolean its constructor keeps, or null. */
+        String litGetter(String state) {
+            ClassDef type = clean.classes.get(state);
+            List<Method> inits = new ArrayList<>();
+            if (type != null) for (Method m : type.getMethods()) if (m.getName().equals("<init>") && m.getImplementation() != null) inits.add(m);
+            Method init = unique(inits, "the reblog button state's constructor");
+            int flag = -1;
+            if (init != null) for (int k = 0; k < init.getParameterTypes().size() && flag < 0; k++) if (init.getParameterTypes().get(k).toString().equals("Z")) flag = k;
+            if (flag < 0) { fail("the reblog button's state takes no boolean"); return null; }
+            int register = parameter(init, flag);
+            Set<String> kept = new HashSet<>();
+            for (Instruction i : instructions(init)) if (i.getOpcode() == Opcode.IPUT_BOOLEAN && firstRegister(i) == register) kept.add(String.valueOf(reference(i)));
+            if (kept.size() != 1) { fail("the reblog button's state doesn't keep its first boolean in one field"); return null; }
+            String field = kept.iterator().next();
+            List<Method> getters = new ArrayList<>();
+            for (Method m : type.getMethods()) if (!isStatic(m) && m.getImplementation() != null && descriptor(m).equals("()Z")
+                    && instructions(m).stream().anyMatch(i -> i.getOpcode() == Opcode.IGET_BOOLEAN && field.equals(String.valueOf(reference(i))))) getters.add(m);
+            Method getter = unique(getters, "the reblog button state's lit getter");
+            return getter == null ? null : getter.toString();
+        }
+
         /** The menu the press calls, then the one it makes on top of it. Empty unless there's one of each. */
         List<String> photoMenus(Method press) {
             Set<String> called = new HashSet<>(), made = new HashSet<>();
@@ -9389,6 +9511,7 @@ public class DexDiff {
                     case "tagPress": tagPress(c); break;
                     case "photoMenu": photoMenu(c); break;
                     case "seenPostRows": seenPostRows(c); break;
+                    case "rebloggedPosts": rebloggedPosts(c); break;
                     case "darkBackground": darkBackground(c); break;
                     case "blogHeaderImages": blogHeaderImages(c); break;
                     case "forYouTab": forYouTab(c); break;

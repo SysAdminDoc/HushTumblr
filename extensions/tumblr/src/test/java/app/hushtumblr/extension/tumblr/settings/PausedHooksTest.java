@@ -380,6 +380,8 @@ public class PausedHooksTest {
         probes.put(Settings.HIDE_REPEATS_WITH_COMMENTS, Collections.singletonList(TimelineItems::aDashboardLosesARepeatWithAComment));
         probes.put(Settings.DIM_SEEN_POSTS, Collections.singletonList(TimelineItems::aDashboardRowIsDimmed));
         probes.put(Settings.HIDE_SEEN_POSTS, Collections.singletonList(TimelineItems::aDashboardLosesASeenPost));
+        probes.put(Settings.MARK_REBLOGGED_POSTS, Collections.singletonList(TimelineItems::aRebloggedPostLightsUp));
+        probes.put(Settings.HIDE_REBLOGGED_POSTS, Collections.singletonList(TimelineItems::aDashboardLosesARebloggedPost));
         // A dashboard page with a post you'd already liked comes back without it.
         probes.put(Settings.HIDE_LIKED_POSTS, Collections.singletonList(TimelineItems::aPageLosesItsLikedPost));
         // A For you page with a post from a blog you follow comes back without it.

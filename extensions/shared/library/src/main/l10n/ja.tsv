@@ -492,6 +492,18 @@ Nothing to clear yet.	消去するものはまだありません.
 # context: %1$s is a number, like 1,204.
 Forgets the %1$s posts this phone has marked as seen.	この端末に既読として記録された投稿%1$s件の記録を消去します.
 Seen posts cleared. Tap again to put them back.	既読の記録を消去しました。もう一度タップすると元に戻せます.
+# context: a switch on the Feed page and the one under it. A reblogged post is one you reblogged from this phone; another reblog of the same post counts too.
+Mark posts you already reblogged	リブログ済みの投稿に印をつける
+A post you reblogged from this phone, and any other reblog of it, shows its reblog button lit, and TalkBack reads it as reblogged before. The list stays on this phone, 5,000 posts at most.	この端末からリブログした投稿と、同じ投稿のほかのリブログは、リブログボタンが強調表示され、TalkBackでは「リブログ済み」と読み上げられます。リストはこの端末に保存され、最大5,000件です.
+Hide posts you already reblogged	リブログ済みの投稿を非表示
+With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.	「リブログ済みの投稿に印をつける」がオンのとき、次に読み込んだダッシュボードには表示されません。自分の投稿とリブログはそのまま表示されます.
+# context: a row under the switch above. It empties the list of posts you reblogged, not your reblogs.
+Forget reblogged posts	リブログ済みの記録を消去
+# context: %1$s is a number, like 1,204.
+Forgets the %1$s posts this phone has marked as reblogged.	この端末にリブログ済みとして記録された投稿%1$s件の記録を消去します.
+Reblogged posts forgotten. Tap again to put them back.	リブログ済みの記録を消去しました。もう一度タップすると元に戻せます.
+# context: TalkBack reads this right after the reblog button's own label, as in "Reblog, reblogged before".
+reblogged before	リブログ済み
 Hide liked posts	「スキ!」した投稿を非表示
 Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.	すでに「スキ!」をつけた投稿をダッシュボードから取り除きます。「スキ!」の一覧やTumblrのほかの場所には引き続き表示されます.
 Hide followed blogs in For you	「あなたへのオススメ」でフォロー中のブログを非表示
