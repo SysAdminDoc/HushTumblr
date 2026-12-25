@@ -190,6 +190,13 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_sanitize_sharing_links", TRUE);
 
     /**
+     * JPEG photos a post uploads go without their location, serial numbers, owner's name and maker
+     * note ({@link app.hushtumblr.extension.tumblr.privacy.PhotoMetadata}).
+     */
+    public static final BooleanSetting STRIP_PHOTO_LOCATION =
+            new BooleanSetting("hushtumblr_strip_photo_location", FALSE);
+
+    /**
      * Firebase gets Tumblr's own certificate fingerprint when it signs this install up for push
      * notifications ({@link app.hushtumblr.extension.tumblr.notifications.PushNotifications}). On to
      * start: a patched build can get no push notifications at all without it.

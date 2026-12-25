@@ -87,6 +87,8 @@ public final class SettingsStatus {
     public static boolean advertisingId() { return false; }
     public static boolean sanitizeSharingLinks() { return false; }
     public static boolean shareLinkTag() { return false; }
+    public static boolean stripPhotoLocation() { return false; }
+    public static boolean photoUploads() { return false; }
     public static boolean removeAdTrackingPermissions() { return false; }
     public static boolean spoofSignature() { return false; }
     public static boolean analyticsFlags() { return false; }

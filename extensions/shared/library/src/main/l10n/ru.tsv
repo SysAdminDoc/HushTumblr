@@ -167,6 +167,8 @@ Disable analytics	Отключить аналитику
 Firebase and Google Analytics collection is turned off	Сбор данных Firebase и Google Analytics отключён
 Hide advertising ID	Скрывать рекламный идентификатор
 Sanitize sharing links	Очищать ссылки для отправки
+# context: the Privacy page switch that blanks a photo's location and camera details before it's posted.
+Strip photo location	Удалять геоданные из фото
 Remove ad tracking permissions	Убрать разрешения рекламного отслеживания
 Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.	Tumblr больше не может использовать разрешение Google на рекламный идентификатор и рекламные сервисы Android. Это задано при патчинге. Чтобы вернуть их, пропатчите приложение заново без этого патча.
 Tumblr's access to the ad ID and Android's ad services is removed	Доступ Tumblr к рекламному идентификатору и рекламным сервисам Android удалён
@@ -230,6 +232,8 @@ Open Tumblr's settings from the gear on your account tab. HushTumblr doesn't cha
 Push alerts	Push-оповещения
 Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.	Tumblr и встроенные в него рекламные компании видят пустой рекламный идентификатор с ограниченным отслеживанием, как будто вы удалили его в настройках Android.
 Links you share or copy leave out the share tag Tumblr adds to them. They still open the same post.	В ссылках, которыми вы делитесь или которые копируете, нет метки отправки, которую добавляет Tumblr. Они по-прежнему открывают тот же пост.
+# context: summary under the Strip photo location switch on the Privacy page.
+JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.	JPEG-фото, которые вы публикуете, загружаются без места съёмки, серийных номеров камеры и заметок производителя. Поворот сохраняется, а копия на телефоне остаётся без изменений.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	Используйте адрес электронной почты своей учётной записи Tumblr и пароль Tumblr. Вход через Google может не работать, потому что это пропатченное приложение подписано другим ключом. Push-уведомления не проверялись.
 # context: the Feed page and its Hide ads switch.
 Feed	Лента

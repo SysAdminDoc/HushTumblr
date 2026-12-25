@@ -104,6 +104,7 @@ public final class SettingsBackup {
             Settings.KEEP_BLAZE_POSTS,
             Settings.HIDE_ADVERTISING_ID,
             Settings.SANITIZE_SHARING_LINKS,
+            Settings.STRIP_PHOTO_LOCATION,
             Settings.DISABLE_ANALYTICS,
             Settings.HIDE_AD_FREE_BANNER,
             Settings.HIDE_TUMBLR_TV,

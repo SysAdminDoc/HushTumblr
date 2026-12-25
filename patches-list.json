@@ -3178,6 +3178,45 @@
       "options": []
     },
     {
+      "name": "Strip photo location",
+      "description": "Takes the location, the camera's serial numbers and its maker notes out of the JPEG photos you post, on their way to Tumblr. The photo keeps its rotation, and the file on your phone isn't changed. PNG, GIF and video go up as before. Starts off. Turn it on in Tumblr settings > HushTumblr > Privacy.",
+      "category": "Privacy",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushTumblr settings"
+      ],
+      "compatiblePackages": {
+        "com.tumblr": [
+          "47.7.0.108"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Tumblr",
+          "packageName": "com.tumblr",
+          "description": null,
+          "appIconColor": 6453,
+          "signatures": [
+            "39ac9c821ad2d605e4849f066e8aad3cca27d5e13eb03ad8755be234a2985dfd"
+          ],
+          "targets": [
+            {
+              "version": "47.7.0.108",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 1470700108,
+                "ARMEABI_V7A": 1470700108,
+                "X86": 1470700108,
+                "X86_64": 1470700108
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Tags open the blog's tag search",
       "description": "Tapping a tag under a post opens that blog's own search for the tag, like blog.tumblr.com/tagged, in place of a search of all of Tumblr. Works on posts in the dashboard, other feeds and a post opened by itself. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
       "category": "Navigation",

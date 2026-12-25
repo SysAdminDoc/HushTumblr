@@ -151,6 +151,7 @@ body:
         - Skip review prompts
         - Spoof signature for Google sign-in
         - Start on another tab
+        - Strip photo location
         - Tags open the blog's tag search
         - Tap to play feed videos
         - Text size

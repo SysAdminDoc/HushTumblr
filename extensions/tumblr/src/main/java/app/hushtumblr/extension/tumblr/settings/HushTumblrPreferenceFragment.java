@@ -1110,6 +1110,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             patchToggle(privacy, context, build, PatchFamily.SANITIZE_SHARING_LINKS, Settings.SANITIZE_SHARING_LINKS,
                     L10n.t("Sanitize sharing links"), L10n.t("Links you share or copy leave out the share tag "
                         + "Tumblr adds to them. They still open the same post."), SettingsIcons.LINKS);
+            patchToggle(privacy, context, build, PatchFamily.STRIP_PHOTO_LOCATION, Settings.STRIP_PHOTO_LOCATION,
+                    L10n.t("Strip photo location"), L10n.t("JPEG photos you post go up without where they were "
+                        + "taken, the camera's serial numbers or its maker notes. They keep their rotation, and the "
+                        + "copy on your phone stays as it is."), SettingsIcons.BLOCK);
             if (build.contains(PatchFamily.REMOVE_AD_TRACKING_PERMISSIONS)) {
                 privacy.addPreference(info(context, L10n.t("Remove ad tracking permissions"),
                         L10n.t("Tumblr can no longer use Google's ad ID permission or Android's ad services. "

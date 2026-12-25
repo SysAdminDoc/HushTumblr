@@ -154,6 +154,8 @@ Disable analytics	Désactiver les statistiques d'utilisation
 Firebase and Google Analytics collection is turned off	La collecte de Firebase et de Google Analytics est désactivée
 Hide advertising ID	Masquer l'identifiant publicitaire
 Sanitize sharing links	Nettoyer les liens de partage
+# context: the Privacy page switch that blanks a photo's location and camera details before it's posted.
+Strip photo location	Retirer la position des photos
 Remove ad tracking permissions	Retirer les autorisations de suivi publicitaire
 Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.	Tumblr ne peut plus utiliser l'autorisation d'identifiant publicitaire de Google ni les services publicitaires d'Android. Cela a été choisi lors du patch. Patchez à nouveau sans ce patch pour les rétablir.
 Tumblr's access to the ad ID and Android's ad services is removed	L'accès de Tumblr à l'identifiant publicitaire et aux services publicitaires d'Android est retiré
@@ -217,6 +219,8 @@ Open Tumblr's settings from the gear on your account tab. HushTumblr doesn't cha
 Push alerts	Alertes push
 Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.	Tumblr et les régies publicitaires qu'il contient voient un identifiant publicitaire vide avec suivi limité, comme si vous aviez supprimé votre identifiant publicitaire dans les paramètres Android.
 Links you share or copy leave out the share tag Tumblr adds to them. They still open the same post.	Les liens que vous partagez ou copiez n'ont plus le marqueur de partage que Tumblr leur ajoute. Ils ouvrent toujours le même billet.
+# context: summary under the Strip photo location switch on the Privacy page.
+JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.	Les photos JPEG que vous publiez sont envoyées sans le lieu de prise de vue, sans les numéros de série de l'appareil et sans les notes du fabricant. Elles gardent leur orientation, et la copie sur votre téléphone reste telle quelle.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	Utilisez l'adresse e-mail de votre compte Tumblr et un mot de passe Tumblr. La connexion Google risque de ne pas marcher, car cette appli patchée est signée avec une autre clé. Les notifications push n'ont pas été testées.
 # context: the Feed page and its Hide ads switch.
 Feed	Flux

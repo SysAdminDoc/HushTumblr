@@ -156,6 +156,8 @@ Disable analytics	Analizleri devre dışı bırak
 Firebase and Google Analytics collection is turned off	Firebase ve Google Analytics veri toplama kapalı
 Hide advertising ID	Reklam kimliğini gizle
 Sanitize sharing links	Paylaşılan bağlantıları temizle
+# context: the Privacy page switch that blanks a photo's location and camera details before it's posted.
+Strip photo location	Fotoğraf konumunu kaldır
 Remove ad tracking permissions	Reklam izleme izinlerini kaldır
 Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.	Tumblr artık Google'ın reklam kimliği iznini veya Android'in reklam hizmetlerini kullanamaz. Bu, yamalarken ayarlandı. Geri getirmek için bu yama olmadan yeniden yamala.
 Tumblr's access to the ad ID and Android's ad services is removed	Tumblr'ın reklam kimliğine ve Android reklam hizmetlerine erişimi kaldırıldı
@@ -219,6 +221,8 @@ Open Tumblr's settings from the gear on your account tab. HushTumblr doesn't cha
 Push alerts	Anlık uyarılar
 Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.	Tumblr ve içindeki reklam şirketleri, reklam takibi sınırlı olarak boş bir reklam kimliği görür. Reklam kimliğini Android ayarlarından silmişsin gibi olur.
 Links you share or copy leave out the share tag Tumblr adds to them. They still open the same post.	Paylaştığın veya kopyaladığın bağlantılar, Tumblr'ın eklediği paylaşım etiketini taşımaz. Yine aynı gönderiyi açarlar.
+# context: summary under the Strip photo location switch on the Privacy page.
+JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.	Paylaştığın JPEG fotoğraflar, çekildikleri yer, kameranın seri numaraları ve üretici notları olmadan yüklenir. Döndürmeleri korunur, telefonundaki kopya da olduğu gibi kalır.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	Tumblr hesabındaki e-postayı ve bir Tumblr parolasını kullan. Bu yamalı uygulama farklı bir anahtarla imzalandığı için Google ile giriş çalışmayabilir. Anlık bildirimler test edilmedi.
 # context: the Feed page and its Hide ads switch.
 Feed	Akış

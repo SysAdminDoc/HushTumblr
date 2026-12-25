@@ -309,7 +309,7 @@ public class DexDiff {
             Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6), Map.entry("exactReblog", 4),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
-            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("textScale", 4),
+            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("photoUploads", 1), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
@@ -5839,6 +5839,16 @@ public class DexDiff {
             capability(c.callee, found);
         }
 
+        /** Strip photo location: OkHttp's client builder hands itself to the photo interceptor first thing in build(). */
+        void photoUploads(Contract c) {
+            String hook = c.strings.get(0), reason = "photo upload hook changed";
+            String builder = hook.substring(hook.indexOf('(') + 1, hook.indexOf(')'));
+            Method client = nativeMethod(builder + "->build()Lokhttp3/OkHttpClient;", reason);
+            boolean found = client != null && !isStatic(client)
+                    && hookAt(client, actual(client), 0, hook, List.of(parameter(client, -1)), -1, List.of());
+            capability(c.callee, found);
+        }
+
         /**
          * #28: the full-screen viewer's two openers, one per params class, each an instance method
          * taking a Context, the post and the screen's name and answering an Intent. Each hands the
@@ -9515,6 +9525,7 @@ public class DexDiff {
                     case "fullScreenVideoFit": fullScreenVideoFit(c); break;
                     case "imageLimit": imageLimit(c); break;
                     case "blogViewer": blogViewer(c); break;
+                    case "photoUploads": photoUploads(c); break;
                     case "readableText": readableText(c); break;
                     case "readableCounts": readableCounts(c); break;
                     case "readableTabs": readableTabs(c); break;
