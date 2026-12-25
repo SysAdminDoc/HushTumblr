@@ -268,6 +268,24 @@ Fix hard-to-read text	Okunması zor metni düzelt
 Plain post text	Sade gönderi metni
 # context: the switch above. Tumblr lets an author pick a script font (Lucille), a serif font (Quote) and a typewriter font (Chat) for a paragraph.
 Shows post text in the app's font and color instead of the script, serif and chat fonts and the colors its author picked. Links and code stay as they are.	Gönderi metnini, yazarının seçtiği el yazısı, tırnaklı veya sohbet yazı tipleri ve renkler yerine uygulamanın yazı tipi ve rengiyle gösterir. Bağlantılar ve kod olduğu gibi kalır.
+# context: a switch on the Interface page. Y/N (your name) is what reader-insert fan fiction writes where the reader's own name goes. Keep Y/N as it is.
+Fill in Y/N	Y/N'yi doldur
+# context: the Fill in Y/N switch. Reader-insert fics are fan fiction where the reader is the main character.
+Shows Y/N in reader-insert fics as the name you set below. Only the screen changes: what you copy, reblog or edit keeps Y/N.	Okurun kahraman olduğu hikâyelerdeki Y/N'yi aşağıda belirlediğin ad olarak gösterir. Yalnızca ekran değişir: kopyaladığın, yeniden blogladığın veya düzenlediğin metin Y/N'yi korur.
+# context: the row under Fill in Y/N that opens a box for the name. Also how a settings file preview names that value.
+Your name for Y/N	Y/N için adın
+# context: the label over the box where you type your name for Y/N. A person's first name.
+Name	Ad
+# context: the line over the name box. Keep Y/N, y/n and (Y/N) as they are.
+Y/N, y/n and (Y/N) standing alone in post text show as this name. Leave it empty to turn it off.	Gönderi metninde tek başına duran Y/N, y/n ve (Y/N) bu ad olarak görünür. Kapatmak için boş bırak.
+# context: why Save didn't keep the name for Y/N.
+Use one line of up to 40 characters.	En fazla 40 karakterlik tek bir satır kullan.
+# context: the Your name for Y/N row while no name is saved.
+No name set, so Y/N stays as it is. Tap to set one.	Ad belirlenmedi, bu yüzden Y/N olduğu gibi kalır. Belirlemek için dokun.
+# context: the Your name for Y/N row with a name saved. %1$s is that name.
+Y/N shows as %1$s	Y/N, %1$s olarak görünür
+# context: a toast after the name for Y/N is saved.
+Name saved	Ad kaydedildi
 # context: summary under the Fix hard-to-read text switch on the Interface page; the counts are the numbers beside the comment, reblog and like buttons under a post
 Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header. The row of tabs across the top of a screen grows when their names don't fit.	Trend bir konunun altındaki ilgili etiketleri, Tumblr'ın yarıdan kestiği büyük metin boyutlarında sığdırır ve bir gönderinin altındaki sayıları tek satırda tutar, yer yoksa biraz küçültür, böylece son rakamlar ikinci satıra kaymaz. Ayrıca bir blogda arama yaparken yazdığın kutuya zemin ekler, böylece yazı açık renkli bir başlığın üzerinde de okunur. Ekranın üstündeki sekme satırı, adlar sığmadığında uzar.
 Dark search bar and Follow button	Koyu arama çubuğu ve Takip et düğmesi

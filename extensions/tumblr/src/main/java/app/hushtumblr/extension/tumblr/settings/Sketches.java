@@ -135,6 +135,7 @@ final class Sketches {
                         TextSettings.TEXT_SIZES.get(TextSettings.TEXT_SIZES.size() - 1))));
         toggle(Settings.FIX_HARD_TO_READ_TEXT, Sketches::fixHardToReadText);
         toggle(Settings.PLAIN_POST_TEXT, Sketches::plainPostText);
+        toggle(Settings.FILL_READER_NAME, Sketches::fillReaderName);
         toggle(Settings.DARK_SEARCH_BAR, Sketches::darkSearchBar);
         toggle(Settings.HIDE_SEARCH_BAR_LABEL, Sketches::hideSearchBarLabel);
         toggle(Settings.DARK_BLOG_FOLLOW_BUTTON, Sketches::darkFollowButton);
@@ -626,6 +627,24 @@ final class Sketches {
             post.lineThick = n % 2 == 0 ? 3.4f : 1.2f;
             post.text = n % 2 == 0 ? p.accent : p.soft;
             at = p.draw(post, at) + 4;
+        }
+        p.tabBar(ALL_TABS, -1, 0, -1, 0);
+        p.navigationBar();
+    }
+
+    /** A fic's lines with a short Y/N in some of them, then the longer name there, in the accent. */
+    private static void fillReaderName(Phone p, boolean on) {
+        p.statusBar();
+        float at = p.header(STATUS, 0, 0) + 6;
+        for (int n = 0; at < TABS_TOP - 4; n++, at += 7) {
+            if (n % 3 != 1) {
+                p.rect(4, at, n % 3 == 0 ? WIDTH - 4 : WIDTH - 14, at + 2.2f, 1.1f, p.line);
+                continue;
+            }
+            float word = on ? 14 : 7;
+            p.rect(4, at, 16, at + 2.2f, 1.1f, p.line);
+            p.rect(18, at, 18 + word, at + 2.2f, 1.1f, on ? p.accent : p.soft);
+            p.rect(20 + word, at, WIDTH - 4, at + 2.2f, 1.1f, p.line);
         }
         p.tabBar(ALL_TABS, -1, 0, -1, 0);
         p.navigationBar();

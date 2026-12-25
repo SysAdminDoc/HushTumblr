@@ -329,6 +329,45 @@
       "options": []
     },
     {
+      "name": "Fill in Y/N",
+      "description": "Shows Y/N, y/n and (Y/N) in post text as a name you set, for reader-insert fics. What you copy, reblog or edit keeps Y/N. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+      "category": "Appearance",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushTumblr settings"
+      ],
+      "compatiblePackages": {
+        "com.tumblr": [
+          "47.7.0.108"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Tumblr",
+          "packageName": "com.tumblr",
+          "description": null,
+          "appIconColor": 6453,
+          "signatures": [
+            "39ac9c821ad2d605e4849f066e8aad3cca27d5e13eb03ad8755be234a2985dfd"
+          ],
+          "targets": [
+            {
+              "version": "47.7.0.108",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 1470700108,
+                "ARMEABI_V7A": 1470700108,
+                "X86": 1470700108,
+                "X86_64": 1470700108
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Filter activity notifications",
       "description": "Hides selected likes, reblogs, replies, follows, mentions, asks and boops from the activity list as pages load, everything that isn't from your mutuals, or activity on posts you've muted. Each switch starts off. Choose them in Tumblr settings > HushTumblr > Notifications.",
       "category": "Notifications",

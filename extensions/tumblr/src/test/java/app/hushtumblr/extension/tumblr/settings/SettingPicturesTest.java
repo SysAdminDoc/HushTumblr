@@ -109,7 +109,7 @@ public class SettingPicturesTest {
      */
     @Test public void theNewerVisualSwitchesHavePictures() {
         for (BooleanSetting setting : new BooleanSetting[] {Settings.HIDE_JOIN_BUTTONS, Settings.HIDE_BLOG_HEADER_IMAGES,
-                Settings.HIDE_SIDE_MENU, Settings.PLAIN_POST_TEXT, Settings.QUICK_TAGS, Settings.UNFOLD_LONG_TEXT, Settings.HIDE_FOR_YOU_TAB, Settings.HIDE_DASHBOARD_TAB_ROW,
+                Settings.HIDE_SIDE_MENU, Settings.PLAIN_POST_TEXT, Settings.FILL_READER_NAME, Settings.QUICK_TAGS, Settings.UNFOLD_LONG_TEXT, Settings.HIDE_FOR_YOU_TAB, Settings.HIDE_DASHBOARD_TAB_ROW,
                 Settings.ONE_NOTES_COUNT, Settings.PAUSE_ANIMATED_AVATARS, Settings.START_TAB, Settings.DIM_SEEN_POSTS}) {
             assertTrue(setting.key + " has no picture", SettingPictures.has(setting.key));
             AlertDialog sheet = DescriptionInfo.show(activity(), "Title", DESCRIPTION, setting.key);

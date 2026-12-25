@@ -266,6 +266,24 @@ Fix hard-to-read text	読みにくい文字を見やすくする
 Plain post text	投稿の文字をシンプルに表示
 # context: the switch above. Tumblr lets an author pick a script font (Lucille), a serif font (Quote) and a typewriter font (Chat) for a paragraph.
 Shows post text in the app's font and color instead of the script, serif and chat fonts and the colors its author picked. Links and code stay as they are.	投稿の文字を、投稿者が選んだ筆記体、セリフ体、チャット用のフォントや色ではなく、アプリのフォントと色で表示します。リンクとコードはそのままです.
+# context: a switch on the Interface page. Y/N (your name) is what reader-insert fan fiction writes where the reader's own name goes. Keep Y/N as it is.
+Fill in Y/N	Y/Nを名前に置き換え
+# context: the Fill in Y/N switch. Reader-insert fics are fan fiction where the reader is the main character.
+Shows Y/N in reader-insert fics as the name you set below. Only the screen changes: what you copy, reblog or edit keeps Y/N.	夢小説のY/Nを、下で設定した名前で表示します。変わるのは画面だけで、コピー、リブログ、編集する内容はY/Nのままです.
+# context: the row under Fill in Y/N that opens a box for the name. Also how a settings file preview names that value.
+Your name for Y/N	Y/Nに入れる名前
+# context: the label over the box where you type your name for Y/N. A person's first name.
+Name	名前
+# context: the line over the name box. Keep Y/N, y/n and (Y/N) as they are.
+Y/N, y/n and (Y/N) standing alone in post text show as this name. Leave it empty to turn it off.	投稿の文中で単独のY/N、y/n、(Y/N)をこの名前で表示します。空欄にするとオフになります.
+# context: why Save didn't keep the name for Y/N.
+Use one line of up to 40 characters.	1行、40文字以内で入力してください.
+# context: the Your name for Y/N row while no name is saved.
+No name set, so Y/N stays as it is. Tap to set one.	名前が未設定なので、Y/Nはそのままです。タップして設定します.
+# context: the Your name for Y/N row with a name saved. %1$s is that name.
+Y/N shows as %1$s	Y/Nを%1$sとして表示
+# context: a toast after the name for Y/N is saved.
+Name saved	名前を保存しました
 # context: summary under the Fix hard-to-read text switch on the Interface page; the counts are the numbers beside the comment, reblog and like buttons under a post
 Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header. The row of tabs across the top of a screen grows when their names don't fit.	文字サイズを大きくするとTumblrで半分に切れてしまう、人気のトピックの下の関連タグを収まるようにします。投稿の下の数字は、入りきらないときに少し小さくして1行に収め、最後の桁が2行目にはみ出さないようにします。ブログ内検索の入力欄にも影を付け、明るいヘッダーの上でも文字が見えるようにします。画面上部のタブの列は、タブ名が入りきらないときに高くなります.
 Dark search bar and Follow button	検索バーとフォローボタンをダークにする

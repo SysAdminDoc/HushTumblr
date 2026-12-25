@@ -111,6 +111,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.REMEMBER_COMMENT_SORT, "Remember the comment sort");
         ROW_TITLES.put(PatchFamily.FIX_HARD_TO_READ_TEXT, "Fix hard-to-read text");
         ROW_TITLES.put(PatchFamily.PLAIN_POST_TEXT, "Plain post text");
+        ROW_TITLES.put(PatchFamily.FILL_READER_NAME, "Fill in Y/N");
         ROW_TITLES.put(PatchFamily.DARK_SEARCH_BAR_AND_FOLLOW, "Dark search bar");
         ROW_TITLES.put(PatchFamily.TURN_OFF_SCREENSHOT_SHARING, "Turn off screenshot sharing");
         ROW_TITLES.put(PatchFamily.DISABLE_UPDATE_PROMPTS, "Disable update prompts");
@@ -252,6 +253,7 @@ public class HushTumblrPreferenceFragmentTest {
         editors.put(HushTumblrPreferenceFragment.ALLOWED_WORDS_ROW, PatchFamily.HIDE_POSTS_WITH_WORDS);
         editors.put(HushTumblrPreferenceFragment.REBLOG_ALLOWED_BLOGS_ROW, PatchFamily.HIDE_REBLOGS);
         editors.put(HushTumblrPreferenceFragment.TAG_SETS_ROW, PatchFamily.QUICK_TAGS);
+        editors.put(HushTumblrPreferenceFragment.READER_NAME_ROW, PatchFamily.FILL_READER_NAME);
         editors.put(HushTumblrPreferenceFragment.TAB_ORDER_ROW, PatchFamily.REORDER_TABS);
         editors.put(HushTumblrPreferenceFragment.FONT_FILE_ROW, PatchFamily.APP_FONT);
         editors.put(HushTumblrPreferenceFragment.PHONE_FONT_ROW, PatchFamily.APP_FONT);

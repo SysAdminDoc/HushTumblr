@@ -75,6 +75,7 @@ body:
         - Disable analytics
         - Disable update prompts
         - Download all photos
+        - Fill in Y/N
         - Filter activity notifications
         - Fit full-screen videos
         - Fix push notifications

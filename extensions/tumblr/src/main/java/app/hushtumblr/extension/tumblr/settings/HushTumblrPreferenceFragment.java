@@ -146,6 +146,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
     static final String ALLOWED_WORDS_ROW = "action_allowed_words";
     static final String REBLOG_ALLOWED_BLOGS_ROW = "action_reblog_allowed_blogs";
     static final String TAG_SETS_ROW = "action_tag_sets";
+    /** The Your name for Y/N row's key. The name itself is {@link TextSettings#READER_NAME}. */
+    static final String READER_NAME_ROW = "action_reader_name";
     static final String TAB_ORDER_ROW = "action_tab_order";
     /** The Collapsed post length row's key. What it picked is {@link TextSettings#LONG_POST_SIZE}. */
     static final String LONG_POST_SIZE_ROW = "action_long_post_size";
@@ -595,6 +597,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         if (reblogBlogs != null) reblogBlogs.setSummary(WordListEditor.blogSummary(TextSettings.REBLOG_ALLOWED_BLOGS.savedValue()));
         Preference tagSets = findPreference(TAG_SETS_ROW);
         if (tagSets != null) tagSets.setSummary(WordListEditor.tagSetSummary(TextSettings.TAG_SETS.savedValue()));
+        Preference readerName = findPreference(READER_NAME_ROW);
+        if (readerName != null) readerName.setSummary(WordListEditor.readerNameSummary(TextSettings.READER_NAME.savedValue()));
         Preference tabs = findPreference(TAB_ORDER_ROW);
         if (tabs != null) tabs.setSummary(tabOrderSummary(TextSettings.TAB_ORDER.savedValue()));
         Preference startTab = findPreference(START_TAB_ROW);
@@ -1018,6 +1022,11 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Plain post text"),
                     L10n.t("Shows post text in the app's font and color instead of the script, serif and chat fonts and the colors its "
                         + "author picked. Links and code stay as they are."), SettingsIcons.INTERFACE);
+            patchToggle(ui, context, build, PatchFamily.FILL_READER_NAME, Settings.FILL_READER_NAME,
+                    L10n.t("Fill in Y/N"),
+                    L10n.t("Shows Y/N in reader-insert fics as the name you set below. Only the screen changes: what you copy, "
+                        + "reblog or edit keeps Y/N."), SettingsIcons.INTERFACE);
+            if (build.contains(PatchFamily.FILL_READER_NAME)) ui.addPreference(mark(wordListEditor.readerNameRow(context), SettingsIcons.INTERFACE));
             // Explore keeps its screen, so the two bar switches show after a restart. A blog reads its switch as it opens.
             patchToggle(ui, context, build, PatchFamily.DARK_SEARCH_BAR_AND_FOLLOW, Settings.DARK_SEARCH_BAR,
                     L10n.t("Dark search bar"), L10n.t("Turns the white search bar on Explore dark."),

@@ -39,6 +39,12 @@ public final class TextSettings {
     public static final StringSetting TAG_SETS = new StringSetting("hushtumblr_tag_sets", "");
 
     /**
+     * The name {@link Settings#FILL_READER_NAME} shows for Y/N, one line ({@link
+     * app.hushtumblr.extension.tumblr.ui.ReaderName#clean}). Empty leaves Y/N as written.
+     */
+    public static final StringSetting READER_NAME = new StringSetting("hushtumblr_reader_name", "");
+
+    /**
      * The bottom bar's tabs by their names in Tumblr's tab enum, comma separated, first tab first
      * ({@link app.hushtumblr.extension.tumblr.ui.BottomBarTabs}). Empty keeps Tumblr's order. Read
      * once a run, when Tumblr builds its tab list.

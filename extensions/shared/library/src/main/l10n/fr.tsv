@@ -266,6 +266,24 @@ Fix hard-to-read text	Corriger les textes difficiles à lire
 Plain post text	Texte des billets sans mise en forme
 # context: the switch above. Tumblr lets an author pick a script font (Lucille), a serif font (Quote) and a typewriter font (Chat) for a paragraph.
 Shows post text in the app's font and color instead of the script, serif and chat fonts and the colors its author picked. Links and code stay as they are.	Affiche le texte des billets avec la police et la couleur de l'appli, au lieu des polices manuscrite, à empattements et machine à écrire, et des couleurs choisies par l'auteur. Les liens et le code ne changent pas.
+# context: a switch on the Interface page. Y/N (your name) is what reader-insert fan fiction writes where the reader's own name goes. Keep Y/N as it is.
+Fill in Y/N	Remplacer Y/N
+# context: the Fill in Y/N switch. Reader-insert fics are fan fiction where the reader is the main character.
+Shows Y/N in reader-insert fics as the name you set below. Only the screen changes: what you copy, reblog or edit keeps Y/N.	Affiche Y/N dans les fics « reader insert » sous le nom que vous indiquez ci-dessous. Seul l'affichage change : ce que vous copiez, rebloguez ou modifiez garde Y/N.
+# context: the row under Fill in Y/N that opens a box for the name. Also how a settings file preview names that value.
+Your name for Y/N	Votre nom pour Y/N
+# context: the label over the box where you type your name for Y/N. A person's first name.
+Name	Nom
+# context: the line over the name box. Keep Y/N, y/n and (Y/N) as they are.
+Y/N, y/n and (Y/N) standing alone in post text show as this name. Leave it empty to turn it off.	Y/N, y/n et (Y/N) isolés dans le texte d'un billet s'affichent sous ce nom. Laissez vide pour désactiver.
+# context: why Save didn't keep the name for Y/N.
+Use one line of up to 40 characters.	Utilisez une seule ligne de 40 caractères au plus.
+# context: the Your name for Y/N row while no name is saved.
+No name set, so Y/N stays as it is. Tap to set one.	Aucun nom défini, Y/N reste donc tel quel. Touchez pour en choisir un.
+# context: the Your name for Y/N row with a name saved. %1$s is that name.
+Y/N shows as %1$s	Y/N s'affiche comme %1$s
+# context: a toast after the name for Y/N is saved.
+Name saved	Nom enregistré
 # context: summary under the Fix hard-to-read text switch on the Interface page; the counts are the numbers beside the comment, reblog and like buttons under a post
 Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header. The row of tabs across the top of a screen grows when their names don't fit.	Fait tenir les tags associés sous un sujet tendance quand le texte est agrandi, là où Tumblr les coupe en deux, et garde les compteurs sous un billet sur une seule ligne, un peu plus petits s'il manque de place, pour que leurs derniers chiffres ne passent pas à la ligne. Assombrit aussi le champ de saisie quand vous cherchez dans un blog, pour que les mots ressortent sur un en-tête clair. La rangée d'onglets en haut d'un écran s'agrandit quand leurs noms ne tiennent pas.
 Dark search bar and Follow button	Barre de recherche et bouton S'abonner sombres

@@ -1024,12 +1024,51 @@ public final class FeatureDexFixture {
                     new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0)));
             drawing.add(method(drawer, name, face, false, 4, body, CONTEXT, style));
         }
+        drawing.add(paragraphText(drawer, "clean"));
         classes.put(drawer, drawing);
         if (hooked) classes.put(helper, List.of(
                 method(helper, "font", OBJECT, true, 3, variant.equals("uncontrolled") ? List.of(new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 2))
                         : List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 2)), OBJECT, OBJECT),
                 method(helper, "formats", LIST, true, 2, List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0),
                         new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 1)), LIST)));
+    }
+
+    /**
+     * The same class's method that makes a paragraph's text, Fill in Y/N's readerNameText: it gets
+     * the Spannable factory, reads the block's string and has the factory make the text. Unless
+     * clean, the factory and the block go to the hook right after the factory is got, the answer
+     * back in the factory's register. "missing" leaves the hook out, "late" calls it after the
+     * string is read, "wrong-block" hands the factory over twice and "lost" drops the answer into
+     * the block's register.
+     */
+    private static Method paragraphText(String drawer, String variant) {
+        String factory = "Landroid/text/Spannable$Factory;", block = "Lcom/tumblr/rumblr/model/post/blocks/TextBlock;";
+        // The factory goes in v0, over this, and the block's string in v1, over the block.
+        List<Instruction> hook = List.of(invoke(Opcode.INVOKE_STATIC, ref(BASE + "ui/ReaderName;", "factory", factory, factory, OBJECT),
+                0, variant.equals("wrong-block") ? 0 : 1), new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, variant.equals("lost") ? 1 : 0));
+        boolean hooked = !variant.equals("clean") && !variant.equals("missing");
+        List<Instruction> body = new ArrayList<>(List.of(invoke(Opcode.INVOKE_STATIC, ref(factory, "getInstance", factory)),
+                new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0)));
+        if (hooked && !variant.equals("late")) body.addAll(hook);
+        body.addAll(List.of(invoke(Opcode.INVOKE_VIRTUAL, ref(block, "s", STRING), 1), new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 1)));
+        if (variant.equals("late")) body.addAll(hook);
+        body.addAll(List.of(invoke(Opcode.INVOKE_VIRTUAL, ref(factory, "newSpannable", "Landroid/text/Spannable;", "Ljava/lang/CharSequence;"), 0, 1),
+                new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0)));
+        return method(drawer, "m", "Landroid/text/Spannable;", false, 2, body, block);
+    }
+
+    /** [postText] clean, its paragraph text made as [paragraphText]'s [variant] says, and the hook asking for the settings unless "uncontrolled". */
+    private static void readerText(Map<String, List<Method>> classes, String variant) {
+        String drawer = "Lzim;", factory = "Landroid/text/Spannable$Factory;", helper = BASE + "ui/ReaderName;";
+        postText(classes, "clean");
+        List<Method> drawing = new ArrayList<>(classes.get(drawer));
+        drawing.removeIf(m -> m.getName().equals("m"));
+        drawing.add(paragraphText(drawer, variant));
+        classes.put(drawer, drawing);
+        classes.put(helper, List.of(method(helper, "factory", factory, true, 3, variant.equals("uncontrolled")
+                ? List.of(new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 1))
+                : List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 1)),
+                factory, OBJECT)));
     }
 
     /**
@@ -1436,6 +1475,18 @@ public final class FeatureDexFixture {
                     : variant.startsWith("missing") ? "has 0 calls" : variant.equals("late-formats") ? "is not where its rule puts it"
                     : variant.equals("uncast") ? "answer isn't cast back to" : variant.equals("uncontrolled") ? "no compiled family control"
                     : "doesn't take what its rule hands it");
+        }
+        for (String variant : List.of("good", "missing", "late", "wrong-block", "lost", "uncontrolled")) {
+            reset(); enable("fillReaderName");
+            Map<String, List<Method>> classes = new LinkedHashMap<>(settings);
+            readerText(classes, variant);
+            smallCase(root, "feature-small-reader-name-" + variant, classes, "fillReaderName", switch (variant) {
+                case "good" -> "";
+                case "missing" -> "has 0 calls";
+                case "late" -> "is not where its rule puts it";
+                case "uncontrolled" -> "no compiled family control";
+                default -> "doesn't take what its rule hands it";
+            });
         }
         for (String variant : List.of("good", "missing", "missing-post", "late", "wrong-views", "wrong-post", "uncontrolled")) {
             reset(); enable("quickTags");

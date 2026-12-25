@@ -500,6 +500,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
         if (setting == TextSettings.ALLOWED_WORDS) return L10n.t("Allowed words");
         if (setting == TextSettings.REBLOG_ALLOWED_BLOGS) return L10n.t("Always show reblogs from these blogs");
         if (setting == TextSettings.TAG_SETS) return L10n.t("Your tag sets");
+        if (setting == TextSettings.READER_NAME) return L10n.t("Your name for Y/N");
         if (setting == TextSettings.LONG_POST_SIZE) return L10n.t("Collapsed post length");
         if (setting == TextSettings.START_TAB_CHOICE) return L10n.t("Start tab");
         if (setting == TextSettings.TEXT_SIZE_PERCENT) return L10n.t("Text size percentage");
@@ -526,6 +527,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             List<String> names = TagSets.names(value);
             return names.isEmpty() ? L10n.t("None") : HushTumblrPreferenceFragment.wordsShown(names);
         }
+        if (setting == TextSettings.READER_NAME) return value.trim().isEmpty() ? L10n.t("None") : L10n.isolate(value.trim());
         List<String> words = PostRules.wordList(value);
         return words.isEmpty() ? L10n.t("None") : HushTumblrPreferenceFragment.wordsShown(words);
     }
@@ -564,6 +566,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_more_images_per_post": return L10n.t("More images per post");
             case "hushtumblr_fix_hard_to_read_text": return L10n.t("Fix hard-to-read text");
             case "hushtumblr_plain_post_text": return L10n.t("Plain post text");
+            case "hushtumblr_fill_reader_name": return L10n.t("Fill in Y/N");
             case "hushtumblr_dark_search_bar": return L10n.t("Dark search bar");
             case "hushtumblr_hide_search_bar_label": return L10n.t("Hide the Search Tumblr label");
             case "hushtumblr_dark_blog_follow_button": return L10n.t("Dark Follow button on blogs");

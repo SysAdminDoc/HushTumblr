@@ -133,6 +133,8 @@ public final class SettingsStatus {
     public static boolean readableTabs() { return false; }
     public static boolean plainPostText() { return false; }
     public static boolean postTextStyle() { return false; }
+    public static boolean fillReaderName() { return false; }
+    public static boolean readerNameText() { return false; }
     public static boolean darkSearchBarAndFollow() { return false; }
     public static boolean darkControls() { return false; }
     public static boolean morePostsLikeThis() { return false; }

@@ -312,6 +312,7 @@ public class DexDiff {
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
+            Map.entry("readerName", 2),
             Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 3));
 
     /**
@@ -6063,6 +6064,37 @@ public class DexDiff {
             capability(c.callee, found);
         }
 
+        /**
+         * Fill in Y/N. The class with [plainPostText]'s formatter makes a paragraph's text in its one
+         * instance method that takes a TextBlock and answers a Spannable: it gets the platform's
+         * Spannable factory once and has it make the text. The factory goes through the hook with
+         * the block right after it's got, the answer back in the factory's register.
+         */
+        void readerName(Contract c) {
+            String hook = c.strings.get(0), failure = c.strings.get(1), factory = "Landroid/text/Spannable$Factory;";
+            List<Method> formatters = new ArrayList<>();
+            for (Method m : tumblrMethods()) if (clean.texts.getOrDefault(m.toString(), Set.of()).stream().anyMatch(t -> t.startsWith(failure))) formatters.add(m);
+            Method formatter = unique(formatters, "the method that puts formats on post text");
+            if (formatter == null) { capability(c.callee, false); return; }
+            List<Method> makers = new ArrayList<>();
+            for (Method m : clean.classes.get(formatter.getDefiningClass()).getMethods()) if (m.getImplementation() != null && !isStatic(m)
+                    && descriptor(m).equals("(Lcom/tumblr/rumblr/model/post/blocks/TextBlock;)Landroid/text/Spannable;")) makers.add(m);
+            Method maker = unique(makers, "the method that makes a paragraph's text");
+            if (maker == null) { capability(c.callee, false); return; }
+            List<Instruction> was = instructions(maker);
+            List<Integer> gets = new ArrayList<>();
+            for (int k = 0; k < was.size(); k++) if (isCall(was.get(k), factory, "getInstance", "()" + factory)) gets.add(k);
+            Instruction landed = gets.size() == 1 ? get(was, gets.get(0) + 1) : null;
+            int held = landed != null && landed.getOpcode() == Opcode.MOVE_RESULT_OBJECT ? firstRegister(landed) : -1;
+            int block = parameter(maker, 0);
+            if (held < 0 || held == block || held > 15 || block > 15) {
+                fail(hook + ": a paragraph's text doesn't keep the one factory it gets in " + maker);
+                capability(c.callee, false);
+                return;
+            }
+            capability(c.callee, hookAt(maker, actual(maker), gets.get(0) + 2, hook, List.of(held, block), held, List.of(held)));
+        }
+
         /** One of [plainPostText]'s fonts: the typeface call [make] of [old] takes a font of [type] its paragraph's style just answered, through [hook]. */
         boolean paragraphFont(Method old, int make, String type, String hook) {
             List<Instruction> was = instructions(old);
@@ -9183,6 +9215,7 @@ public class DexDiff {
                     case "readableCounts": readableCounts(c); break;
                     case "readableTabs": readableTabs(c); break;
                     case "plainPostText": plainPostText(c); break;
+                    case "readerName": readerName(c); break;
                     case "quickTags": quickTags(c); break;
                     case "darkControls": darkControls(c); break;
                     case "longText": longText(c); break;

@@ -54,6 +54,7 @@ import app.hushtumblr.extension.shared.settings.StringSetting;
 import app.hushtumblr.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.hushtumblr.extension.tumblr.timeline.PostRules;
 import app.hushtumblr.extension.tumblr.ui.BottomBarTabs;
+import app.hushtumblr.extension.tumblr.ui.ReaderName;
 
 /**
  * HushTumblr's switches and text settings as a file, and back.
@@ -118,6 +119,7 @@ public final class SettingsBackup {
             Settings.MORE_IMAGES_PER_POST,
             Settings.FIX_HARD_TO_READ_TEXT,
             Settings.PLAIN_POST_TEXT,
+            Settings.FILL_READER_NAME,
             Settings.DARK_SEARCH_BAR,
             Settings.HIDE_SEARCH_BAR_LABEL,
             Settings.DARK_BLOG_FOLLOW_BUTTON,
@@ -226,6 +228,7 @@ public final class SettingsBackup {
             TextSettings.ALLOWED_WORDS,
             TextSettings.REBLOG_ALLOWED_BLOGS,
             TextSettings.TAG_SETS,
+            TextSettings.READER_NAME,
             TextSettings.TAB_ORDER,
             TextSettings.START_TAB_CHOICE,
             TextSettings.LONG_POST_SIZE,
@@ -656,6 +659,7 @@ public final class SettingsBackup {
         if (setting == TextSettings.HIDDEN_WORDS || setting == TextSettings.ALLOWED_WORDS) return text.trim();
         if (setting == TextSettings.REBLOG_ALLOWED_BLOGS) return PostRules.validateBlogList(text);
         if (setting == TextSettings.TAG_SETS) return TagSets.validate(text);
+        if (setting == TextSettings.READER_NAME) return ReaderName.clean(text);
         if (setting == TextSettings.LONG_POST_SIZE) return TextSettings.LONG_POST_SIZES.contains(text) ? text : null;
         if (setting == TextSettings.TEXT_SIZE_PERCENT) return TextSettings.TEXT_SIZES.contains(text) ? text : null;
         if (setting == TextSettings.START_TAB_CHOICE) return TextSettings.START_TABS.contains(text) ? text : null;

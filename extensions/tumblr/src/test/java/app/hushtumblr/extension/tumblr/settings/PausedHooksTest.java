@@ -124,6 +124,7 @@ import app.hushtumblr.extension.tumblr.ui.DashboardTabs;
 import app.hushtumblr.extension.tumblr.ui.QuickTagsForTests;
 import app.hushtumblr.extension.tumblr.ui.ReadableText;
 import app.hushtumblr.extension.tumblr.ui.ReadableTextTest;
+import app.hushtumblr.extension.tumblr.ui.ReaderName;
 import app.hushtumblr.extension.tumblr.ui.ReplyKeyboard;
 import app.hushtumblr.extension.tumblr.ui.TagPress;
 import app.hushtumblr.extension.tumblr.ui.TextSizeForTests;
@@ -486,6 +487,8 @@ public class PausedHooksTest {
                 () -> ReadableTextTest.tabRowGrows(context)));
         // A paragraph in a font its author picked is drawn in Tumblr's own.
         probes.put(Settings.PLAIN_POST_TEXT, Collections.singletonList(PausedHooksTest::postTextIsPlain));
+        // A Y/N in a paragraph shows as the name set.
+        probes.put(Settings.FILL_READER_NAME, Collections.singletonList(PausedHooksTest::readerNameFilled));
         // Explore's search bar turns dark and loses its label, and a blog's Follow button turns dark.
         probes.put(Settings.DARK_SEARCH_BAR, Collections.singletonList(() -> searchBar(context, false)));
         probes.put(Settings.HIDE_SEARCH_BAR_LABEL, Collections.singletonList(() -> searchBar(context, true)));
@@ -579,6 +582,17 @@ public class PausedHooksTest {
 
     private static boolean postTextIsPlain() {
         return PlainPostText.font(PostFont.FAIRWATER, PostFont.FAIRWATER) == PostFont.FAVORIT;
+    }
+
+    private static boolean readerNameFilled() {
+        TextSettings.READER_NAME.save("Sam");
+        try {
+            android.text.Spannable.Factory made = ReaderName.factory(android.text.Spannable.Factory.getInstance(),
+                    new TextBlock("Y/N waved."));
+            return made != null && made.newSpannable("Y/N waved.").toString().startsWith("Sam");
+        } finally {
+            TextSettings.READER_NAME.resetToDefault();
+        }
     }
 
     private static boolean sharperPick() {

@@ -259,6 +259,13 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting PLAIN_POST_TEXT =
             new BooleanSetting("hushtumblr_plain_post_text", FALSE);
+    /**
+     * Y/N in post text shows as {@link TextSettings#READER_NAME} ({@link
+     * app.hushtumblr.extension.tumblr.ui.ReaderName}). Read as each paragraph is drawn, and does
+     * nothing while no name is set. Off to start.
+     */
+    public static final BooleanSetting FILL_READER_NAME =
+            new BooleanSetting("hushtumblr_fill_reader_name", FALSE);
     /** Dark search bar and Follow button (#24). Explore finds its bar once and keeps the screen, so both bar switches wait for a restart. */
     public static final BooleanSetting DARK_SEARCH_BAR = new BooleanSetting("hushtumblr_dark_search_bar", FALSE, true);
     public static final BooleanSetting HIDE_SEARCH_BAR_LABEL = new BooleanSetting("hushtumblr_hide_search_bar_label", FALSE, true);

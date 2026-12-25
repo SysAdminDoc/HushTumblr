@@ -79,6 +79,7 @@ public enum PatchFamily {
     MORE_IMAGES_PER_POST(FamilyNames.MORE_IMAGES_PER_POST, "moreImagesPerPost", null, Settings.MORE_IMAGES_PER_POST),
     FIX_HARD_TO_READ_TEXT(FamilyNames.FIX_HARD_TO_READ_TEXT, "fixHardToReadText", null, Settings.FIX_HARD_TO_READ_TEXT),
     PLAIN_POST_TEXT(FamilyNames.PLAIN_POST_TEXT, "plainPostText", null, Settings.PLAIN_POST_TEXT),
+    FILL_READER_NAME(FamilyNames.FILL_READER_NAME, "fillReaderName", null, Settings.FILL_READER_NAME),
     DARK_SEARCH_BAR_AND_FOLLOW(FamilyNames.DARK_SEARCH_BAR_AND_FOLLOW, "darkSearchBarAndFollow", null,
             Settings.DARK_SEARCH_BAR, Settings.HIDE_SEARCH_BAR_LABEL, Settings.DARK_BLOG_FOLLOW_BUTTON),
     TURN_OFF_SCREENSHOT_SHARING(FamilyNames.TURN_OFF_SCREENSHOT_SHARING, "turnOffScreenshotSharing", null,
@@ -236,7 +237,7 @@ public enum PatchFamily {
             HIDE_GIFT_MESSAGE_POPUPS, HIDE_BLAZE_PROMPTS, HIDE_COMMUNITIES_TAB, HIDE_TUMBLR_TV, LINE_BETWEEN_POSTS, APP_FONT, PAUSE_ANIMATED_AVATARS,
             FIT_FULL_SCREEN_VIDEOS, FULL_SCREEN_STAYS_ON_BLOG, TAP_TO_PLAY_FEED_VIDEOS, HIDE_MORE_POSTS_LIKE_THIS, TEXT_SIZE,
             MORE_IMAGES_PER_POST,
-            FIX_HARD_TO_READ_TEXT, PLAIN_POST_TEXT, DARK_SEARCH_BAR_AND_FOLLOW));
+            FIX_HARD_TO_READ_TEXT, PLAIN_POST_TEXT, FILL_READER_NAME, DARK_SEARCH_BAR_AND_FOLLOW));
 
     /** The families the Posts page holds. The page and its home row both read this. */
     static final Set<PatchFamily> POSTS_PAGE = Collections.unmodifiableSet(EnumSet.of(HIDE_SAVE_BUTTON,
@@ -300,6 +301,7 @@ public enum PatchFamily {
         READABLE_COUNTS(FIX_HARD_TO_READ_TEXT, "readableCounts", "counts under a post"),
         READABLE_TABS(FIX_HARD_TO_READ_TEXT, "readableTabs", "tabs across the top"),
         POST_TEXT_STYLE(PLAIN_POST_TEXT, "postTextStyle", "Plain post text"),
+        READER_NAME_TEXT(FILL_READER_NAME, "readerNameText", "Fill in Y/N"),
         DARK_CONTROLS(DARK_SEARCH_BAR_AND_FOLLOW, "darkControls", "Dark search bar and Follow button"),
         SCREENSHOT_SHARING_FLAGS(TURN_OFF_SCREENSHOT_SHARING, "screenshotSharingFlags", "Turn off screenshot sharing"),
         UPDATE_PROMPT_FLAGS(DISABLE_UPDATE_PROMPTS, "updatePromptFlags", "Disable update prompts"),

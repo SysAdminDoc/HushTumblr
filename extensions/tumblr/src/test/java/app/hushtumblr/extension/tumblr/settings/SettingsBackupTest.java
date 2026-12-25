@@ -261,6 +261,7 @@ public class SettingsBackupTest {
                 Settings.MORE_IMAGES_PER_POST,
                 Settings.FIX_HARD_TO_READ_TEXT,
                 Settings.PLAIN_POST_TEXT,
+                Settings.FILL_READER_NAME,
                 Settings.DARK_SEARCH_BAR,
                 Settings.HIDE_SEARCH_BAR_LABEL,
                 Settings.DARK_BLOG_FOLLOW_BUTTON,

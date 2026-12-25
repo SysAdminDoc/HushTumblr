@@ -103,6 +103,7 @@ family|hideMorePostsLikeThis|Hide More posts like this|morePostsLikeThis
 family|moreImagesPerPost|More images per post|imageLimit
 family|fixHardToReadText|Fix hard-to-read text|readableText,readableCounts,readableTabs
 family|plainPostText|Plain post text|postTextStyle
+family|fillReaderName|Fill in Y/N|readerNameText
 family|darkSearchBarAndFollow|Dark search bar and Follow button|darkControls
 family|textSize|Text size|fontScale
 family|unfoldLongText|Unfold long text|longText
@@ -218,6 +219,10 @@ mutation|readableTabs|readableTabs|Lapp/hushtumblr/extension/tumblr/ui/ReadableT
 # a post is drawn and where it's measured, and its formats through the second hook first thing. Then the
 # start of what Tumblr logs when it can't read a format's color.
 mutation|postTextStyle|plainPostText|Lapp/hushtumblr/extension/tumblr/ui/PlainPostText;->font(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;|Lapp/hushtumblr/extension/tumblr/ui/PlainPostText;->formats(Ljava/util/List;)Ljava/util/List;|Failed to parse color from
+# The same class makes a paragraph's text from its block in one method, with the platform's Spannable
+# factory, and the factory goes through the hook with the block right after it's got, its answer making
+# the text. Then the start of the color error, which finds the class.
+mutation|readerNameText|readerName|Lapp/hushtumblr/extension/tumblr/ui/ReaderName;->factory(Landroid/text/Spannable$Factory;Ljava/lang/Object;)Landroid/text/Spannable$Factory;|Failed to parse color from
 # The tag screen's setup hands its box, suggestions and tags to the first hook first thing, and the
 # gap between its suggestions finds it. Its class's one method that takes the post hands itself and
 # the post to the second hook first thing, for an ask's asker.
