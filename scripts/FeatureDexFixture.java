@@ -158,7 +158,7 @@ public final class FeatureDexFixture {
      * gesture listener or the badge helper, so those capabilities are off.
      */
     private static final Set<String> ABSENT = Set.of("exploreHeaderAd", "longTrailRows", "longPostExpand", "readableCounts",
-            "forYouTab", "replyKeyboard", "adSdkStartup", "liveRampStartup", "crashReports", "postTextSelection", "nameBadges");
+            "forYouTab", "replyKeyboard", "adSdkStartup", "liveRampStartup", "crashReports", "postTextSelection", "nameBadges", "filteredCoverTags");
     private static final List<String> SMALL_CASES = new ArrayList<>();
     private static final String WRAPPED_TAGS = "Lcom/tumblr/ui/widget/PostCardWrappedTags;";
     private static final String TAG_CHIP = "Lcom/tumblr/ui/widget/TagChip;";

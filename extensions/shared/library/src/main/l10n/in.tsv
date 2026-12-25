@@ -393,6 +393,10 @@ Hide posts with these words	Sembunyikan postingan dengan kata ini
 Takes posts out of your feeds when a hidden word matches one of the selected fields below.	Menghapus postingan dari feed jika kata tersembunyi cocok dengan salah satu bidang yang dipilih di bawah.
 Hide filtered posts	Sembunyikan postingan yang difilter
 Takes the posts Tumblr covers for your filtered tags and words out of your feeds.	Menghapus postingan yang ditutupi Tumblr karena tag dan kata yang kamu filter dari feed-mu.
+# context: the Show tags on filtered posts switch on the Feed page, its summary, and what TalkBack reads for the list it puts on the cover Tumblr shows over a filtered post (%s is the post's tags, already joined). Use the same words as the Hide filtered posts row above it.
+Show tags on filtered posts	Tampilkan tag pada postingan yang difilter
+Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	Menampilkan tag postingan di penutup yang dipasang Tumblr karena filtermu, yang cocok lebih dulu. Berfungsi selama Sembunyikan postingan yang difilter nonaktif.
+Tags on this post: %s	Tag postingan ini: %s
 Words to hide	Kata yang disembunyikan
 One word or phrase a line	Satu kata atau frasa per baris
 Changes are saved only when you tap Save.	Perubahan hanya disimpan setelah Anda mengetuk Simpan.

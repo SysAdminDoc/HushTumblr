@@ -129,6 +129,7 @@ public enum PatchFamily {
             Settings.WORDS_CURRENT_TEXT, Settings.WORDS_REBLOG_TRAIL, Settings.WORDS_TAGS, Settings.WORDS_SUMMARY,
             Settings.TAG_PRESS_TO_HIDE),
     HIDE_FILTERED_POSTS(FamilyNames.HIDE_FILTERED_POSTS, "hideFilteredPosts", null, Settings.HIDE_FILTERED_POSTS),
+    SHOW_FILTERED_POST_TAGS(FamilyNames.SHOW_FILTERED_POST_TAGS, "showFilteredPostTags", null, Settings.SHOW_FILTERED_POST_TAGS),
     DARK_BACKGROUND(FamilyNames.DARK_BACKGROUND, "darkBackground", null, Settings.DARK_BACKGROUND, Settings.DARK_BACKGROUND_WALLPAPER,
             Settings.HIDE_BLOG_HEADER_IMAGES),
     HIDE_EXPLORE_TAB(FamilyNames.HIDE_EXPLORE_TAB, "hideExploreTab", null, Settings.HIDE_EXPLORE_TAB),
@@ -225,7 +226,7 @@ public enum PatchFamily {
 
     /** The families the Feed page holds. The page and its home row both read this. */
     static final Set<PatchFamily> FEED_PAGE = Collections.unmodifiableSet(EnumSet.of(HIDE_FILTERED_POSTS,
-            HIDE_POSTS_WITH_WORDS, HIDE_TEXT_POSTS, HIDE_PHOTO_POSTS, HIDE_VIDEO_POSTS, HIDE_LIKED_POSTS, HIDE_OWN_REBLOGS,
+            SHOW_FILTERED_POST_TAGS, HIDE_POSTS_WITH_WORDS, HIDE_TEXT_POSTS, HIDE_PHOTO_POSTS, HIDE_VIDEO_POSTS, HIDE_LIKED_POSTS, HIDE_OWN_REBLOGS,
             HIDE_REBLOGS_OF_YOURS, HIDE_REPEATED_REBLOGS, DIM_SEEN_POSTS, HIDE_FOLLOWED_IN_FOR_YOU,
             HIDE_REBLOGS, HIDE_WATCH_IT_ROWS, HIDE_FEATURED_POSTS,
             HIDE_FOLLOWED_TAGS_ROW, HIDE_SUGGESTED_TAGS, HIDE_SUGGESTED_COMMUNITIES, HIDE_SUGGESTED_BLOGS, HIDE_AD_FREE_BANNER, HIDE_ADS,
@@ -345,6 +346,7 @@ public enum PatchFamily {
         POST_WORDS(HIDE_POSTS_WITH_WORDS, "postWords", "Hide posts with these words"),
         TAG_PRESS(HIDE_POSTS_WITH_WORDS, "tagPress", "Touch and hold a tag to hide it"),
         FILTERED_POSTS(HIDE_FILTERED_POSTS, "filteredPosts", "Hide filtered posts"),
+        FILTERED_COVER_TAGS(SHOW_FILTERED_POST_TAGS, "filteredCoverTags", "Show tags on filtered posts"),
         THEME_BACKGROUND(DARK_BACKGROUND, "themeBackground", "Dark background color"),
         BLOG_HEADER_IMAGES(DARK_BACKGROUND, "blogHeaderImages", "Hide blog header images"),
         EXPLORE_TAB(HIDE_EXPLORE_TAB, "exploreTab", "Hide the Explore tab"),

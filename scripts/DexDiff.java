@@ -314,7 +314,7 @@ public class DexDiff {
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
             Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 3), Map.entry("postTextSelection", 3),
-            Map.entry("nameBadges", 3));
+            Map.entry("nameBadges", 3), Map.entry("filteredCoverTags", 4));
 
     /**
      * A start-call, next-call, sole-call or once-call line: its method reference, the next-call's
@@ -8755,6 +8755,73 @@ public class DexDiff {
         }
 
         /**
+         * Show tags on filtered posts. The binder of a filtered post's cover is the one Tumblr method
+         * taking (item, [holder], List, I) that fills a [card] with (List, Z). First thing, it reads
+         * the item's post (p1's no-argument Timelineable getter, cast), that post's matched tags and
+         * its tags line (no-argument List and String getters of the cast type, the String one built
+         * from " #") into two locals, hands both to [line], and hands its answer with the holder's
+         * card (p2's no-argument getter of a [card]) to [show]. A clean target without that binder
+         * has nothing to hook and its capability stays off.
+         */
+        void filteredCoverTags(Contract c) {
+            String line = c.strings.get(0), show = c.strings.get(1), holder = c.strings.get(2), card = c.strings.get(3);
+            List<Method> binds = new ArrayList<>();
+            for (Method m : tumblrMethods()) {
+                if (isStatic(m) || !m.getReturnType().equals("V") || m.getParameterTypes().size() != 4
+                        || !holder.equals(m.getParameterTypes().get(1).toString())) continue;
+                boolean fills = false;
+                for (Instruction i : instructions(m)) {
+                    MethodReference r = called(i);
+                    fills |= r != null && r.getDefiningClass().equals(card) && descriptor(r).equals("(Ljava/util/List;Z)V");
+                }
+                if (fills) binds.add(m);
+            }
+            Method bind = unique(binds, "the binder that fills a filtered post's cover");
+            if (bind == null) { capability(c.callee, false); return; }
+            Method m = actual(bind);
+            List<Integer> lines = calls(m, line, 1), shows = calls(m, show, 1);
+            boolean found = false;
+            if (m != null && lines.size() == 1 && shows.size() == 1 && lines.get(0) == 7 && shows.get(0) == 11) {
+                List<Instruction> body = instructions(m);
+                int item = parameter(bind, 0), held = parameter(bind, 1), locals = parameter(bind, -1);
+                Instruction read = body.get(0), cast = body.get(2), listed = body.get(3), joined = body.get(5), took = body.get(9);
+                MethodReference post = called(read), tags = called(listed), all = called(joined), cardOf = called(took);
+                int a = firstRegister(body.get(4)), b = firstRegister(body.get(1));
+                String type = String.valueOf(reference(cast));
+                Method allMethod = all == null ? null : clean.methods.get(all.toString());
+                boolean joinsTags = false;
+                if (allMethod != null && allMethod.getImplementation() != null)
+                    for (Instruction i : instructions(allMethod)) joinsTags |= i.getOpcode() == Opcode.CONST_STRING && " #".equals(String.valueOf(reference(i)));
+                found = a != b && a >= 0 && b >= 0 && a < locals && b < locals && a < 16 && b < 16
+                        && read.getOpcode() == Opcode.INVOKE_VIRTUAL && post != null && arguments(read).equals(List.of(item))
+                        && post.getParameterTypes().isEmpty() && post.getReturnType().equals("Lcom/tumblr/rumblr/model/Timelineable;")
+                        && movesTo(body.get(1), b, Opcode.MOVE_RESULT_OBJECT) && movesTo(cast, b, Opcode.CHECK_CAST)
+                        && listed.getOpcode() == Opcode.INVOKE_VIRTUAL && tags != null && arguments(listed).equals(List.of(b))
+                        && tags.getDefiningClass().equals(type) && descriptor(tags).equals("()Ljava/util/List;")
+                        && movesTo(body.get(4), a, Opcode.MOVE_RESULT_OBJECT)
+                        && joined.getOpcode() == Opcode.INVOKE_VIRTUAL && all != null && arguments(joined).equals(List.of(b))
+                        && all.getDefiningClass().equals(type) && descriptor(all).equals("()Ljava/lang/String;") && joinsTags
+                        && movesTo(body.get(6), b, Opcode.MOVE_RESULT_OBJECT)
+                        && callIs(body.get(7), Opcode.INVOKE_STATIC, line, a, b)
+                        && movesTo(body.get(8), a, Opcode.MOVE_RESULT_OBJECT)
+                        && took.getOpcode() == Opcode.INVOKE_VIRTUAL && cardOf != null && arguments(took).equals(List.of(held))
+                        && cardOf.getDefiningClass().equals(holder) && descriptor(cardOf).equals("()" + card)
+                        && movesTo(body.get(10), b, Opcode.MOVE_RESULT_OBJECT)
+                        && callIs(body.get(11), Opcode.INVOKE_STATIC, show, b, a);
+                if (!found) fail("the cover hook doesn't read the post's matched tags and tags line into two locals and hand the list"
+                        + " and the card over first thing in " + m);
+                else {
+                    remove(m, 0, 12);
+                    vouch(m, 7, List.of(a, b));
+                    vouch(m, 11, List.of(b, a));
+                }
+            } else if (m != null) {
+                fail("the cover hook isn't put in first thing in " + m);
+            }
+            capability(c.callee, found);
+        }
+
+        /**
          * The field of [owner] that [body] keeps the view [id] names in: looked up with findViewById
          * right after the id is read, cast or not, and stored before its register holds anything
          * else. Null when the body reads the id other than once or doesn't keep the view so.
@@ -9328,6 +9395,7 @@ public class DexDiff {
                     case "dashboardTabRow": dashboardTabRow(c); break;
                     case "postTextSelection": postTextSelection(c); break;
                     case "nameBadges": nameBadges(c); break;
+                    case "filteredCoverTags": filteredCoverTags(c); break;
                     case "replyKeyboard": replyKeyboard(c); break;
                     case "storeButtons": storeButtons(c); break;
                     case "blazeButtons": blazeButtons(c); break;

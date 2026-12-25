@@ -791,6 +791,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             patchToggle(feed, context, build, PatchFamily.HIDE_FILTERED_POSTS, Settings.HIDE_FILTERED_POSTS,
                     L10n.t("Hide filtered posts"), L10n.t("Takes the posts Tumblr covers for your filtered tags "
                         + "and words out of your feeds."), SettingsIcons.BLOCK);
+            patchToggle(feed, context, build, PatchFamily.SHOW_FILTERED_POST_TAGS, Settings.SHOW_FILTERED_POST_TAGS,
+                    L10n.t("Show tags on filtered posts"), L10n.t("Lists a post's tags on the cover Tumblr puts over it for "
+                        + "your filters, the ones that matched first. Works while Hide filtered posts is off."), SettingsIcons.ABOUT);
         }
 
         // Parts of each post card. Tags, the Follow button and the counts are read as each card is drawn,

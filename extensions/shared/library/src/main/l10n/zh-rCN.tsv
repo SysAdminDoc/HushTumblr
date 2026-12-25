@@ -391,6 +391,10 @@ Hide posts with these words	隐藏含有这些词语的帖子
 Takes posts out of your feeds when a hidden word matches one of the selected fields below.	当下方所选的任一匹配范围中出现要隐藏的词语时，从信息流中移除该帖子.
 Hide filtered posts	隐藏被过滤的帖子
 Takes the posts Tumblr covers for your filtered tags and words out of your feeds.	将 Tumblr 因你过滤的标签和词语而遮盖的帖子从信息流中移除.
+# context: the Show tags on filtered posts switch on the Feed page, its summary, and what TalkBack reads for the list it puts on the cover Tumblr shows over a filtered post (%s is the post's tags, already joined). Use the same words as the Hide filtered posts row above it.
+Show tags on filtered posts	在被过滤的帖子上显示标签
+Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	在 Tumblr 因你的过滤而盖在帖子上的遮罩中列出该帖子的标签，匹配的标签排在前面。仅在隐藏被过滤的帖子关闭时生效.
+Tags on this post: %s	此帖子的标签：%s
 Words to hide	要隐藏的词语
 One word or phrase a line	每行一个词语或短语
 Changes are saved only when you tap Save.	只有点按“保存”后，更改才会保存.

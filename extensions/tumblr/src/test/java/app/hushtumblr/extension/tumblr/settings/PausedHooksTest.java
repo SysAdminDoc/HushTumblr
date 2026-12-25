@@ -127,6 +127,7 @@ import app.hushtumblr.extension.tumblr.ui.ReadableTextTest;
 import app.hushtumblr.extension.tumblr.ui.ReaderName;
 import app.hushtumblr.extension.tumblr.ui.ReplyKeyboard;
 import app.hushtumblr.extension.tumblr.ui.NameBadges;
+import app.hushtumblr.extension.tumblr.ui.FilteredCoverTags;
 import app.hushtumblr.extension.tumblr.ui.SelectableTextForTests;
 import app.hushtumblr.extension.tumblr.ui.TagPress;
 import app.hushtumblr.extension.tumblr.ui.TextSizeForTests;
@@ -409,6 +410,10 @@ public class PausedHooksTest {
                 }))));
         // A page with a post Tumblr covers for a filtered tag comes back without it.
         probes.put(Settings.HIDE_FILTERED_POSTS, Collections.singletonList(TimelineItems::aPageLosesItsFilteredPost));
+        // The cover over a filtered post gets a list of the post's tags, while Hide filtered posts
+        // leaves those posts in the feed.
+        probes.put(Settings.SHOW_FILTERED_POST_TAGS, Collections.singletonList(() -> withoutSwitch(Settings.HIDE_FILTERED_POSTS,
+                () -> FilteredCoverTags.line(Collections.singletonList("art"), "art, cats") != null)));
         // A theme on the Dark palette gets the patch's background style, and the design system's
         // page gray comes back as the style's color.
         probes.put(Settings.DARK_BACKGROUND, Arrays.asList(

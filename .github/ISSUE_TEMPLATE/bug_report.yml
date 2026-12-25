@@ -144,6 +144,7 @@ body:
         - Sharper images
         - Show mutual markers
         - Show post timestamps
+        - Show tags on filtered posts
         - Skip review prompts
         - Spoof signature for Google sign-in
         - Start on another tab

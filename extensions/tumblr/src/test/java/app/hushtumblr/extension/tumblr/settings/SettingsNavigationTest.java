@@ -207,6 +207,7 @@ public class SettingsNavigationTest {
                 {Settings.ONE_NOTES_COUNT, "Posts"},
                 {Settings.HIDE_SIDE_MENU, "Interface"},
                 {Settings.HIDE_NAME_BADGES, "Interface"},
+                {Settings.SHOW_FILTERED_POST_TAGS, "Feed"},
                 {Settings.HIDE_BLOG_HEADER_IMAGES, "Interface"}};
         for (Object[] each : rows) {
             String key = ((BooleanSetting) each[0]).key;

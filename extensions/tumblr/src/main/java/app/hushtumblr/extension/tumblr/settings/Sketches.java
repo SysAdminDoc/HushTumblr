@@ -126,6 +126,7 @@ final class Sketches {
         toggle(Settings.LINE_BETWEEN_POSTS, Sketches::lineBetweenPosts);
         // Feed: the one filter that leaves the posts where they are.
         toggle(Settings.DIM_SEEN_POSTS, Sketches::dimSeenPosts);
+        toggle(Settings.SHOW_FILTERED_POST_TAGS, Sketches::filteredPostTags);
         toggle(Settings.PAUSE_ANIMATED_AVATARS, Sketches::pauseAnimatedAvatars);
         toggle(Settings.HIDE_NAME_BADGES, Sketches::hideNameBadges);
         // Interface: text and colors.
@@ -528,6 +529,32 @@ final class Sketches {
             at = p.draw(post, at) + 4;
         }
         if (on) p.rect(0, top, WIDTH, seen, 0, p.screen & 0x00FFFFFF | 0xA6000000);
+        p.tabBar(ALL_TABS, -1, 0, -1, 0);
+        p.navigationBar();
+    }
+
+    /**
+     * The cover Tumblr puts over a filtered post: its line, the tag that matched and View post. Then
+     * the post's tags under the matched one, in the accent, the cover grown to hold them.
+     */
+    private static void filteredPostTags(Phone p, boolean on) {
+        p.statusBar();
+        float top = p.header(STATUS, 0, 0) + 2, middle = WIDTH / 2f;
+        float bottom = top + (on ? 58 : 46);
+        p.rect(2, top, WIDTH - 2, bottom, 2, p.block);
+        float at = top + 9;
+        p.text(middle - 22, at, 44, p.line);
+        at += 7;
+        p.outline(middle - 12, at, middle + 12, at + 8, 4, 0.6f, p.line);
+        p.text(middle - 7, at + 4, 14, p.line);
+        at += 12;
+        if (on) {
+            p.text(middle - 26, at, 52, p.accent);
+            p.text(middle - 17, at + 5, 34, p.accent);
+            at += 12;
+        }
+        p.outline(middle - 11, at, middle + 11, at + 8, 4, 0.6f, p.line);
+        p.feed(bottom + 4, TABS_TOP);
         p.tabBar(ALL_TABS, -1, 0, -1, 0);
         p.navigationBar();
     }

@@ -393,6 +393,10 @@ Hide posts with these words	Beiträge mit diesen Wörtern ausblenden
 Takes posts out of your feeds when a hidden word matches one of the selected fields below.	Entfernt Posts aus deinen Feeds, wenn ein ausgeblendetes Wort in einem der unten ausgewählten Felder vorkommt.
 Hide filtered posts	Gefilterte Beiträge ausblenden
 Takes the posts Tumblr covers for your filtered tags and words out of your feeds.	Entfernt die Beiträge, die Tumblr wegen deiner gefilterten Tags und Wörter verdeckt, aus deinen Feeds.
+# context: the Show tags on filtered posts switch on the Feed page, its summary, and what TalkBack reads for the list it puts on the cover Tumblr shows over a filtered post (%s is the post's tags, already joined). Use the same words as the Hide filtered posts row above it.
+Show tags on filtered posts	Tags auf gefilterten Beiträgen anzeigen
+Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	Listet die Tags eines Beitrags auf der Abdeckung auf, die Tumblr wegen deiner Filter darüberlegt, die passenden zuerst. Funktioniert, solange Gefilterte Beiträge ausblenden aus ist.
+Tags on this post: %s	Tags dieses Beitrags: %s
 Words to hide	Auszublendende Wörter
 One word or phrase a line	Ein Wort oder eine Wortgruppe pro Zeile
 Changes are saved only when you tap Save.	Änderungen werden erst gespeichert, wenn du auf Speichern tippst.

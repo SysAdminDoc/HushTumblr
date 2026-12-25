@@ -391,6 +391,10 @@ Hide posts with these words	특정 단어가 있는 포스트 숨기기
 Takes posts out of your feeds when a hidden word matches one of the selected fields below.	아래에서 선택한 항목에 숨길 단어가 있으면 그 포스트를 피드에서 숨겨요.
 Hide filtered posts	필터링된 포스트 숨기기
 Takes the posts Tumblr covers for your filtered tags and words out of your feeds.	필터링한 태그와 단어 때문에 Tumblr가 가려 놓은 포스트를 피드에서 숨겨요.
+# context: the Show tags on filtered posts switch on the Feed page, its summary, and what TalkBack reads for the list it puts on the cover Tumblr shows over a filtered post (%s is the post's tags, already joined). Use the same words as the Hide filtered posts row above it.
+Show tags on filtered posts	필터링된 포스트에 태그 보이기
+Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	필터 때문에 Tumblr가 포스트에 씌우는 덮개에 그 포스트의 태그를 일치한 것부터 보여줘요. 필터링된 포스트 숨기기가 꺼져 있을 때 작동해요.
+Tags on this post: %s	이 포스트의 태그: %s
 Words to hide	숨길 단어
 One word or phrase a line	한 줄에 단어나 문구 하나씩
 Changes are saved only when you tap Save.	‘저장’을 탭해야만 변경사항이 저장돼요.

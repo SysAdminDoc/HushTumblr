@@ -402,6 +402,10 @@ Hide posts with these words	Ukryj posty z tymi słowami
 Takes posts out of your feeds when a hidden word matches one of the selected fields below.	Usuwa z kanałów posty, w których ukrywane słowo pasuje do jednego z pól wybranych poniżej.
 Hide filtered posts	Ukryj filtrowane posty
 Takes the posts Tumblr covers for your filtered tags and words out of your feeds.	Usuwa z kanałów posty, które Tumblr zakrywa z powodu Twoich filtrowanych tagów i słów.
+# context: the Show tags on filtered posts switch on the Feed page, its summary, and what TalkBack reads for the list it puts on the cover Tumblr shows over a filtered post (%s is the post's tags, already joined). Use the same words as the Hide filtered posts row above it.
+Show tags on filtered posts	Pokaż tagi na filtrowanych postach
+Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	Wyświetla tagi posta na zasłonie, którą Tumblr nakłada z powodu Twoich filtrów, najpierw te pasujące. Działa, gdy Ukryj filtrowane posty jest wyłączone.
+Tags on this post: %s	Tagi tego posta: %s
 Words to hide	Słowa do ukrycia
 One word or phrase a line	Jedno słowo lub fraza w wierszu
 Changes are saved only when you tap Save.	Zmiany są zapisywane dopiero po stuknięciu „Zapisz”.

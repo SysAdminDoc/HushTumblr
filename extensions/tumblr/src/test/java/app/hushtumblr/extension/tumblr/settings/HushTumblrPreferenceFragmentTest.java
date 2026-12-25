@@ -148,6 +148,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.HIDE_TEXT_POSTS, "Hide text posts");
         ROW_TITLES.put(PatchFamily.HIDE_POSTS_WITH_WORDS, "Hide posts with these words");
         ROW_TITLES.put(PatchFamily.HIDE_FILTERED_POSTS, "Hide filtered posts");
+        ROW_TITLES.put(PatchFamily.SHOW_FILTERED_POST_TAGS, "Show tags on filtered posts");
         ROW_TITLES.put(PatchFamily.DARK_BACKGROUND, "Dark background color");
         ROW_TITLES.put(PatchFamily.HIDE_EXPLORE_TAB, "Hide the Explore tab");
         ROW_TITLES.put(PatchFamily.HIDE_NOTIFICATIONS_TAB, "Hide the Notifications tab");

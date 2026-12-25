@@ -326,6 +326,7 @@ public class SettingsBackupTest {
                 Settings.WORDS_SUMMARY,
                 Settings.TAG_PRESS_TO_HIDE,
                 Settings.HIDE_FILTERED_POSTS,
+                Settings.SHOW_FILTERED_POST_TAGS,
                 Settings.SHOW_POST_TIMESTAMPS,
                 Settings.SHOW_IMAGE_DESCRIPTIONS,
                 Settings.SHARE_VIDEO_LINKS,

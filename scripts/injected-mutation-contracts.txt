@@ -109,6 +109,7 @@ family|textSize|Text size|fontScale
 family|unfoldLongText|Unfold long text|longText
 family|selectPostText|Select post text|postTextSelection
 family|hideNameBadges|Hide badges beside names|nameBadges
+family|showFilteredPostTags|Show tags on filtered posts|filteredCoverTags
 family|noReplyKeyboard|Open replies without the keyboard|replyKeyboard
 family|rememberCommentSort|Remember the comment sort|commentSortFlags
 
@@ -256,6 +257,9 @@ mutation|postTextSelection|postTextSelection|Lapp/hushtumblr/extension/tumblr/ui
 # Hide badges beside names' question, asked first in the badge helper's list and its header check,
 # then a blog's badges and the limit on their pictures, the two kept types the helper takes.
 mutation|nameBadges|nameBadges|Lapp/hushtumblr/extension/tumblr/ui/NameBadges;->hidden()Z|Lcom/tumblr/rumblr/model/premiumold/TumblrmartAccessories;|Lcom/tumblr/rumblr/model/premiumold/InteractionBadgeIconLimit;
+# Show tags on filtered posts' two hooks (the list, then putting it on the card), then the holder a
+# filtered post's cover binder takes and the cover card it fills, both kept names.
+mutation|filteredCoverTags|filteredCoverTags|Lapp/hushtumblr/extension/tumblr/ui/FilteredCoverTags;->line(Ljava/util/List;Ljava/lang/String;)Ljava/lang/CharSequence;|Lapp/hushtumblr/extension/tumblr/ui/FilteredCoverTags;->show(Landroid/view/View;Ljava/lang/CharSequence;)V|Lcom/tumblr/ui/widget/graywater/viewholder/FilteringCardViewHolder;|Lcom/tumblr/ui/widget/FilteringCard;
 mutation|longText|longText|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->authorCut(Z)Z|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->opened(Z)Z|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->description(Landroid/widget/TextView;)V|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->tvCaption(Landroid/view/View;)V|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->notePreview(Landroid/widget/TextView;)V|Lphg;|Ljr2;|Lmr2;|Lv0h;|Lcom/tumblr/ui/widget/ExpandableTextView;|Lcom/tumblr/videohub/view/VideoHubPostCardText;|Lcom/tumblr/ui/widget/TruncatingTextView;
 # Hide the side menu's five row hooks (Explore, Communities, Activity, TumblrMart, Go Premium), then
 # Home's label, which only the menu's builder reads, the four rows' labels and Go Premium's label,

@@ -391,6 +391,10 @@ Hide posts with these words	特定のワードを含む投稿を非表示
 Takes posts out of your feeds when a hidden word matches one of the selected fields below.	下で選んだ項目に非表示のワードと一致するものがあれば、その投稿をフィードから取り除きます.
 Hide filtered posts	フィルタリングされた投稿を非表示
 Takes the posts Tumblr covers for your filtered tags and words out of your feeds.	フィルタリングしたタグやワードのためにTumblrが覆い隠す投稿を、フィードから取り除きます.
+# context: the Show tags on filtered posts switch on the Feed page, its summary, and what TalkBack reads for the list it puts on the cover Tumblr shows over a filtered post (%s is the post's tags, already joined). Use the same words as the Hide filtered posts row above it.
+Show tags on filtered posts	フィルタリングされた投稿にタグを表示
+Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	フィルターのためにTumblrが投稿にかぶせるカバーに、その投稿のタグを一致したものから順に表示します。フィルタリングされた投稿を非表示がオフのときに使えます.
+Tags on this post: %s	この投稿のタグ: %s
 Words to hide	非表示にするワード
 One word or phrase a line	1行に1つのワードまたはフレーズ
 Changes are saved only when you tap Save.	変更は「保存」をタップしたときだけ保存されます.

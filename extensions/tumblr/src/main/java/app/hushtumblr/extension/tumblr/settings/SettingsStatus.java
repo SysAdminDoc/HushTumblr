@@ -193,6 +193,8 @@ public final class SettingsStatus {
     public static boolean tagPress() { return false; }
     public static boolean hideFilteredPosts() { return false; }
     public static boolean filteredPosts() { return false; }
+    public static boolean showFilteredPostTags() { return false; }
+    public static boolean filteredCoverTags() { return false; }
     public static boolean darkBackground() { return false; }
     public static boolean themeBackground() { return false; }
     public static boolean blogHeaderImages() { return false; }

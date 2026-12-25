@@ -612,6 +612,14 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_filtered_posts", FALSE);
 
     /**
+     * The cover Tumblr puts over a post for your filters lists that post's tags under its own line,
+     * the matched ones first ({@link app.hushtumblr.extension.tumblr.ui.FilteredCoverTags}). Only
+     * while {@link #HIDE_FILTERED_POSTS} is off, since that takes the covered posts out. Off to start.
+     */
+    public static final BooleanSetting SHOW_FILTERED_POST_TAGS =
+            new BooleanSetting("hushtumblr_filtered_post_tags", FALSE);
+
+    /**
      * Tumblr's Dark palette paints its backgrounds in the color picked when patching, black unless
      * another was picked ({@link app.hushtumblr.extension.tumblr.ui.DarkBackground}). Off to start.
      */

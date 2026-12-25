@@ -391,6 +391,10 @@ Hide posts with these words	Masquer les billets contenant ces mots
 Takes posts out of your feeds when a hidden word matches one of the selected fields below.	Retire de vos flux les billets où un mot à masquer correspond à l'un des champs sélectionnés ci-dessous.
 Hide filtered posts	Masquer les billets filtrés
 Takes the posts Tumblr covers for your filtered tags and words out of your feeds.	Retire de vos flux les billets que Tumblr recouvre à cause de vos tags et mots filtrés.
+# context: the Show tags on filtered posts switch on the Feed page, its summary, and what TalkBack reads for the list it puts on the cover Tumblr shows over a filtered post (%s is the post's tags, already joined). Use the same words as the Hide filtered posts row above it.
+Show tags on filtered posts	Afficher les tags des billets filtrés
+Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	Affiche les tags d'un billet sur le cache que Tumblr pose dessus à cause de vos filtres, ceux qui correspondent en premier. Fonctionne tant que Masquer les billets filtrés est désactivé.
+Tags on this post: %s	Tags de ce billet : %s
 Words to hide	Mots à masquer
 One word or phrase a line	Un mot ou une expression par ligne
 Changes are saved only when you tap Save.	Les modifications ne sont enregistrées que si vous appuyez sur Enregistrer.
