@@ -306,7 +306,7 @@ public class DexDiff {
             Map.entry("timelineCarousel", 3), Map.entry("paidPostBridge", 7), Map.entry("postJsonPresence", 3), Map.entry("imageDescriptions", 10), Map.entry("reviewPrompt", 3),
             Map.entry("crashReports", 3), Map.entry("blogNotificationReminder", 2), Map.entry("giftMessagePopup", 3), Map.entry("postLine", 6), Map.entry("videoLinkPress", 6), Map.entry("feedVideoTap", 4), Map.entry("fullScreenVideoFit", 2), Map.entry("imageSizes", 4), Map.entry("longPostRows", 6), Map.entry("exploreHeaderAd", 4), Map.entry("shareLinkTag", 5), Map.entry("longTrailRows", 4), Map.entry("longPostExpand", 17), Map.entry("fontChoice", 6),
             Map.entry("followButton", 7), Map.entry("tagBlogLinks", 8), Map.entry("footerButton", 3), Map.entry("postTags", 6),
-            Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6),
+            Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6), Map.entry("exactReblog", 4),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("textScale", 4),
@@ -8320,6 +8320,40 @@ public class DexDiff {
             capability(c.callee, found);
         }
 
+        /**
+         * Open the exact reblog. The one class with a (holder, String)V method loading [strings 2],
+         * the holder being [strings 3], is the post header's binder. That method asks [strings 1]
+         * first thing with the holder and the name, returning at once on true; the binder's own
+         * (post, holder, List, int)V hands [strings 0] the post and the holder first thing.
+         */
+        void exactReblog(Contract c) {
+            String header = c.strings.get(0), open = c.strings.get(1), source = c.strings.get(2), holder = c.strings.get(3);
+            String opens = "(" + holder + "Ljava/lang/String;)V";
+            Set<String> owners = new HashSet<>();
+            for (Method m : clean.holding(source)) if (!isStatic(m) && descriptor(m).equals(opens)) owners.add(m.getDefiningClass());
+            boolean found = owners.size() == 1;
+            if (!found) fail("the post header's blog name tap isn't in one class");
+            if (found) {
+                List<Method> openers = new ArrayList<>(), binders = new ArrayList<>();
+                for (Method m : clean.classes.get(owners.iterator().next()).getMethods()) {
+                    if (isStatic(m) || m.getImplementation() == null) continue;
+                    if (descriptor(m).equals(opens) && clean.texts.get(m.toString()).contains(source)) openers.add(m);
+                    List<? extends CharSequence> p = m.getParameterTypes();
+                    if (p.size() == 4 && m.getReturnType().equals("V") && !p.get(0).toString().equals("Ljava/lang/Object;")
+                            && p.get(1).toString().equals(holder) && p.get(2).toString().equals("Ljava/util/List;") && p.get(3).toString().equals("I")) binders.add(m);
+                }
+                Method opener = unique(openers, "the header's blog name tap"), binder = unique(binders, "the post header's bind");
+                found = opener != null && binder != null;
+                if (found) {
+                    Tail back = (body, from) -> body.get(from).getOpcode() == Opcode.RETURN_VOID;
+                    found = guardFirst(opener, open, List.of(parameter(opener, 0), parameter(opener, 1)), 1, back);
+                    List<Integer> shown = List.of(parameter(binder, 0), parameter(binder, 1));
+                    found &= hookAt(binder, actual(binder), 0, header, shown, -1, shown);
+                }
+            }
+            capability(c.callee, found);
+        }
+
         /** The getter of the clean class [state] answering the first boolean its constructor keeps, or null. */
         String litGetter(String state) {
             ClassDef type = clean.classes.get(state);
@@ -9512,6 +9546,7 @@ public class DexDiff {
                     case "photoMenu": photoMenu(c); break;
                     case "seenPostRows": seenPostRows(c); break;
                     case "rebloggedPosts": rebloggedPosts(c); break;
+                    case "exactReblog": exactReblog(c); break;
                     case "darkBackground": darkBackground(c); break;
                     case "blogHeaderImages": blogHeaderImages(c); break;
                     case "forYouTab": forYouTab(c); break;

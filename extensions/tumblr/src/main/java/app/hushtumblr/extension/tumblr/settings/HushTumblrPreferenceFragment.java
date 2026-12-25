@@ -877,6 +877,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Remember the comment sort"),
                     L10n.t("Opens every post's replies sorted the way you picked last, instead of Best first each time."),
                     SettingsIcons.POSTS);
+            patchToggle(posts, context, build, PatchFamily.OPEN_EXACT_REBLOG, Settings.OPEN_EXACT_REBLOG,
+                    L10n.t("Open the exact reblog"),
+                    L10n.t("Tapping the blog a post was reblogged from, in its header, opens that reblog instead of the blog's newest posts."),
+                    SettingsIcons.POSTS);
             patchToggle(posts, context, build, PatchFamily.REVEAL_ALLOWED_MATURE_CONTENT,
                     Settings.REVEAL_ALLOWED_MATURE_CONTENT, L10n.t("Reveal allowed mature content"),
                     L10n.t("Removes the tap-to-reveal blur only when Tumblr confirms this account may view the content."),

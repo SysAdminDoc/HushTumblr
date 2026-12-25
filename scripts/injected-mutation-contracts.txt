@@ -113,6 +113,7 @@ family|hideNameBadges|Hide badges beside names|nameBadges
 family|showFilteredPostTags|Show tags on filtered posts|filteredCoverTags
 family|noReplyKeyboard|Open replies without the keyboard|replyKeyboard
 family|rememberCommentSort|Remember the comment sort|commentSortFlags
+family|openExactReblog|Open the exact reblog|exactReblog
 
 mutation|settings|settings|Lcom/tumblr/App;|Lcom/tumblr/ui/activity/JumpoffActivity;|Lapp/hushtumblr/extension/tumblr/settings/SettingsEntry;
 # The HushTumblr row in Tumblr's own Settings screen: its package, the field its first row is
@@ -153,7 +154,7 @@ mutation|settings|timelinePaging|Lapp/hushtumblr/extension/tumblr/timeline/Timel
 mutation|suggestedBlogCards,suggestedCommunityCards,suggestedTagCards,followedTagsRow,watchItRows|timelineCarousel|Lapp/hushtumblr/extension/tumblr/timeline/TimelineFilter;->carouselItems(Ljava/lang/Object;)Ljava/util/List;|Lcom/tumblr/rumblr/model/carousel/Carousel;|elements
 # model>interface>method:key, one per bridge: each interface method calls the getter the model's
 # Moshi adapter writes under that key.
-mutation|reblogPosts,ownReblogPosts,repeatedReblogs,seenPosts,videoPosts,photoPosts,textPosts,postWords,photoMenu|postBridge|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushPost;>hushContent:content,hushTrail:trail,hushTags:tags,hushSummary:summary,hushRebloggedFrom:reblogged_from_id,hushBlogName:blog_name|Lcom/tumblr/rumblr/model/post/ReblogTrail;>Lapp/hushtumblr/extension/tumblr/timeline/HushTrail;>hushContent:content|Lcom/tumblr/rumblr/model/post/blocks/TextBlock;>Lapp/hushtumblr/extension/tumblr/timeline/HushText;>hushText:text
+mutation|reblogPosts,ownReblogPosts,repeatedReblogs,seenPosts,rebloggedPosts,exactReblog,videoPosts,photoPosts,textPosts,postWords,photoMenu|postBridge|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushPost;>hushContent:content,hushTrail:trail,hushTags:tags,hushSummary:summary,hushRebloggedFrom:reblogged_from_id,hushBlogName:blog_name|Lcom/tumblr/rumblr/model/post/ReblogTrail;>Lapp/hushtumblr/extension/tumblr/timeline/HushTrail;>hushContent:content|Lcom/tumblr/rumblr/model/post/blocks/TextBlock;>Lapp/hushtumblr/extension/tumblr/timeline/HushText;>hushText:text
 # The post's state enum and blog-Comments-tab reply preview, so feed post filters leave drafts, queued posts, submissions and blog Comments tab items alone.
 mutation|reblogPosts,videoPosts,photoPosts,textPosts,postWords,filteredPosts,featuredPosts,rootPostMutes|postBridge|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushPostState;>hushState:state,hushReplyPreview:reply_preview
 # The post's filtered note, which it hands back as an object, and the note's two lists.
@@ -167,8 +168,8 @@ mutation|suggestedCommunityCards,textPosts|postBridge|Lcom/tumblr/rumblr/communi
 # The blogs a post was reblogged from and first made on, a blog's name, and the signed-in
 # account's blogs: UserInfo's private final list, filled from getBlogs() by its fresh
 # user/info constructor and nowhere else.
-mutation|repeatedReblogs,seenPosts,photoMenu|postBridge|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushPostIds;>hushPostId:id,hushReblogRootId:reblogged_root_id,hushReblogParentId:reblogged_from_id
-mutation|reblogsOfYours|reblogSources|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushReblogSource;>hushRebloggedFromName:reblogged_from_name,hushRebloggedRootName:reblogged_root_name|Lcom/tumblr/rumblr/model/blog/ShortBlogInfo;>Lapp/hushtumblr/extension/tumblr/timeline/HushAccountBlog;>hushAccountBlogName:name|Lcom/tumblr/UserInfo;|Lapp/hushtumblr/extension/tumblr/timeline/HushAccountBlogs;|Lcom/tumblr/UserInfo;->l:Ljava/util/List;
+mutation|repeatedReblogs,seenPosts,rebloggedPosts,exactReblog,photoMenu|postBridge|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushPostIds;>hushPostId:id,hushReblogRootId:reblogged_root_id,hushReblogParentId:reblogged_from_id
+mutation|reblogsOfYours,exactReblog|reblogSources|Lcom/tumblr/rumblr/model/post/Post;>Lapp/hushtumblr/extension/tumblr/timeline/HushReblogSource;>hushRebloggedFromName:reblogged_from_name,hushRebloggedRootName:reblogged_root_name|Lcom/tumblr/rumblr/model/blog/ShortBlogInfo;>Lapp/hushtumblr/extension/tumblr/timeline/HushAccountBlog;>hushAccountBlogName:name|Lcom/tumblr/UserInfo;|Lapp/hushtumblr/extension/tumblr/timeline/HushAccountBlogs;|Lcom/tumblr/UserInfo;->l:Ljava/util/List;
 # Structured header context only. The icon path returns null when header_context is absent, and
 # the two account-specific getters protect followed-blog and editable Blaze posts. Hide your own
 # reblogs reads can_edit here too, its capability owned by the post bridge. Hide Featured posts
@@ -305,6 +306,7 @@ mutation|photoMenu|photoMenu|Lapp/hushtumblr/extension/tumblr/ui/PhotoPress;->pr
 # Dim seen posts: the hook that takes a filled row and its card, the rows' holder and the card.
 mutation|seenPosts|seenPostRows|Lapp/hushtumblr/extension/tumblr/timeline/SeenPosts;->row(Landroid/view/View;Ljava/lang/Object;)V|Lcom/tumblr/ui/widget/graywater/viewholder/BaseViewHolder;|Ldal;
 mutation|rebloggedPosts|rebloggedPosts|Lapp/hushtumblr/extension/tumblr/timeline/RebloggedPosts;->reblogged(Ljava/lang/String;)V|Lapp/hushtumblr/extension/tumblr/timeline/RebloggedPosts;->unreblogged(Ljava/lang/String;)V|Lapp/hushtumblr/extension/tumblr/timeline/RebloggedPosts;->marked(ILjava/lang/Object;Ljava/lang/String;)I|Lapp/hushtumblr/extension/tumblr/timeline/RebloggedPosts;->description(Ljava/lang/String;I)Ljava/lang/String;|user_reblog_ids|engagement_reblog_content_description
+mutation|exactReblog|exactReblog|Lapp/hushtumblr/extension/tumblr/timeline/OpenExactReblog;->header(Ljava/lang/Object;Ljava/lang/Object;)V|Lapp/hushtumblr/extension/tumblr/timeline/OpenExactReblog;->open(Ljava/lang/Object;Ljava/lang/String;)I|post_header|Lcom/tumblr/ui/widget/graywater/viewholder/PostHeaderViewHolder;
 # Start on another tab: the start tab hook, the main screen it goes in and the line that screen logs there.
 mutation|launchTab|startTab|Lapp/hushtumblr/extension/tumblr/ui/BottomBarTabs;->startTab(Landroid/app/Activity;I)I|Lcom/tumblr/ui/activity/RootActivity;|Initial tab index
 # The activity and Compose theme hooks, the card surface attribute only the Compose colors read,

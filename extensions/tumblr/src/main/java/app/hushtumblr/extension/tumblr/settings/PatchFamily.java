@@ -163,6 +163,7 @@ public enum PatchFamily {
     SELECT_POST_TEXT(FamilyNames.SELECT_POST_TEXT, "selectPostText", null, Settings.SELECT_POST_TEXT),
     NO_REPLY_KEYBOARD(FamilyNames.NO_REPLY_KEYBOARD, "noReplyKeyboard", null, Settings.NO_REPLY_KEYBOARD),
     REMEMBER_COMMENT_SORT(FamilyNames.REMEMBER_COMMENT_SORT, "rememberCommentSort", null, Settings.REMEMBER_COMMENT_SORT),
+    OPEN_EXACT_REBLOG(FamilyNames.OPEN_EXACT_REBLOG, "openExactReblog", null, Settings.OPEN_EXACT_REBLOG),
     MUTE_ROOT_POSTS(FamilyNames.MUTE_ROOT_POSTS, "muteRootPosts", null, Settings.MUTE_ROOT_POSTS),
     SHOW_MUTUAL_MARKERS(FamilyNames.SHOW_MUTUAL_MARKERS, "showMutualMarkers", null, Settings.SHOW_MUTUAL_MARKERS),
     REVEAL_ALLOWED_MATURE_CONTENT(FamilyNames.REVEAL_ALLOWED_MATURE_CONTENT, "revealAllowedMatureContent", null,
@@ -248,7 +249,7 @@ public enum PatchFamily {
     static final Set<PatchFamily> POSTS_PAGE = Collections.unmodifiableSet(EnumSet.of(HIDE_SAVE_BUTTON,
             HIDE_SHARE_BUTTON, HIDE_COMMENT_BUTTON, HIDE_REBLOG_BUTTON, HIDE_LIKE_BUTTON, HIDE_NOTE_COUNTS, HIDE_FOLLOW_BUTTON,
             HIDE_HASHTAGS, TAG_BLOG_SEARCH, SHOW_POST_TIMESTAMPS, VISIBLE_ALT_TEXT, SHARE_VIDEO_LINKS, SAVE_ALL_PHOTOS, QUICK_TAGS, SHARPER_IMAGES,
-            COLLAPSE_LONG_POSTS, UNFOLD_LONG_TEXT, SELECT_POST_TEXT, NO_REPLY_KEYBOARD, REMEMBER_COMMENT_SORT,
+            COLLAPSE_LONG_POSTS, UNFOLD_LONG_TEXT, SELECT_POST_TEXT, NO_REPLY_KEYBOARD, REMEMBER_COMMENT_SORT, OPEN_EXACT_REBLOG,
             REVEAL_ALLOWED_MATURE_CONTENT, SHOW_MUTUAL_MARKERS));
 
     /** The families the Privacy page holds. The page and its home row both read this. */
@@ -277,6 +278,7 @@ public enum PatchFamily {
         POST_TEXT_SELECTION(SELECT_POST_TEXT, "postTextSelection", "Select post text"),
         REPLY_KEYBOARD(NO_REPLY_KEYBOARD, "replyKeyboard", "Open replies without the keyboard"),
         COMMENT_SORT_FLAGS(REMEMBER_COMMENT_SORT, "commentSortFlags", "Remember the comment sort"),
+        EXACT_REBLOG(OPEN_EXACT_REBLOG, "exactReblog", "Open the exact reblog"),
         NATIVE_POST_TIMESTAMPS(SHOW_POST_TIMESTAMPS, "nativePostTimestamps", "Show post timestamps"),
         ACTIVITY_NOTIFICATION_LIST(FILTER_ACTIVITY_NOTIFICATIONS, "activityNotificationList", "Filter activity notifications"),
         MUTUAL_ACTIVITY(FILTER_ACTIVITY_NOTIFICATIONS, "mutualActivity", "Activity only from mutuals"),

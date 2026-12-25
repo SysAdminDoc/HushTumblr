@@ -474,6 +474,8 @@ public class PausedHooksTest {
         // Tumblr's flag that opens every post's replies on its default sort answers off.
         probes.put(Settings.REMEMBER_COMMENT_SORT, Collections.singletonList(
                 () -> !FeatureSwitches.isEnabled(FeatureSwitchesTest.flag("NON_STICKY_COMMENT_SORT"), true)));
+        // A tap on the name a post was reblogged from opens that reblog, not the blog.
+        probes.put(Settings.OPEN_EXACT_REBLOG, Collections.singletonList(TimelineItems::aReblogNameOpensTheReblog));
         // For you is left out of the dashboard's row of tabs.
         probes.put(Settings.HIDE_FOR_YOU_TAB, Collections.singletonList(() -> DashboardTabs.hidden(new Object() {
             @Override public String toString() {

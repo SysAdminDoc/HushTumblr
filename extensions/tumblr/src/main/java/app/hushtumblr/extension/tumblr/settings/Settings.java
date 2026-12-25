@@ -109,6 +109,11 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting REMEMBER_COMMENT_SORT =
             new BooleanSetting("hushtumblr_remember_comment_sort", FALSE, true);
+    /**
+     * Tapping the name a post was reblogged from, in its header, opens that reblog on its blog
+     * ({@link app.hushtumblr.extension.tumblr.timeline.OpenExactReblog}). Off to start.
+     */
+    public static final BooleanSetting OPEN_EXACT_REBLOG = new BooleanSetting("hushtumblr_open_exact_reblog", FALSE);
     /** Unfold long text (#24). Read as each post, description and caption is bound, so it needs no restart. */
     public static final BooleanSetting UNFOLD_LONG_TEXT = new BooleanSetting("hushtumblr_unfold_long_text", FALSE);
     /**

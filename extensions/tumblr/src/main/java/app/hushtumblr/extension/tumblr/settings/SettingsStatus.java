@@ -63,6 +63,8 @@ public final class SettingsStatus {
     public static boolean replyKeyboard() { return false; }
     public static boolean rememberCommentSort() { return false; }
     public static boolean commentSortFlags() { return false; }
+    public static boolean openExactReblog() { return false; }
+    public static boolean exactReblog() { return false; }
     public static boolean videoLinkPress() { return false; }
     public static boolean showPostTimestamps() { return false; }
     public static boolean nativePostTimestamps() { return false; }

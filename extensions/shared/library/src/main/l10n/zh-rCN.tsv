@@ -835,6 +835,9 @@ Opens a post's replies with the keyboard down. Tap the reply box when you want t
 Remember the comment sort	记住评论排序
 # context: description of the Remember the comment sort switch. Best first is Tumblr's own label for that sort (reply_notes_sort_order_best_v2); use that language's label from Tumblr.
 Opens every post's replies sorted the way you picked last, instead of Best first each time.	每个帖子的回复都按你上次选的排序打开，不再每次都是“最佳在前”.
+# context: a switch on the Posts page. The blog a post was reblogged from is the name next to the reblog icon in the post's header.
+Open the exact reblog	打开确切的转发
+Tapping the blog a post was reblogged from, in its header, opens that reblog instead of the blog's newest posts.	点按帖子标题栏中转发来源的博客，会打开那条转发，而不是该博客的最新帖子.
 Hide the For you tab	隐藏“为你”标签页
 Takes For you out of the tabs at the top of your dashboard.	从首页顶部的标签页中移除“为你”.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.

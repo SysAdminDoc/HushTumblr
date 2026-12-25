@@ -837,6 +837,9 @@ Opens a post's replies with the keyboard down. Tap the reply box when you want t
 Remember the comment sort	Recordar el orden de los comentarios
 # context: description of the Remember the comment sort switch. Best first is Tumblr's own label for that sort (reply_notes_sort_order_best_v2); use that language's label from Tumblr.
 Opens every post's replies sorted the way you picked last, instead of Best first each time.	Abre las respuestas de cada publicación con el último orden que elegiste, en lugar de “Mostrar lo más popular primero” cada vez.
+# context: a switch on the Posts page. The blog a post was reblogged from is the name next to the reblog icon in the post's header.
+Open the exact reblog	Abrir el reblog exacto
+Tapping the blog a post was reblogged from, in its header, opens that reblog instead of the blog's newest posts.	Al tocar el blog del que se reblogueó una publicación, en su encabezado, se abre ese reblog en lugar de las publicaciones más recientes del blog.
 Hide the For you tab	Ocultar la pestaña A tu medida
 Takes For you out of the tabs at the top of your dashboard.	Quita A tu medida de las pestañas de la parte superior del Panel.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.

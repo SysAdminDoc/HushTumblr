@@ -435,6 +435,19 @@ public final class TimelineItems {
         }
     }
 
+    /** PausedHooksTest's probe for Open the exact reblog: a tap on the name a post was reblogged from opens the reblog. */
+    public static boolean aReblogNameOpensTheReblog() {
+        Object holder = new Object();
+        PostNote reblog = new PostNote(0, "12", "10", "from", null, "11");
+        OpenExactReblog.header((HushPostFacts) () -> reblog, holder);
+        try {
+            return OpenExactReblog.open(holder, "from") != 0;
+        } finally {
+            OpenExactReblog.restartForTests();
+            org.robolectric.Shadows.shadowOf(org.robolectric.RuntimeEnvironment.getApplication()).clearNextStartedActivities();
+        }
+    }
+
     private static boolean withARebloggedPost(java.util.function.BooleanSupplier probe) {
         MatureAccountsForTests.reset();
         RebloggedPosts.restartForTests(true);

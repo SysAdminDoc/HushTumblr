@@ -205,6 +205,7 @@ public final class SettingsBackup {
             Settings.SELECT_POST_TEXT,
             Settings.NO_REPLY_KEYBOARD,
             Settings.REMEMBER_COMMENT_SORT,
+            Settings.OPEN_EXACT_REBLOG,
             Settings.MUTE_ROOT_POSTS,
             Settings.REVEAL_ALLOWED_MATURE_CONTENT,
             Settings.SHOW_MUTUAL_MARKERS,

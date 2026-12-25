@@ -837,6 +837,9 @@ Opens a post's replies with the keyboard down. Tap the reply box when you want t
 Remember the comment sort	Ingat urutan komentar
 # context: description of the Remember the comment sort switch. Best first is Tumblr's own label for that sort (reply_notes_sort_order_best_v2); use that language's label from Tumblr.
 Opens every post's replies sorted the way you picked last, instead of Best first each time.	Membuka balasan setiap postingan dengan urutan yang terakhir kamu pilih, bukan “Terbaik dulu” setiap kali.
+# context: a switch on the Posts page. The blog a post was reblogged from is the name next to the reblog icon in the post's header.
+Open the exact reblog	Buka reblog yang tepat
+Tapping the blog a post was reblogged from, in its header, opens that reblog instead of the blog's newest posts.	Mengetuk blog asal reblog sebuah postingan, di header-nya, membuka reblog itu, bukan postingan terbaru blog tersebut.
 Hide the For you tab	Sembunyikan tab Untuk Anda
 Takes For you out of the tabs at the top of your dashboard.	Menghapus Untuk Anda dari tab di bagian atas dasbor.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.
