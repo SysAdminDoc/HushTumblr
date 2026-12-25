@@ -678,11 +678,18 @@ public final class LogBufferManager {
             List<ApplicationExitInfo> history =
                     manager.getHistoricalProcessExitReasons(packageName, 0, 0);
             if (history == null || history.isEmpty()) return "";
+            // Newest first. Each record goes in at its place here, under this method's SDK check:
+            // a comparator would read the timestamp from a method of its own that has no check.
             List<ApplicationExitInfo> exits = new ArrayList<>();
             for (ApplicationExitInfo candidate : history) {
-                if (packageName.equals(candidate.getProcessName())) exits.add(candidate);
+                if (!packageName.equals(candidate.getProcessName())) continue;
+                int at = 0;
+                while (at < exits.size()
+                        && exits.get(at).getTimestamp() >= candidate.getTimestamp()) {
+                    at++;
+                }
+                exits.add(at, candidate);
             }
-            Collections.sort(exits, (a, b) -> Long.compare(b.getTimestamp(), a.getTimestamp()));
             StringBuilder lines = new StringBuilder();
             int traceChars = 0;
             boolean traceCapped = false;
