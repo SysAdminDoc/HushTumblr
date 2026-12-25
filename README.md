@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 86 patches.
+There are 88 patches.
 
 | Patch | What it does |
 |---|---|
