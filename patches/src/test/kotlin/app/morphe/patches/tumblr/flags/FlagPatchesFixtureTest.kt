@@ -59,9 +59,10 @@ class FlagPatchesFixtureTest {
     fun `Pause animated avatars claims a flag Tumblr has and turns its switch on`() =
         check(pauseAnimatedAvatarsPatch, "pauseAnimatedAvatars", "animatedAvatarFlags", "ANIMATED_AVATARS")
 
+    /** Tumblr 47.7.0.108 took the Tumblr TV tab and both of its flags out, so there's no flag to look for here. */
     @Test
-    fun `Hide Tumblr TV claims flags Tumblr has and turns its switch on`() =
-        check(hideTumblrTvPatch, "hideTumblrTv", "tumblrTvFlags", "TUMBLR_TV_MOBILE_NAV", "TUMBLR_TV_ONBOARDING_REDIRECT")
+    fun `Hide Tumblr TV turns its switch on`() =
+        check(hideTumblrTvPatch, "hideTumblrTv", "tumblrTvFlags")
 
     /**
      * Only the post editor's tips. The tab's own flag, COMMUNITIES_TAB_BAR_ITEM, is left to Tumblr, and

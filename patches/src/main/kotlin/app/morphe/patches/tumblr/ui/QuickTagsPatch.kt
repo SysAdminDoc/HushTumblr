@@ -48,7 +48,7 @@ internal const val TAG_GAP = "advanced_post_options_tag_pill_space"
  * [TAG_VIEWS] and spaces the suggestions by [TAG_GAP], and hands the first three of those views to
  * `QuickTags.bind` before anything else, while each is still in its own register.
  *
- * In Tumblr 47.6.0.109 that's `xhl.e` (2026-12-21).
+ * In Tumblr 47.7.0.108 that's `k9m.e` (2026-12-25).
  */
 @Suppress("unused")
 val quickTagsPatch = bytecodePatch(

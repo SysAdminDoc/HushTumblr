@@ -103,7 +103,7 @@ public final class FeatureSwitches {
         claim(claims, "HIDE_AD_FREE_BANNER", FamilyNames.HIDE_AD_FREE_BANNER,
                 "AD_FREE_CTA_BANNER");
         // The Tumblr TV tab in the bottom bar (RootActivity's tab list), and the jump to Tumblr TV
-        // at the end of sign-up.
+        // at the end of sign-up. Tumblr 47.7.0.108 has neither flag, since it took the tab out.
         claim(claims, "HIDE_TUMBLR_TV", FamilyNames.HIDE_TUMBLR_TV,
                 "TUMBLR_TV_MOBILE_NAV", "TUMBLR_TV_ONBOARDING_REDIRECT");
         // The Communities tips in the post editor (CanvasActivity). The tab's own flag,
