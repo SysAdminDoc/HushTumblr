@@ -104,6 +104,7 @@ final class Sketches {
         toggle(Settings.HIDE_SHARE_BUTTON, (p, on) -> hideButton(p, on, SHARE));
         toggle(Settings.HIDE_SAVE_BUTTON, (p, on) -> hideButton(p, on, SAVE));
         toggle(Settings.QUICK_TAGS, Sketches::quickTags);
+        toggle(Settings.QUICK_TAGS_ASKER, Sketches::tagTheAsker);
         // Interface: the bottom bar.
         toggle(Settings.HIDE_TUMBLR_TV, (p, on) -> hideTab(p, on, TV));
         toggle(Settings.HIDE_COMMUNITIES_TAB, (p, on) -> hideTab(p, on, COMMUNITIES));
@@ -555,6 +556,25 @@ final class Sketches {
             p.rect(53, at, WIDTH - 4, at + 9, 4.5f, p.accent);
             at += 15;
         }
+        for (int n = 0; at < TABS_TOP; n++, at += 11) p.rect(4, at, n % 2 == 0 ? 46 : 34, at + 3, 1.5f, p.line);
+        p.navigationBar();
+    }
+
+    /** The same screen answering an ask: the row of sets, then the asker's name first in it, in the accent. */
+    private static void tagTheAsker(Phone p, boolean on) {
+        p.statusBar();
+        float at = STATUS + 6;
+        p.rect(4, at, 30, at + 6, 3, p.soft);
+        p.rect(33, at + 2, 52, at + 4, 1, p.line);
+        at += 12;
+        float x = 4;
+        if (on) {
+            p.rect(x, at, x + 26, at + 9, 4.5f, p.accent);
+            x += 29;
+        }
+        p.rect(x, at, x + 20, at + 9, 4.5f, p.block);
+        p.rect(x + 23, at, Math.min(x + 43, WIDTH - 4), at + 9, 4.5f, p.block);
+        at += 15;
         for (int n = 0; at < TABS_TOP; n++, at += 11) p.rect(4, at, n % 2 == 0 ? 46 : 34, at + 3, 1.5f, p.line);
         p.navigationBar();
     }

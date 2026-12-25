@@ -218,7 +218,10 @@ mutation|readableTabs|readableTabs|Lapp/hushtumblr/extension/tumblr/ui/ReadableT
 # a post is drawn and where it's measured, and its formats through the second hook first thing. Then the
 # start of what Tumblr logs when it can't read a format's color.
 mutation|postTextStyle|plainPostText|Lapp/hushtumblr/extension/tumblr/ui/PlainPostText;->font(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;|Lapp/hushtumblr/extension/tumblr/ui/PlainPostText;->formats(Ljava/util/List;)Ljava/util/List;|Failed to parse color from
-mutation|quickTagRow|quickTags|Lapp/hushtumblr/extension/tumblr/ui/QuickTags;->bind(Landroid/widget/EditText;Landroid/view/View;Landroid/view/ViewGroup;)V|advanced_post_options_tag_pill_space
+# The tag screen's setup hands its box, suggestions and tags to the first hook first thing, and the
+# gap between its suggestions finds it. Its class's one method that takes the post hands itself and
+# the post to the second hook first thing, for an ask's asker.
+mutation|quickTagRow|quickTags|Lapp/hushtumblr/extension/tumblr/ui/QuickTags;->bind(Landroid/widget/EditText;Landroid/view/View;Landroid/view/ViewGroup;)V|advanced_post_options_tag_pill_space|Lapp/hushtumblr/extension/tumblr/ui/QuickTags;->post(Ljava/lang/Object;Ljava/lang/Object;)V
 # Explore's search bar and a blog's Follow item are each handed to their hook right after Tumblr's own
 # code keeps them. Then the two ids and the blog header whose menu builder keeps the item.
 mutation|darkControls|darkControls|Lapp/hushtumblr/extension/tumblr/ui/DarkControls;->exploreSearchBar(Landroid/view/View;)V|Lapp/hushtumblr/extension/tumblr/ui/DarkControls;->blogFollowButton(Landroid/view/MenuItem;)V|Lcom/tumblr/R$id;->search_bar|Lcom/tumblr/R$id;->action_follow|Lcom/tumblr/ui/fragment/BlogHeaderFragment;

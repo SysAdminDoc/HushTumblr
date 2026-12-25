@@ -1034,13 +1034,23 @@ public final class FeatureDexFixture {
 
     /**
      * What sets up Tumblr's tag screen, Quick tags' quickTagRow: the method that takes its views and
-     * reads the gap between the suggestions. Unless clean, the box, suggestions and tags go to the
-     * hook first. "missing" leaves it out, "late" calls it after the box is kept and "wrong-views"
-     * starts one view too far. The hook asks for the settings first unless "uncontrolled".
+     * reads the gap between the suggestions, and its class's method that takes the post. Unless
+     * clean, the box, suggestions and tags go to the hook first, and the screen and its post to the
+     * post hook. "missing" leaves the first out, "missing-post" the second, "late" calls the first
+     * after the box is kept, "wrong-views" starts one view too far and "wrong-post" hands the post
+     * alone. The hooks ask for the settings first unless "uncontrolled".
      */
     private static void tagScreen(Map<String, List<Method>> classes, String variant) {
         String screen = "Lk9m;", box = "Landroid/widget/EditText;", group = "Landroid/view/ViewGroup;", helper = BASE + "ui/QuickTags;";
         boolean hooked = !variant.equals("clean") && !variant.equals("missing");
+        // One local, then this in v1 and the post in v2.
+        List<Instruction> post = new ArrayList<>();
+        if (!variant.equals("clean") && !variant.equals("missing-post")) post.add(new ImmutableInstruction3rc(Opcode.INVOKE_STATIC_RANGE,
+                variant.equals("wrong-post") ? 0 : 1, 2, ref(helper, "post", VOID, OBJECT, OBJECT)));
+        post.add(new ImmutableInstruction11n(Opcode.CONST_4, 0, 0));
+        post.add(member(Opcode.IPUT_OBJECT, 0, 1, screen, "g", "Ljava/lang/String;"));
+        post.add(end());
+        Method posted = method(screen, "c", VOID, false, 3, post, "Lcom/tumblr/model/PostData;");
         Instruction hook = new ImmutableInstruction3rc(Opcode.INVOKE_STATIC_RANGE, variant.equals("wrong-views") ? 4 : 3, 3,
                 ref(helper, "bind", VOID, box, "Landroid/view/View;", group));
         List<Instruction> setup = new ArrayList<>();
@@ -1051,9 +1061,10 @@ public final class FeatureDexFixture {
         setup.add(end());
         // Two locals, then this in v2 and the views from v3.
         classes.put(screen, List.of(method(screen, "e", VOID, false, 9, setup, box, "Landroidx/recyclerview/widget/RecyclerView;", group,
-                "Landroid/widget/TextView;", group, "I")));
-        if (!variant.equals("clean")) classes.put(helper, List.of(method(helper, "bind", VOID, true, 4, variant.equals("uncontrolled") ? List.of(end())
-                : List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0), end()), box, "Landroid/view/View;", group)));
+                "Landroid/widget/TextView;", group, "I"), posted));
+        List<Instruction> asks = variant.equals("uncontrolled") ? List.of(end()) : List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0), end());
+        if (!variant.equals("clean")) classes.put(helper, List.of(method(helper, "bind", VOID, true, 4, asks, box, "Landroid/view/View;", group),
+                method(helper, "post", VOID, true, 3, asks, OBJECT, OBJECT)));
     }
 
     /**
@@ -1426,13 +1437,13 @@ public final class FeatureDexFixture {
                     : variant.equals("uncast") ? "answer isn't cast back to" : variant.equals("uncontrolled") ? "no compiled family control"
                     : "doesn't take what its rule hands it");
         }
-        for (String variant : List.of("good", "missing", "late", "wrong-views", "uncontrolled")) {
+        for (String variant : List.of("good", "missing", "missing-post", "late", "wrong-views", "wrong-post", "uncontrolled")) {
             reset(); enable("quickTags");
             Map<String, List<Method>> classes = new LinkedHashMap<>(settings);
             tagScreen(classes, variant);
             smallCase(root, "feature-small-quick-tags-" + variant, classes, "quickTags", switch (variant) {
                 case "good" -> "";
-                case "missing" -> "has 0 calls";
+                case "missing", "missing-post" -> "has 0 calls";
                 case "late" -> "is not where its rule puts it";
                 case "uncontrolled" -> "no compiled family control";
                 default -> "doesn't take what its rule hands it";

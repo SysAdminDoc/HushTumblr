@@ -146,7 +146,7 @@ public enum PatchFamily {
     SHARE_VIDEO_LINKS(FamilyNames.SHARE_VIDEO_LINKS, "shareVideoLinks", null, Settings.SHARE_VIDEO_LINKS),
     SAVE_ALL_PHOTOS(FamilyNames.SAVE_ALL_PHOTOS, "saveAllPhotos", null,
             Settings.SAVE_ALL_PHOTOS, Settings.SAVE_NAMES_BY_POST),
-    QUICK_TAGS(FamilyNames.QUICK_TAGS, "quickTags", null, Settings.QUICK_TAGS),
+    QUICK_TAGS(FamilyNames.QUICK_TAGS, "quickTags", null, Settings.QUICK_TAGS, Settings.QUICK_TAGS_ASKER),
     FIT_FULL_SCREEN_VIDEOS(FamilyNames.FIT_FULL_SCREEN_VIDEOS, "fitFullScreenVideos", null, Settings.FIT_FULL_SCREEN_VIDEOS),
     FULL_SCREEN_STAYS_ON_BLOG(FamilyNames.FULL_SCREEN_STAYS_ON_BLOG, "fullScreenStaysOnBlog", null,
             Settings.FULL_SCREEN_STAYS_ON_BLOG),

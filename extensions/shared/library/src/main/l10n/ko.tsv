@@ -610,6 +610,12 @@ Download all photos	모든 사진 다운로드
 Quick tags	빠른 태그
 # context: the switch above.
 Adds a row of your own tag sets to the screen where you tag a post. One tap puts a whole set on it.	포스트에 태그를 다는 화면에 내 태그 세트 줄을 추가해요. 한 번만 탭하면 세트 전체가 포스트에 들어가요.
+# context: a switch on the Posts page under Quick tags. The asker is the blog that sent the ask (Tumblr's question feature) being answered.
+Tag the asker	질문자 태그
+# context: the Tag the asker switch. Quick tags is the switch above, an ask is Tumblr's question feature.
+When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.	질문에 답할 때 빠른 태그 줄에 질문자의 블로그 이름도 태그로 보여 줘요. 익명 질문에는 아무것도 보여 주지 않아요.
+# context: what a screen reader says for the asker's button on Tumblr's tag screen. %1$s is the asker's blog name.
+Tag the asker, %1$s	질문자 %1$s 태그 추가
 # context: the row under Quick tags that opens the list of sets.
 Your tag sets	내 태그 세트
 # context: that row's summary with nothing in it.

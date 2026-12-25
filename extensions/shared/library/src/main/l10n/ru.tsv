@@ -623,6 +623,12 @@ Download all photos	Скачать все фото
 Quick tags	Быстрые теги
 # context: the switch above.
 Adds a row of your own tag sets to the screen where you tag a post. One tap puts a whole set on it.	Добавляет ряд ваших наборов тегов на экран, где вы ставите теги к посту. Одно касание добавляет весь набор.
+# context: a switch on the Posts page under Quick tags. The asker is the blog that sent the ask (Tumblr's question feature) being answered.
+Tag the asker	Тег автора вопроса
+# context: the Tag the asker switch. Quick tags is the switch above, an ask is Tumblr's question feature.
+When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.	Когда вы отвечаете на вопрос, ряд «Быстрых тегов» также предлагает имя блога автора вопроса как тег. Для анонимных вопросов ничего не предлагается.
+# context: what a screen reader says for the asker's button on Tumblr's tag screen. %1$s is the asker's blog name.
+Tag the asker, %1$s	Добавить тег автора вопроса, %1$s
 # context: the row under Quick tags that opens the list of sets.
 Your tag sets	Ваши наборы тегов
 # context: that row's summary with nothing in it.

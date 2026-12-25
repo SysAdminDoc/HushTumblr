@@ -610,6 +610,12 @@ Download all photos	すべての画像をダウンロード
 Quick tags	クイックタグ
 # context: the switch above.
 Adds a row of your own tag sets to the screen where you tag a post. One tap puts a whole set on it.	投稿にタグを付ける画面に、自分のタグセットの列を追加します。1回タップするだけで、セットのタグをまとめて付けられます.
+# context: a switch on the Posts page under Quick tags. The asker is the blog that sent the ask (Tumblr's question feature) being answered.
+Tag the asker	質問者をタグ付け
+# context: the Tag the asker switch. Quick tags is the switch above, an ask is Tumblr's question feature.
+When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.	質問に回答するとき、クイックタグの列に質問者のブログ名もタグとして表示します。匿名の質問では何も表示しません.
+# context: what a screen reader says for the asker's button on Tumblr's tag screen. %1$s is the asker's blog name.
+Tag the asker, %1$s	質問者%1$sをタグ付け
 # context: the row under Quick tags that opens the list of sets.
 Your tag sets	タグセット
 # context: that row's summary with nothing in it.

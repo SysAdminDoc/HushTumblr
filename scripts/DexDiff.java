@@ -312,7 +312,7 @@ public class DexDiff {
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
-            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 2));
+            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 3));
 
     /**
      * A start-call, next-call, sole-call or once-call line: its method reference, the next-call's
@@ -5997,7 +5997,9 @@ public class DexDiff {
 
         /**
          * Quick tags. One method takes the tag screen's views and reads the gap between its
-         * suggestions, and it hands the first three views to the hook before anything else.
+         * suggestions, and it hands the first three views to the hook before anything else. The
+         * one method of its class that takes the post being tagged hands itself and the post to
+         * the post hook first thing.
          */
         void quickTags(Contract c) {
             String views = "(Landroid/widget/EditText;Landroidx/recyclerview/widget/RecyclerView;Landroid/view/ViewGroup;Landroid/widget/TextView;Landroid/view/ViewGroup;";
@@ -6010,6 +6012,12 @@ public class DexDiff {
             if (old != null) {
                 List<Integer> shown = List.of(parameter(old, 0), parameter(old, 1), parameter(old, 2));
                 found = hookAt(old, actual(old), 0, c.strings.get(0), shown, -1, shown);
+                List<Method> posts = new ArrayList<>();
+                for (Method m : tumblrMethods())
+                    if (!isStatic(m) && m.getDefiningClass().equals(old.getDefiningClass()) && descriptor(m).equals("(Lcom/tumblr/model/PostData;)V")) posts.add(m);
+                Method post = unique(posts, "the tag screen's method that takes its post");
+                List<Integer> handed = post == null ? List.of() : List.of(parameter(post, -1), parameter(post, 0));
+                found = post != null && hookAt(post, actual(post), 0, c.strings.get(2), handed, -1, handed) && found;
             }
             capability(c.callee, found);
         }

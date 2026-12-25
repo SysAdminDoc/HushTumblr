@@ -72,6 +72,12 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting QUICK_TAGS =
             new BooleanSetting("hushtumblr_quick_tags", FALSE);
+    /**
+     * Answering an ask from a named blog, the Quick tags row also offers that blog's name as a tag.
+     * An option of {@link #QUICK_TAGS}, read as the tag screen gets its post. Off to start.
+     */
+    public static final BooleanSetting QUICK_TAGS_ASKER =
+            new BooleanSetting("hushtumblr_tag_the_asker", FALSE);
     public static final BooleanSetting FIT_FULL_SCREEN_VIDEOS = new BooleanSetting("hushtumblr_fit_full_screen_videos", FALSE);
     /** Full screen stays on the blog (#28). Read as each post opens full screen, so it needs no restart. */
     public static final BooleanSetting FULL_SCREEN_STAYS_ON_BLOG = new BooleanSetting("hushtumblr_full_screen_stays_on_blog", FALSE);

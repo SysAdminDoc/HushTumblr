@@ -817,6 +817,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             patchToggle(posts, context, build, PatchFamily.QUICK_TAGS, Settings.QUICK_TAGS,
                     L10n.t("Quick tags"),
                     L10n.t("Adds a row of your own tag sets to the screen where you tag a post. One tap puts a whole set on it."), SettingsIcons.POSTS);
+            patchToggle(posts, context, build, PatchFamily.QUICK_TAGS, Settings.QUICK_TAGS_ASKER,
+                    L10n.t("Tag the asker"),
+                    L10n.t("When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing."),
+                    SettingsIcons.POSTS);
             if (build.contains(PatchFamily.QUICK_TAGS)) posts.addPreference(mark(wordListEditor.tagSetsRow(context), SettingsIcons.POSTS));
             patchToggle(posts, context, build, PatchFamily.SHARPER_IMAGES, Settings.SHARPER_IMAGES,
                     L10n.t("Sharper images"),

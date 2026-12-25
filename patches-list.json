@@ -2397,7 +2397,7 @@
     },
     {
       "name": "Quick tags",
-      "description": "Adds a row of your own tag sets to the screen where you tag a post or reblog, so one tap puts a whole set on it. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
+      "description": "Adds a row of your own tag sets to the screen where you tag a post or reblog, so one tap puts a whole set on it. It can also offer the asker's blog name when you answer an ask. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
       "category": "Posts",
       "use": true,
       "dependencies": [
