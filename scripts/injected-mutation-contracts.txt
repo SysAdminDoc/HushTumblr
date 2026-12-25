@@ -107,6 +107,7 @@ family|darkSearchBarAndFollow|Dark search bar and Follow button|darkControls
 family|textSize|Text size|fontScale
 family|unfoldLongText|Unfold long text|longText
 family|noReplyKeyboard|Open replies without the keyboard|replyKeyboard
+family|rememberCommentSort|Remember the comment sort|commentSortFlags
 
 mutation|settings|settings|Lcom/tumblr/App;|Lcom/tumblr/ui/activity/JumpoffActivity;|Lapp/hushtumblr/extension/tumblr/settings/SettingsEntry;
 # The HushTumblr row in Tumblr's own Settings screen: its package, the field its first row is
@@ -133,7 +134,7 @@ mutation|photoAltTextCaptions,galleryAltTextCaptions|imageDescriptions|Lapp/hush
 # The feature check's answer, with the feature: the hook, the text only the feature enum's
 # <clinit> holds, the text only the check's companion holds, and the families that ask the hook
 # without owning one of these capabilities (Hide ads, whose own capability is its timeline rule).
-mutation|analyticsFlags,adFreeBannerFlags,tumblrTvFlags,communitiesTabFlags,blazePromptFlags,screenshotSharingFlags,updatePromptFlags,sideMenuFlags,animatedAvatarFlags|featureSwitch|Lapp/hushtumblr/extension/tumblr/flags/FeatureSwitches;->isEnabled(Ljava/lang/Enum;Z)Z|Whether or not we should show the Tumblr Blaze landing page banner|You're checking for Feature.isEnabled() with a non-boolean bucket!|hideAds
+mutation|analyticsFlags,adFreeBannerFlags,tumblrTvFlags,communitiesTabFlags,blazePromptFlags,screenshotSharingFlags,updatePromptFlags,sideMenuFlags,animatedAvatarFlags,commentSortFlags|featureSwitch|Lapp/hushtumblr/extension/tumblr/flags/FeatureSwitches;->isEnabled(Ljava/lang/Enum;Z)Z|Whether or not we should show the Tumblr Blaze landing page banner|You're checking for Feature.isEnabled() with a non-boolean bucket!|hideAds
 # Each timeline page's items, first thing in both constructors, the copy the blog posts, likes and
 # blog search subclasses keep, and the card and post families that need the hook for the
 # capability their own bridge backs.

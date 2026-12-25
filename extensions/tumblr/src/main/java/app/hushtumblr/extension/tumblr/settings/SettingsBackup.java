@@ -196,6 +196,7 @@ public final class SettingsBackup {
             Settings.LONG_POSTS_SKIP_PHOTOS,
             Settings.UNFOLD_LONG_TEXT,
             Settings.NO_REPLY_KEYBOARD,
+            Settings.REMEMBER_COMMENT_SORT,
             Settings.MUTE_ROOT_POSTS,
             Settings.REVEAL_ALLOWED_MATURE_CONTENT,
             Settings.SHOW_MUTUAL_MARKERS,

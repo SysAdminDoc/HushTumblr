@@ -3,6 +3,7 @@
 ## Unreleased
 
 * The patches move from 47.5.0.107 to Tumblr 47.7.0.108, the newest release. Every patch applies to it, so that's the version to patch.
+* New **Remember the comment sort** patch, with its switch on the Posts page and off to start. Since September every post's replies open on Best first, whatever you picked on the last one. With the switch on they open on your last pick, Oldest first or Newest first included, and Tumblr keeps it after a restart too.
 * Hide ads now also turns off the trigger for the full-screen ad Tumblr can show when you open a post from a notification or the notes. The switch Tumblr checks before it asks for that ad already stopped it, and this ends the route a step earlier, the way opening a blog already did. The pause between two ads and the limit on an ad already shown stay Tumblr's, since turning either off would only take a limit away.
 * Hide ads also keeps the display.io ad network from starting. Tumblr started it every time the app opened, before any of its ad switches were read, and it reached out to display.io's server even with Hide ads on.
 * `Spoof signature for Google sign-in` now says Morphe MicroG, microG-RE's name since version 8.0. MicroG 8.0 still reads the signature the patch adds, so there's nothing to repatch for it.

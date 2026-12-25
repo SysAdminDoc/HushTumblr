@@ -108,6 +108,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.MORE_IMAGES_PER_POST, "More images per post");
         ROW_TITLES.put(PatchFamily.UNFOLD_LONG_TEXT, "Unfold long text");
         ROW_TITLES.put(PatchFamily.NO_REPLY_KEYBOARD, "Open replies without the keyboard");
+        ROW_TITLES.put(PatchFamily.REMEMBER_COMMENT_SORT, "Remember the comment sort");
         ROW_TITLES.put(PatchFamily.FIX_HARD_TO_READ_TEXT, "Fix hard-to-read text");
         ROW_TITLES.put(PatchFamily.PLAIN_POST_TEXT, "Plain post text");
         ROW_TITLES.put(PatchFamily.DARK_SEARCH_BAR_AND_FOLLOW, "Dark search bar");

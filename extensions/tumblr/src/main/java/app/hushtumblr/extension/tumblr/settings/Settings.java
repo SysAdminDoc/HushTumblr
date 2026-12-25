@@ -97,6 +97,12 @@ public class Settings extends BaseSettings {
      * opens, so it needs no restart.
      */
     public static final BooleanSetting NO_REPLY_KEYBOARD = new BooleanSetting("hushtumblr_no_reply_keyboard", FALSE);
+    /**
+     * A post's replies open on the sort picked last, the way Tumblr kept it before Best first came
+     * ({@link app.hushtumblr.extension.tumblr.flags.FeatureSwitches}). Off to start.
+     */
+    public static final BooleanSetting REMEMBER_COMMENT_SORT =
+            new BooleanSetting("hushtumblr_remember_comment_sort", FALSE, true);
     /** Unfold long text (#24). Read as each post, description and caption is bound, so it needs no restart. */
     public static final BooleanSetting UNFOLD_LONG_TEXT = new BooleanSetting("hushtumblr_unfold_long_text", FALSE);
     public static final BooleanSetting SHOW_POST_TIMESTAMPS = new BooleanSetting("hushtumblr_show_post_timestamps", FALSE);

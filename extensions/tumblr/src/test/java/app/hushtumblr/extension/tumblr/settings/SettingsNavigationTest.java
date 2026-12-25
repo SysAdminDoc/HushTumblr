@@ -1416,7 +1416,7 @@ public class SettingsNavigationTest {
     private static List<BooleanSetting> flagBacked() {
         return Arrays.asList(Settings.DISABLE_ANALYTICS, Settings.HIDE_AD_FREE_BANNER, Settings.HIDE_TUMBLR_TV,
                 Settings.HIDE_COMMUNITIES_TAB, Settings.HIDE_BLAZE_PROMPTS, Settings.TURN_OFF_SCREENSHOT_SHARING,
-                Settings.DISABLE_UPDATE_PROMPTS, Settings.PAUSE_ANIMATED_AVATARS);
+                Settings.DISABLE_UPDATE_PROMPTS, Settings.PAUSE_ANIMATED_AVATARS, Settings.REMEMBER_COMMENT_SORT);
     }
 
     /**

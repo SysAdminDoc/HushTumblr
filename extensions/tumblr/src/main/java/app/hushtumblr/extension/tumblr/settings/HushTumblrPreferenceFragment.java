@@ -831,6 +831,11 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Open replies without the keyboard"),
                     L10n.t("Opens a post's replies with the keyboard down. Tap the reply box when you want to type."),
                     SettingsIcons.POSTS);
+            // Answers one of Tumblr's feature flags, read once a run, so it gets the page's restart line.
+            patchToggle(posts, context, build, PatchFamily.REMEMBER_COMMENT_SORT, Settings.REMEMBER_COMMENT_SORT,
+                    L10n.t("Remember the comment sort"),
+                    L10n.t("Opens every post's replies sorted the way you picked last, instead of Best first each time."),
+                    SettingsIcons.POSTS);
             patchToggle(posts, context, build, PatchFamily.REVEAL_ALLOWED_MATURE_CONTENT,
                     Settings.REVEAL_ALLOWED_MATURE_CONTENT, L10n.t("Reveal allowed mature content"),
                     L10n.t("Removes the tap-to-reveal blur only when Tumblr confirms this account may view the content."),

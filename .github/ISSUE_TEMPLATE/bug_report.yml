@@ -131,6 +131,7 @@ body:
         - Pause animated avatars
         - Plain post text
         - Quick tags
+        - Remember the comment sort
         - Remove ad tracking permissions
         - Reorder the bottom bar
         - Reveal allowed mature content

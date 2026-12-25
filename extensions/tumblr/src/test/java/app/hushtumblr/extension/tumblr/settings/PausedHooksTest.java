@@ -455,6 +455,9 @@ public class PausedHooksTest {
         probes.put(Settings.UNFOLD_LONG_TEXT, Arrays.asList(() -> !LongText.authorCut(true), () -> LongText.opened(false)));
         // A post's notes are told not to focus their reply box.
         probes.put(Settings.NO_REPLY_KEYBOARD, Collections.singletonList(() -> !ReplyKeyboard.focus(1)));
+        // Tumblr's flag that opens every post's replies on its default sort answers off.
+        probes.put(Settings.REMEMBER_COMMENT_SORT, Collections.singletonList(
+                () -> !FeatureSwitches.isEnabled(FeatureSwitchesTest.flag("NON_STICKY_COMMENT_SORT"), true)));
         // For you is left out of the dashboard's row of tabs.
         probes.put(Settings.HIDE_FOR_YOU_TAB, Collections.singletonList(() -> DashboardTabs.hidden(new Object() {
             @Override public String toString() {

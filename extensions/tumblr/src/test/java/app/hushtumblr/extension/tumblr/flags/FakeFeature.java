@@ -76,4 +76,9 @@ public enum FakeFeature {
 
     // Hide the side menu
     SIDE_NAVIGATION_DRAWER,
+
+    // Remember the comment sort. COMMENT_RANKING, which makes Best first the default, is left to
+    // Tumblr.
+    NON_STICKY_COMMENT_SORT,
+    COMMENT_RANKING,
 }

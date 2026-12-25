@@ -22,6 +22,7 @@ import app.morphe.patches.tumblr.ui.hideBlazePromptsPatch
 import app.morphe.patches.tumblr.ui.hideCommunitiesTabPatch
 import app.morphe.patches.tumblr.ui.hideTumblrTvPatch
 import app.morphe.patches.tumblr.ui.pauseAnimatedAvatarsPatch
+import app.morphe.patches.tumblr.ui.rememberCommentSortPatch
 import app.morphe.patches.tumblr.ui.turnOffScreenshotSharingPatch
 import app.morphe.patches.tumblr.ui.disableUpdatePromptsPatch
 import app.morphe.patches.tumblr.lookup.methodRef
@@ -58,6 +59,30 @@ class FlagPatchesFixtureTest {
     @Test
     fun `Pause animated avatars claims a flag Tumblr has and turns its switch on`() =
         check(pauseAnimatedAvatarsPatch, "pauseAnimatedAvatars", "animatedAvatarFlags", "ANIMATED_AVATARS")
+
+    /**
+     * One method reads NON_STICKY_COMMENT_SORT in each declared build, the replies sort's start value,
+     * and its class is the one that keeps the pick under sort_order_key, so with the flag answering
+     * off the last pick is what a post's replies open on. COMMENT_RANKING stays Tumblr's.
+     */
+    @Test
+    fun `Remember the comment sort claims a flag Tumblr has and turns its switch on`() {
+        check(rememberCommentSortPatch, "rememberCommentSort", "commentSortFlags", "NON_STICKY_COMMENT_SORT")
+        assertFalse("Best first's own flag is left to Tumblr", "COMMENT_RANKING" in claimedFlags())
+        for (build in Fixtures.declaredBuilds()) {
+            val feature = featureEnum(build)
+            val readers = FixtureDex.methodsWhere(build, { true }) { method ->
+                method.instructionList().any { instruction ->
+                    instruction.opcode == Opcode.SGET_OBJECT &&
+                        instruction.fieldRef()?.let { it.definingClass == feature.type && it.name == "NON_STICKY_COMMENT_SORT" } == true
+                }
+            }.filter { it.definingClass != feature.type }
+            assertEquals("${build.name}: methods outside the enum that read NON_STICKY_COMMENT_SORT", 1, readers.size)
+            val holder = FixtureDex.classes(build, setOf(readers.single().definingClass)).values.single()
+            assertTrue("${build.name}: ${holder.type} doesn't keep the pick under sort_order_key",
+                holder.methods.any { "sort_order_key" in it.strings() })
+        }
+    }
 
     /** Tumblr 47.7.0.108 took the Tumblr TV tab and both of its flags out, so there's no flag to look for here. */
     @Test

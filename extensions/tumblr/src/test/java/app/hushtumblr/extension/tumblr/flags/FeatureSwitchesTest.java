@@ -139,6 +139,37 @@ public class FeatureSwitchesTest {
     }
 
     /**
+     * Remember the comment sort answers off for the flag that opens every post's replies on Tumblr's
+     * default, so Tumblr's replies sort starts from the pick it saved. COMMENT_RANKING, which makes
+     * Best first that default, keeps Tumblr's answer either way. Off or paused, the flag is Tumblr's.
+     */
+    @Test
+    public void rememberTheCommentSortKeepsTheLastPick() {
+        try {
+            PatchFamilyForTests.inBuild(EnumSet.allOf(PatchFamily.class));
+            assertFalse("starts off", Settings.REMEMBER_COMMENT_SORT.defaultValue);
+            assertTrue("read once a run", Settings.REMEMBER_COMMENT_SORT.rebootApp);
+            Settings.REMEMBER_COMMENT_SORT.save(true);
+            assertFalse(FeatureSwitches.isEnabled(flag("NON_STICKY_COMMENT_SORT"), true));
+            assertNull(FeatureSwitches.claimOn("COMMENT_RANKING"));
+            assertTrue(FeatureSwitches.isEnabled(flag("COMMENT_RANKING"), true));
+            FeatureSwitches.resetForTests();
+            PauseForTests.pause(HushTumblrPause.Reason.SWITCH);
+            try {
+                assertTrue("paused", FeatureSwitches.isEnabled(flag("NON_STICKY_COMMENT_SORT"), true));
+            } finally {
+                PauseForTests.resume();
+            }
+            Settings.REMEMBER_COMMENT_SORT.save(false);
+            FeatureSwitches.resetForTests();
+            assertTrue(FeatureSwitches.isEnabled(flag("NON_STICKY_COMMENT_SORT"), true));
+        } finally {
+            Settings.REMEMBER_COMMENT_SORT.resetToDefault();
+            PatchFamilyForTests.inBuild(null);
+        }
+    }
+
+    /**
      * Hide ads answers off for the full-screen ad's three flags: the one Tumblr's interstitial
      * manager checks before it asks for or shows an ad, and the two that let a blog or a post
      * opened from a notification, a message or the notes reach that manager. Off or paused, each

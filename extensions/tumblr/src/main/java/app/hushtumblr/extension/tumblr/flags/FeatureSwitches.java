@@ -146,6 +146,15 @@ public final class FeatureSwitches {
         // the moving picture, and asks for the still one it keeps for every blog without it.
         claim(claims, "PAUSE_ANIMATED_AVATARS", FamilyNames.PAUSE_ANIMATED_AVATARS,
                 "ANIMATED_AVATARS");
+        // The sort a post's replies open on. Its one reader, the replies sort holder's start value
+        // (guc.e in 47.7.0.108), reads this flag first: on, every replies screen opens on Tumblr's
+        // default, Best first while COMMENT_RANKING is on and Oldest first without it. Off, it opens
+        // on the pick Tumblr saved under sort_order_key, which it writes on every pick (guc$b), so
+        // the last pick carries to the next post and across restarts. COMMENT_RANKING stays
+        // Tumblr's, since the replies screen reads it as well (notes.view.replies.a) and this
+        // switch only keeps a pick, it doesn't change which sorts are offered.
+        claim(claims, "REMEMBER_COMMENT_SORT", FamilyNames.REMEMBER_COMMENT_SORT,
+                "NON_STICKY_COMMENT_SORT");
         return Collections.unmodifiableMap(claims);
     }
 

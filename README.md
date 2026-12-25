@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 79 patches.
+There are 80 patches.
 
 | Patch | What it does |
 |---|---|
@@ -109,6 +109,7 @@ There are 79 patches.
 | `Mute posts locally` | Adds a local mute action to post menus. Originals and their reblogs stay hidden for this account. On the dashboard the menu can also hide one blog's reblogs or its originals. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Open replies without the keyboard` | Opens a post's replies with the keyboard down, so you can read them first. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Pause animated avatars` | Shows a still picture for blogs with a moving avatar. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
+| `Remember the comment sort` | Opens every post's replies sorted the way you picked last, instead of Best first each time. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Reorder the bottom bar` | Puts the bottom bar's tabs in an order you pick, from a list in its settings. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Start on another tab` | Opens Tumblr on the tab you pick instead of the dashboard when you start it from its icon. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Reveal allowed mature content` | Removes mature-content covers only when Tumblr explicitly allows them for the signed-in adult account. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one. |

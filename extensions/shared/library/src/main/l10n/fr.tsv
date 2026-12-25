@@ -773,6 +773,10 @@ Don't count photos	Ne pas compter les photos
 When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.	Quand les longs billets sont réduits, les photos ne comptent pas dans la longueur, un billet n'est donc coupé que pour son texte.
 Open replies without the keyboard	Ouvrir les commentaires sans le clavier
 Opens a post's replies with the keyboard down. Tap the reply box when you want to type.	Ouvre les commentaires d'un billet avec le clavier fermé. Appuyez sur le champ de commentaire quand vous voulez écrire.
+# context: the Remember the comment sort switch on the Posts page. A post's replies have a sort dropdown (Best first, Oldest first, Newest first) that opens on Best first on every post; with this on it opens on the last pick.
+Remember the comment sort	Mémoriser le tri des commentaires
+# context: description of the Remember the comment sort switch. Best first is Tumblr's own label for that sort (reply_notes_sort_order_best_v2); use that language's label from Tumblr.
+Opens every post's replies sorted the way you picked last, instead of Best first each time.	Ouvre les commentaires de chaque billet avec le dernier tri choisi, au lieu de « Meilleurs en premier » à chaque fois.
 Hide the For you tab	Masquer l'onglet Pour vous
 Takes For you out of the tabs at the top of your dashboard.	Retire Pour vous des onglets en haut de votre tableau de bord.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.

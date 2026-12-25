@@ -773,6 +773,10 @@ Don't count photos	画像を長さに含めない
 When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.	長い投稿を折りたたむとき、画像を長さに含めず、文章の長さだけで判断します.
 Open replies without the keyboard	キーボードを出さずに返信を開く
 Opens a post's replies with the keyboard down. Tap the reply box when you want to type.	キーボードを閉じたまま投稿の返信を開きます。入力するときは返信欄をタップしてください.
+# context: the Remember the comment sort switch on the Posts page. A post's replies have a sort dropdown (Best first, Oldest first, Newest first) that opens on Best first on every post; with this on it opens on the last pick.
+Remember the comment sort	コメントの並び順を記憶
+# context: description of the Remember the comment sort switch. Best first is Tumblr's own label for that sort (reply_notes_sort_order_best_v2); use that language's label from Tumblr.
+Opens every post's replies sorted the way you picked last, instead of Best first each time.	どの投稿の返信も、毎回「ベスト順」にせず、最後に選んだ並び順で開きます.
 Hide the For you tab	「あなたへのオススメ」タブを非表示
 Takes For you out of the tabs at the top of your dashboard.	ダッシュボード上部のタブから「あなたへのオススメ」を取り除きます.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.

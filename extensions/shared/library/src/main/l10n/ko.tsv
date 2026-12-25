@@ -773,6 +773,10 @@ Don't count photos	사진은 길이에서 제외
 When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.	긴 포스트를 접을 때 사진을 길이에 포함하지 않고 텍스트 길이만으로 잘라요.
 Open replies without the keyboard	키보드 없이 댓글 열기
 Opens a post's replies with the keyboard down. Tap the reply box when you want to type.	키보드를 내린 상태로 포스트의 댓글을 열어요. 입력하려면 댓글 입력란을 탭하세요.
+# context: the Remember the comment sort switch on the Posts page. A post's replies have a sort dropdown (Best first, Oldest first, Newest first) that opens on Best first on every post; with this on it opens on the last pick.
+Remember the comment sort	댓글 정렬 기억하기
+# context: description of the Remember the comment sort switch. Best first is Tumblr's own label for that sort (reply_notes_sort_order_best_v2); use that language's label from Tumblr.
+Opens every post's replies sorted the way you picked last, instead of Best first each time.	모든 포스트의 댓글을 매번 ‘인기순’으로 열지 않고 마지막으로 고른 정렬로 열어요.
 Hide the For you tab	‘내 취향’ 탭 숨기기
 Takes For you out of the tabs at the top of your dashboard.	대시보드 상단의 탭에서 ‘내 취향’을 빼요.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.
