@@ -1054,7 +1054,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             if (build.contains(PatchFamily.SPOOF_SIGNATURE)) {
                 privacy.addPreference(info(context, L10n.t("Spoof signature for Google sign-in"),
                         L10n.t("Tells Android this is the original Tumblr, so Google sign-in can work with "
-                            + "microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. "
+                            + "Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. "
                             + "This was set when you patched. Patch again without it to take it out.")));
             }
         }

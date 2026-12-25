@@ -158,7 +158,7 @@ Remove ad tracking permissions	広告トラッキングの権限を削除
 Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.	TumblrはGoogleの広告IDの権限やAndroidの広告サービスを使えなくなっています。これはパッチ適用時に設定されました。元に戻すには、このパッチを外して、アプリにパッチを適用し直してください.
 Tumblr's access to the ad ID and Android's ad services is removed	Tumblrが広告IDとAndroidの広告サービスを使えないようにしています
 Spoof signature for Google sign-in	Googleログイン用に署名を偽装
-Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.	このアプリが公式のTumblrであるとAndroidに伝え、microG-REまたはXSpoofSignaturesモジュールでGoogleログインを使えるようにします。標準のGoogle Play開発者サービスには効果がありません。これはパッチ適用時に設定されました。取り除くには、このパッチを外して、アプリにパッチを適用し直してください.
+Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.	このアプリが公式のTumblrであるとAndroidに伝え、Morphe MicroGまたはXSpoofSignaturesモジュールでGoogleログインを使えるようにします。標準のGoogle Play開発者サービスには効果がありません。これはパッチ適用時に設定されました。取り除くには、このパッチを外して、アプリにパッチを適用し直してください.
 Tumblr's original signature is added to the app	Tumblrの元の署名をアプリに追加しています
 %1$s (%2$s to %3$s)	%1$s（%2$sから%3$sに変更）
 Your choice is saved, but this build doesn't include the patch for it.	設定は保存されましたが、このビルドには対応するパッチが含まれていません.

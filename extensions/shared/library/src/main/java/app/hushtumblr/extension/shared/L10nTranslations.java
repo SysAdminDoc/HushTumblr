@@ -718,7 +718,7 @@ public final class L10nTranslations {
         keys[543] = "Tap to play feed videos";
         keys[544] = "Tap to turn it back on.";
         keys[545] = "Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.";
-        keys[546] = "Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.";
+        keys[546] = "Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.";
         keys[547] = "Text posts only from blogs you follow";
         keys[548] = "Text size";
         keys[549] = "Text size percentage";
@@ -1948,8 +1948,8 @@ public final class L10nTranslations {
                 + "Zum Wiedereinschalten tippen.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "Ein Tipp auf einen Tag unter einem Beitrag durchsucht die Beitr\u00e4ge dieses Blogs nach dem Tag, im Dashboard, in anderen Feeds und in einem einzeln ge\u00f6ffneten Beitrag.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "Sagt Android, dass dies das originale Tumblr ist, damit die Google-Anmeldung mit microG-RE oder dem XSpoofSignatures-Modul funktionieren kann. Das normale Google Play Services ignoriert es. Das wurde beim Patchen festgelegt. Patche erneut ohne diesen Patch, um es zu entfernen.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "Sagt Android, dass dies das originale Tumblr ist, damit die Google-Anmeldung mit Morphe MicroG oder dem XSpoofSignatures-Modul funktionieren kann. Das normale Google Play Services ignoriert es. Das wurde beim Patchen festgelegt. Patche erneut ohne diesen Patch, um es zu entfernen.\037"
                 // Text posts only from blogs you follow
                 + "Textbeitr\u00e4ge nur von Blogs, denen du folgst\037"
                 // Text size
@@ -3311,8 +3311,8 @@ public final class L10nTranslations {
                 + "Toca para volver a activarlo.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "Al tocar una etiqueta debajo de una publicaci\u00f3n se buscan las publicaciones de ese blog con esa etiqueta, en el panel, en otros feeds y en una publicaci\u00f3n abierta por s\u00ed sola.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "Le dice a Android que esta es la app original de Tumblr, para que el inicio de sesi\u00f3n con Google pueda funcionar con microG-RE o el m\u00f3dulo XSpoofSignatures. Google Play Services normal lo ignora. Esto se defini\u00f3 al parchear. Vuelve a parchear sin \u00e9l para quitarlo.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "Le dice a Android que esta es la app original de Tumblr, para que el inicio de sesi\u00f3n con Google pueda funcionar con Morphe MicroG o el m\u00f3dulo XSpoofSignatures. Google Play Services normal lo ignora. Esto se defini\u00f3 al parchear. Vuelve a parchear sin \u00e9l para quitarlo.\037"
                 // Text posts only from blogs you follow
                 + "Publicaciones de texto solo de blogs que sigues\037"
                 // Text size
@@ -4674,8 +4674,8 @@ public final class L10nTranslations {
                 + "Appuyez pour le r\u00e9activer.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "Appuyer sur un tag sous un billet cherche ce tag dans les billets de ce blog, dans le tableau de bord, les autres flux et un billet ouvert seul.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "Indique \u00e0 Android que c'est le Tumblr d'origine, pour que la connexion Google puisse marcher avec microG-RE ou le module XSpoofSignatures. Les services Google Play standard n'en tiennent pas compte. Cela a \u00e9t\u00e9 choisi lors du patch. Patchez \u00e0 nouveau sans ce patch pour l'enlever.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "Indique \u00e0 Android que c'est le Tumblr d'origine, pour que la connexion Google puisse marcher avec Morphe MicroG ou le module XSpoofSignatures. Les services Google Play standard n'en tiennent pas compte. Cela a \u00e9t\u00e9 choisi lors du patch. Patchez \u00e0 nouveau sans ce patch pour l'enlever.\037"
                 // Text posts only from blogs you follow
                 + "Billets texte des blogs suivis uniquement\037"
                 // Text size
@@ -6037,8 +6037,8 @@ public final class L10nTranslations {
                 + "Ketuk untuk mengaktifkan HushTumblr lagi.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "Mengetuk tag di bawah postingan akan mencari postingan blog itu dengan tag tersebut, di dasbor, feed lainnya, dan postingan yang dibuka tersendiri.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "Memberi tahu Android bahwa ini Tumblr asli, agar masuk dengan Google bisa berfungsi dengan microG-RE atau modul XSpoofSignatures. Google Play services biasa mengabaikannya. Ini diatur saat Anda menambal. Tambal ulang tanpanya untuk menghapusnya.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "Memberi tahu Android bahwa ini Tumblr asli, agar masuk dengan Google bisa berfungsi dengan Morphe MicroG atau modul XSpoofSignatures. Google Play services biasa mengabaikannya. Ini diatur saat Anda menambal. Tambal ulang tanpanya untuk menghapusnya.\037"
                 // Text posts only from blogs you follow
                 + "Postingan teks hanya dari blog yang kamu ikuti\037"
                 // Text size
@@ -7400,8 +7400,8 @@ public final class L10nTranslations {
                 + "\u30bf\u30c3\u30d7\u3059\u308b\u3068\u30aa\u30f3\u306b\u623b\u308a\u307e\u3059.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "\u6295\u7a3f\u306e\u4e0b\u306e\u30bf\u30b0\u3092\u30bf\u30c3\u30d7\u3059\u308b\u3068\u3001\u305d\u306e\u30d6\u30ed\u30b0\u306e\u6295\u7a3f\u304b\u3089\u30bf\u30b0\u3092\u691c\u7d22\u3057\u307e\u3059\u3002\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u306a\u3069\u306e\u30d5\u30a3\u30fc\u30c9\u3068\u3001\u5358\u72ec\u3067\u958b\u3044\u305f\u6295\u7a3f\u3067\u4f7f\u3048\u307e\u3059.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "\u3053\u306e\u30a2\u30d7\u30ea\u304c\u516c\u5f0f\u306eTumblr\u3067\u3042\u308b\u3068Android\u306b\u4f1d\u3048\u3001microG-RE\u307e\u305f\u306fXSpoofSignatures\u30e2\u30b8\u30e5\u30fc\u30eb\u3067Google\u30ed\u30b0\u30a4\u30f3\u3092\u4f7f\u3048\u308b\u3088\u3046\u306b\u3057\u307e\u3059\u3002\u6a19\u6e96\u306eGoogle Play\u958b\u767a\u8005\u30b5\u30fc\u30d3\u30b9\u306b\u306f\u52b9\u679c\u304c\u3042\u308a\u307e\u305b\u3093\u3002\u3053\u308c\u306f\u30d1\u30c3\u30c1\u9069\u7528\u6642\u306b\u8a2d\u5b9a\u3055\u308c\u307e\u3057\u305f\u3002\u53d6\u308a\u9664\u304f\u306b\u306f\u3001\u3053\u306e\u30d1\u30c3\u30c1\u3092\u5916\u3057\u3066\u3001\u30a2\u30d7\u30ea\u306b\u30d1\u30c3\u30c1\u3092\u9069\u7528\u3057\u76f4\u3057\u3066\u304f\u3060\u3055\u3044.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "\u3053\u306e\u30a2\u30d7\u30ea\u304c\u516c\u5f0f\u306eTumblr\u3067\u3042\u308b\u3068Android\u306b\u4f1d\u3048\u3001Morphe MicroG\u307e\u305f\u306fXSpoofSignatures\u30e2\u30b8\u30e5\u30fc\u30eb\u3067Google\u30ed\u30b0\u30a4\u30f3\u3092\u4f7f\u3048\u308b\u3088\u3046\u306b\u3057\u307e\u3059\u3002\u6a19\u6e96\u306eGoogle Play\u958b\u767a\u8005\u30b5\u30fc\u30d3\u30b9\u306b\u306f\u52b9\u679c\u304c\u3042\u308a\u307e\u305b\u3093\u3002\u3053\u308c\u306f\u30d1\u30c3\u30c1\u9069\u7528\u6642\u306b\u8a2d\u5b9a\u3055\u308c\u307e\u3057\u305f\u3002\u53d6\u308a\u9664\u304f\u306b\u306f\u3001\u3053\u306e\u30d1\u30c3\u30c1\u3092\u5916\u3057\u3066\u3001\u30a2\u30d7\u30ea\u306b\u30d1\u30c3\u30c1\u3092\u9069\u7528\u3057\u76f4\u3057\u3066\u304f\u3060\u3055\u3044.\037"
                 // Text posts only from blogs you follow
                 + "\u30c6\u30ad\u30b9\u30c8\u6295\u7a3f\u306f\u30d5\u30a9\u30ed\u30fc\u4e2d\u306e\u30d6\u30ed\u30b0\u306e\u307f\037"
                 // Text size
@@ -8763,8 +8763,8 @@ public final class L10nTranslations {
                 + "\ud0ed\ud558\uba74 \ub2e4\uc2dc \ucf1c\uc838\uc694.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "\ud3ec\uc2a4\ud2b8 \uc544\ub798\uc758 \ud0dc\uadf8\ub97c \ud0ed\ud558\uba74 \uadf8 \ube14\ub85c\uadf8\uc758 \ud3ec\uc2a4\ud2b8\uc5d0\uc11c \ud0dc\uadf8\ub97c \uac80\uc0c9\ud574\uc694. \ub300\uc2dc\ubcf4\ub4dc, \ub2e4\ub978 \ud53c\ub4dc, \ub530\ub85c \uc5f0 \ud3ec\uc2a4\ud2b8\uc5d0\uc11c \uc791\ub3d9\ud574\uc694.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "\uc774 \uc571\uc774 \uc6d0\ubcf8 Tumblr\ub77c\uace0 Android\uc5d0 \uc54c\ub824\uc11c microG-RE\ub098 XSpoofSignatures \ubaa8\ub4c8\ub85c Google \ub85c\uadf8\uc778\uc744 \ud560 \uc218 \uc788\uac8c \ud574\uc694. \uae30\ubcf8 Google Play \uc11c\ube44\uc2a4\uc5d0\ub294 \ud6a8\uacfc\uac00 \uc5c6\uc5b4\uc694. \ud328\uce58\ud560 \ub54c \uc124\uc815\ub41c \ud56d\ubaa9\uc774\uc5d0\uc694. \uc5c6\uc560\ub824\uba74 \uc774 \ud328\uce58\ub97c \ube7c\uace0 \ub2e4\uc2dc \ud328\uce58\ud558\uc138\uc694.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "\uc774 \uc571\uc774 \uc6d0\ubcf8 Tumblr\ub77c\uace0 Android\uc5d0 \uc54c\ub824\uc11c Morphe MicroG\ub098 XSpoofSignatures \ubaa8\ub4c8\ub85c Google \ub85c\uadf8\uc778\uc744 \ud560 \uc218 \uc788\uac8c \ud574\uc694. \uae30\ubcf8 Google Play \uc11c\ube44\uc2a4\uc5d0\ub294 \ud6a8\uacfc\uac00 \uc5c6\uc5b4\uc694. \ud328\uce58\ud560 \ub54c \uc124\uc815\ub41c \ud56d\ubaa9\uc774\uc5d0\uc694. \uc5c6\uc560\ub824\uba74 \uc774 \ud328\uce58\ub97c \ube7c\uace0 \ub2e4\uc2dc \ud328\uce58\ud558\uc138\uc694.\037"
                 // Text posts only from blogs you follow
                 + "\ud314\ub85c\uc6b0\ud558\ub294 \ube14\ub85c\uadf8\uc758 \ud14d\uc2a4\ud2b8 \ud3ec\uc2a4\ud2b8\ub9cc \ubcf4\uae30\037"
                 // Text size
@@ -10126,8 +10126,8 @@ public final class L10nTranslations {
                 + "Stuknij, aby ponownie w\u0142\u0105czy\u0107.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "Stukni\u0119cie tagu pod postem szuka go w postach tego bloga: w kokpicie, w innych kana\u0142ach i w po\u015bcie otwartym osobno.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "M\u00f3wi Androidowi, \u017ce to oryginalny Tumblr, dzi\u0119ki czemu logowanie przez Google mo\u017ce dzia\u0142a\u0107 z microG-RE lub modu\u0142em XSpoofSignatures. Standardowe Us\u0142ugi Google Play to ignoruj\u0105. Ustawiono to podczas modyfikowania aplikacji. Aby to usun\u0105\u0107, zmodyfikuj aplikacj\u0119 ponownie bez tej modyfikacji.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "M\u00f3wi Androidowi, \u017ce to oryginalny Tumblr, dzi\u0119ki czemu logowanie przez Google mo\u017ce dzia\u0142a\u0107 z Morphe MicroG lub modu\u0142em XSpoofSignatures. Standardowe Us\u0142ugi Google Play to ignoruj\u0105. Ustawiono to podczas modyfikowania aplikacji. Aby to usun\u0105\u0107, zmodyfikuj aplikacj\u0119 ponownie bez tej modyfikacji.\037"
                 // Text posts only from blogs you follow
                 + "Posty tekstowe tylko z obserwowanych blog\u00f3w\037"
                 // Text size
@@ -11489,8 +11489,8 @@ public final class L10nTranslations {
                 + "Toque para reativar.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "Tocar numa tag embaixo de um post busca os posts daquele blog com a tag, no painel, em outros feeds e num post aberto sozinho.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "Diz ao Android que este \u00e9 o Tumblr original, para que o login com Google possa funcionar com o microG-RE ou o m\u00f3dulo XSpoofSignatures. O Google Play Services normal o ignora. Isso foi definido ao aplicar os patches. Aplique de novo sem ele para remov\u00ea-lo.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "Diz ao Android que este \u00e9 o Tumblr original, para que o login com Google possa funcionar com o Morphe MicroG ou o m\u00f3dulo XSpoofSignatures. O Google Play Services normal o ignora. Isso foi definido ao aplicar os patches. Aplique de novo sem ele para remov\u00ea-lo.\037"
                 // Text posts only from blogs you follow
                 + "Posts de texto s\u00f3 de blogs que voc\u00ea segue\037"
                 // Text size
@@ -12852,8 +12852,8 @@ public final class L10nTranslations {
                 + "\u041d\u0430\u0436\u043c\u0438\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u0441\u043d\u043e\u0432\u0430 \u0432\u043a\u043b\u044e\u0447\u0438\u0442\u044c.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "\u041d\u0430\u0436\u0430\u0442\u0438\u0435 \u043d\u0430 \u0442\u0435\u0433 \u043f\u043e\u0434 \u043f\u043e\u0441\u0442\u043e\u043c \u0438\u0449\u0435\u0442 \u044d\u0442\u043e\u0442 \u0442\u0435\u0433 \u0441\u0440\u0435\u0434\u0438 \u043f\u043e\u0441\u0442\u043e\u0432 \u0442\u043e\u0433\u043e \u0436\u0435 \u0431\u043b\u043e\u0433\u0430 \u0432 \u043b\u0435\u043d\u0442\u0435, \u0432 \u0434\u0440\u0443\u0433\u0438\u0445 \u043b\u0435\u043d\u0442\u0430\u0445 \u0438 \u0432 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e \u043e\u0442\u043a\u0440\u044b\u0442\u043e\u043c \u043f\u043e\u0441\u0442\u0435.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "\u0421\u043e\u043e\u0431\u0449\u0430\u0435\u0442 Android, \u0447\u0442\u043e \u044d\u0442\u043e \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 Tumblr, \u0447\u0442\u043e\u0431\u044b \u0432\u0445\u043e\u0434 \u0447\u0435\u0440\u0435\u0437 Google \u043c\u043e\u0433 \u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c \u0441 microG-RE \u0438\u043b\u0438 \u043c\u043e\u0434\u0443\u043b\u0435\u043c XSpoofSignatures. \u041e\u0431\u044b\u0447\u043d\u044b\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u044b Google Play \u044d\u0442\u043e \u0438\u0433\u043d\u043e\u0440\u0438\u0440\u0443\u044e\u0442. \u042d\u0442\u043e \u0437\u0430\u0434\u0430\u043d\u043e \u043f\u0440\u0438 \u043f\u0430\u0442\u0447\u0438\u043d\u0433\u0435. \u0427\u0442\u043e\u0431\u044b \u0443\u0431\u0440\u0430\u0442\u044c \u044d\u0442\u043e, \u043f\u0440\u043e\u043f\u0430\u0442\u0447\u0438\u0442\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0437\u0430\u043d\u043e\u0432\u043e \u0431\u0435\u0437 \u044d\u0442\u043e\u0433\u043e \u043f\u0430\u0442\u0447\u0430.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "\u0421\u043e\u043e\u0431\u0449\u0430\u0435\u0442 Android, \u0447\u0442\u043e \u044d\u0442\u043e \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 Tumblr, \u0447\u0442\u043e\u0431\u044b \u0432\u0445\u043e\u0434 \u0447\u0435\u0440\u0435\u0437 Google \u043c\u043e\u0433 \u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c \u0441 Morphe MicroG \u0438\u043b\u0438 \u043c\u043e\u0434\u0443\u043b\u0435\u043c XSpoofSignatures. \u041e\u0431\u044b\u0447\u043d\u044b\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u044b Google Play \u044d\u0442\u043e \u0438\u0433\u043d\u043e\u0440\u0438\u0440\u0443\u044e\u0442. \u042d\u0442\u043e \u0437\u0430\u0434\u0430\u043d\u043e \u043f\u0440\u0438 \u043f\u0430\u0442\u0447\u0438\u043d\u0433\u0435. \u0427\u0442\u043e\u0431\u044b \u0443\u0431\u0440\u0430\u0442\u044c \u044d\u0442\u043e, \u043f\u0440\u043e\u043f\u0430\u0442\u0447\u0438\u0442\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0437\u0430\u043d\u043e\u0432\u043e \u0431\u0435\u0437 \u044d\u0442\u043e\u0433\u043e \u043f\u0430\u0442\u0447\u0430.\037"
                 // Text posts only from blogs you follow
                 + "\u0422\u0435\u043a\u0441\u0442\u043e\u0432\u044b\u0435 \u043f\u043e\u0441\u0442\u044b \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0442 \u0431\u043b\u043e\u0433\u043e\u0432, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u0447\u0438\u0442\u0430\u0435\u0442\u0435\037"
                 // Text size
@@ -14215,8 +14215,8 @@ public final class L10nTranslations {
                 + "Yeniden a\u00e7mak i\u00e7in dokun.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "Bir g\u00f6nderinin alt\u0131ndaki etikete dokunmak, o blogun g\u00f6nderilerinde etiketi arar. Panoda, di\u011fer ak\u0131\u015flarda ve tek ba\u015f\u0131na a\u00e7\u0131lan bir g\u00f6nderide \u00e7al\u0131\u015f\u0131r.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "Android'e bunun orijinal Tumblr oldu\u011funu s\u00f6yler; b\u00f6ylece Google ile giri\u015f microG-RE veya XSpoofSignatures mod\u00fcl\u00fcyle \u00e7al\u0131\u015fabilir. Normal Google Play hizmetleri bunu yok sayar. Bu, yamalarken ayarland\u0131. Kald\u0131rmak i\u00e7in bu yama olmadan yeniden yamala.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "Android'e bunun orijinal Tumblr oldu\u011funu s\u00f6yler; b\u00f6ylece Google ile giri\u015f Morphe MicroG veya XSpoofSignatures mod\u00fcl\u00fcyle \u00e7al\u0131\u015fabilir. Normal Google Play hizmetleri bunu yok sayar. Bu, yamalarken ayarland\u0131. Kald\u0131rmak i\u00e7in bu yama olmadan yeniden yamala.\037"
                 // Text posts only from blogs you follow
                 + "Metin g\u00f6nderileri yaln\u0131zca takip etti\u011fin bloglardan\037"
                 // Text size
@@ -15578,8 +15578,8 @@ public final class L10nTranslations {
                 + "\u70b9\u6309\u5373\u53ef\u91cd\u65b0\u5f00\u542f.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "\u70b9\u6309\u5e16\u5b50\u4e0b\u65b9\u7684\u6807\u7b7e\u65f6\uff0c\u4f1a\u5728\u8be5\u535a\u5ba2\u7684\u5e16\u5b50\u4e2d\u641c\u7d22\u8fd9\u4e2a\u6807\u7b7e\u3002\u9002\u7528\u4e8e\u9996\u9875\u3001\u5176\u4ed6\u4fe1\u606f\u6d41\u548c\u5355\u72ec\u6253\u5f00\u7684\u5e16\u5b50.\037"
-                // Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "\u8ba9 Android \u8ba4\u4e3a\u8fd9\u662f\u539f\u7248 Tumblr\uff0c\u8fd9\u6837 Google \u767b\u5f55\u5c31\u80fd\u914d\u5408 microG-RE \u6216 XSpoofSignatures \u6a21\u5757\u4f7f\u7528\u3002\u539f\u88c5\u7684 Google Play \u670d\u52a1\u4f1a\u5ffd\u7565\u5b83\u3002\u8fd9\u662f\u4fee\u8865\u65f6\u8bbe\u5b9a\u7684\u3002\u5982\u9700\u79fb\u9664\uff0c\u8bf7\u53bb\u6389\u6b64\u8865\u4e01\u540e\u91cd\u65b0\u4fee\u8865.\037"
+                // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
+                + "\u8ba9 Android \u8ba4\u4e3a\u8fd9\u662f\u539f\u7248 Tumblr\uff0c\u8fd9\u6837 Google \u767b\u5f55\u5c31\u80fd\u914d\u5408 Morphe MicroG \u6216 XSpoofSignatures \u6a21\u5757\u4f7f\u7528\u3002\u539f\u88c5\u7684 Google Play \u670d\u52a1\u4f1a\u5ffd\u7565\u5b83\u3002\u8fd9\u662f\u4fee\u8865\u65f6\u8bbe\u5b9a\u7684\u3002\u5982\u9700\u79fb\u9664\uff0c\u8bf7\u53bb\u6389\u6b64\u8865\u4e01\u540e\u91cd\u65b0\u4fee\u8865.\037"
                 // Text posts only from blogs you follow
                 + "\u4ec5\u663e\u793a\u5df2\u5173\u6ce8\u535a\u5ba2\u7684\u6587\u5b57\u5e16\u5b50\037"
                 // Text size

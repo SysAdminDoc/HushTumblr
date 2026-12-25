@@ -158,7 +158,7 @@ Remove ad tracking permissions	移除广告跟踪权限
 Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.	Tumblr 无法再使用 Google 的广告 ID 权限或 Android 的广告服务。这是修补时设定的。如需恢复，请去掉此补丁后重新修补.
 Tumblr's access to the ad ID and Android's ad services is removed	Tumblr 对广告 ID 和 Android 广告服务的访问权限已移除
 Spoof signature for Google sign-in	为 Google 登录伪装签名
-Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.	让 Android 认为这是原版 Tumblr，这样 Google 登录就能配合 microG-RE 或 XSpoofSignatures 模块使用。原装的 Google Play 服务会忽略它。这是修补时设定的。如需移除，请去掉此补丁后重新修补.
+Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.	让 Android 认为这是原版 Tumblr，这样 Google 登录就能配合 Morphe MicroG 或 XSpoofSignatures 模块使用。原装的 Google Play 服务会忽略它。这是修补时设定的。如需移除，请去掉此补丁后重新修补.
 Tumblr's original signature is added to the app	已在应用中加入 Tumblr 的原始签名
 %1$s (%2$s to %3$s)	%1$s（从 %2$s 改为 %3$s）
 Your choice is saved, but this build doesn't include the patch for it.	你的选择已保存，但此安装包不包含对应的补丁.

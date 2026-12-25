@@ -158,7 +158,7 @@ Remove ad tracking permissions	광고 추적 권한 제거
 Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.	이제 Tumblr는 Google의 광고 ID 권한이나 Android의 광고 서비스를 사용할 수 없어요. 패치할 때 설정된 항목이에요. 되돌리려면 이 패치를 빼고 다시 패치하세요.
 Tumblr's access to the ad ID and Android's ad services is removed	Tumblr가 광고 ID와 Android 광고 서비스에 접근하지 못해요
 Spoof signature for Google sign-in	Google 로그인용 서명 위장
-Tells Android this is the original Tumblr, so Google sign-in can work with microG-RE or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.	이 앱이 원본 Tumblr라고 Android에 알려서 microG-RE나 XSpoofSignatures 모듈로 Google 로그인을 할 수 있게 해요. 기본 Google Play 서비스에는 효과가 없어요. 패치할 때 설정된 항목이에요. 없애려면 이 패치를 빼고 다시 패치하세요.
+Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.	이 앱이 원본 Tumblr라고 Android에 알려서 Morphe MicroG나 XSpoofSignatures 모듈로 Google 로그인을 할 수 있게 해요. 기본 Google Play 서비스에는 효과가 없어요. 패치할 때 설정된 항목이에요. 없애려면 이 패치를 빼고 다시 패치하세요.
 Tumblr's original signature is added to the app	Tumblr의 원본 서명이 앱에 추가됐어요
 %1$s (%2$s to %3$s)	%1$s(이전: %2$s, 변경: %3$s)
 Your choice is saved, but this build doesn't include the patch for it.	선택한 내용은 저장했지만, 이 빌드에는 해당 패치가 없어요.
