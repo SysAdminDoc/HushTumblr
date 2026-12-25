@@ -613,6 +613,9 @@ Couldn't save the length. Try again.	Impossible d'enregistrer la longueur. Rées
 # context: the Unfold long text switch on the Posts page, and its summary. Keep reading and View post are the labels Tumblr puts under a cut post; use the ones Tumblr shows in this language.
 Unfold long text	Déplier les longs textes
 Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.	Affiche les billets entiers au lieu de « Afficher davantage » ou « Voir le billet », ainsi que le texte complet des descriptions de blogs, des légendes de Tumblr TV et des aperçus de commentaires.
+# context: the Select post text switch on the Posts page, and its summary. Copy, share and translate are the buttons on Android's own text selection toolbar; the handles are the two markers at the ends of a selection.
+Select post text	Sélectionner le texte des billets
+Touch and hold a word in a post to select it, then drag the handles and copy, share or translate the text.	Appuyez longuement sur un mot d'un billet pour le sélectionner, puis faites glisser les poignées pour copier, partager ou traduire le texte.
 # context: the menu a long press on a video in a post opens, its clipboard label and the notes after a pick
 Share video link	Partager le lien de la vidéo
 Copy video link	Copier le lien de la vidéo

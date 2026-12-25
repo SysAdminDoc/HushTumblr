@@ -198,6 +198,7 @@ public final class SettingsBackup {
             Settings.COLLAPSE_LONG_POSTS,
             Settings.LONG_POSTS_SKIP_PHOTOS,
             Settings.UNFOLD_LONG_TEXT,
+            Settings.SELECT_POST_TEXT,
             Settings.NO_REPLY_KEYBOARD,
             Settings.REMEMBER_COMMENT_SORT,
             Settings.MUTE_ROOT_POSTS,

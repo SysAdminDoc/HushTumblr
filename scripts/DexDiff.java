@@ -313,7 +313,7 @@ public class DexDiff {
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
-            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 3));
+            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 3), Map.entry("postTextSelection", 3));
 
     /**
      * A start-call, next-call, sole-call or once-call line: its method reference, the next-call's
@@ -8674,6 +8674,46 @@ public class DexDiff {
         }
 
         /**
+         * Select post text. The gesture listener behind a post's text is the one subclass of the
+         * rule's [base] keeping a ClickableSpan and a view. Its static touch handling, taking the
+         * listener, the detector, the view and the event, asks [touch] first thing with the last
+         * three and returns the answer on true; its onLongPress asks [longPress] first thing with
+         * the touch down and returns at once on true. A clean target without that one listener has
+         * nothing to hook and its capability stays off.
+         */
+        void postTextSelection(Contract c) {
+            String touch = c.strings.get(0), longPress = c.strings.get(1), base = c.strings.get(2);
+            List<ClassDef> listeners = new ArrayList<>();
+            for (ClassDef cd : clean.classes.values()) {
+                if (cd.getType().startsWith(OWN) || !base.equals(cd.getSuperclass())) continue;
+                boolean span = false, view = false;
+                for (Field f : cd.getFields()) {
+                    span |= f.getType().equals("Landroid/text/style/ClickableSpan;");
+                    view |= f.getType().equals("Landroid/view/View;");
+                }
+                if (span && view) listeners.add(cd);
+            }
+            if (listeners.size() != 1) { capability(c.callee, false); return; }
+            String listener = listeners.get(0).getType();
+            List<Method> presses = new ArrayList<>(), touches = new ArrayList<>();
+            String touchShape = "(" + listener + "Landroid/view/GestureDetector;Landroid/view/View;Landroid/view/MotionEvent;)Z";
+            for (Method m : tumblrMethods()) {
+                if (!isStatic(m) && m.getDefiningClass().equals(listener) && m.getName().equals("onLongPress")
+                        && descriptor(m).equals("(Landroid/view/MotionEvent;)V")) presses.add(m);
+                if (isStatic(m) && descriptor(m).equals(touchShape)) touches.add(m);
+            }
+            Method pressed = unique(presses, "the long press of a post's text");
+            Method touched = unique(touches, "the touch handling of a post's text");
+            boolean found = pressed != null && touched != null;
+            if (found) {
+                Tail answered = (body, from) -> movesTo(get(body, from), firstRegister(get(body, from - 2)), Opcode.RETURN);
+                found = guardFirst(touched, touch, List.of(parameter(touched, 1), parameter(touched, 2), parameter(touched, 3)), 1, answered);
+                found &= guardFirst(pressed, longPress, List.of(parameter(pressed, 0)), 1, RETURN_NOTHING);
+            }
+            capability(c.callee, found);
+        }
+
+        /**
          * The field of [owner] that [body] keeps the view [id] names in: looked up with findViewById
          * right after the id is read, cast or not, and stored before its register holds anything
          * else. Null when the body reads the id other than once or doesn't keep the view so.
@@ -9245,6 +9285,7 @@ public class DexDiff {
                     case "blogHeaderImages": blogHeaderImages(c); break;
                     case "forYouTab": forYouTab(c); break;
                     case "dashboardTabRow": dashboardTabRow(c); break;
+                    case "postTextSelection": postTextSelection(c); break;
                     case "replyKeyboard": replyKeyboard(c); break;
                     case "storeButtons": storeButtons(c); break;
                     case "blazeButtons": blazeButtons(c); break;

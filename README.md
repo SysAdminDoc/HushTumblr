@@ -115,6 +115,7 @@ There are 80 patches.
 | `Start on another tab` | Opens Tumblr on the tab you pick instead of the dashboard when you start it from its icon. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Reveal allowed mature content` | Removes mature-content covers only when Tumblr explicitly allows them for the signed-in adult account. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one. |
 | `Sanitize sharing links` | Links you share or copy from Tumblr leave out the ?source=share tag Tumblr adds to them, and still open the same post or blog. On by default. Turn it off in Tumblr settings > HushTumblr > Privacy. |
+| `Select post text` | Touch and hold a word in a post to select its text, then copy, share or translate it. Links and taps work as before. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Share video links` | Long-press a video in a post to share or copy its direct link, or save the video to your phone. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Download all photos` | Adds a choice to the menu you get when you long-press a photo, to save every photo in the post at once. Can also save photos and videos to a folder you pick. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Quick tags` | Adds a row of your own tag sets to the screen where you tag a post or reblog, so one tap puts a whole set on it. It can also offer the asker's blog name when you answer an ask. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |

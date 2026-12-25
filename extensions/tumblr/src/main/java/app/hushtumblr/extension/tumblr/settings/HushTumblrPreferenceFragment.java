@@ -847,6 +847,11 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Unfold long text"),
                     L10n.t("Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews."),
                     SettingsIcons.POSTS);
+            // Read on each long press (SelectableText), so it needs no restart.
+            patchToggle(posts, context, build, PatchFamily.SELECT_POST_TEXT, Settings.SELECT_POST_TEXT,
+                    L10n.t("Select post text"),
+                    L10n.t("Touch and hold a word in a post to select it, then drag the handles and copy, share or translate the text."),
+                    SettingsIcons.POSTS);
             // Read as each notes screen opens (ReplyKeyboard), so it needs no restart.
             patchToggle(posts, context, build, PatchFamily.NO_REPLY_KEYBOARD, Settings.NO_REPLY_KEYBOARD,
                     L10n.t("Open replies without the keyboard"),

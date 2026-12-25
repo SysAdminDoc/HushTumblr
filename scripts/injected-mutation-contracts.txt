@@ -107,6 +107,7 @@ family|fillReaderName|Fill in Y/N|readerNameText
 family|darkSearchBarAndFollow|Dark search bar and Follow button|darkControls
 family|textSize|Text size|fontScale
 family|unfoldLongText|Unfold long text|longText
+family|selectPostText|Select post text|postTextSelection
 family|noReplyKeyboard|Open replies without the keyboard|replyKeyboard
 family|rememberCommentSort|Remember the comment sort|commentSortFlags
 
@@ -248,6 +249,9 @@ mutation|longTrailRows|longTrailRows|Lapp/hushtumblr/extension/tumblr/timeline/L
 # Unfold long text's five hooks (the author's cut, whether a post was opened, the blog description,
 # the Tumblr TV card's taps and the reply preview), then the post row composer, the post it reads,
 # the post card binder, a timeline item, the description view, the Tumblr TV card and the reply preview.
+# Select post text's two hooks (the post text's touch handling and its long press), then the class
+# its gesture listener extends.
+mutation|postTextSelection|postTextSelection|Lapp/hushtumblr/extension/tumblr/ui/SelectableText;->touch(Landroid/view/GestureDetector;Landroid/view/View;Landroid/view/MotionEvent;)Z|Lapp/hushtumblr/extension/tumblr/ui/SelectableText;->longPress(Landroid/view/MotionEvent;)Z|Landroid/view/GestureDetector$SimpleOnGestureListener;
 mutation|longText|longText|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->authorCut(Z)Z|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->opened(Z)Z|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->description(Landroid/widget/TextView;)V|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->tvCaption(Landroid/view/View;)V|Lapp/hushtumblr/extension/tumblr/timeline/LongText;->notePreview(Landroid/widget/TextView;)V|Lphg;|Ljr2;|Lmr2;|Lv0h;|Lcom/tumblr/ui/widget/ExpandableTextView;|Lcom/tumblr/videohub/view/VideoHubPostCardText;|Lcom/tumblr/ui/widget/TruncatingTextView;
 # Hide the side menu's five row hooks (Explore, Communities, Activity, TumblrMart, Go Premium), then
 # Home's label, which only the menu's builder reads, the four rows' labels and Go Premium's label,

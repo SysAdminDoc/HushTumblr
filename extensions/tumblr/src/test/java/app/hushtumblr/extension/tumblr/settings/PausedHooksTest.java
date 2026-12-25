@@ -126,6 +126,7 @@ import app.hushtumblr.extension.tumblr.ui.ReadableText;
 import app.hushtumblr.extension.tumblr.ui.ReadableTextTest;
 import app.hushtumblr.extension.tumblr.ui.ReaderName;
 import app.hushtumblr.extension.tumblr.ui.ReplyKeyboard;
+import app.hushtumblr.extension.tumblr.ui.SelectableTextForTests;
 import app.hushtumblr.extension.tumblr.ui.TagPress;
 import app.hushtumblr.extension.tumblr.ui.TextSizeForTests;
 import app.hushtumblr.extension.tumblr.ui.VideoFit;
@@ -456,6 +457,8 @@ public class PausedHooksTest {
         probes.put(Settings.MORE_IMAGES_PER_POST, Collections.singletonList(() -> MoreImages.imageBlocks(10) != 10));
         // An author's Keep reading cut and Tumblr's height cut both come off.
         probes.put(Settings.UNFOLD_LONG_TEXT, Arrays.asList(() -> !LongText.authorCut(true), () -> LongText.opened(false)));
+        // A long press on a word in a post's paragraph selects it.
+        probes.put(Settings.SELECT_POST_TEXT, Collections.singletonList(SelectableTextForTests::aLongPressSelects));
         // A post's notes are told not to focus their reply box.
         probes.put(Settings.NO_REPLY_KEYBOARD, Collections.singletonList(() -> !ReplyKeyboard.focus(1)));
         // Tumblr's flag that opens every post's replies on its default sort answers off.

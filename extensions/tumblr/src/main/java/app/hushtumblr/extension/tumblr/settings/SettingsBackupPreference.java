@@ -629,6 +629,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_collapse_long_posts": return L10n.t("Collapse long posts");
             case "hushtumblr_long_posts_skip_photos": return L10n.t("Don't count photos");
             case "hushtumblr_unfold_long_text": return L10n.t("Unfold long text");
+            case "hushtumblr_select_post_text": return L10n.t("Select post text");
             case "hushtumblr_no_reply_keyboard": return L10n.t("Open replies without the keyboard");
             case "hushtumblr_remember_comment_sort": return L10n.t("Remember the comment sort");
             case "hushtumblr_mute_root_posts": return L10n.t("Mute posts locally");

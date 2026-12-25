@@ -57,6 +57,8 @@ public final class SettingsStatus {
     public static boolean longPostExpand() { return false; }
     public static boolean unfoldLongText() { return false; }
     public static boolean longText() { return false; }
+    public static boolean selectPostText() { return false; }
+    public static boolean postTextSelection() { return false; }
     public static boolean noReplyKeyboard() { return false; }
     public static boolean replyKeyboard() { return false; }
     public static boolean rememberCommentSort() { return false; }

@@ -202,6 +202,7 @@ public class SettingsNavigationTest {
                 {Settings.TEXT_POSTS_ONLY_FOLLOWED, "Feed"},
                 {Settings.HIDE_COMMUNITY_TEXT_POSTS, "Feed"},
                 {Settings.UNFOLD_LONG_TEXT, "Posts"},
+                {Settings.SELECT_POST_TEXT, "Posts"},
                 {Settings.HIDE_JOIN_BUTTONS, "Posts"},
                 {Settings.ONE_NOTES_COUNT, "Posts"},
                 {Settings.HIDE_SIDE_MENU, "Interface"},

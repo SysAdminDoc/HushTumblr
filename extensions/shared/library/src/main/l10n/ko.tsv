@@ -613,6 +613,9 @@ Couldn't save the length. Try again.	길이를 저장하지 못했어요. 다시
 # context: the Unfold long text switch on the Posts page, and its summary. Keep reading and View post are the labels Tumblr puts under a cut post; use the ones Tumblr shows in this language.
 Unfold long text	긴 텍스트 펼치기
 Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.	‘계속 보기’나 ‘View post’ 대신 포스트 전체를 보여 줘요. 블로그 설명, Tumblr TV 캡션, 댓글 미리보기도 전체 텍스트로 보여 줘요.
+# context: the Select post text switch on the Posts page, and its summary. Copy, share and translate are the buttons on Android's own text selection toolbar; the handles are the two markers at the ends of a selection.
+Select post text	포스트 텍스트 선택
+Touch and hold a word in a post to select it, then drag the handles and copy, share or translate the text.	포스트의 단어를 길게 눌러 선택한 다음, 핸들을 드래그해 텍스트를 복사하거나 공유하거나 번역할 수 있어요.
 # context: the menu a long press on a video in a post opens, its clipboard label and the notes after a pick
 Share video link	동영상 링크 공유
 Copy video link	동영상 링크 복사

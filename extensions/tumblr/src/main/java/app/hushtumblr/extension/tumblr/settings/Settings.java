@@ -111,6 +111,12 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_remember_comment_sort", FALSE, true);
     /** Unfold long text (#24). Read as each post, description and caption is bound, so it needs no restart. */
     public static final BooleanSetting UNFOLD_LONG_TEXT = new BooleanSetting("hushtumblr_unfold_long_text", FALSE);
+    /**
+     * Touching and holding a word in a post selects it with Android's handles and toolbar
+     * ({@link app.hushtumblr.extension.tumblr.ui.SelectableText}). Read on each long press, so it
+     * needs no restart.
+     */
+    public static final BooleanSetting SELECT_POST_TEXT = new BooleanSetting("hushtumblr_select_post_text", FALSE);
     public static final BooleanSetting SHOW_POST_TIMESTAMPS = new BooleanSetting("hushtumblr_show_post_timestamps", FALSE);
     public static final BooleanSetting WORDS_CURRENT_TEXT = new BooleanSetting("hushtumblr_words_current_text", TRUE);
     public static final BooleanSetting WORDS_REBLOG_TRAIL = new BooleanSetting("hushtumblr_words_reblog_trail", TRUE);
