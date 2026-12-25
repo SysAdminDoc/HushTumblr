@@ -142,11 +142,14 @@ HushTumblr collects nothing and has no server. The release check is off until yo
 
 ## Help
 
-- **Android won't install it.** Uninstall stock Tumblr first. Check any Work Profile, Dual Apps, Second space or other user profile on the phone too, because a copy signed with a different key in another profile also blocks installation. Updating a patched copy needs the same signing key.
+- **Android won't install it.** Uninstall stock Tumblr first. Check any Work Profile, Samsung Secure Folder, Android's Private Space, Dual Apps, Second space or other user profile on the phone too. A second Tumblr can hide in any of them, and one signed with a different key blocks installation. Updating a patched copy needs the same signing key.
 - **A Tumblr someone else patched.** A ready-made HushTumblr APK from another site is signed with that site's key, so Morphe Manager can't update it. To move to your own build, tap **Export settings** under Pause, backup and diagnostics, uninstall that copy, then install yours and import the file.
-- **Android blocks an unverified developer.** On phones where Android Developer Verification is active, enable Google's one-time Advanced flow under Android's **Developer options** (it has a 24-hour wait; keep it enabled so future updates install), or install the patched APK over ADB (`adb install`), which isn't subject to the check.
+- **Android blocks an unverified developer.** On phones where Android Developer Verification is active, enable Google's one-time Advanced flow under Android's **Developer options** (it has a 24-hour wait, and leaving it on lets future updates install), or install the patched APK over ADB (`adb install`), which isn't subject to the check.
 - **Morphe Manager says the APK isn't supported.** It has to be the Tumblr 47.7.0.108 `.apkm` bundle with version code 1470700108.
+- **Morphe Manager says "Unable to find explicit activity class".** Manager shows that when its own install step fails. Report it on [Morphe Manager's tracker](https://github.com/MorpheApp/morphe-manager/issues).
+- **Patching fails with patches from more than one source.** Patch Tumblr with one source at a time. A patch from one source can change the code another source's patch looks for, and then patching stops.
 - **A switch seems to do nothing.** Feed filters work as pages load, so scroll or refresh. Tracking and ad changes wait for Tumblr to restart.
+- **"Something went wrong" when Tumblr opens, or you get logged out.** Tumblr has acknowledged both as bugs in its own app, so they happen without the patches too.
 - **A second Tumblr next to the regular one.** Turn on Expert mode in Morphe Manager and pick Morphe's Clone app patch along with HushTumblr's. Keep its `updatePermissions` and `updateProviders` options on. The copy installs beside your regular Tumblr under its own package name. Sign in to it with your email. `Fix push notifications` only works in the regular app, so don't count on notifications in the copy.
 - **Anything else.** [Open an issue](https://github.com/SysAdminDoc/HushTumblr/issues/new/choose) with your HushTumblr and Tumblr versions.
 
