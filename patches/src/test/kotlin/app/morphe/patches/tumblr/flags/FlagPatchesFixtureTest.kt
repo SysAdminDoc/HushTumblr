@@ -91,21 +91,34 @@ class FlagPatchesFixtureTest {
     }
 
     /**
-     * Hide ads stops the full-screen ad Tumblr shows on opening a blog through two flags it claims in
-     * the extension's table. In each declared build, Tumblr's interstitial manager hands each flag to
-     * its feature check, tests the answer at once, and only on false logs the line for that flag and
-     * returns: the first ends the show method before it asks for or shows an ad, the second ends the
-     * route that blog opens from notifications, messages and notes take into it. The cooldown flag is
-     * left to Tumblr, since off it ends the wait between two ads.
+     * Hide ads stops the full-screen ad Tumblr shows on opening a blog or a post through three flags
+     * it claims in the extension's table. In each declared build, Tumblr's interstitial manager hands
+     * each flag to its feature check, tests the answer at once, and only on false logs the line for
+     * that flag and returns: the first ends the show method before it asks for or shows an ad, the
+     * other two end the routes a blog and a post opened from notifications, messages and notes take
+     * into it. The cooldown flag and the cap on a shown ad are left to Tumblr, since off they only
+     * take a limit away, and the show method reads the cap only past its own flag's test.
      */
     @Test
-    fun `Hide ads stops the full-screen ad on opening a blog`() {
+    fun `Hide ads stops the full-screen ad on opening a blog or a post`() {
         val claimed = claimedFlags()
         assertFalse("the cooldown flag is left to Tumblr", "INTERSTITIAL_ADS_CLIENT_COOLDOWN" in claimed)
+        assertFalse("the cap on a shown ad is left to Tumblr", "INTERSTITIAL_ADS_CAP_ON_PRESENTATION" in claimed)
         val gates = mapOf(
             "MAKE_NIMBUS_INTERSTITIAL_CLIENT_AD_REQUESTS" to "Interstitial Ad - Skipping: flag off",
             "INTERSTITIAL_ADS_BLOG_OPENING_TRIGGERS" to "Interstitial Ad - Skipping: blog opening triggers flag off",
+            "INTERSTITIAL_ADS_POST_OPEN_TRIGGER" to "Interstitial Ad - Skipping: post open trigger flag off",
         )
+        for (build in Fixtures.declaredBuilds()) {
+            val feature = featureEnum(build)
+            val manager = FixtureDex.methodsWhere(build, { true }) { "Interstitial Ad - Skipping: flag off" in it.strings() }
+                .single().instructionList()
+            val skipped = manager.indexOfFirst { it.stringRef() == "Interstitial Ad - Skipping: flag off" }
+            val cap = manager.indexOfFirst { instruction ->
+                instruction.fieldRef()?.let { it.definingClass == feature.type && it.name == "INTERSTITIAL_ADS_CAP_ON_PRESENTATION" } == true
+            }
+            assertTrue("${build.name}: the show method reads the cap before its own flag's skip", cap < 0 || cap > skipped)
+        }
         for (build in Fixtures.declaredBuilds()) {
             val feature = featureEnum(build)
             for ((flag, skipped) in gates) {

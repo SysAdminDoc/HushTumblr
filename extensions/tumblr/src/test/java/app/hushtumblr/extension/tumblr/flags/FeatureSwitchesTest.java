@@ -27,6 +27,8 @@ import java.util.List;
 import app.hushtumblr.extension.shared.SettingsContextRule;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
 import app.hushtumblr.extension.shared.settings.BooleanSetting;
+import app.hushtumblr.extension.shared.settings.HushTumblrPause;
+import app.hushtumblr.extension.shared.settings.PauseForTests;
 import app.hushtumblr.extension.tumblr.privacy.SdkStartup;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.PatchFamilyForTests;
@@ -137,26 +139,37 @@ public class FeatureSwitchesTest {
     }
 
     /**
-     * Hide ads answers off for the full-screen ad's two flags: the one Tumblr's interstitial manager
-     * checks before it asks for or shows an ad, and the one that lets a blog opened from a
-     * notification, a message or the notes reach that manager. The cooldown flag stays Tumblr's,
-     * since off it ends the wait between two ads.
+     * Hide ads answers off for the full-screen ad's three flags: the one Tumblr's interstitial
+     * manager checks before it asks for or shows an ad, and the two that let a blog or a post
+     * opened from a notification, a message or the notes reach that manager. Off or paused, each
+     * keeps Tumblr's answer. The cooldown and the cap on a shown ad stay Tumblr's, since off they
+     * only take a limit away.
      */
     @Test
     public void hideAdsTurnsTheFullScreenAdOff() {
         try {
             PatchFamilyForTests.inBuild(EnumSet.allOf(PatchFamily.class));
-            for (String flag : new String[] {"MAKE_NIMBUS_INTERSTITIAL_CLIENT_AD_REQUESTS", "INTERSTITIAL_ADS_BLOG_OPENING_TRIGGERS"}) {
+            for (String flag : new String[] {"MAKE_NIMBUS_INTERSTITIAL_CLIENT_AD_REQUESTS",
+                    "INTERSTITIAL_ADS_BLOG_OPENING_TRIGGERS", "INTERSTITIAL_ADS_POST_OPEN_TRIGGER"}) {
                 Settings.HIDE_ADS.save(true);
                 assertFalse(flag + " with Hide ads on", FeatureSwitches.isEnabled(flag(flag), true));
+                FeatureSwitches.resetForTests();
+                PauseForTests.pause(HushTumblrPause.Reason.SWITCH);
+                try {
+                    assertTrue(flag + " paused", FeatureSwitches.isEnabled(flag(flag), true));
+                } finally {
+                    PauseForTests.resume();
+                }
                 Settings.HIDE_ADS.save(false);
                 FeatureSwitches.resetForTests();
                 assertTrue(flag + " with Hide ads off", FeatureSwitches.isEnabled(flag(flag), true));
                 assertFalse(flag + " Tumblr had off", FeatureSwitches.isEnabled(flag(flag), false));
             }
             Settings.HIDE_ADS.save(true);
-            assertNull(FeatureSwitches.claimOn("INTERSTITIAL_ADS_CLIENT_COOLDOWN"));
-            assertTrue(FeatureSwitches.isEnabled(flag("INTERSTITIAL_ADS_CLIENT_COOLDOWN"), true));
+            for (String limit : new String[] {"INTERSTITIAL_ADS_CLIENT_COOLDOWN", "INTERSTITIAL_ADS_CAP_ON_PRESENTATION"}) {
+                assertNull(limit, FeatureSwitches.claimOn(limit));
+                assertTrue(limit, FeatureSwitches.isEnabled(flag(limit), true));
+            }
         } finally {
             Settings.HIDE_ADS.resetToDefault();
             PatchFamilyForTests.inBuild(null);
