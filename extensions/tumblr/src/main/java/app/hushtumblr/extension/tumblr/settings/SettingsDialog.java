@@ -461,6 +461,9 @@ public final class SettingsDialog extends DialogFragment {
         });
         search.setOnEditorActionListener((view, action, event) -> {
             if (action != android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) return false;
+            // Search ends the typing: without the focus, a rotation doesn't hand the field back
+            // as if the user were still in it.
+            search.clearFocus();
             hideKeyboard();
             return true;
         });
