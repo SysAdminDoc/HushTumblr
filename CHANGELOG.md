@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* The patches are built on Morphe patcher 2.9.2 now, so they need Morphe Manager 2.13.0 or newer.
+
 ## 0.0.14 (2026-12-26)
 
 * The patches move from 47.5.0.107 to Tumblr 47.7.0.108, the newest release. Every patch applies to it, so that's the version to patch.
