@@ -879,3 +879,6 @@ Enter valid Tumblr blog names, one a line.	Wpisz prawidłowe nazwy blogów Tumbl
 Blogs saved	Zapisano blogi
 The list is empty. Tap to add blog names.	Lista jest pusta. Stuknij, aby dodać nazwy blogów.
 Always shows reblogs from: %1$s	Zawsze pokazuje reblogi z: %1$s
+# context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
+Footer buttons on the right	Przyciski pod postem po prawej
+Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	Grupuje przyciski odpowiedzi, reblogu i polubienia po prawej stronie paska pod postami, jak w starszych wersjach Tumblra, zamiast rozkładać je na całą szerokość.

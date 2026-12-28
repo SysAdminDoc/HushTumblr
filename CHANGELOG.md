@@ -3,6 +3,7 @@
 ## Unreleased
 
 * The patches are built on Morphe patcher 2.9.2 now, so they need Morphe Manager 2.13.0 or newer.
+* New **Footer buttons on the right** patch, with its switch on the Posts page and off to start. Tumblr spreads the reply, reblog and like buttons across the footer under a post. With this on they sit together at the right beside save and share, the way older Tumblr versions had them, and every button still works the same. It takes effect once Tumblr restarts.
 
 ## 0.0.14 (2026-12-26)
 

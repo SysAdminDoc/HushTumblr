@@ -868,3 +868,6 @@ Enter valid Tumblr blog names, one a line.	有効なTumblrのブログ名を1行
 Blogs saved	ブログを保存しました
 The list is empty. Tap to add blog names.	リストは空です。タップしてブログ名を追加できます.
 Always shows reblogs from: %1$s	リブログを常に表示するブログ: %1$s
+# context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
+Footer buttons on the right	フッターのボタンを右に寄せる
+Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	投稿の下のフッターにある返信、リブログ、「スキ!」のボタンを、横いっぱいに広げずに、以前のTumblrのように右側にまとめて表示します.

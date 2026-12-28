@@ -868,3 +868,6 @@ Enter valid Tumblr blog names, one a line.	올바른 Tumblr 블로그 이름을 
 Blogs saved	블로그 저장됨
 The list is empty. Tap to add blog names.	목록이 비어 있어요. 탭해서 블로그 이름을 추가하세요.
 Always shows reblogs from: %1$s	리블로그를 항상 표시하는 블로그: %1$s
+# context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
+Footer buttons on the right	푸터 버튼을 오른쪽으로
+Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	포스트 아래 푸터의 댓글, 리블로그, 좋아요 버튼을 가로로 흩어 놓지 않고 예전 Tumblr처럼 오른쪽에 모아 보여 줘요.

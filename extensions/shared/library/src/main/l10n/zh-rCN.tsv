@@ -868,3 +868,6 @@ Enter valid Tumblr blog names, one a line.	请输入有效的 Tumblr 博客名�
 Blogs saved	博客已保存
 The list is empty. Tap to add blog names.	列表为空。点按可添加博客名称.
 Always shows reblogs from: %1$s	始终显示以下博客的转发：%1$s
+# context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
+Footer buttons on the right	底部按钮靠右
+Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	将帖子底部的回复、转发和喜欢按钮集中在右侧，像旧版 Tumblr 那样，而不是铺满整行.

@@ -108,6 +108,7 @@ public enum PatchFamily {
     HIDE_COMMENT_BUTTON(FamilyNames.HIDE_COMMENT_BUTTON, "hideCommentButton", null, Settings.HIDE_COMMENT_BUTTON),
     HIDE_SHARE_BUTTON(FamilyNames.HIDE_SHARE_BUTTON, "hideShareButton", null, Settings.HIDE_SHARE_BUTTON),
     HIDE_SAVE_BUTTON(FamilyNames.HIDE_SAVE_BUTTON, "hideSaveButton", null, Settings.HIDE_SAVE_BUTTON),
+    FOOTER_BUTTONS_RIGHT(FamilyNames.FOOTER_BUTTONS_RIGHT, "footerButtonsRight", null, Settings.FOOTER_BUTTONS_RIGHT),
     /** One hook, with a switch for each tab's badge. */
     HIDE_UNREAD_DOTS(FamilyNames.HIDE_UNREAD_DOTS, "hideUnreadDots", null, Settings.HIDE_DASHBOARD_COUNT,
             Settings.HIDE_COMMUNITIES_COUNT, Settings.HIDE_NOTIFICATIONS_COUNT),
@@ -250,7 +251,7 @@ public enum PatchFamily {
 
     /** The families the Posts page holds. The page and its home row both read this. */
     static final Set<PatchFamily> POSTS_PAGE = Collections.unmodifiableSet(EnumSet.of(HIDE_SAVE_BUTTON,
-            HIDE_SHARE_BUTTON, HIDE_COMMENT_BUTTON, HIDE_REBLOG_BUTTON, HIDE_LIKE_BUTTON, HIDE_NOTE_COUNTS, HIDE_FOLLOW_BUTTON,
+            FOOTER_BUTTONS_RIGHT, HIDE_SHARE_BUTTON, HIDE_COMMENT_BUTTON, HIDE_REBLOG_BUTTON, HIDE_LIKE_BUTTON, HIDE_NOTE_COUNTS, HIDE_FOLLOW_BUTTON,
             HIDE_HASHTAGS, TAG_BLOG_SEARCH, SHOW_POST_TIMESTAMPS, VISIBLE_ALT_TEXT, SHARE_VIDEO_LINKS, SAVE_ALL_PHOTOS, QUICK_TAGS, SHARPER_IMAGES,
             COLLAPSE_LONG_POSTS, UNFOLD_LONG_TEXT, SELECT_POST_TEXT, NO_REPLY_KEYBOARD, REMEMBER_COMMENT_SORT, OPEN_EXACT_REBLOG,
             REVEAL_ALLOWED_MATURE_CONTENT, SHOW_MUTUAL_MARKERS));
@@ -342,6 +343,7 @@ public enum PatchFamily {
         COMMENT_BUTTON(HIDE_COMMENT_BUTTON, "commentButton", "Hide the comment button"),
         SHARE_BUTTON(HIDE_SHARE_BUTTON, "shareButton", "Hide the share button"),
         SAVE_BUTTON(HIDE_SAVE_BUTTON, "saveButton", "Hide the Save button"),
+        FOOTER_LAYOUT(FOOTER_BUTTONS_RIGHT, "footerLayout", "Footer buttons on the right"),
         UNREAD_DOTS(HIDE_UNREAD_DOTS, "unreadDots", "Hide unread dots"),
         REBLOG_POSTS(HIDE_REBLOGS, "reblogPosts", "Hide reblogs"),
         OWN_REBLOG_POSTS(HIDE_OWN_REBLOGS, "ownReblogPosts", "Hide your own reblogs"),

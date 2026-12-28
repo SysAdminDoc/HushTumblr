@@ -870,3 +870,6 @@ Enter valid Tumblr blog names, one a line.	Masukkan nama blog Tumblr yang valid,
 Blogs saved	Blog disimpan
 The list is empty. Tap to add blog names.	Daftar kosong. Ketuk untuk menambahkan nama blog.
 Always shows reblogs from: %1$s	Selalu menampilkan reblog dari: %1$s
+# context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
+Footer buttons on the right	Tombol bawah postingan di kanan
+Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	Mengelompokkan tombol balas, reblog, dan suka di sisi kanan bagian bawah postingan, seperti di versi Tumblr lama, alih-alih menyebarkannya di sepanjang baris.

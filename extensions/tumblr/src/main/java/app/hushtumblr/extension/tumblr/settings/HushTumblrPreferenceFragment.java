@@ -921,6 +921,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             patchToggle(posts, context, build, PatchFamily.HIDE_SAVE_BUTTON, Settings.HIDE_SAVE_BUTTON,
                     L10n.t("Hide the Save button"), L10n.t("Takes the Save button out of the footer under posts, "
                         + "when Tumblr shows one."), SettingsIcons.BLOCK);
+            patchToggle(posts, context, build, PatchFamily.FOOTER_BUTTONS_RIGHT, Settings.FOOTER_BUTTONS_RIGHT,
+                    L10n.t("Footer buttons on the right"), L10n.t("Groups the reply, reblog and like buttons together "
+                        + "at the right of the footer under posts, the way older Tumblr versions did, instead of "
+                        + "spreading them across it."), SettingsIcons.POSTS);
         }
 
         // Tabs, buttons, prompts and pop-ups. A switch that answers one of Tumblr's own feature flags is

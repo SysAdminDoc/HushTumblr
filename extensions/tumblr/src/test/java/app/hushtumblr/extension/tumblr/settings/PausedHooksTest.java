@@ -128,6 +128,7 @@ import app.hushtumblr.extension.tumblr.ui.ReadableTextTest;
 import app.hushtumblr.extension.tumblr.ui.ReaderName;
 import app.hushtumblr.extension.tumblr.ui.ReplyKeyboard;
 import app.hushtumblr.extension.tumblr.ui.NameBadges;
+import app.hushtumblr.extension.tumblr.ui.FooterButtons;
 import app.hushtumblr.extension.tumblr.ui.FilteredCoverTags;
 import app.hushtumblr.extension.tumblr.ui.SelectableTextForTests;
 import app.hushtumblr.extension.tumblr.ui.TagPress;
@@ -366,6 +367,10 @@ public class PausedHooksTest {
                 Collections.singletonList(() -> PostFooterForTests.askedAfresh(PostFooter::hideShareButton)));
         probes.put(Settings.HIDE_SAVE_BUTTON,
                 Collections.singletonList(() -> PostFooterForTests.askedAfresh(PostFooter::hideSaveButton)));
+        // The footer row is packed against its right edge, and reply, reblog and like lose their share.
+        Object start = new Object(), end = new Object(), weighted = new Object(), plain = new Object();
+        probes.put(Settings.FOOTER_BUTTONS_RIGHT, Arrays.asList(() -> FooterButtons.arrangement(start, end) == end,
+                () -> FooterButtons.width(weighted, plain) == plain));
         // The bottom bar gets no unread badge to pop in on that switch's tab.
         probes.put(Settings.HIDE_DASHBOARD_COUNT, Collections.singletonList(BottomBarForTests::hidesTheDashboardCount));
         probes.put(Settings.HIDE_COMMUNITIES_COUNT, Collections.singletonList(BottomBarForTests::hidesTheCommunitiesCount));

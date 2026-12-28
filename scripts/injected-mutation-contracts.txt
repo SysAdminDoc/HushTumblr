@@ -111,6 +111,7 @@ family|textSize|Text size|fontScale
 family|unfoldLongText|Unfold long text|longText
 family|selectPostText|Select post text|postTextSelection
 family|hideNameBadges|Hide badges beside names|nameBadges
+family|footerButtonsRight|Footer buttons on the right|footerLayout
 family|showFilteredPostTags|Show tags on filtered posts|filteredCoverTags
 family|noReplyKeyboard|Open replies without the keyboard|replyKeyboard
 family|rememberCommentSort|Remember the comment sort|commentSortFlags
@@ -266,6 +267,7 @@ mutation|postTextSelection|postTextSelection|Lapp/hushtumblr/extension/tumblr/ui
 # Hide badges beside names' question, asked first in the badge helper's list and its header check,
 # then a blog's badges and the limit on their pictures, the two kept types the helper takes.
 mutation|nameBadges|nameBadges|Lapp/hushtumblr/extension/tumblr/ui/NameBadges;->hidden()Z|Lcom/tumblr/rumblr/model/premiumold/TumblrmartAccessories;|Lcom/tumblr/rumblr/model/premiumold/InteractionBadgeIconLimit;
+mutation|footerLayout|footerLayout|Lapp/hushtumblr/extension/tumblr/ui/FooterButtons;->arrangement(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;|Lapp/hushtumblr/extension/tumblr/ui/FooterButtons;->width(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;|Arrangement#Start|Arrangement#End
 # Show tags on filtered posts' two hooks (the list, then putting it on the card), then the holder a
 # filtered post's cover binder takes and the cover card it fills, both kept names.
 mutation|filteredCoverTags|filteredCoverTags|Lapp/hushtumblr/extension/tumblr/ui/FilteredCoverTags;->line(Ljava/util/List;Ljava/lang/String;)Ljava/lang/CharSequence;|Lapp/hushtumblr/extension/tumblr/ui/FilteredCoverTags;->show(Landroid/view/View;Ljava/lang/CharSequence;)V|Lcom/tumblr/ui/widget/graywater/viewholder/FilteringCardViewHolder;|Lcom/tumblr/ui/widget/FilteringCard;

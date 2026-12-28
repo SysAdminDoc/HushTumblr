@@ -870,3 +870,6 @@ Enter valid Tumblr blog names, one a line.	Her satıra bir tane olacak şekilde 
 Blogs saved	Bloglar kaydedildi
 The list is empty. Tap to add blog names.	Liste boş. Blog adları eklemek için dokunun.
 Always shows reblogs from: %1$s	Yeniden bloglamaları her zaman gösterilenler: %1$s
+# context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
+Footer buttons on the right	Alt düğmeler sağda
+Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	Yanıt, RB ve beğeni düğmelerini gönderilerin altındaki satıra yaymak yerine eski Tumblr sürümlerindeki gibi sağda bir arada gösterir.

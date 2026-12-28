@@ -467,6 +467,14 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_save_button", FALSE, true);
 
     /**
+     * The footer under posts packs its buttons together at its right edge instead of spreading
+     * reply, reblog and like across it ({@link app.hushtumblr.extension.tumblr.ui.FooterButtons}).
+     * Off to start.
+     */
+    public static final BooleanSetting FOOTER_BUTTONS_RIGHT =
+            new BooleanSetting("hushtumblr_footer_buttons_right", FALSE, true);
+
+    /**
      * The bottom bar's Dashboard tab doesn't show its unread count
      * ({@link app.hushtumblr.extension.tumblr.ui.BottomBar}). Off to start.
      */
