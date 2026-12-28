@@ -405,6 +405,7 @@ public class PausedHooksTest {
         probes.put(Settings.TEXT_POSTS_ONLY_FOLLOWED, Collections.singletonList(TimelineItems::aDashboardLosesAnUnfollowedTextPost));
         // A dashboard page with a text post in a community comes back without it.
         probes.put(Settings.HIDE_COMMUNITY_TEXT_POSTS, Collections.singletonList(TimelineItems::aDashboardLosesACommunityTextPost));
+        probes.put(Settings.HIDE_ASKS, Collections.singletonList(TimelineItems::aDashboardLosesAnAsk));
         // A page with a post holding the saved word comes back without it. The word is saved here,
         // with the context and unpaused; paused, the list answers empty like a switch answers off.
         TextSettings.HIDDEN_WORDS.save(TimelineItems.PROBE_WORD);

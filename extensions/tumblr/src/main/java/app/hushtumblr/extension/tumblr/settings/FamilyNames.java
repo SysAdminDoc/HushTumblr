@@ -103,6 +103,7 @@ public final class FamilyNames {
     public static final String HIDE_VIDEO_POSTS = "Hide video posts";
     public static final String HIDE_PHOTO_POSTS = "Hide photo posts";
     public static final String HIDE_TEXT_POSTS = "Hide text posts";
+    public static final String HIDE_ASKS = "Hide asks";
     public static final String HIDE_POSTS_WITH_WORDS = "Hide posts with these words";
     public static final String HIDE_FILTERED_POSTS = "Hide filtered posts";
     public static final String SHOW_FILTERED_POST_TAGS = "Show tags on filtered posts";

@@ -873,3 +873,6 @@ Always shows reblogs from: %1$s	Yeniden bloglamaları her zaman gösterilenler: 
 # context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
 Footer buttons on the right	Alt düğmeler sağda
 Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	Yanıt, RB ve beğeni düğmelerini gönderilerin altındaki satıra yaymak yerine eski Tumblr sürümlerindeki gibi sağda bir arada gösterir.
+# context: the Hide asks switch on the Feed page, and its summary. An ask is Tumblr's question feature: a question sent to a blog that the blog answers in a post. Use the word for asks and questions the Tag the asker rows use.
+Hide asks	Soruları gizle
+Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, search and your inbox still show them.	Yanıtlanmış soruları ve onların RB'lerini panondan kaldırır. Bloglar, etiketler, arama ve gelen kutun onları göstermeye devam eder.

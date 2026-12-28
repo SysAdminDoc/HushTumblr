@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 89 patches.
+There are 90 patches.
 
 | Patch | What it does |
 |---|---|
@@ -93,6 +93,7 @@ There are 89 patches.
 | `Hide suggested tags` | Takes the tags Tumblr suggests you follow out of your dashboard and other feeds, along with their headings. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Hide the followed tags row` | Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately? Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Hide text posts` | Takes text posts out of your dashboard and other feeds as each page loads. A post with no pictures or video, its reblog trail included, counts as a text post. Two more switches keep text posts on your dashboard only from blogs you follow and communities you're in, or take text posts in communities off it. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
+| `Hide asks` | Takes answered asks, and reblogs of them, out of your dashboard as each page loads. Blogs, tags, search and your inbox still show them. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Hide the Communities tab` | Takes the Communities tab out of the bottom bar and stops the Communities tips in the post editor. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide the Explore tab` | Takes the Explore and search button off the bottom bar. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide the Follow button` | Takes the Follow button out of the header of posts from blogs you don't follow yet. Another switch takes the Join button off community posts in your feeds. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |

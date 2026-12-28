@@ -4,6 +4,7 @@
 
 * The patches are built on Morphe patcher 2.9.2 now, so they need Morphe Manager 2.13.0 or newer.
 * New **Footer buttons on the right** patch, with its switch on the Posts page and off to start. Tumblr spreads the reply, reblog and like buttons across the footer under a post. With this on they sit together at the right beside save and share, the way older Tumblr versions had them, and every button still works the same. It takes effect once Tumblr restarts.
+* New **Hide asks** patch, with its switch on the Feed page and off to start. Answered asks leave your dashboard as each page loads, and so do reblogs of them. Blogs, tags, search and your inbox still show them.
 
 ## 0.0.14 (2026-12-26)
 

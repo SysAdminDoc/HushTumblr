@@ -871,3 +871,6 @@ Always shows reblogs from: %1$s	リブログを常に表示するブログ: %1$s
 # context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
 Footer buttons on the right	フッターのボタンを右に寄せる
 Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	投稿の下のフッターにある返信、リブログ、「スキ!」のボタンを、横いっぱいに広げずに、以前のTumblrのように右側にまとめて表示します.
+# context: the Hide asks switch on the Feed page, and its summary. An ask is Tumblr's question feature: a question sent to a blog that the blog answers in a post. Use the word for asks and questions the Tag the asker rows use.
+Hide asks	質問を非表示
+Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, search and your inbox still show them.	回答済みの質問とそのリブログをダッシュボードから取り除きます。ブログ、タグ、検索、受信箱には引き続き表示されます.

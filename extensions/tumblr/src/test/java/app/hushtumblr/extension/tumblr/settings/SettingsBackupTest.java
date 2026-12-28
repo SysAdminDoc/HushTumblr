@@ -323,6 +323,7 @@ public class SettingsBackupTest {
                 Settings.HIDE_TEXT_POSTS,
                 Settings.TEXT_POSTS_ONLY_FOLLOWED,
                 Settings.HIDE_COMMUNITY_TEXT_POSTS,
+                Settings.HIDE_ASKS,
                 Settings.HIDE_POSTS_WITH_WORDS,
                 Settings.WORDS_CURRENT_TEXT,
                 Settings.WORDS_REBLOG_TRAIL,

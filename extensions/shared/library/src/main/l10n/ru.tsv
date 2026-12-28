@@ -884,3 +884,6 @@ Always shows reblogs from: %1$s	Всегда показывает реблоги
 # context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
 Footer buttons on the right	Кнопки под постом справа
 Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	Собирает кнопки ответа, реблога и «Нравится» справа на панели под постами, как в старых версиях Tumblr, вместо того чтобы растягивать их на всю ширину.
+# context: the Hide asks switch on the Feed page, and its summary. An ask is Tumblr's question feature: a question sent to a blog that the blog answers in a post. Use the word for asks and questions the Tag the asker rows use.
+Hide asks	Скрыть вопросы
+Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, search and your inbox still show them.	Убирает из вашей ленты вопросы с ответами и их реблоги. Блоги, теги, поиск и входящие по-прежнему их показывают.

@@ -129,6 +129,7 @@ public enum PatchFamily {
     HIDE_PHOTO_POSTS(FamilyNames.HIDE_PHOTO_POSTS, "hidePhotoPosts", null, Settings.HIDE_PHOTO_POSTS),
     HIDE_TEXT_POSTS(FamilyNames.HIDE_TEXT_POSTS, "hideTextPosts", null, Settings.HIDE_TEXT_POSTS,
             Settings.TEXT_POSTS_ONLY_FOLLOWED, Settings.HIDE_COMMUNITY_TEXT_POSTS),
+    HIDE_ASKS(FamilyNames.HIDE_ASKS, "hideAsks", null, Settings.HIDE_ASKS),
     HIDE_POSTS_WITH_WORDS(FamilyNames.HIDE_POSTS_WITH_WORDS, "hidePostsWithWords", null, Settings.HIDE_POSTS_WITH_WORDS,
             Settings.WORDS_CURRENT_TEXT, Settings.WORDS_REBLOG_TRAIL, Settings.WORDS_TAGS, Settings.WORDS_SUMMARY,
             Settings.TAG_PRESS_TO_HIDE),
@@ -232,7 +233,7 @@ public enum PatchFamily {
 
     /** The families the Feed page holds. The page and its home row both read this. */
     static final Set<PatchFamily> FEED_PAGE = Collections.unmodifiableSet(EnumSet.of(HIDE_FILTERED_POSTS,
-            SHOW_FILTERED_POST_TAGS, HIDE_POSTS_WITH_WORDS, HIDE_TEXT_POSTS, HIDE_PHOTO_POSTS, HIDE_VIDEO_POSTS, HIDE_LIKED_POSTS, HIDE_OWN_REBLOGS,
+            SHOW_FILTERED_POST_TAGS, HIDE_POSTS_WITH_WORDS, HIDE_TEXT_POSTS, HIDE_ASKS, HIDE_PHOTO_POSTS, HIDE_VIDEO_POSTS, HIDE_LIKED_POSTS, HIDE_OWN_REBLOGS,
             HIDE_REBLOGS_OF_YOURS, HIDE_REPEATED_REBLOGS, DIM_SEEN_POSTS, MARK_REBLOGGED_POSTS, HIDE_FOLLOWED_IN_FOR_YOU,
             HIDE_REBLOGS, HIDE_WATCH_IT_ROWS, HIDE_FEATURED_POSTS,
             HIDE_FOLLOWED_TAGS_ROW, HIDE_SUGGESTED_TAGS, HIDE_SUGGESTED_COMMUNITIES, HIDE_SUGGESTED_BLOGS, HIDE_AD_FREE_BANNER, HIDE_ADS,
@@ -356,6 +357,7 @@ public enum PatchFamily {
         VIDEO_POSTS(HIDE_VIDEO_POSTS, "videoPosts", "Hide video posts"),
         PHOTO_POSTS(HIDE_PHOTO_POSTS, "photoPosts", "Hide photo posts"),
         TEXT_POSTS(HIDE_TEXT_POSTS, "textPosts", "Hide text posts"),
+        ASK_POSTS(HIDE_ASKS, "askPosts", "Hide asks"),
         POST_WORDS(HIDE_POSTS_WITH_WORDS, "postWords", "Hide posts with these words"),
         TAG_PRESS(HIDE_POSTS_WITH_WORDS, "tagPress", "Touch and hold a tag to hide it"),
         FILTERED_POSTS(HIDE_FILTERED_POSTS, "filteredPosts", "Hide filtered posts"),

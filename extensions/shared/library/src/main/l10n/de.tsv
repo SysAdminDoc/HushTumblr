@@ -873,3 +873,6 @@ Always shows reblogs from: %1$s	Zeigt Reblogs immer an von: %1$s
 # context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
 Footer buttons on the right	Buttons unter Beiträgen rechts
 Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	Rückt die Buttons für Antworten, Reblogs und Likes in der Leiste unter Beiträgen rechts zusammen, wie in älteren Tumblr-Versionen, statt sie über die ganze Breite zu verteilen.
+# context: the Hide asks switch on the Feed page, and its summary. An ask is Tumblr's question feature: a question sent to a blog that the blog answers in a post. Use the word for asks and questions the Tag the asker rows use.
+Hide asks	Fragen ausblenden
+Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, search and your inbox still show them.	Nimmt beantwortete Fragen und deren Reblogs aus deinem Dashboard. Blogs, Tags, die Suche und dein Postfach zeigen sie weiterhin.

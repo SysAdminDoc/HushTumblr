@@ -873,3 +873,6 @@ Always shows reblogs from: %1$s	Selalu menampilkan reblog dari: %1$s
 # context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
 Footer buttons on the right	Tombol bawah postingan di kanan
 Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	Mengelompokkan tombol balas, reblog, dan suka di sisi kanan bagian bawah postingan, seperti di versi Tumblr lama, alih-alih menyebarkannya di sepanjang baris.
+# context: the Hide asks switch on the Feed page, and its summary. An ask is Tumblr's question feature: a question sent to a blog that the blog answers in a post. Use the word for asks and questions the Tag the asker rows use.
+Hide asks	Sembunyikan pertanyaan
+Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, search and your inbox still show them.	Menghapus pertanyaan yang sudah dijawab, beserta reblog-nya, dari dasbor Anda. Blog, tag, pencarian, dan kotak masuk Anda tetap menampilkannya.

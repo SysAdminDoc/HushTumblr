@@ -201,6 +201,7 @@ public class SettingsNavigationTest {
                 {Settings.HIDE_UNJOINED_COMMUNITY_POSTS, "Feed"},
                 {Settings.TEXT_POSTS_ONLY_FOLLOWED, "Feed"},
                 {Settings.HIDE_COMMUNITY_TEXT_POSTS, "Feed"},
+                {Settings.HIDE_ASKS, "Feed"},
                 {Settings.UNFOLD_LONG_TEXT, "Posts"},
                 {Settings.SELECT_POST_TEXT, "Posts"},
                 {Settings.HIDE_JOIN_BUTTONS, "Posts"},

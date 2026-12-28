@@ -871,3 +871,6 @@ Always shows reblogs from: %1$s	리블로그를 항상 표시하는 블로그: %
 # context: the Footer buttons on the right switch on the Posts page, and its summary. The footer is the row of buttons under each post (reply, reblog, like, save, share); keep Tumblr's own words for those buttons, as the other footer switches do.
 Footer buttons on the right	푸터 버튼을 오른쪽으로
 Groups the reply, reblog and like buttons together at the right of the footer under posts, the way older Tumblr versions did, instead of spreading them across it.	포스트 아래 푸터의 댓글, 리블로그, 좋아요 버튼을 가로로 흩어 놓지 않고 예전 Tumblr처럼 오른쪽에 모아 보여 줘요.
+# context: the Hide asks switch on the Feed page, and its summary. An ask is Tumblr's question feature: a question sent to a blog that the blog answers in a post. Use the word for asks and questions the Tag the asker rows use.
+Hide asks	질문 숨기기
+Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, search and your inbox still show them.	답변한 질문과 그 리블로그를 대시보드에서 숨겨요. 블로그, 태그, 검색, 받은 편지함에는 계속 표시돼요.

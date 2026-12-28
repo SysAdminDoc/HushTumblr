@@ -781,6 +781,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Hide text posts in communities"),
                     L10n.t("Takes text posts shared to a community out of your dashboard and keeps the community's "
                         + "photo and video posts."), SettingsIcons.BLOCK);
+            patchToggle(feed, context, build, PatchFamily.HIDE_ASKS, Settings.HIDE_ASKS,
+                    L10n.t("Hide asks"), L10n.t("Takes answered asks, and reblogs of them, out of your dashboard. "
+                        + "Blogs, tags, search and your inbox still show them."), SettingsIcons.BLOCK);
             patchToggle(feed, context, build, PatchFamily.HIDE_POSTS_WITH_WORDS, Settings.HIDE_POSTS_WITH_WORDS,
                     L10n.t("Hide posts with these words"), L10n.t("Takes posts out of your feeds when a hidden word "
                         + "matches one of the selected fields below."), SettingsIcons.BLOCK);

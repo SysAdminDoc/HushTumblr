@@ -619,6 +619,13 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_hide_text_posts", FALSE);
 
     /**
+     * Answered asks, a reblog of one included, leave each page of the dashboard
+     * ({@link app.hushtumblr.extension.tumblr.timeline.DashboardPosts}). Off to start.
+     */
+    public static final BooleanSetting HIDE_ASKS =
+            new BooleanSetting("hushtumblr_hide_asks", FALSE);
+
+    /**
      * Text posts leave each page of the dashboard unless they're from a blog the account follows,
      * from one of its own blogs, or shared to a community it joined
      * ({@link app.hushtumblr.extension.tumblr.timeline.DashboardPosts}). Off to start.
