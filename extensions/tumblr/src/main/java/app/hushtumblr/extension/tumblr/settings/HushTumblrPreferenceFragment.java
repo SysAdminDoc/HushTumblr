@@ -48,6 +48,7 @@ import android.text.InputType;
 import android.text.Layout;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
 import android.text.util.Linkify;
@@ -2313,6 +2314,12 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         boolean actsAtOnce;
         /** Set on a row whose line is the choice it holds, shown at the end of the title's line when short. */
         boolean holdsValue;
+        /**
+         * What the row is for, on Report a problem under the main page's categories. While it's the
+         * summary it goes behind the row's "?", so the row is its title alone (the 2026-12-28
+         * review). A line put there later shows as before.
+         */
+        @Nullable CharSequence explained;
 
         Row(Context context) {
             super(context);
@@ -2331,8 +2338,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             view.setAccessibilityDelegate(isSelectable() ? new RowSemantics(this, Button.class) : null);
             feedback.bind(view);
             // A row of choices with a picture (Size, Collapsed post length) gets a "?" for it; its
-            // summary names the saved choice, so it stays in sight. Others are put back as drawn.
-            DescriptionInfo.bind(view, null, getKey());
+            // summary names the saved choice, so it stays in sight. Report a problem keeps what it's
+            // for behind its "?". Others are put back as drawn.
+            boolean behind = explained != null && TextUtils.equals(explained, getSummary());
+            DescriptionInfo.bind(view, behind ? getSummary() : null, getKey());
         }
     }
 
@@ -2550,12 +2559,19 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             super(page, context, action, title, summary);
         }
 
+        /**
+         * What Export or Import does goes behind the row's "?" while it's the whole line, so the
+         * main page's bottom rows are their names alone (the 2026-12-28 review). A run's line or
+         * result shows under the title as before.
+         */
         @Override
         protected void onBindView(View view) {
             super.onBindView(view);
             showAllText(view);
             ScreenColors.row(view, this);
             view.setAccessibilityDelegate(new RowSemantics(this, Button.class));
+            boolean behind = action() != UNDO && isEnabled() && TextUtils.equals(restingSummary(), getSummary());
+            DescriptionInfo.bind(view, behind ? getSummary() : null, getKey());
         }
     }
 

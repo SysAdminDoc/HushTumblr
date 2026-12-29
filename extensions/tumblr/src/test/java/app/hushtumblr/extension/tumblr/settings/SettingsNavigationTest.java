@@ -3242,6 +3242,54 @@ public class SettingsNavigationTest {
         return took;
     }
 
+    /**
+     * Report a problem, Export and Import at the bottom of the main page are their names alone,
+     * with what each does behind its "?". A line put there later shows under the title.
+     */
+    @Test public void theRowsUnderTheCategoriesKeepWhatTheyreForBehindTheirMark() {
+        for (String key : new String[] {SettingsNavigation.REPORT, "action_export_settings", "action_import_settings"}) {
+            int at = position(key);
+            assertTrue(key + " isn't on the main page", at >= 0);
+            View view = drawnAt(at);
+            assertEquals(key + ": a line under the title", View.GONE, view.findViewById(android.R.id.summary).getVisibility());
+            TextView title = view.findViewById(android.R.id.title);
+            assertTrue(key + ": what it's for isn't behind a ?",
+                    title.getCompoundDrawablesRelative()[2] instanceof DescriptionInfo.Mark);
+        }
+        Preference report = (Preference) list().getItemAtPosition(position(SettingsNavigation.REPORT));
+        report.setSummary("Opened in your browser");
+        View result = drawnAt(position(SettingsNavigation.REPORT));
+        assertEquals("a later line doesn't show", View.VISIBLE, result.findViewById(android.R.id.summary).getVisibility());
+    }
+
+    /** A plain line a card would hold alone is a grey note on the page; a row a tap opens keeps its card. */
+    @Test public void aLoneLineIsANoteOnThePageNotACard() {
+        android.content.Context context = controller.get();
+        android.preference.PreferenceScreen screen = page.getPreferenceManager().createPreferenceScreen(context);
+        PreferenceCategory group = new PreferenceCategory(context);
+        screen.addPreference(group);
+        HushTumblrPreferenceFragment.Row line = new HushTumblrPreferenceFragment.Row(context);
+        line.setTitle("Mutual markers aren't in this build");
+        line.setSummary("Pick Show mutual markers the next time you patch.");
+        line.setSelectable(false);
+        line.setPersistent(false);
+        group.addPreference(line);
+        View note = line.getView(null, new android.widget.FrameLayout(context));
+        assertNull("a card round it", note.getBackground());
+        assertEquals("its name isn't in the labels' grey", Integer.toHexString(ScreenColors.DEFAULT.summary),
+                Integer.toHexString(((TextView) note.findViewById(android.R.id.title)).getCurrentTextColor()));
+        line.setSelectable(true);
+        assertNotNull("a row a tap opens lost its card", line.getView(null, new android.widget.FrameLayout(context)).getBackground());
+    }
+
+    private View drawnAt(int position) {
+        View view = list().getAdapter().getView(position, null, list());
+        view.measure(View.MeasureSpec.makeMeasureSpec(780, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        view.layout(0, 0, 780, view.getMeasuredHeight());
+        return view;
+    }
+
     private void tap(String key) {
         for (int i = 0; i < list().getCount(); i++) {
             if (!key.equals(((Preference) list().getItemAtPosition(i)).getKey())) continue;

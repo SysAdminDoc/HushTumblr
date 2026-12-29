@@ -219,6 +219,12 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
 
     @Override public boolean actsOnTap() { return rowAction == UNDO; }
 
+    /** Which of {@link #EXPORT}, {@link #IMPORT} and {@link #UNDO} this row runs. */
+    int action() { return rowAction; }
+
+    /** The row's own line, shown while nothing is running or waiting to be undone. */
+    CharSequence restingSummary() { return restingSummary; }
+
     private static void observeUndo() {
         if (Setting.preferences == null || Setting.preferences.preferences == null) return;
         SharedPreferences current = Setting.preferences.preferences;

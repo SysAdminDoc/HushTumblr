@@ -517,6 +517,10 @@ public final class ScreenColors {
      * [overview] rows, the main page's, are a little shorter.
      */
     void paintSurface(View row, Preference preference, boolean first, boolean last, boolean overview) {
+        if (note(preference, first, last)) {
+            paintNote(row);
+            return;
+        }
         float top = dp(row, first ? CARD_RADIUS_DP : JOIN_RADIUS_DP);
         float bottom = dp(row, last ? CARD_RADIUS_DP : JOIN_RADIUS_DP);
         float[] corners = {top, top, top, top, bottom, bottom, bottom, bottom};
@@ -550,6 +554,30 @@ public final class ScreenColors {
             row.setForeground(new Hairline(divider, row.getPaddingStart() + lead, dp(row, horizontal),
                     Math.max(1, dp(row, 1) / 2)));
         }
+    }
+
+    /**
+     * A plain line a card would hold alone on a category's page is a note on the page instead of a
+     * box of its own (the 2026-12-28 review: too many boxes). A row a tap does something with, a
+     * switch or a row of its own kind keeps its card.
+     */
+    static boolean note(Preference preference, boolean first, boolean last) {
+        return first && last && !preference.isSelectable()
+                && preference.getClass() == HushTumblrPreferenceFragment.Row.class
+                && preference.getParent() instanceof PreferenceCategory;
+    }
+
+    /** No card: the title in a section label's grey type, the line under it in the summary grey. */
+    private void paintNote(View row) {
+        row.setBackground(null);
+        row.setForeground(null);
+        row.setPaddingRelative(dp(row, LABEL_SIDE_DP), dp(row, LABEL_ABOVE_DP), dp(row, LABEL_SIDE_DP),
+                dp(row, LABEL_BELOW_DP));
+        row.setMinimumHeight(0);
+        TextView title = row.findViewById(android.R.id.title);
+        if (title != null) paintLabelText(title, summary);
+        TextView line = row.findViewById(android.R.id.summary);
+        if (line != null) line.setTextColor(summary);
     }
 
     /**
