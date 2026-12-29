@@ -664,7 +664,16 @@ public final class ScreenColors {
      */
     void paintGroupLabel(View row) {
         TextView title = row.findViewById(android.R.id.title);
-        if (title != null) paintLabelText(title, summary);
+        if (title != null) {
+            paintLabelText(title, summary);
+            // Android's row keeps 16 dp over and under the text in its own box: left there, it
+            // doubled the 14 and 4 dp around the label and set each group far off from its card.
+            if (title.getParent() instanceof View && title.getParent() != row) {
+                View text = (View) title.getParent();
+                text.setPadding(0, 0, 0, 0);
+                text.setMinimumHeight(0);
+            }
+        }
         row.setBackground(null);
         row.setForeground(null);
         row.setPaddingRelative(dp(row, LABEL_SIDE_DP), dp(row, LABEL_ABOVE_DP), dp(row, LABEL_SIDE_DP),

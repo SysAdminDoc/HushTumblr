@@ -3290,6 +3290,22 @@ public class SettingsNavigationTest {
         assertEquals("a later line doesn't show", View.VISIBLE, result.findViewById(android.R.id.summary).getVisibility());
     }
 
+    /** A group's name sits 14 dp under the card above it and 4 dp over its own, with nothing more around the text. */
+    @Test public void aGroupLabelKeepsOnlyItsOwnRoomAroundIt() {
+        int labels = 0;
+        for (int i = 0; i < list().getCount(); i++) {
+            if (!(list().getItemAtPosition(i) instanceof SettingsNavigation.GroupLabel)) continue;
+            labels++;
+            View label = drawnAt(i);
+            TextView title = label.findViewById(android.R.id.title);
+            float density = label.getResources().getDisplayMetrics().density;
+            int room = Math.round((ScreenColors.LABEL_ABOVE_DP + ScreenColors.LABEL_BELOW_DP) * density);
+            assertEquals(title.getText() + ": room around the label besides its 14 and 4 dp",
+                    room + title.getMeasuredHeight(), label.getMeasuredHeight());
+        }
+        assertTrue("no group label on the main page", labels > 0);
+    }
+
     /** A plain line a card would hold alone is a grey note on the page; a row a tap opens keeps its card. */
     @Test public void aLoneLineIsANoteOnThePageNotACard() {
         android.content.Context context = controller.get();
