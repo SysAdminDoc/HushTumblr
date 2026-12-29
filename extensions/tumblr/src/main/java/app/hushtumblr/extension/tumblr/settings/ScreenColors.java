@@ -225,6 +225,12 @@ public final class ScreenColors {
                 text.setPadding(0, 0, 0, 0);
                 text.setMinimumHeight(0);
             }
+            // Across the row, so a switch's "?" sits in a column by the switch, as HushGram draws it
+            // (#970), instead of trailing each name at a different place. Reset to defaults centres
+            // its name again after this, so a row reused from it starts at the reading start.
+            ViewGroup.LayoutParams size = title.getLayoutParams();
+            if (size != null && size.width != ViewGroup.LayoutParams.MATCH_PARENT) fillWidth(title);
+            title.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         }
         TextView summary = row.findViewById(android.R.id.summary);
         if (summary != null) {
