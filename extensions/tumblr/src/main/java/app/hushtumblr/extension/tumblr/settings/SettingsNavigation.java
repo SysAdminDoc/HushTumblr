@@ -472,13 +472,10 @@ final class SettingsNavigation extends BaseAdapter {
         return route;
     }
 
-    /** Every category, in the main page's order, for the chips at the top of a category's page. */
+    /** Every category's id and name, in the main page's order, for the tabs at the top of a category's page. */
     List<String[]> chips() {
         List<String[]> chips = new ArrayList<>();
-        for (Section section : sections) {
-            chips.add(new String[] {section.id, String.valueOf(section.category.getTitle()), section.icon,
-                    Integer.toString(section.color)});
-        }
+        for (Section section : sections) chips.add(new String[] {section.id, String.valueOf(section.category.getTitle())});
         return chips;
     }
 
@@ -1309,8 +1306,14 @@ final class SettingsNavigation extends BaseAdapter {
                     || alone(getItem(position - 1)) || cardStarts.contains(item);
             boolean last = position == getCount() - 1 || breaksCard(getItem(position + 1)) || alone(item)
                     || alone(getItem(position + 1)) || cardStarts.contains(getItem(position + 1));
-            palette().paintSurface(row, item, first, last, route.isEmpty() && query.isEmpty() && CATEGORY_PAGES.get());
-            tintLineIcon(row, item);
+            boolean overview = route.isEmpty() && query.isEmpty() && CATEGORY_PAGES.get();
+            // Export and Import lead with a grey glyph on the main page, as every row there does.
+            if (overview && item != screen.getPreference(0) && item.getIcon() != null
+                    && !(item.getIcon() instanceof CategoryTiles.Tile)) {
+                palette().leadWithGlyph(row, item.getIcon(), item.isEnabled());
+            }
+            palette().paintSurface(row, item, first, last, overview);
+            if (!overview) tintLineIcon(row, item);
         }
         if (item == reset) {
             // Reset to defaults ends the page in the heading blue, in the middle of its card.
@@ -1531,10 +1534,15 @@ final class SettingsNavigation extends BaseAdapter {
     }
 
     /**
-     * The top of a category's page: its tile and its name in one compact row, together in the
-     * middle. Ported from HushGram's PageHero (GPL-3.0), modified for HushTumblr, 2026.
+     * The top of a category's page: a little room under the tabs and nothing else (the 2026-12-28
+     * redesign). The page's name went up into the bar beside Back, so the first setting starts
+     * right under the tabs. The row stays first on the page, so what reads the page's rows still
+     * finds where it starts. Ported from HushGram's PageHero (GPL-3.0), modified for HushTumblr, 2026.
      */
     static final class PageHero extends Preference {
+        /** The room it keeps between the tabs and the first card. */
+        static final int HEIGHT_DP = 10;
+
         PageHero(Context context) {
             super(context);
             setSelectable(false);
@@ -1543,41 +1551,15 @@ final class SettingsNavigation extends BaseAdapter {
 
         void show(Section section) {
             setTitle(section.category.getTitle());
-            setIcon(CategoryTiles.hero(getContext(), section.icon, section.color));
         }
 
         @Override
         protected View onCreateView(ViewGroup parent) {
-            Context context = parent.getContext();
-            LinearLayout row = new LinearLayout(context);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(android.view.Gravity.CENTER);
-            int side = px(context, ScreenColors.CARD_SIDE_DP + ScreenColors.CARD_TEXT_DP);
-            row.setPaddingRelative(side, px(context, 6), side, px(context, 8));
-            row.setMinimumHeight(px(context, 64));
-            android.widget.ImageView tile = new android.widget.ImageView(context);
-            tile.setId(android.R.id.icon);
-            tile.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            int size = px(context, CategoryTiles.HERO_TILE_DP);
-            row.addView(tile, new LinearLayout.LayoutParams(size, size));
-            TextView name = new TextView(context);
-            name.setId(android.R.id.title);
-            // The page's whole name, on more lines when a language or large text needs them.
-            name.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 22);
-            name.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
-            name.setTextColor(ScreenColors.DEFAULT.title);
-            LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            place.setMarginStart(px(context, 12));
-            row.addView(name, place);
-            return row;
-        }
-
-        @Override
-        protected void onBindView(View view) {
-            super.onBindView(view);
-            View name = view.findViewById(android.R.id.title);
-            if (name != null) HushTumblrPreferenceFragment.markHeading(name);
+            // A Space, which keeps to its own height under any measure, and draws nothing.
+            View room = new android.widget.Space(parent.getContext());
+            room.setMinimumHeight(px(parent.getContext(), HEIGHT_DP));
+            room.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            return room;
         }
     }
 

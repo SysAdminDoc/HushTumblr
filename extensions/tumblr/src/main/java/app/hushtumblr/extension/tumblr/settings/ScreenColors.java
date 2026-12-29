@@ -248,11 +248,15 @@ public final class ScreenColors {
         ImageView icon = row.findViewById(android.R.id.icon);
         // Decoration: the row's title already says what it is, so a screen reader skips the icon.
         if (icon != null) icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        if (icon != null && preference.getIcon() != null) {
-            // A category's row on the main page wears a coloured tile with its glyph in white;
-            // every other row, switches included, keeps its line icon.
-            boolean tile = preference.getIcon() instanceof CategoryTiles.Tile;
-            int iconDp = tile ? CategoryTiles.TILE_DP : 24;
+        if (icon != null && preference.getIcon() instanceof CategoryTiles.Tile) {
+            // The main page's rows lead with their glyph alone, in the summary's grey: the
+            // coloured tiles they wore made a column of badges down the page (the 2026-12-28
+            // redesign). The grid view keeps its tiles.
+            leadWithGlyph(row, ((CategoryTiles.Tile) preference.getIcon()).glyph, preference.isEnabled());
+        } else if (icon != null && preference.getIcon() != null) {
+            int iconDp = 24;
+            icon.clearColorFilter();
+            icon.setImageAlpha(0xFF);
             icon.setVisibility(View.VISIBLE);
             ViewGroup.LayoutParams imageSize = icon.getLayoutParams();
             imageSize.width = dp(row, iconDp);
@@ -283,6 +287,50 @@ public final class ScreenColors {
         boolean first = !grouped || parent.getPreference(0) == preference;
         boolean last = !grouped || parent.getPreference(parent.getPreferenceCount() - 1) == preference;
         paintSurface(row, preference, first, last);
+    }
+
+    /** The main page's glyphs, drawn in the summary grey with no tile behind them. */
+    static final int GLYPH_DP = 22;
+
+    /**
+     * [row]'s icon becomes [glyph] alone, 22 dp in the summary grey, with 16 dp before the text: how
+     * every row on the main page starts. Half strength while the row can't be tapped.
+     */
+    void leadWithGlyph(View row, Drawable glyph, boolean enabled) {
+        ImageView icon = row.findViewById(android.R.id.icon);
+        if (icon == null) return;
+        icon.setImageDrawable(glyph);
+        ViewGroup.LayoutParams imageSize = icon.getLayoutParams();
+        if (imageSize != null) {
+            imageSize.width = dp(row, GLYPH_DP);
+            imageSize.height = dp(row, GLYPH_DP);
+            icon.setLayoutParams(imageSize);
+        }
+        icon.setPadding(0, 0, 0, 0);
+        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        icon.setBackground(null);
+        icon.setColorFilter(summary);
+        icon.setImageAlpha(enabled ? 0xFF : 0x80);
+        icon.setVisibility(View.VISIBLE);
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        if (!(icon.getParent() instanceof ViewGroup)) return;
+        ViewGroup frame = (ViewGroup) icon.getParent();
+        frame.setVisibility(View.VISIBLE);
+        frame.setPaddingRelative(0, 0, dp(row, 16), 0);
+        frame.setMinimumWidth(0);
+        ViewGroup.LayoutParams size = frame.getLayoutParams();
+        if (size != null) {
+            size.width = dp(row, GLYPH_DP + 16);
+            if (size instanceof LinearLayout.LayoutParams) ((LinearLayout.LayoutParams) size).gravity = Gravity.CENTER_VERTICAL;
+            frame.setLayoutParams(size);
+        }
+        // Both layout variants start the text at the same edge.
+        View line = frame;
+        while (line.getParent() instanceof View && line.getParent() != row) line = (View) line.getParent();
+        if (line.getParent() == row) {
+            startMargin(frame, 0);
+            startMargin(line, 0);
+        }
     }
 
     /** Group boundaries follow the visible rows, including a filtered search result. */

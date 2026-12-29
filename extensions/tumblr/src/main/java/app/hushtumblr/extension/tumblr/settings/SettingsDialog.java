@@ -53,8 +53,6 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import app.hushtumblr.extension.shared.Utils;
-
 import app.hushtumblr.extension.shared.L10n;
 import app.hushtumblr.extension.shared.Logger;
 
@@ -85,6 +83,7 @@ public final class SettingsDialog extends DialogFragment {
     private static final String SEARCH_FOCUS_STATE = "hushtumblr_search_focus";
     private static final String SEARCH_START_STATE = "hushtumblr_search_start";
     private static final String SEARCH_END_STATE = "hushtumblr_search_end";
+    private static final String SEARCH_OPEN_STATE = "hushtumblr_search_open";
     /** The argument naming the page the screen opens on: a route of {@link SettingsNavigation}. */
     static final String START_PAGE = "hushtumblr_start_page";
 
@@ -93,6 +92,9 @@ public final class SettingsDialog extends DialogFragment {
 
     /** Tags on the shell's own parts, which tests and the device check find them by. */
     static final String HEADER = "hushtumblr_header";
+    static final String PAGE_NAME = "hushtumblr_page_name";
+    static final String SEARCH_TITLE = "hushtumblr_search_title";
+    static final String SEARCH_BUTTON = "hushtumblr_search_button";
     static final String RISK_NOTICE = "hushtumblr_risk_notice";
     static final String RISK_NOTICE_DISMISS = "hushtumblr_risk_notice_dismiss";
     static final String CHIPS = "hushtumblr_chips";
@@ -105,14 +107,21 @@ public final class SettingsDialog extends DialogFragment {
     /** The header and the notice take at most this share of the screen's height. */
     private static final float HEADER_SHARE = 0.45f;
 
-    /** The app's name in the header, beside the logo. */
+    /** The app's name in the bar, beside the logo, on the main page. */
     private TextView pageTitle;
-    /** "Version X for Tumblr Y" under the name, or what to do when the page couldn't open. */
-    private TextView pageSubtitle;
     private LinearLayout titleBar;
-    /** The logo, the name and the version line, on the main page only. */
-    private LinearLayout headingBlock;
-    /** The header and the notice, which scroll when large text makes them tall. */
+    /** The logo and the name in the bar beside Back, on the main page only. */
+    private LinearLayout brand;
+    private ImageView brandLogo;
+    /** A category's name in the bar beside Back, on its page. */
+    private TextView pageName;
+    /** "Search settings" in the bar while a search is typed. */
+    private TextView searchTitle;
+    /** At the bar's end on every page: opens the search field, which folds away until then. */
+    private ImageButton searchButton;
+    /** Whether the bar's search button opened the field, which stays open while it has words. */
+    private boolean searchOpened;
+    /** The notice, which scrolls when large text makes it tall. */
     private ScrollView headerScroll;
     private LinearLayout riskNotice;
     private ImageButton backButton;
@@ -200,6 +209,7 @@ public final class SettingsDialog extends DialogFragment {
             searchFocusPending = savedInstanceState.getBoolean(SEARCH_FOCUS_STATE);
             searchStart = savedInstanceState.getInt(SEARCH_START_STATE);
             searchEnd = savedInstanceState.getInt(SEARCH_END_STATE);
+            searchOpened = savedInstanceState.getBoolean(SEARCH_OPEN_STATE);
         }
     }
 
@@ -223,8 +233,7 @@ public final class SettingsDialog extends DialogFragment {
 
             @Override
             public void onBackPressed() {
-                HushTumblrPreferenceFragment page = page();
-                if (!mountFailed && page != null && page.backFromJump()) return;
+                if (back()) return;
                 super.onBackPressed();
             }
         };
@@ -246,6 +255,18 @@ public final class SettingsDialog extends DialogFragment {
     private HushTumblrPreferenceFragment page() {
         Object page = getChildFragmentManager().findFragmentById(CONTAINER_ID);
         return page instanceof HushTumblrPreferenceFragment ? (HushTumblrPreferenceFragment) page : null;
+    }
+
+    /**
+     * One step of Back inside the screen, false when there's none left and Back closes it: a typed
+     * search ends and its field folds, then an open empty field folds, then the page goes back.
+     */
+    private boolean back() {
+        HushTumblrPreferenceFragment page = page();
+        if (mountFailed || page == null) return false;
+        if (search != null && search.length() > 0) searchOpened = false;
+        else if (foldSearch()) return true;
+        return page.backFromJump();
     }
 
     @Override
@@ -278,7 +299,9 @@ public final class SettingsDialog extends DialogFragment {
 
         LinearLayout bar = new LinearLayout(context);
         titleBar = bar;
-        // The bar holds only the way back. The logo and the name sit under it on the main page.
+        // Back, then what's on show (the logo and name on the main page, a category's name on its
+        // page, "Search settings" while searching), then the search button. Start and end, so a
+        // right-to-left language mirrors it.
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
 
@@ -304,16 +327,31 @@ public final class SettingsDialog extends DialogFragment {
             }
         });
         back.setOnClickListener(v -> {
-            HushTumblrPreferenceFragment page = page();
-            if (!mountFailed && page != null && page.backFromJump()) return;
+            if (back()) return;
             SettingsEntry.onClosedByUser();
             dismissAllowingStateLoss();
         });
         bar.addView(back, new LinearLayout.LayoutParams(dp(48), dp(48)));
+
+        // One of these three shows at a time: the search's title, a category's name or the brand.
+        searchTitle = barText(context, palette);
+        searchTitle.setTag(SEARCH_TITLE);
+        searchTitle.setText(L10n.t("Search settings"));
+        searchTitle.setVisibility(View.GONE);
+        bar.addView(searchTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        pageName = barText(context, palette);
+        pageName.setTag(PAGE_NAME);
+        HushTumblrPreferenceFragment.markHeading(pageName);
+        pageName.setVisibility(View.GONE);
+        bar.addView(pageName, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        brand = buildBrand(context, palette);
+        bar.addView(brand, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        searchButton = buildSearchButton(context, palette);
+        bar.addView(searchButton, new LinearLayout.LayoutParams(dp(48), dp(48)));
         root.addView(bar);
 
-        // Header and notice scroll inside at most a share of the screen, so large text or a
-        // landscape phone still leaves the rows most of it.
+        // The notice scrolls inside at most a share of the screen, so large text or a landscape
+        // phone still leaves the rows most of it.
         headerScroll = new ScrollView(context) {
             @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
                 int room = MeasureSpec.getSize(heightMeasureSpec);
@@ -329,37 +367,6 @@ public final class SettingsDialog extends DialogFragment {
         headerScroll.addView(top, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        headingBlock = new LinearLayout(context);
-        headingBlock.setTag(HEADER);
-        headingBlock.setOrientation(LinearLayout.HORIZONTAL);
-        headingBlock.setGravity(Gravity.CENTER_VERTICAL);
-        ImageView logo = new ImageView(context);
-        logo.setImageDrawable(SettingsIcons.logo(context));
-        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams logoPlace = new LinearLayout.LayoutParams(dp(LOGO_DP), dp(LOGO_DP));
-        logoPlace.setMarginEnd(dp(LOGO_GAP_DP));
-        headingBlock.addView(logo, logoPlace);
-        LinearLayout names = new LinearLayout(context);
-        names.setOrientation(LinearLayout.VERTICAL);
-        TextView title = new TextView(context);
-        pageTitle = title;
-        title.setText("HushTumblr");
-        title.setTextColor(palette.title);
-        title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
-        title.setSingleLine(true);
-        title.setEllipsize(TextUtils.TruncateAt.END);
-        HushTumblrPreferenceFragment.markHeading(title);
-        names.addView(title);
-        pageSubtitle = new TextView(context);
-        pageSubtitle.setTextColor(palette.summary);
-        pageSubtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        pageSubtitle.setText(versionLine());
-        names.addView(pageSubtitle);
-        headingBlock.addView(names, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        top.addView(headingBlock, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         riskNotice = buildRiskNotice(context);
         top.addView(riskNotice);
         applyHeaderLayout();
@@ -368,7 +375,7 @@ public final class SettingsDialog extends DialogFragment {
 
         buildSearch(root);
         buildChips(root);
-        // The header, the search field and its count, before the page's own rows are added.
+        // The bar, the notice, the search field and its count, before the page's own rows are added.
         ScreenColors.startSide(root);
 
         container = new FrameLayout(context);
@@ -510,12 +517,14 @@ public final class SettingsDialog extends DialogFragment {
     }
 
     /**
-     * The shell for a page: on the main page the logo, the name and the notice over Search; on a
-     * category's page only the way back, Search and the chips; in a search only the way back and
-     * Search. [subtitle] is kept for the window title's callers and isn't shown.
+     * The shell for a page: on the main page the logo and the name in the bar over the notice; on
+     * a category's page its name in the bar over the tabs; in a search "Search settings". Every
+     * page folds its search field away until the bar's search button opens it, and a new page
+     * folds it again. [subtitle] is kept for the window title's callers and isn't shown.
      */
     void showPage(CharSequence title, boolean home, String query, @Nullable CharSequence subtitle) {
-        if (!TextUtils.equals(mountedTitle, title) || mountedHome != home || !TextUtils.equals(mountedQuery, query)) {
+        boolean samePage = mountedHome == home && TextUtils.equals(mountedTitle, title);
+        if (!samePage || !TextUtils.equals(mountedQuery, query)) {
             forcedCompactWidth = -1;
         }
         mountedTitle = title;
@@ -523,18 +532,19 @@ public final class SettingsDialog extends DialogFragment {
         mountedHome = home;
         mountedQuery = query;
         if (mountFailed) return;
-        pageTitle.setText("HushTumblr");
-        pageSubtitle.setText(versionLine());
         boolean main = home && query.isEmpty();
         headerScroll.setVisibility(main ? View.VISIBLE : View.GONE);
         riskNotice.setVisibility(main && !isRiskNoticeDismissed() ? View.VISIBLE : View.GONE);
         applyHeaderLayout();
         if (getDialog() != null && getDialog().getWindow() != null) getDialog().getWindow().setTitle(title);
-        searchBox.setVisibility(View.VISIBLE);
         showChips(home ? null : route());
         settingSearch = true;
         if (!search.getText().toString().equals(query)) search.setText(query);
         settingSearch = false;
+        // Another page starts folded; clearing the words with the field's own X keeps it open.
+        if (query.isEmpty() && !samePage && !typing) searchOpened = false;
+        showSearchBox();
+        showBarTitle();
         if (query.isEmpty() && !typing) {
             search.clearFocus();
             hideKeyboard();
@@ -542,16 +552,126 @@ public final class SettingsDialog extends DialogFragment {
         restartBar.setVisibility(restartShown ? View.VISIBLE : View.GONE);
     }
 
+    /**
+     * The bar names what's on show: "Search settings" while a search is typed, else a category's
+     * name beside Back on its page, or HushTumblr's logo and name on the main page and the page
+     * that couldn't open. The search button stays at the bar's end on every page that has rows.
+     */
+    private void showBarTitle() {
+        if (brand == null) return;
+        boolean searching = !mountFailed && !mountedQuery.isEmpty();
+        boolean category = !mountFailed && !searching && !mountedHome;
+        if (category && !TextUtils.equals(mountedTitle, pageName.getText())) pageName.setText(mountedTitle);
+        showIfChanged(searchTitle, searching);
+        showIfChanged(pageName, category);
+        showIfChanged(brand, !searching && !category);
+        showIfChanged(searchButton, !mountFailed);
+    }
+
+    private static void showIfChanged(View view, boolean shown) {
+        int visibility = shown ? View.VISIBLE : View.GONE;
+        if (view.getVisibility() != visibility) view.setVisibility(visibility);
+    }
+
+    /** A name in the bar: 20 sp medium in the title colour on one line, ending in an ellipsis. */
+    private TextView barText(Context context, ScreenColors palette) {
+        TextView text = new TextView(context);
+        text.setTextColor(palette.title);
+        text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, NAME_SP);
+        text.setSingleLine(true);
+        text.setEllipsize(TextUtils.TruncateAt.END);
+        text.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        text.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        text.setPaddingRelative(dp(8), 0, dp(4), 0);
+        return text;
+    }
+
+    /**
+     * HushTumblr's logo and name, in the bar beside Back on the main page (the 2026-12-28 redesign):
+     * Back sat alone on the bar over a header row of its own with a version line, and the two took
+     * about 100 dp before the first setting. The version stays under About.
+     */
+    private LinearLayout buildBrand(Context context, ScreenColors palette) {
+        LinearLayout row = new LinearLayout(context);
+        row.setTag(HEADER);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPaddingRelative(dp(8), 0, 0, 0);
+        brandLogo = new ImageView(context);
+        brandLogo.setImageDrawable(SettingsIcons.logo(context));
+        brandLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        // The name beside it says the same.
+        brandLogo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams logoPlace = new LinearLayout.LayoutParams(dp(LOGO_DP), dp(LOGO_DP));
+        logoPlace.setMarginEnd(dp(LOGO_GAP_DP));
+        row.addView(brandLogo, logoPlace);
+        // With text past 130% the name needs the logo's room to stay whole between Back and search.
+        if (getResources().getConfiguration().fontScale > 1.3f) brandLogo.setVisibility(View.GONE);
+        TextView name = barText(context, palette);
+        pageTitle = name;
+        name.setText("HushTumblr");
+        name.setPaddingRelative(0, 0, dp(4), 0);
+        HushTumblrPreferenceFragment.markHeading(name);
+        row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        return row;
+    }
+
+    /** The bar's magnifier in the title colour, read as a button by a screen reader. */
+    private ImageButton buildSearchButton(Context context, ScreenColors palette) {
+        ImageButton find = new ImageButton(context);
+        find.setTag(SEARCH_BUTTON);
+        android.graphics.drawable.Drawable glass = SettingsIcons.icon(context, SettingsIcons.SEARCH, palette.title);
+        glass.setBounds(0, 0, dp(24), dp(24));
+        find.setImageDrawable(glass);
+        find.setPadding(dp(12), dp(12), dp(12), dp(12));
+        find.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(ScreenColors.half(palette.accent)), null,
+                new android.graphics.drawable.ColorDrawable(android.graphics.Color.WHITE)));
+        find.setMinimumWidth(dp(48));
+        find.setMinimumHeight(dp(48));
+        find.setContentDescription(L10n.t(context, "Search settings"));
+        find.setTooltipText(L10n.t(context, "Search settings"));
+        asButton(find);
+        find.setOnClickListener(tapped -> openSearch());
+        return find;
+    }
+
+    /** The bar's search button: the field opens at the top of the page, with the focus and the keyboard in it. */
+    void openSearch() {
+        if (mountFailed || search == null) return;
+        searchOpened = true;
+        showSearchBox();
+        search.requestFocus();
+        android.view.inputmethod.InputMethodManager keyboard =
+                getContext().getSystemService(android.view.inputmethod.InputMethodManager.class);
+        if (keyboard != null) keyboard.showSoftInput(search, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    /** Folds an opened search field with nothing typed in it. Answers whether one was open. */
+    boolean foldSearch() {
+        if (!searchOpened || search == null || search.length() > 0) return false;
+        searchOpened = false;
+        search.clearFocus();
+        hideKeyboard();
+        showSearchBox();
+        return true;
+    }
+
+    /** Whether the search field is folded away, as it is until the bar's search button opens it. */
+    boolean searchFolded() {
+        return searchBox.getVisibility() != View.VISIBLE;
+    }
+
+    /** The field shows while it's open or holds words. */
+    private void showSearchBox() {
+        showIfChanged(searchBox, !mountFailed && (searchOpened || search.length() > 0));
+    }
+
     /** The route of the page in view, or "" when the navigation isn't there yet. */
     private String route() {
         HushTumblrPreferenceFragment page = page();
         return page != null && page.navigation != null ? page.navigation.route() : "";
-    }
-
-    /** "Version X for Tumblr Y", with each version kept whole in a right-to-left language. */
-    private static String versionLine() {
-        return L10n.f("Version %1$s for Tumblr %2$s", L10n.isolate(Utils.getPatchesReleaseVersion()),
-                L10n.isolate(Utils.getAppVersionName()));
     }
 
     private void updateHeaderForViewport(int width, int height, float fontScale) {
@@ -567,23 +687,21 @@ public final class SettingsDialog extends DialogFragment {
     }
 
     /**
-     * The bar, the header and the notice at full size, or tight when room is short: then the
-     * version line and the notice wait for more room, and the logo and name stay.
+     * The bar and the notice at full size, or tight when room is short: then the notice waits for
+     * more room, and Back, the name and the search button stay.
      */
     private void applyHeaderLayout() {
-        titleBar.setPaddingRelative(dp(12), dp(compactHeader ? 4 : 8), dp(12), dp(compactHeader ? 0 : 4));
-        int side = ScreenColors.CARD_SIDE_DP + ScreenColors.CARD_TEXT_DP;
-        headingBlock.setPaddingRelative(dp(side), dp(compactHeader ? 4 : 8), dp(side), dp(compactHeader ? 8 : 16));
-        pageSubtitle.setVisibility(compactHeader || pageSubtitle.length() == 0 ? View.GONE : View.VISIBLE);
+        titleBar.setPaddingRelative(dp(4), dp(compactHeader ? 0 : 4), dp(4), dp(compactHeader ? 0 : 4));
         if (compactHeader) riskNotice.setVisibility(View.GONE);
         else if (!mountFailed && mountedHome && mountedQuery.isEmpty()) {
             riskNotice.setVisibility(isRiskNoticeDismissed() ? View.GONE : View.VISIBLE);
         }
     }
 
-    /** The logo's size in the header, and the gap between it and the name. */
-    static final int LOGO_DP = 44;
-    static final int LOGO_GAP_DP = 12;
+    /** The logo's size in the bar, the gap between it and the name, and the name's size. */
+    static final int LOGO_DP = 26;
+    static final int LOGO_GAP_DP = 10;
+    static final int NAME_SP = 20;
 
     /**
      * The card under the header that says what using a changed Tumblr means for an account, with
@@ -665,12 +783,15 @@ public final class SettingsDialog extends DialogFragment {
         return riskNoticeDismissed || SettingsNavigation.RISK_NOTICE_DISMISSED.get();
     }
 
-    /** Got it: the notice goes now and stays gone; Search moves up under the header. */
+    /** Got it: the notice goes now and stays gone; the rows move up under the bar. */
     void dismissRiskNotice() {
         riskNoticeDismissed = true;
+        boolean focused = riskNotice.hasFocus();
         riskNotice.setVisibility(View.GONE);
-        // The keys and a screen reader go on to Search, which now sits where the notice was.
-        if (riskNotice.hasFocus() || !search.isInTouchMode()) search.requestFocus();
+        // The keys and a screen reader go on to the rows, which now sit where the notice was: the
+        // search field is folded away.
+        View list = getView() == null ? null : getView().findViewById(android.R.id.list);
+        if (list != null && (focused || !list.isInTouchMode())) list.requestFocus();
         HushTumblrPreferenceFragment.submitEdit(() -> SettingsNavigation.RISK_NOTICE_DISMISSED.save(true));
     }
 
@@ -685,10 +806,18 @@ public final class SettingsDialog extends DialogFragment {
         });
     }
 
+    /** A tab's height, the room either side of its name, its text size and its underline's thickness. */
+    static final int TAB_HEIGHT_DP = 48;
+    static final int TAB_SIDE_DP = 16;
+    static final int TAB_SP = 15;
+    static final int UNDERLINE_DP = 2;
+    /** How far a tab cut off at a screen edge fades out. */
+    static final int TAB_FADE_DP = 24;
+
     /**
-     * The chips for every category, pinned between Search and a category's rows, and the half-dp
-     * line under them that shows once rows scroll under it. Ported from HushGram's
-     * CategoryStrip (GPL-3.0), modified for HushTumblr, 2026.
+     * The tabs for every category, pinned over a category's rows, and the half-dp line under them
+     * that shows once rows scroll under it. Ported from HushGram's CategoryStrip (GPL-3.0),
+     * modified for HushTumblr, 2026.
      */
     private void buildChips(LinearLayout root) {
         Context context = root.getContext();
@@ -697,9 +826,15 @@ public final class SettingsDialog extends DialogFragment {
         chips.setHorizontalScrollBarEnabled(false);
         chips.setBackgroundColor(ScreenColors.DEFAULT.background);
         chips.setClipToPadding(false);
+        // A tab cut off at a screen edge fades out there, so it reads as "more this way" rather
+        // than a stray piece of a word. Only an edge with more tabs past it fades.
+        chips.setHorizontalFadingEdgeEnabled(true);
+        chips.setFadingEdgeLength(dp(TAB_FADE_DP));
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setPaddingRelative(dp(ScreenColors.CARD_SIDE_DP), 0, dp(ScreenColors.CARD_SIDE_DP), dp(8));
+        // The tabs' own side room lines their names up with the section labels under them.
+        int side = dp(ScreenColors.LABEL_SIDE_DP - TAB_SIDE_DP);
+        row.setPaddingRelative(side, 0, side, 0);
         chips.addView(row);
         chips.setVisibility(View.GONE);
         root.addView(chips, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -713,7 +848,11 @@ public final class SettingsDialog extends DialogFragment {
                         getResources().getDisplayMetrics())))));
     }
 
-    /** The chips with [open] outlined, or none when [open] is null (the main page and a search). */
+    /**
+     * The tabs with [open] in the title colour over a 2 dp bar in the accent, the rest grey with no
+     * outline, glyph or fill (the 2026-12-28 redesign: a row of outlined chips with an icon each was
+     * the busiest thing on the page), or none when [open] is null (the main page and a search).
+     */
     private void showChips(@Nullable String open) {
         HushTumblrPreferenceFragment page = page();
         if (open == null || page == null || page.navigation == null) {
@@ -726,27 +865,23 @@ public final class SettingsDialog extends DialogFragment {
         LinearLayout row = (LinearLayout) chips.getChildAt(0);
         row.removeAllViews();
         View opened = null;
+        int side = dp(TAB_SIDE_DP);
         for (String[] chip : page.navigation.chips()) {
             boolean isOpen = chip[0].equals(open);
             TextView label = new TextView(context);
             label.setText(chip[1]);
             label.setSingleLine(true);
-            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-            label.setTextColor(palette.title);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, TAB_SP);
+            label.setTextColor(isOpen ? palette.title : palette.summary);
+            label.setTypeface(Typeface.create(isOpen ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
             label.setGravity(Gravity.CENTER_VERTICAL);
-            android.graphics.drawable.Drawable glyph = SettingsIcons.icon(context, chip[2], Integer.parseInt(chip[3]));
-            glyph.setBounds(0, 0, dp(18), dp(18));
-            label.setCompoundDrawablesRelative(glyph, null, null, null);
-            label.setCompoundDrawablePadding(dp(8));
-            label.setPaddingRelative(dp(12), 0, dp(14), 0);
-            label.setMinHeight(dp(40));
-            label.setMinimumHeight(dp(40));
-            android.graphics.drawable.GradientDrawable fill = new android.graphics.drawable.GradientDrawable();
-            fill.setColor(palette.card);
-            fill.setCornerRadius(dp(20));
-            fill.setStroke(dp(isOpen ? 2 : 1), isOpen ? palette.accent : palette.card);
+            label.setPaddingRelative(side, 0, side, 0);
+            label.setMinHeight(dp(TAB_HEIGHT_DP));
+            label.setMinimumHeight(dp(TAB_HEIGHT_DP));
             label.setBackground(new android.graphics.drawable.RippleDrawable(
-                    android.content.res.ColorStateList.valueOf(palette.accent & 0x80FFFFFF), fill, null));
+                    android.content.res.ColorStateList.valueOf(ScreenColors.half(palette.accent)),
+                    isOpen ? underline(palette.accent, side) : null,
+                    new android.graphics.drawable.ColorDrawable(android.graphics.Color.WHITE)));
             label.setSelected(isOpen);
             label.setFocusable(true);
             label.setClickable(true);
@@ -757,17 +892,8 @@ public final class SettingsDialog extends DialogFragment {
                     current.navigation.navigate(chip[0]);
                 }
             });
-            LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(48));
-            place.setMarginEnd(dp(8));
-            // Centered in its 48dp touch row, the pill itself 40dp tall.
-            FrameLayout target = new FrameLayout(context);
-            FrameLayout.LayoutParams pill = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(40), Gravity.CENTER_VERTICAL);
-            label.setLayoutParams(pill);
-            target.addView(label);
-            row.addView(target, place);
-            if (isOpen) opened = target;
+            row.addView(label, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(TAB_HEIGHT_DP)));
+            if (isOpen) opened = label;
         }
         chips.setVisibility(View.VISIBLE);
         chipsEdge.setVisibility(View.GONE);
@@ -776,10 +902,20 @@ public final class SettingsDialog extends DialogFragment {
                 new android.graphics.Rect(0, 0, scrollTo.getWidth(), scrollTo.getHeight()), true));
     }
 
-    /** The line under the chips, while rows have scrolled under them. */
+    /** The line under the tabs, while rows have scrolled under them. */
     void showPinnedEdge(boolean scrolled) {
         if (chipsEdge == null) return;
         chipsEdge.setVisibility(scrolled && chips.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+    }
+
+    /** The open tab's bar: [color], along the bottom under the name, as wide as the name. */
+    private android.graphics.drawable.Drawable underline(int color, int side) {
+        android.graphics.drawable.LayerDrawable bar = new android.graphics.drawable.LayerDrawable(
+                new android.graphics.drawable.Drawable[]{new android.graphics.drawable.ColorDrawable(color)});
+        bar.setLayerGravity(0, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL);
+        bar.setLayerHeight(0, Math.max(1, dp(UNDERLINE_DP)));
+        bar.setLayerInsetRelative(0, side, 0, side, 0);
+        return bar;
     }
 
     /** The bar under a page that says what changed and offers Undo. */
@@ -992,11 +1128,10 @@ public final class SettingsDialog extends DialogFragment {
         Context context = container.getContext();
         if (recovery != null) container.removeView(recovery);
         forcedCompactWidth = -1;
-        pageTitle.setText("HushTumblr");
-        pageSubtitle.setText(L10n.t(getContext(), "Try again, or go back to Tumblr."));
-        // Only the name and what to do: no notice, chips, Undo or green button over a page
-        // that isn't there.
-        headerScroll.setVisibility(View.VISIBLE);
+        // Only the name and what to do: no notice, tabs, search, Undo or green button over a
+        // page that isn't there.
+        showBarTitle();
+        headerScroll.setVisibility(View.GONE);
         riskNotice.setVisibility(View.GONE);
         chips.setVisibility(View.GONE);
         chipsEdge.setVisibility(View.GONE);
@@ -1130,6 +1265,7 @@ public final class SettingsDialog extends DialogFragment {
         outState.putBoolean(SEARCH_FOCUS_STATE, searchFocusPending);
         outState.putInt(SEARCH_START_STATE, searchStart);
         outState.putInt(SEARCH_END_STATE, searchEnd);
+        outState.putBoolean(SEARCH_OPEN_STATE, searchOpened);
         outState.putBoolean(MOUNT_FAILED_STATE, mountFailed);
         outState.putBoolean(REPLACE_CHILD_STATE, replaceFailedChild);
         outState.putCharSequence(PAGE_TITLE_STATE, mountedTitle);
