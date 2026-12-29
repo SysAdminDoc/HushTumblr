@@ -1552,7 +1552,7 @@ final class SettingsNavigation extends BaseAdapter {
             LinearLayout row = new LinearLayout(context);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(android.view.Gravity.CENTER);
-            int side = px(context, ScreenColors.CARD_SIDE_DP + 14);
+            int side = px(context, ScreenColors.CARD_SIDE_DP + ScreenColors.CARD_TEXT_DP);
             row.setPaddingRelative(side, px(context, 6), side, px(context, 8));
             row.setMinimumHeight(px(context, 64));
             android.widget.ImageView tile = new android.widget.ImageView(context);

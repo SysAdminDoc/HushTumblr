@@ -424,7 +424,7 @@ public final class SettingsDialog extends DialogFragment {
         search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
         search.setBackground(null);
         search.setTextColor(palette.title);
-        search.setHintTextColor(palette.summary);
+        search.setHintTextColor(palette.hint);
         palette.paintSelection(search);
         search.setOnFocusChangeListener((view, focused) ->
                 surface.setStroke(dp(focused ? 2 : 1), focused ? palette.accent : palette.switchOff));
@@ -572,7 +572,7 @@ public final class SettingsDialog extends DialogFragment {
      */
     private void applyHeaderLayout() {
         titleBar.setPaddingRelative(dp(12), dp(compactHeader ? 4 : 8), dp(12), dp(compactHeader ? 0 : 4));
-        int side = ScreenColors.CARD_SIDE_DP + 14;
+        int side = ScreenColors.CARD_SIDE_DP + ScreenColors.CARD_TEXT_DP;
         headingBlock.setPaddingRelative(dp(side), dp(compactHeader ? 4 : 8), dp(side), dp(compactHeader ? 8 : 16));
         pageSubtitle.setVisibility(compactHeader || pageSubtitle.length() == 0 ? View.GONE : View.VISIBLE);
         if (compactHeader) riskNotice.setVisibility(View.GONE);
@@ -884,7 +884,7 @@ public final class SettingsDialog extends DialogFragment {
         button.setCompoundDrawablePadding(dp(14));
         android.graphics.drawable.GradientDrawable fill = new android.graphics.drawable.GradientDrawable();
         fill.setColor(ScreenColors.RESTART_GREEN);
-        fill.setCornerRadius(dp(ScreenColors.CARD_RADIUS_DP));
+        fill.setCornerRadius(dp(ScreenColors.RESTART_RADIUS_DP));
         button.setBackground(new android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(0x33FFFFFF), fill, null));
         button.setStateListAnimator(null);

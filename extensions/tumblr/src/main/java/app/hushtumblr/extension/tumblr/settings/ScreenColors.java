@@ -69,6 +69,8 @@ public final class ScreenColors {
     public final int title;
     /** Row summaries and a dialog's message. */
     public final int summary;
+    /** A field's hint and a row's "?" mark: a step quieter than a summary. */
+    public final int hint;
     /** Section titles. */
     public final int heading;
     /** A switch that's on, and the buttons of a dialog. */
@@ -99,10 +101,24 @@ public final class ScreenColors {
      * A card's outer corners. The rows inside one meet square, with a hairline between them, so
      * the card reads as one piece.
      */
-    static final int CARD_RADIUS_DP = 14;
+    static final int CARD_RADIUS_DP = 12;
     static final int JOIN_RADIUS_DP = 0;
     /** How far a card keeps from either side of the screen. */
-    static final int CARD_SIDE_DP = 18;
+    static final int CARD_SIDE_DP = 16;
+    /** How far a row's text keeps from its card's edge. */
+    static final int CARD_TEXT_DP = 16;
+    /** The least a row inside a card is tall, on the main page and a category's alike. */
+    static final int ROW_MIN_DP = 52;
+    /** Every row's name, on the main page and a category's alike: one size, one weight. */
+    static final int TITLE_SP = 17;
+    /** The line under a name. */
+    static final int SUMMARY_SP = 14;
+    /** A section label's size, and how far it keeps from the screen's side: just in from the card's edge. */
+    static final int LABEL_SP = 15;
+    static final int LABEL_SIDE_DP = CARD_SIDE_DP + 4;
+    /** A label's room over it and under it, before the card's own 6 dp edge. */
+    static final int LABEL_ABOVE_DP = 14;
+    static final int LABEL_BELOW_DP = 4;
     /** The pill switch: a 52 by 32 track with a round 24 knob 4 in from its edge. */
     static final int TRACK_WIDTH_DP = 52;
     static final int TRACK_HEIGHT_DP = 32;
@@ -116,22 +132,36 @@ public final class ScreenColors {
     static final int RESTART_GREEN = 0xFF2E7D32;
     /** The see-through white tile behind the restart button's glyph. */
     static final int RESTART_TINT = 0x40FFFFFF;
+    /** The green button's corners, rounder than the 12 dp cards it floats over. */
+    static final int RESTART_RADIUS_DP = 14;
 
     private ScreenColors() {
+        // WCAG 2.2 ratios on the black page, its card and the dialog, measured 2026-12-28.
         background = Color.BLACK;
-        dialog = 0xFF101722;
-        title = 0xFFF4F7FB;
-        summary = 0xFF9EAEC2;
+        // The 2026-12-28 redesign's neutral greys: cards just raised enough off the black page to
+        // show the groups, where the navy ones outweighed the rows on them. The pale blue stays
+        // the accent.
+        card = 0xFF121214;
+        dialog = 0xFF18181B;
+        // 19.29 on the page, 17.18 on the card, 16.27 on the dialog.
+        title = 0xFFF5F5F7;
+        // 8.16, 7.27, 6.89.
+        summary = 0xFFA1A1A6;
+        // 5.74 on the card, 5.43 on the dialog.
+        hint = 0xFF8E8E93;
+        // 11.12 on the page, 9.91 on the card, 9.38 on the dialog.
         heading = 0xFF92BFFF;
         accent = 0xFF92BFFF;
-        switchOff = 0xFF788698;
-        card = 0xFF101722;
-        outline = 0xFF243044;
+        // 3.97 on the card, 3.76 on the dialog; the near-white knob reads on it at 4.33.
+        switchOff = 0xFF737379;
+        // 1.34 on the card: an edge, not a control's boundary. A focused row's ring is the accent.
+        outline = 0xFF2C2C2E;
+        divider = 0xFF2A2A2D;
         onAccent = 0xFF0B192B;
-        iconSurface = 0xFF172335;
-        // 5.0:1 on the cards, with the white knob at 3.5:1 on it.
+        iconSurface = 0xFF1F1F22;
+        // 5.45 on the cards, with the white knob at 3.44 on it.
         switchOn = 0xFF2E9E4C;
-        divider = 0xFF243044;
+        // 5.90 on the card, 6.62 on the page.
         danger = 0xFFFF5449;
     }
 
@@ -154,6 +184,24 @@ public final class ScreenColors {
     }
 
     /**
+     * [color] for a disabled row's title, at 60% (the 2026-12-28 redesign): at 38% the title read
+     * dimmer than the line under it, so a resting row's order turned upside down.
+     */
+    static ColorStateList titleWhenDisabled(int color) {
+        int dimmed = (color & 0x00FFFFFF) | 0x99000000;
+        return new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{dimmed, color});
+    }
+
+    /**
+     * [color] for a disabled row's summary, at 75%: that line is where a greyed-out row says what
+     * to turn on first, so it still reads at 4.56 on the card.
+     */
+    static ColorStateList summaryWhenDisabled(int color) {
+        int dimmed = (color & 0x00FFFFFF) | 0xBF000000;
+        return new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}}, new int[]{dimmed, color});
+    }
+
+    /**
      * The text of a dialog's secondary actions, such as Cancel.
      */
     int secondaryActionText() {
@@ -164,9 +212,10 @@ public final class ScreenColors {
     void paintRow(View row, Preference preference) {
         TextView title = row.findViewById(android.R.id.title);
         if (title != null) {
-            title.setTextColor(dimmedWhenDisabled(this.title));
-            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
-            title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            title.setTextColor(titleWhenDisabled(this.title));
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, TITLE_SP);
+            // Every row's name in one regular weight, on the main page and a category's alike.
+            title.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
             if (title.getParent() instanceof View) {
                 View text = (View) title.getParent();
                 text.setPadding(0, 0, 0, 0);
@@ -175,10 +224,10 @@ public final class ScreenColors {
         }
         TextView summary = row.findViewById(android.R.id.summary);
         if (summary != null) {
-            summary.setTextColor(dimmedWhenDisabled(this.summary));
-            summary.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            summary.setTextColor(summaryWhenDisabled(this.summary));
+            summary.setTextSize(TypedValue.COMPLEX_UNIT_SP, SUMMARY_SP);
             summary.setLineSpacing(dp(row, 2), 1);
-            summary.setPadding(0, dp(row, 4), 0, 0);
+            summary.setPadding(0, dp(row, 2), 0, 0);
         }
         View widget = row.findViewById(android.R.id.switch_widget);
         if (widget instanceof Switch) {
@@ -264,11 +313,11 @@ public final class ScreenColors {
         row.setBackground(preference.isSelectable()
                 ? new RippleDrawable(ColorStateList.valueOf(half(accent)), inset, null) : inset);
         // Explicit padding after the inset background prevents its padding from moving the text.
-        int horizontal = 32;
-        int vertical = overview ? 6 : 10;
+        int horizontal = CARD_SIDE_DP + CARD_TEXT_DP;
+        int vertical = overview ? 8 : 10;
         row.setPaddingRelative(dp(row, horizontal), dp(row, vertical + above),
                 dp(row, horizontal), dp(row, vertical + below));
-        row.setMinimumHeight(dp(row, (overview ? 56 : 64) + above + below));
+        row.setMinimumHeight(dp(row, ROW_MIN_DP + above + below));
         if (first) {
             row.setForeground(null);
         } else {
@@ -277,7 +326,10 @@ public final class ScreenColors {
                     ? (View) icon.getParent() : null;
             int lead = frame != null && frame.getVisibility() == View.VISIBLE && frame.getLayoutParams() != null
                     ? Math.max(0, frame.getLayoutParams().width) : 0;
-            row.setForeground(new Hairline(divider, row.getPaddingStart() + lead, side, Math.max(1, dp(row, 1) / 2)));
+            // From where the text starts to as far in from the card's other edge, so it never runs
+            // into the card's side.
+            row.setForeground(new Hairline(divider, row.getPaddingStart() + lead, dp(row, horizontal),
+                    Math.max(1, dp(row, 1) / 2)));
         }
     }
 
@@ -360,23 +412,26 @@ public final class ScreenColors {
     }
 
     /**
-     * A group's name over its card on the main page: quiet small capitals outside any card, lined
-     * up with the card's text edge.
+     * A group's name over its card on the main page: a quiet grey label in sentence case outside
+     * any card (the 2026-12-28 redesign; small capitals before that).
      */
     void paintGroupLabel(View row) {
         TextView title = row.findViewById(android.R.id.title);
-        if (title != null) {
-            title.setTextColor(summary);
-            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-            title.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-            title.setLetterSpacing(0.06f);
-            title.setAllCaps(true);
-        }
+        if (title != null) paintLabelText(title, summary);
         row.setBackground(null);
         row.setForeground(null);
-        int side = CARD_SIDE_DP + 14;
-        row.setPaddingRelative(dp(row, side), dp(row, 22), dp(row, side), dp(row, 8));
+        row.setPaddingRelative(dp(row, LABEL_SIDE_DP), dp(row, LABEL_ABOVE_DP), dp(row, LABEL_SIDE_DP),
+                dp(row, LABEL_BELOW_DP));
         row.setMinimumHeight(0);
+    }
+
+    /** A label's text: 15 sp medium grey in sentence case, a group's name and a section title alike. */
+    static void paintLabelText(TextView title, int color) {
+        title.setTextColor(color);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_SP);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        title.setLetterSpacing(0);
+        title.setAllCaps(false);
     }
 
     /** An outlined surface shared by navigation icons and the back button. */
@@ -467,17 +522,15 @@ public final class ScreenColors {
         button.setPaddingRelative(dp(button, 16), dp(button, 6), dp(button, 16), dp(button, 6));
     }
 
-    /** A section title. */
+    /** A section title over the cards it names: the same quiet grey label as a group's name. */
     void paintHeading(View row) {
         TextView title = row.findViewById(android.R.id.title);
         if (title != null) {
-            title.setTextColor(heading);
-            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-            title.setLetterSpacing(0.07f);
-            title.setAllCaps(true);
+            paintLabelText(title, summary);
             startSide(title);
         }
-        row.setPaddingRelative(dp(row, 20), dp(row, 20), dp(row, 20), dp(row, 8));
+        row.setPaddingRelative(dp(row, LABEL_SIDE_DP), dp(row, LABEL_ABOVE_DP), dp(row, LABEL_SIDE_DP),
+                dp(row, LABEL_BELOW_DP));
     }
 
     /** Marks the chevron a row was given, so a recycled row's can be found and taken off. */
@@ -802,7 +855,7 @@ public final class ScreenColors {
      */
     void paintField(EditText field) {
         field.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        field.setHintTextColor(summary);
+        field.setHintTextColor(hint);
         field.setBackgroundTintList(null);
         field.setBackground(states(field, dialog, corners(field, 8), switchOff, accent));
         field.setPaddingRelative(dp(field, 12), dp(field, 10), dp(field, 12), dp(field, 10));
