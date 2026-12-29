@@ -1274,7 +1274,7 @@ public class SettingsNavigationTest {
         }
     }
 
-    /** Asked to open on a page, as after that restart, the screen starts there with its name under Search. */
+    /** Asked to open on a page, as after that restart, the screen starts there with its name in the bar. */
     @Test public void aScreenAskedToStartOnAPageOpensThere() {
         dialog.dismissAllowingStateLoss();
         ShadowLooper.idleMainLooper();
@@ -1285,7 +1285,9 @@ public class SettingsNavigationTest {
         page = page(dialog);
         assertTrue(contains(HushTumblrPreferenceFragment.SUPPORTED_LINKS));
         assertEquals("the page's name, its rows and Reset", categoryCount("Links") + 2, list().getCount());
-        assertEquals(View.VISIBLE, ((View) findSearch(dialog.getView()).getParent()).getVisibility());
+        // Its search folded behind the bar's button, as every page opens.
+        assertTrue(dialog.searchFolded());
+        assertTrue(dialog.getView().findViewWithTag(SettingsDialog.SEARCH_BUTTON).isShown());
         assertEquals("", findSearch(dialog.getView()).getText().toString());
         assertTrue(page.navigation.back());
         assertTrue("Back from Links goes home, where Links has its own row",
@@ -1546,7 +1548,9 @@ public class SettingsNavigationTest {
     /**
      * On every page, scrolled to its end, the lowest switch in view is flipped and flipped back with
      * its save finishing after layout. No row in view moves, the backup rows that say "Saving
-     * changes" meanwhile included.
+     * changes" meanwhile included. On a page that fits whole, the switch's own result line coming
+     * or going ("Restart Tumblr to apply this change.") moves the rows under it by that much, and
+     * only those.
      */
     @Test @Config(sdk = 33) @GraphicsMode(GraphicsMode.Mode.NATIVE)
     public void noRowMovesWhileTheLowestSwitchOnAPageSaves() {
@@ -1574,6 +1578,8 @@ public class SettingsNavigationTest {
                 for (int tap = 0; tap < 2; tap++) {
                     Map<String, Integer> before = tops();
                     String shown = children();
+                    boolean lineBefore = resultLineShown(key);
+                    int heightBefore = rowOf(key).getHeight();
                     fingerTap(key);
                     layout(dialog.getView());
                     for (int i = 0; i < 10 && !writes.isEmpty(); i++) {
@@ -1582,6 +1588,15 @@ public class SettingsNavigationTest {
                         layout(dialog.getView());
                     }
                     Map<String, Integer> after = tops();
+                    boolean wholePage = list().getFirstVisiblePosition() == 0
+                            && list().getChildAt(0).getTop() >= list().getPaddingTop();
+                    if (wholePage && resultLineShown(key) != lineBefore) {
+                        int moved = rowOf(key).getHeight() - heightBefore;
+                        int at = before.get(key);
+                        for (Map.Entry<String, Integer> row : before.entrySet()) {
+                            if (row.getValue() > at) row.setValue(row.getValue() + moved);
+                        }
+                    }
                     after.keySet().retainAll(before.keySet());
                     before.keySet().retainAll(after.keySet());
                     assertEquals(name + ": rows moved while " + key + " saved\nbefore " + shown + "\nafter  " + children(),
@@ -1627,6 +1642,19 @@ public class SettingsNavigationTest {
                     .append('+').append(list().getChildAt(i).getHeight()).append(']');
         }
         return out.toString();
+    }
+
+    /** [key]'s row in view, which fails when it's off screen. */
+    private View rowOf(String key) {
+        View row = list().getChildAt(position(key) - list().getFirstVisiblePosition());
+        assertNotNull(key + " is off screen", row);
+        return row;
+    }
+
+    /** Whether [key]'s row shows a result line under it, such as the restart a change waits for. */
+    private boolean resultLineShown(String key) {
+        View line = rowOf(key).findViewWithTag(SettingsFeedback.REGION_TAG);
+        return line != null && line.getVisibility() == View.VISIBLE;
     }
 
     /** Where [key]'s row starts in the list, which fails when the row isn't on screen. */
