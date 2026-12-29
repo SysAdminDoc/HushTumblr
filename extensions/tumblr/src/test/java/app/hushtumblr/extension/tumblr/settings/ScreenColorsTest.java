@@ -375,7 +375,7 @@ public class ScreenColorsTest {
             String which = (samsungLarge ? "the large-text " : "the standard ") + (isSwitch ? "switch" : "row");
             assertEquals(which + " pads its icon", 0, icon.getPaddingStart() + icon.getPaddingEnd()
                     + icon.getPaddingTop() + icon.getPaddingBottom());
-            // A switch with an icon keeps it too: the red ! on a switch Tumblr can see.
+            // A row outside a category keeps its icon, as the status rows do; a category's rows start with their names.
             assertEquals(which + "'s icon visibility", View.VISIBLE, frame.getVisibility());
             assertEquals(which + "'s line icon", 24 * dp, icon.getWidth());
             assertEquals(which + "'s icon frame", 38 * dp, frame.getWidth());

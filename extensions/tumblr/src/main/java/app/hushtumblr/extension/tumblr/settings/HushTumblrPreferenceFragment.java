@@ -1664,6 +1664,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         row.setTitle(L10n.t("Collapsed post length"));
         row.setPersistent(false);
         row.setSummary(longPostSizeSummary(TextSettings.LONG_POST_SIZE.savedValue()));
+        row.holdsValue = true;
         row.setOnPreferenceClickListener(p -> {
             showLongPostSizes(context);
             return true;
@@ -1671,8 +1672,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         return row;
     }
 
+    /** The saved length alone, which sits at the end of the row's title line. */
     private static String longPostSizeSummary(String saved) {
-        return L10n.f("%1$s. Tap to change.", longPostSizeShown(saved));
+        return longPostSizeShown(saved);
     }
 
     /** About how much of a long post [size] keeps, read as {@link app.hushtumblr.extension.tumblr.timeline.LongPosts} reads it. */
@@ -1790,6 +1792,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         row.setTitle(L10n.t("Start tab"));
         row.setPersistent(false);
         row.setSummary(startTabSummary(TextSettings.START_TAB_CHOICE.savedValue()));
+        row.holdsValue = true;
         row.setOnPreferenceClickListener(p -> {
             showStartTabs(context);
             return true;
@@ -1797,8 +1800,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         return row;
     }
 
+    /** The saved tab alone, which sits at the end of the row's title line. */
     private static String startTabSummary(String saved) {
-        return L10n.f("%1$s. Tap to change.", startTabShown(saved));
+        return startTabShown(saved);
     }
 
     /** The tab [saved] names. One its row never offers reads as the default. */
@@ -1846,6 +1850,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         row.setTitle(L10n.t("Size"));
         row.setPersistent(false);
         row.setSummary(textSizeSummary(TextSettings.TEXT_SIZE_PERCENT.savedValue()));
+        row.holdsValue = true;
         row.setOnPreferenceClickListener(p -> {
             showTextSizes(context);
             return true;
@@ -1853,8 +1858,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         return row;
     }
 
+    /** The saved percentage alone, as the list of sizes names it, at the end of the row's title line. */
     private static String textSizeSummary(String saved) {
-        return L10n.f("%1$s of your phone's text size. Tap to change.", textSizeShown(saved));
+        return textSizeShown(saved);
     }
 
     /** The size [saved] names as the phone writes a percentage. One its row never offers reads as the default. */
@@ -2236,6 +2242,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         return preference;
     }
 
+    /**
+     * Gives [row] its icon. A category's rows start with their names and don't draw it
+     * ({@link ScreenColors#paintRow}); Export and Import show theirs as the main page's grey glyph.
+     */
     private static Preference mark(Preference row, String icon) {
         row.setIcon(SettingsIcons.icon(row.getContext(), icon, ScreenColors.DEFAULT.heading));
         return row;
@@ -2285,6 +2295,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         final SettingsFeedback feedback = new SettingsFeedback(this::notifyChanged);
         /** Set on a row whose tap does what it says at once, which then goes without a chevron. */
         boolean actsAtOnce;
+        /** Set on a row whose line is the choice it holds, shown at the end of the title's line when short. */
+        boolean holdsValue;
 
         Row(Context context) {
             super(context);
@@ -2428,8 +2440,13 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             if (drawn != null) drawn.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             feedback.bind(view);
             // The description waits behind a "?" after the title. A save in progress, and a row
-            // that can't be used yet, keep their line in view, since it says what's happening.
-            DescriptionInfo.bind(view, isSaving() || !isEnabled() ? null : getSummary(), getKey());
+            // that can't be used yet, keep their line in view, since it says what's happening. A
+            // switch waiting on another one says which under its title, its description behind the "?".
+            if (!isEnabled() && ScreenColors.restingLine(this) != getSummary()) {
+                DescriptionInfo.bindResting(view, getSummary(), getKey());
+            } else {
+                DescriptionInfo.bind(view, isSaving() || !isEnabled() ? null : getSummary(), getKey());
+            }
         }
     }
 

@@ -39,6 +39,7 @@ import android.preference.Preference;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceGroup;
 import android.preference.TwoStatePreference;
+import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -48,11 +49,14 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import app.hushtumblr.extension.shared.L10n;
+import app.hushtumblr.extension.shared.settings.Setting;
 import app.hushtumblr.extension.shared.settings.preference.ImmediateAction;
 
 /**
@@ -228,6 +232,19 @@ public final class ScreenColors {
             summary.setTextSize(TypedValue.COMPLEX_UNIT_SP, SUMMARY_SP);
             summary.setLineSpacing(dp(row, 2), 1);
             summary.setPadding(0, dp(row, 2), 0, 0);
+            // A greyed-out switch names the one to turn on first in place of its description, which
+            // goes behind its "?".
+            if (!preference.isEnabled()) {
+                CharSequence line = restingLine(preference);
+                if (line != null && line != preference.getSummary()) summary.setText(line);
+            }
+            // Greyed-out rows in a card that rest for the same reason say it once, on the first. A row
+            // of choices among them shows its value instead, which valueAtEnd puts at the end.
+            if (!preference.isEnabled() && sameReasonAsAbove(preference)) {
+                CharSequence value = restingValue(preference);
+                if (TextUtils.isEmpty(value)) summary.setVisibility(View.GONE);
+                else summary.setText(value);
+            }
         }
         View widget = row.findViewById(android.R.id.switch_widget);
         if (widget instanceof Switch) {
@@ -253,6 +270,14 @@ public final class ScreenColors {
             // coloured tiles they wore made a column of badges down the page (the 2026-12-28
             // redesign). The grid view keeps its tiles.
             leadWithGlyph(row, ((CategoryTiles.Tile) preference.getIcon()).glyph, preference.isEnabled());
+        } else if (icon != null && preference.getParent() instanceof PreferenceCategory) {
+            // A category's rows start with their names (the 2026-12-28 redesign): an icon before
+            // each made a column of badges down the page. Gone, not invisible, so the text takes the
+            // room. The main page's Export and Import get their glyph back from SettingsNavigation.
+            ViewGroup frame = icon.getParent() instanceof ViewGroup && icon.getParent() != row
+                    ? (ViewGroup) icon.getParent() : null;
+            if (frame != null && frame.getChildCount() == 1) frame.setVisibility(View.GONE);
+            else icon.setVisibility(View.GONE);
         } else if (icon != null && preference.getIcon() != null) {
             int iconDp = 24;
             icon.clearColorFilter();
@@ -287,6 +312,152 @@ public final class ScreenColors {
         boolean first = !grouped || parent.getPreference(0) == preference;
         boolean last = !grouped || parent.getPreference(parent.getPreferenceCount() - 1) == preference;
         paintSurface(row, preference, first, last);
+        valueAtEnd(row, preference);
+    }
+
+    /**
+     * What a greyed-out switch says under its title: "Turn on X first." for the switch it waits on
+     * (the 2026-12-28 review: a resting row showed its whole description and never said why it
+     * rested). The summary itself, the same object, for a row that's on, one saving, or one that
+     * waits on no switch found here.
+     */
+    @Nullable
+    static CharSequence restingLine(Preference preference) {
+        CharSequence summary = preference.getSummary();
+        if (preference.isEnabled() || !(preference instanceof TwoStatePreference)) return summary;
+        if (preference instanceof HushTumblrPreferenceFragment.Toggle
+                && ((HushTumblrPreferenceFragment.Toggle) preference).isSaving()) return summary;
+        String key = preference.getKey();
+        Setting<?> setting = key == null ? null : Setting.getSettingFromPath(key);
+        CharSequence waitsOn = setting == null ? null : offParentTitle(preference, setting, 0);
+        return waitsOn == null ? summary : L10n.f("Turn on %s first.", L10n.isolate(waitsOn));
+    }
+
+    /** The title of the switch [setting] waits on that is off, looking up past ones that are on but resting. */
+    @Nullable
+    private static CharSequence offParentTitle(Preference preference, Setting<?> setting, int depth) {
+        if (depth > 4 || preference.getPreferenceManager() == null) return null;
+        for (Setting<?> parent : setting.getParentSettings()) {
+            // A choice it waits on has no "on" to name.
+            if (!(parent.defaultValue instanceof Boolean)) continue;
+            if (Boolean.TRUE.equals(parent.savedValue())) {
+                if (parent.isAvailable()) continue;
+                CharSequence higher = offParentTitle(preference, parent, depth + 1);
+                if (higher != null) return higher;
+                continue;
+            }
+            Preference row = preference.getPreferenceManager().findPreference(parent.key);
+            if (row != null && !TextUtils.isEmpty(row.getTitle())) return row.getTitle();
+        }
+        return null;
+    }
+
+    /**
+     * Whether [preference]'s line is the choice it holds: Collapsed post length, Start tab and Size,
+     * which show their value at the end of the title's line when it's short ({@link #valueAtEnd}).
+     */
+    static boolean holdsValue(Preference preference) {
+        return preference instanceof HushTumblrPreferenceFragment.Row
+                && ((HushTumblrPreferenceFragment.Row) preference).holdsValue;
+    }
+
+    /** The value a greyed-out row of choices still holds, or null for any other row. */
+    @Nullable
+    static CharSequence restingValue(Preference preference) {
+        return holdsValue(preference) ? preference.getSummary() : null;
+    }
+
+    /**
+     * Whether a greyed-out row above [preference] in its card already gives the same reason. Rows
+     * greyed for another reason in between don't make it say it again; a heading starts a new card.
+     */
+    static boolean sameReasonAsAbove(Preference preference) {
+        PreferenceGroup parent = preference.getParent();
+        CharSequence line = restingLine(preference);
+        if (parent == null || TextUtils.isEmpty(line)) return false;
+        String reason = reason(line);
+        int at = parent.getPreferenceCount() - 1;
+        while (at >= 0 && parent.getPreference(at) != preference) at--;
+        for (at--; at >= 0; at--) {
+            Preference above = parent.getPreference(at);
+            if (above instanceof PreferenceCategory) return false;
+            CharSequence aboveLine = above.isEnabled() ? null : restingLine(above);
+            if (!TextUtils.isEmpty(aboveLine) && reason(aboveLine).equals(reason)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * [line] without the marks that keep a name's direction apart from the words around it, so a
+     * name isolated in one line equals the same name typed plainly in another.
+     */
+    static String reason(CharSequence line) {
+        StringBuilder text = new StringBuilder(line.length());
+        for (int at = 0; at < line.length(); at++) {
+            char letter = line.charAt(at);
+            boolean mark = letter == 0x200E || letter == 0x200F || (letter >= 0x202A && letter <= 0x202E)
+                    || (letter >= 0x2066 && letter <= 0x2069);
+            if (!mark) text.append(letter);
+        }
+        return text.toString();
+    }
+
+    /** A value this short sits at the end of its title's line; a longer one stays under the title. */
+    static final int VALUE_AT_END_CHARS = 24;
+
+    /**
+     * A row of choices shows what's picked at the end of the title's line, before the chevron, as
+     * the redesign draws them (2026-12-28). Only a short one-line value: a greyed-out row's reason or
+     * a long choice stays under the title, as on every other row. A recycled row moved here is put
+     * back. True when [row]'s summary now sits at the end.
+     */
+    static boolean valueAtEnd(View row, Preference preference) {
+        TextView title = row.findViewById(android.R.id.title);
+        TextView summary = row.findViewById(android.R.id.summary);
+        if (title == null || summary == null || !(title.getParent() instanceof RelativeLayout)
+                || summary.getParent() != title.getParent()
+                || !(title.getLayoutParams() instanceof RelativeLayout.LayoutParams)
+                || !(summary.getLayoutParams() instanceof RelativeLayout.LayoutParams)) {
+            return false;
+        }
+        CharSequence text = summary.getText();
+        boolean wanted = holdsValue(preference) && summary.getVisibility() == View.VISIBLE
+                && !TextUtils.isEmpty(text) && text.length() <= VALUE_AT_END_CHARS && TextUtils.indexOf(text, '\n') < 0;
+        RelativeLayout.LayoutParams titleAt = (RelativeLayout.LayoutParams) title.getLayoutParams();
+        RelativeLayout.LayoutParams summaryAt = (RelativeLayout.LayoutParams) summary.getLayoutParams();
+        if (wanted) {
+            // Held at the start too: with only START_OF, the name slides over to sit against the value.
+            titleAt.addRule(RelativeLayout.ALIGN_PARENT_START);
+            titleAt.addRule(RelativeLayout.START_OF, android.R.id.summary);
+            summaryAt.removeRule(RelativeLayout.BELOW);
+            summaryAt.removeRule(RelativeLayout.ALIGN_START);
+            summaryAt.removeRule(RelativeLayout.ALIGN_LEFT);
+            summaryAt.addRule(RelativeLayout.ALIGN_BASELINE, android.R.id.title);
+            summaryAt.addRule(RelativeLayout.ALIGN_PARENT_END);
+            summaryAt.setMarginStart(dp(row, 12));
+        } else if (atEnd(summary)) {
+            // Android's own layout: the summary under the title, lined up with its start.
+            titleAt.removeRule(RelativeLayout.ALIGN_PARENT_START);
+            titleAt.removeRule(RelativeLayout.START_OF);
+            summaryAt.removeRule(RelativeLayout.ALIGN_BASELINE);
+            summaryAt.removeRule(RelativeLayout.ALIGN_PARENT_END);
+            summaryAt.addRule(RelativeLayout.BELOW, android.R.id.title);
+            summaryAt.addRule(RelativeLayout.ALIGN_START, android.R.id.title);
+            summaryAt.setMarginStart(0);
+        } else {
+            return false;
+        }
+        title.setLayoutParams(titleAt);
+        summary.setLayoutParams(summaryAt);
+        summary.setTextAlignment(wanted ? View.TEXT_ALIGNMENT_VIEW_END : View.TEXT_ALIGNMENT_VIEW_START);
+        return wanted;
+    }
+
+    /** Whether [summary] sits at the end of its title's line, put there by {@link #valueAtEnd}. */
+    static boolean atEnd(TextView summary) {
+        return summary.getLayoutParams() instanceof RelativeLayout.LayoutParams
+                && ((RelativeLayout.LayoutParams) summary.getLayoutParams()).getRule(RelativeLayout.ALIGN_BASELINE)
+                == android.R.id.title;
     }
 
     /** The main page's glyphs, drawn in the summary grey with no tile behind them. */

@@ -1313,7 +1313,6 @@ final class SettingsNavigation extends BaseAdapter {
                 palette().leadWithGlyph(row, item.getIcon(), item.isEnabled());
             }
             palette().paintSurface(row, item, first, last, overview);
-            if (!overview) tintLineIcon(row, item);
         }
         if (item == reset) {
             // Reset to defaults ends the page in the heading blue, in the middle of its card.
@@ -1471,18 +1470,6 @@ final class SettingsNavigation extends BaseAdapter {
         return item == screen.getPreference(0) || item == pageStatus || item == empty || item == report
                 || item == support || item == reset || item == suspended && !suspendedOpen
                 || item == viewToggle && !CATEGORY_PAGES.get();
-    }
-
-    /** A row's line icon in its category's color. Tiles and the red "!" keep their own. */
-    private void tintLineIcon(View row, Preference item) {
-        if (item.getIcon() instanceof CategoryTiles.Tile || TumblrSees.marked(item)) return;
-        android.widget.ImageView icon = row.findViewById(android.R.id.icon);
-        Section section = null;
-        for (Section candidate : sections) {
-            if (item.getParent() == candidate.category) section = candidate;
-        }
-        if (icon == null || section == null) return;
-        icon.setColorFilter(section.color);
     }
 
     private static int px(Context context, int dp) {

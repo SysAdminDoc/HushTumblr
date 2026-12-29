@@ -121,9 +121,14 @@ final class CategoryTiles {
         private final int size;
 
         Glyph(Context context, int kind, int color) {
+            this(dp(context, 24), kind, color);
+        }
+
+        /** One [size] pixels square: the red "!" drawn in a line of text, as tall as its letters. */
+        Glyph(int size, int kind, int color) {
             this.kind = kind;
             this.color = color;
-            this.size = dp(context, 24);
+            this.size = size;
             paint.setColor(color);
             paint.setStrokeCap(Paint.Cap.ROUND);
         }
