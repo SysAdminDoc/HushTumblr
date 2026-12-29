@@ -951,9 +951,11 @@ final class SettingsNavigation extends BaseAdapter {
                 Preference row = section.category.getPreference(i);
                 // Search only rows this build shows. An alias never creates an unavailable row.
                 // Text a row doesn't have adds nothing: a row with no summary used to carry the
-                // word "null" and come up for it.
+                // word "null" and come up for it. A red ! switch is found by its red line too, which
+                // is how the notice's See them lists them.
                 if (!SettingsSearch.matchesTerms(terms, section.category.getTitle(), row.getTitle(),
-                        row.getSummary(), searchAliases.get(row.getKey()))) continue;
+                        row.getSummary(), searchAliases.get(row.getKey()),
+                        TumblrSees.marked(row) ? TumblrSees.line() : null)) continue;
                 if (!headingAdded) visible.add(section.category);
                 headingAdded = true;
                 visible.add(row);

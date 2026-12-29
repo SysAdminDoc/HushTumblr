@@ -453,6 +453,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
     /** Keys for rows that store no setting but can still hold a result. */
     static final String SOURCE_ROW = "action_source_code";
     static final String STATUS_CARD = "hushtumblr_status";
+    /** About your Tumblr account under About, which opens the whole note. It stores nothing. */
+    static final String ABOUT_ACCOUNT = "action_about_your_account";
 
     static void forEachFeedback(PreferenceGroup group, java.util.function.BiConsumer<String, SettingsFeedback> each) {
         for (int i = 0; i < group.getPreferenceCount(); i++) {
@@ -1252,6 +1254,20 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                 + "accounts in this Tumblr app, not only the one you have open.")), SettingsIcons.ABOUT));
 
         about.addPreference(mark(new SetupGuidancePreference(context), SettingsIcons.ABOUT));
+
+        // The whole note the main page's notice puts in one line, here for good, Got it or not.
+        Row account = new Row(context);
+        account.setKey(ABOUT_ACCOUNT);
+        account.setTitle(L10n.t("About your Tumblr account"));
+        account.setPersistent(false);
+        account.setOnPreferenceClickListener(p -> {
+            show(new AlertDialog.Builder(context)
+                    .setTitle(L10n.t("About your Tumblr account"))
+                    .setMessage(SettingsDialog.riskText())
+                    .setPositiveButton(L10n.t("OK"), null));
+            return true;
+        });
+        about.addPreference(mark(account, SettingsIcons.ABOUT));
 
         Row source = new Row(context);
         // Keyed so a link that couldn't open still says where to go after Android rebuilds the screen.

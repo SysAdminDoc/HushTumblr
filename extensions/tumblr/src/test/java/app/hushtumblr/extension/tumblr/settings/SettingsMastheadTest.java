@@ -93,19 +93,23 @@ public class SettingsMastheadTest {
         assertNotNull("no warning card", notice);
         assertTrue(notice.isShown());
         // No HushTumblr user has reported a suspended or banned account, so the card makes no ban
-        // claim and gives no spare-account advice, and it explains the red "!" its switches carry.
+        // claim and gives no spare-account advice. Its one line explains the red "!" its switches carry.
         assertNotNull(text(notice, L10n.t("About your Tumblr account")));
-        assertNotNull(text(notice, L10n.t("Tumblr's terms don't allow changed versions of its app like this one, "
-                + "but so far we haven't seen any reports of Tumblr accounts being suspended or banned for using "
-                + "HushTumblr. Switches with a red ! change what the app tells Automattic, the company behind "
-                + "Tumblr, so it can see when they're on.")));
+        assertNotNull(text(notice, "Tumblr can see the switches with a red !, so leave those off if you'd rather keep that private."));
+        assertFalse("the card still talks about bans", allText(notice).contains("banned"));
         assertNull(text(notice, L10n.t("Your account could be suspended")));
+        TextView seeThem = dialog.getView().findViewWithTag(SettingsDialog.RISK_SEE_THEM);
         TextView gotIt = dialog.getView().findViewWithTag(SettingsDialog.RISK_NOTICE_DISMISS);
+        assertEquals("See them", seeThem.getText().toString());
+        assertTrue(seeThem.isShown());
+        assertEquals("See them sits beside Got it", seeThem.getParent(), gotIt.getParent());
         assertEquals(L10n.t("Got it"), gotIt.getText().toString());
-        AccessibilityNodeInfo node = gotIt.createAccessibilityNodeInfo();
-        assertEquals(android.widget.Button.class.getName(), String.valueOf(node.getClassName()));
-        assertTrue(gotIt.getMinHeight() >= dp(48));
-        assertTrue(gotIt.isClickable());
+        for (TextView action : new TextView[] {seeThem, gotIt}) {
+            AccessibilityNodeInfo node = action.createAccessibilityNodeInfo();
+            assertEquals(android.widget.Button.class.getName(), String.valueOf(node.getClassName()));
+            assertTrue(action.getMinHeight() >= dp(48));
+            assertTrue(action.isClickable());
+        }
 
         assertTrue(gotIt.performClick());
         ShadowLooper.idleMainLooper();
@@ -121,6 +125,52 @@ public class SettingsMastheadTest {
         SettingsDialog again = SettingsL10nTest.show(controller.get());
         assertEquals(View.GONE, again.getView().findViewWithTag(SettingsDialog.RISK_NOTICE).getVisibility());
         assertTrue(again.getView().findViewWithTag(SettingsDialog.HEADER).isShown());
+    }
+
+    /**
+     * See them opens Search with the red line, which lists exactly the switches Tumblr can see, and
+     * the whole note waits under About for good.
+     */
+    @Test @Config(qualifiers = PHONE)
+    public void seeThemListsTheRedSwitchesAndAboutKeepsTheWholeNote() {
+        SettingsDialog dialog = show(1f);
+        TextView seeThem = dialog.getView().findViewWithTag(SettingsDialog.RISK_SEE_THEM);
+        assertTrue(seeThem.performClick());
+        ShadowLooper.idleMainLooper();
+        EditText search = find(dialog.getView(), EditText.class);
+        assertTrue("the search field stayed folded", search.isShown());
+        assertEquals(TumblrSees.line(), search.getText().toString());
+        android.widget.ListView list = dialog.getView().findViewById(android.R.id.list);
+        java.util.Set<String> found = new java.util.HashSet<>();
+        for (int i = 0; i < list.getCount(); i++) {
+            Object item = list.getItemAtPosition(i);
+            if (item instanceof android.preference.SwitchPreference) found.add(((android.preference.Preference) item).getKey());
+        }
+        assertEquals(TumblrSees.KEYS, found);
+
+        HushTumblrPreferenceFragment page = pageOf(dialog);
+        android.preference.Preference account = page.findPreference(HushTumblrPreferenceFragment.ABOUT_ACCOUNT);
+        assertNotNull("no About your Tumblr account row", account);
+        assertEquals(L10n.t("About your Tumblr account"), String.valueOf(account.getTitle()));
+        account.getOnPreferenceClickListener().onPreferenceClick(account);
+        ShadowLooper.idleMainLooper();
+        android.app.AlertDialog note = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog();
+        assertNotNull(note);
+        assertTrue(note.isShowing());
+        String message = String.valueOf(org.robolectric.Shadows.shadowOf(note).getMessage());
+        assertEquals(SettingsDialog.riskText(), message);
+        assertTrue(message.contains("haven't seen any reports of Tumblr accounts being suspended or banned"));
+        note.dismiss();
+    }
+
+    private static String allText(View view) {
+        StringBuilder all = new StringBuilder();
+        if (view instanceof TextView) all.append(((TextView) view).getText()).append('\n');
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) all.append(allText(group.getChildAt(i)));
+        }
+        return all.toString();
     }
 
     @Test @Config(qualifiers = PHONE)

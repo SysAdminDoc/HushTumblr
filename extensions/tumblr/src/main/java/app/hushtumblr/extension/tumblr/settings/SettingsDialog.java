@@ -97,6 +97,7 @@ public final class SettingsDialog extends DialogFragment {
     static final String SEARCH_BUTTON = "hushtumblr_search_button";
     static final String RISK_NOTICE = "hushtumblr_risk_notice";
     static final String RISK_NOTICE_DISMISS = "hushtumblr_risk_notice_dismiss";
+    static final String RISK_SEE_THEM = "hushtumblr_risk_see_them";
     static final String CHIPS = "hushtumblr_chips";
     static final String CHIPS_EDGE = "hushtumblr_chips_edge";
     static final String UNDO_BAR = "hushtumblr_undo_bar";
@@ -124,6 +125,8 @@ public final class SettingsDialog extends DialogFragment {
     /** The notice, which scrolls when large text makes it tall. */
     private ScrollView headerScroll;
     private LinearLayout riskNotice;
+    /** The notice's See them, while the build has a switch with a red ! for it to find. */
+    private TextView seeThem;
     private ImageButton backButton;
     /** The category chips on a category's page, pinned over its rows, and the line under them. */
     private android.widget.HorizontalScrollView chips;
@@ -535,6 +538,8 @@ public final class SettingsDialog extends DialogFragment {
         boolean main = home && query.isEmpty();
         headerScroll.setVisibility(main ? View.VISIBLE : View.GONE);
         riskNotice.setVisibility(main && !isRiskNoticeDismissed() ? View.VISIBLE : View.GONE);
+        int see = main && marksInBuild() ? View.VISIBLE : View.GONE;
+        if (seeThem.getVisibility() != see) seeThem.setVisibility(see);
         applyHeaderLayout();
         if (getDialog() != null && getDialog().getWindow() != null) getDialog().getWindow().setTitle(title);
         showChips(home ? null : route());
@@ -704,13 +709,14 @@ public final class SettingsDialog extends DialogFragment {
     static final int NAME_SP = 20;
 
     /**
-     * The card under the header that says what using a changed Tumblr means for an account, with
-     * Got it, which hides it at once and for good. Ported from HushGram's RiskNotice (GPL-3.0),
-     * modified for HushTumblr, 2026.
+     * The card under the bar on the main page until Got it: one line on what the red ! means, See
+     * them, which lists those switches, and Got it, which hides the card at once and for good.
+     * Ported from HushGram's RiskNotice (GPL-3.0), modified for HushTumblr, 2026.
      *
      * <p>Its words claim only what reports show: no HushTumblr user has reported a suspended or
-     * banned account, so it says that, not HushGram's ban warning. Recheck the issues and the
-     * community feedback at each release and change it when that changes.
+     * banned account, so neither the line nor the whole note under About ({@link #riskText}) carries
+     * HushGram's ban warning. Recheck the issues and the community feedback at each release and
+     * change it when that changes.
      */
     private LinearLayout buildRiskNotice(Context context) {
         ScreenColors palette = ScreenColors.DEFAULT;
@@ -739,10 +745,7 @@ public final class SettingsDialog extends DialogFragment {
         heading.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         words.addView(heading);
         TextView body = new TextView(context);
-        body.setText(L10n.t("Tumblr's terms don't allow changed versions of its app like this one, but so far we "
-                + "haven't seen any reports of Tumblr accounts being suspended or banned for using HushTumblr. "
-                + "Switches with a red ! change what the app tells Automattic, the company behind Tumblr, so it "
-                + "can see when they're on."));
+        body.setText(shortRiskText());
         body.setTextColor(palette.summary);
         body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         body.setLineSpacing(dp(2), 1);
@@ -752,31 +755,86 @@ public final class SettingsDialog extends DialogFragment {
         words.addView(body, bodyPlace);
         line.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         card.addView(line);
-        TextView gotIt = new TextView(context);
-        gotIt.setTag(RISK_NOTICE_DISMISS);
-        gotIt.setText(L10n.t("Got it"));
-        gotIt.setTextColor(palette.accent);
-        gotIt.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        gotIt.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        gotIt.setGravity(Gravity.CENTER);
-        gotIt.setMinHeight(dp(48));
-        gotIt.setMinimumHeight(dp(48));
-        gotIt.setMinWidth(dp(48));
-        gotIt.setPaddingRelative(dp(12), 0, dp(12), 0);
-        gotIt.setBackground(palette.interactive(gotIt, palette.card, 8));
-        gotIt.setFocusable(true);
-        gotIt.setClickable(true);
-        asButton(gotIt);
+        // Side by side at the card's end; stacked when large text leaves no room for both.
+        LinearLayout actions = new LinearLayout(context);
+        boolean largeText = context.getResources().getConfiguration().fontScale >= 1.5f;
+        actions.setOrientation(largeText ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+        actions.setGravity(Gravity.END);
+        seeThem = noticeAction(context, palette, RISK_SEE_THEM, L10n.t("See them"));
+        seeThem.setOnClickListener(ignored -> seeMarkedSwitches());
+        actions.addView(seeThem);
+        TextView gotIt = noticeAction(context, palette, RISK_NOTICE_DISMISS, L10n.t("Got it"));
         gotIt.setOnClickListener(ignored -> dismissRiskNotice());
-        LinearLayout.LayoutParams gotItPlace = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        gotItPlace.gravity = Gravity.END;
-        card.addView(gotIt, gotItPlace);
+        actions.addView(gotIt);
+        card.addView(actions, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         place.setMargins(dp(ScreenColors.CARD_SIDE_DP), 0, dp(ScreenColors.CARD_SIDE_DP), dp(14));
         card.setLayoutParams(place);
         return card;
+    }
+
+    /** One of the notice's text buttons, in the accent, read as a button by a screen reader. */
+    private TextView noticeAction(Context context, ScreenColors palette, String tag, String label) {
+        TextView action = new TextView(context);
+        action.setTag(tag);
+        action.setText(label);
+        action.setTextColor(palette.accent);
+        action.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        action.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        action.setGravity(Gravity.CENTER);
+        action.setMinHeight(dp(48));
+        action.setMinimumHeight(dp(48));
+        action.setMinWidth(dp(48));
+        action.setPaddingRelative(dp(12), 0, dp(12), 0);
+        action.setBackground(palette.interactive(action, palette.card, 8));
+        action.setFocusable(true);
+        action.setClickable(true);
+        asButton(action);
+        return action;
+    }
+
+    /**
+     * The notice's one line under its heading: what the red ! means (the 2026-12-28 redesign, so
+     * the settings start higher on the page). It makes no claim about bans, since none have been
+     * reported. The whole note is About your Tumblr account under About.
+     */
+    static String shortRiskText() {
+        return L10n.t("Tumblr can see the switches with a red !, so leave those off if you'd rather keep that private.");
+    }
+
+    /**
+     * The whole note, in the dialog About your Tumblr account under About opens. Its words claim
+     * only what reports show: no HushTumblr user has reported a suspended or banned account, so it
+     * says that, not HushGram's ban warning.
+     */
+    static String riskText() {
+        return L10n.t("Tumblr's terms don't allow changed versions of its app like this one, but so far we "
+                + "haven't seen any reports of Tumblr accounts being suspended or banned for using HushTumblr. "
+                + "Switches with a red ! change what the app tells Automattic, the company behind Tumblr, so it "
+                + "can see when they're on.");
+    }
+
+    /**
+     * See them: Search opens with the red line in it, which every switch Tumblr can see carries, so
+     * the list shows those switches. There's no page of them to open instead.
+     */
+    private void seeMarkedSwitches() {
+        if (mountFailed || search == null) return;
+        searchOpened = true;
+        search.setText(TumblrSees.line());
+        search.setSelection(search.length());
+        showSearchBox();
+        showBarTitle();
+    }
+
+    /** Whether the build has a switch with a red ! for See them to find. */
+    private boolean marksInBuild() {
+        HushTumblrPreferenceFragment page = page();
+        if (page == null) return false;
+        for (String key : TumblrSees.KEYS) if (page.findPreference(key) != null) return true;
+        return false;
     }
 
     private boolean isRiskNoticeDismissed() {
