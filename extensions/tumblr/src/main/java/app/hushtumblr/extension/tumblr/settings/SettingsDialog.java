@@ -432,6 +432,9 @@ public final class SettingsDialog extends DialogFragment {
         search.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        // Not a form: an autofill service has nothing to offer here, and the field shows with
+        // words already in it when See them fills it.
+        search.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         search.setBackground(null);
         search.setTextColor(palette.title);
         search.setHintTextColor(palette.hint);
@@ -578,14 +581,15 @@ public final class SettingsDialog extends DialogFragment {
         if (view.getVisibility() != visibility) view.setVisibility(visibility);
     }
 
-    /** A name in the bar: 20 sp medium in the title colour on one line, ending in an ellipsis. */
+    /**
+     * A name in the bar: 20 sp medium in the title colour. A long translated name at a large font
+     * size wraps onto another line rather than lose its end.
+     */
     private TextView barText(Context context, ScreenColors palette) {
         TextView text = new TextView(context);
         text.setTextColor(palette.title);
         text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         text.setTextSize(TypedValue.COMPLEX_UNIT_SP, NAME_SP);
-        text.setSingleLine(true);
-        text.setEllipsize(TextUtils.TruncateAt.END);
         text.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         text.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         text.setPaddingRelative(dp(8), 0, dp(4), 0);
