@@ -711,6 +711,22 @@ public final class ScreenColors {
                 states(view, fill, corners(view, radius), outline, accent), null);
     }
 
+    /**
+     * A bare icon button's feedback, like the bar's Back: nothing behind the icon at rest, the
+     * accent ring under a key's focus, a selection or a pointer, and the press ripple.
+     */
+    RippleDrawable bare(View view, int radius) {
+        float[] corners = corners(view, radius);
+        StateListDrawable states = new StateListDrawable();
+        for (int state : new int[]{android.R.attr.state_focused, android.R.attr.state_selected,
+                android.R.attr.state_hovered}) {
+            states.addState(new int[]{android.R.attr.state_enabled, state}, shape(view, Color.TRANSPARENT, corners, accent, 2));
+        }
+        states.addState(new int[]{}, shape(view, Color.TRANSPARENT, corners, Color.TRANSPARENT, 0));
+        return new RippleDrawable(ColorStateList.valueOf(half(accent)), states,
+                shape(view, Color.WHITE, corners, Color.WHITE, 0));
+    }
+
     RippleDrawable insetInteractive(View view, int fill, int radius, int side, int gap) {
         return new RippleDrawable(ColorStateList.valueOf(half(accent)),
                 new InsetDrawable(states(view, fill, corners(view, radius), outline, accent),
