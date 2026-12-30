@@ -1,6 +1,6 @@
 """Unit tests for release_text.py, each on a small checkout of its own in a temporary folder.
 
-  py -3 -m unittest discover -s scripts/release -p "test_*.py"
+  py -3 -m unittest discover -s tools -p "test_*.py"
 """
 
 import contextlib

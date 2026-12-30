@@ -1,14 +1,17 @@
 """Release text for HushTumblr: the CHANGELOG cut, the GitHub release notes and the index.
 
-  py -3 scripts/release/release_text.py check (--unreleased | --version 0.0.7)
-  py -3 scripts/release/release_text.py cut --version 0.0.7 [--date 2026-10-11]
-  py -3 scripts/release/release_text.py notes --version 0.0.7 --intro FILE --tail FILE --out FILE
-  py -3 scripts/release/release_text.py index --version 0.0.7 --created 2026-10-11T03:34:54
-        --summary FILE --runtime N --patch N --sha256 HEX
+  py -3 tools/release_text.py check (--unreleased | --version 0.0.7)
+  py -3 tools/release_text.py cut --version 0.0.7 [--date 2026-10-11]
+  py -3 tools/release_text.py guide
+  py -3 tools/release_text.py github-notes --version 0.0.7 --intro FILE --out FILE [--tail FILE]
+  py -3 tools/release_text.py index --version 0.0.7 --created 2026-10-11T03:34:54
+        --bundle-summary FILE --runtime N --patch N --sha256 HEX [--device-line TEXT]
 
 Every command checks its inputs first and changes nothing when a check fails. --root points any
-of them at another checkout, which is how the unit tests run them. scripts/release/release.ps1
-runs them in stage order.
+of them at another checkout, which is how the unit tests run them. The shared Hush release driver
+runs cut, guide, github-notes and index in step order. The older scripts/release/release.ps1 still
+runs notes (github-notes under its first name) and index with --summary until the first release
+through the shared driver retires it.
 
 A release section of the CHANGELOG may only hold plain bullets and "* **Tooling:** " bullets,
 one line each. HushTumblr patches one app, so a bullet with no label is a change to Tumblr and
@@ -30,7 +33,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import NoReturn
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 APP = "Tumblr"
 SCOPES = (APP, "Tooling")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
@@ -188,12 +191,22 @@ def cut(args) -> None:
     print(f"[release] {len(ordered)} bullets under {heading}: {tumblr} Tumblr, {len(ordered) - tumblr} Tooling")
 
 
+# The notes' last paragraph when a release gives no tail of its own: what the download is and how
+# to check it, the same every release.
+TAIL = (
+    f"The `.mpp` download is a patch bundle, not a Tumblr APK. [Installation instructions](https://github.com/{REPOSITORY}#install). "
+    "`SHA256SUMS.txt` is signed with the HushTumblr release key, fingerprint "
+    "`2143 368A A5CE 6E5D FFEA  79CF BBC1 3768 83CF 3AB4`. "
+    f"[How to check a download](https://github.com/{REPOSITORY}#verify-a-download)."
+)
+
+
 def notes(args) -> None:
     root = Path(args.root)
     check_version(args.version)
     bullets = released_section(root, args.version)
     intro = read(Path(args.intro))[0].strip()
-    tail = read(Path(args.tail))[0].strip()
+    tail = read(Path(args.tail))[0].strip() if args.tail else TAIL
     if not intro or not tail:
         fail("The intro and the tail are the paragraphs written for this release around its CHANGELOG "
              "bullets. Neither can be empty.")
@@ -260,6 +273,18 @@ def swap(text: str, pattern: str, replacement: str, what: str) -> str:
     return new
 
 
+def guide(args) -> None:
+    """README's patch count sentence, from patches-list.json. ReadmePatchNamesTest holds the rows
+    to the catalog but not this sentence, which is how 0.0.14's prepare first stopped on it."""
+    root = Path(args.root)
+    count = len(json.loads(read(root / "patches-list.json")[0])["patches"])
+    readme_path = root / "README.md"
+    readme, newline = read(readme_path)
+    readme = swap(readme, r"^There are \d+ patches\.", f"There are {count} patches.", "README patch count")
+    write(readme_path, readme, newline)
+    print(f"[release] README counts {count} patches")
+
+
 def index(args) -> None:
     root = Path(args.root)
     check_version(args.version)
@@ -289,7 +314,9 @@ def index(args) -> None:
     description = (
         f"HushTumblr v{args.version}: {count} patches for Tumblr {target}, which needs Android {android} "
         f"or newer. {summary} Validation: {args.runtime} runtime tests passed. All {args.patch} patch tests "
-        f"passed. All {count} patches applied without forcing to Tumblr {target}. Needs Morphe Manager "
+        f"passed. All {count} patches applied without forcing to Tumblr {target}. "
+        + (f"{args.device_line.strip()} " if args.device_line.strip() else "")
+        + f"Needs Morphe Manager "
         f"{floor} or newer. The .mpp is a patch bundle, not a Tumblr APK. Uninstall the stock app first, "
         "then sign in with your email and a Tumblr password."
     )
@@ -361,13 +388,22 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--version", required=True)
     p.add_argument("--date")
     p.set_defaults(run=cut)
-    p = sub.add_parser("notes", help="write the GitHub release notes from the released section")
-    for name in ("--version", "--intro", "--tail", "--out"):
+    p = sub.add_parser("guide", help="hold README's patch count sentence to the catalog")
+    p.set_defaults(run=guide)
+    p = sub.add_parser("github-notes", aliases=["notes"], help="write the GitHub release notes from the released section")
+    for name in ("--version", "--intro", "--out"):
         p.add_argument(name, required=True)
+    p.add_argument("--tail", help="the last paragraph, written for this release; the standard one without it")
     p.set_defaults(run=notes)
     p = sub.add_parser("index", help="point patches-bundle.json, the README and the bug form at the release")
-    for name in ("--version", "--created", "--summary", "--sha256"):
+    for name in ("--version", "--created", "--sha256"):
         p.add_argument(name, required=True)
+    p.add_argument("--bundle-summary", "--summary", dest="summary", required=True,
+                   help="the release's own sentence or two for Morphe Manager")
+    # The shared driver hands every repo a README summary. HushTumblr's README names the release
+    # and its patch count but carries no summary, so it goes unused.
+    p.add_argument("--readme-summary")
+    p.add_argument("--device-line", default="", help="the walk's sentence, after the apply line")
     p.add_argument("--runtime", type=int, required=True)
     p.add_argument("--patch", type=int, required=True)
     p.add_argument("--first", action="store_true",
