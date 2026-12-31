@@ -549,8 +549,11 @@ public class SettingsNavigationTest {
                 unselectable.contains(0) && unselectable.size() >= 2);
         for (int row : unselectable) {
             putAtTop(row);
+            // Back gives the keys to the row of the page it leaves when that row is in view, so
+            // the page opened here is one whose row isn't.
+            String away = pageOutOfView();
 
-            page.navigation.navigate("About");
+            page.navigation.navigate(away);
             layout(dialog.getView(), 1200);
             assertTrue(page.navigation.back());
             layout(dialog.getView(), 1200);
@@ -568,7 +571,7 @@ public class SettingsNavigationTest {
             layout(dialog.getView(), 1200);
             assertHomeAt(row, "Back from a search");
 
-            page.navigation.navigate("About");
+            page.navigation.navigate(away);
             layout(dialog.getView(), 1200);
             recreate();
             layout(dialog.getView(), 1200);
@@ -708,9 +711,20 @@ public class SettingsNavigationTest {
         assertEquals(-10, list().getChildAt(0).getTop());
     }
 
+    /** About, or Privacy when About's row on home is in view. */
+    private String pageOutOfView() {
+        for (String id : new String[] {"About", "Privacy"}) {
+            for (int i = 0; i < list().getCount(); i++) {
+                if (!("section_" + id).equals(((Preference) list().getItemAtPosition(i)).getKey())) continue;
+                if (i < list().getFirstVisiblePosition() || i > list().getLastVisiblePosition()) return id;
+            }
+        }
+        throw new AssertionError("home shows both About and Privacy: " + rowsInView());
+    }
+
     private void assertHomeAt(int row, String after) {
         assertEquals("home's top row after " + after, row, list().getFirstVisiblePosition());
-        assertEquals("home's offset after " + after, -10, list().getChildAt(0).getTop());
+        assertEquals("home's offset after " + after + " with row " + row + " at the top: " + rowsInView(), -10, list().getChildAt(0).getTop());
         assertEquals("the row a key lands on after " + after, row + 1, list().getSelectedItemPosition());
     }
 
