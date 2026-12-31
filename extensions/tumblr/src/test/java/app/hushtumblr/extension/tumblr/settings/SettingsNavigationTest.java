@@ -209,6 +209,7 @@ public class SettingsNavigationTest {
                 {Settings.FOOTER_BUTTONS_RIGHT, "Posts"},
                 {Settings.HIDE_SIDE_MENU, "Interface"},
                 {Settings.HIDE_NAME_BADGES, "Interface"},
+                {Settings.SQUARE_AVATARS, "Interface"},
                 {Settings.SHOW_FILTERED_POST_TAGS, "Feed"},
                 {Settings.HIDE_BLOG_HEADER_IMAGES, "Interface"}};
         for (Object[] each : rows) {
