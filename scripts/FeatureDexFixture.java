@@ -339,6 +339,24 @@ public final class FeatureDexFixture {
         classes.forEach((owner, methods) -> defs.put(owner, type(owner, methods)));
     }
 
+    /**
+     * What a family that only filters dashboard pages needs, for a fixture that builds its classes
+     * apart: the page delivery with its paging question, and the post bridge's answers alone.
+     */
+    static void addPostPages(Map<String, ClassDef> defs, boolean patched) {
+        Map<String, List<Method>> classes = new LinkedHashMap<>();
+        paging(classes, patched ? "good" : "clean");
+        paidPostBridge(classes, "clean"); postBridge(classes, "clean");
+        if (patched) {
+            postBridge(classes, "good");
+            // The community and state bridges belong to other families.
+            List<Method> post = new ArrayList<>(classes.get(POST));
+            post.removeIf(m -> List.of("hushCommunity", "hushState", "hushReplyPreview").contains(m.getName()));
+            classes.put(POST, post); classes.remove(COMMUNITY_POST); classes.remove(POST_STATE);
+        }
+        classes.forEach((owner, methods) -> defs.put(owner, type(owner, methods)));
+    }
+
     static List<String> selected(String... families) {
         List<String> names = new ArrayList<>(List.of("HushTumblr settings"));
         for (String family : families) names.add(FAMILIES.get(family)[0]);

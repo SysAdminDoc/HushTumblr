@@ -136,13 +136,14 @@ public class TumblrSeesTest {
                 && ((Spanned) text).getSpans(0, text.length(), TumblrSees.BangSpan.class).length > 0);
     }
 
-    /** The seven switches whose change goes to Tumblr, and nothing that only changes this phone's screen. */
+    /** The switches whose change goes to Tumblr, and nothing that only changes this phone's screen. */
     @Test public void theMarkedSwitchesAreTheOnesTumblrCanSee() {
         Set<String> expected = new HashSet<>();
         expected.add(Settings.DISABLE_ANALYTICS.key);
         expected.add(Settings.HIDE_ADVERTISING_ID.key);
         expected.add(Settings.SHARPER_IMAGES.key);
         expected.add(Settings.SHOW_MUTUAL_MARKERS.key);
+        expected.add(Settings.ONLY_MUTUALS.key);
         expected.add(Settings.REVEAL_ALLOWED_MATURE_CONTENT.key);
         expected.add(Settings.MORE_IMAGES_PER_POST.key);
         expected.add(Settings.FULL_SCREEN_STAYS_ON_BLOG.key);

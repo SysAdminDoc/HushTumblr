@@ -617,6 +617,11 @@ Removes the tap-to-reveal blur only when Tumblr confirms this account may view t
 Show mutual markers	Pokazuj oznaczenia wzajemnej obserwacji
 Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	Oznacza blogi, które obserwują Twój główny blog, gdy Ty też je obserwujesz. Gdy obserwujących jest bardzo dużo, sprawdzana jest tylko część.
 Mutual	Wzajemna obserwacja
+Only posts from mutuals on Following	Tylko posty wzajemnie obserwowanych na karcie Obserwowane
+Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers off. If it can't check all of them, nothing is hidden.	Usuwa z karty Obserwowane posty wszystkich, z którymi nie obserwujecie się wzajemnie. Reblog liczy się jako post osoby, która go zreblogowała, a Twoje własne posty zostają. HushTumblr czyta w tym celu listę obserwujących, nawet gdy Pokazuj oznaczenia wzajemnej obserwacji jest wyłączone. Jeśli nie może sprawdzić wszystkich, nic nie jest ukrywane.
+Still checking your mutuals. Pull to refresh in a moment.	Trwa sprawdzanie, kto obserwuje Cię wzajemnie. Odśwież za chwilę.
+Too many followers to check, so Following shows everyone.	Zbyt wielu obserwujących do sprawdzenia, więc Obserwowane pokazuje wszystkich.
+Couldn't check your mutuals, so Following shows everyone.	Nie udało się sprawdzić wzajemnej obserwacji, więc Obserwowane pokazuje wszystkich.
 Done	Gotowe
 No muted posts or blog rules. Use a post's menu to add one on this device.	Brak wyciszonych postów i reguł blogów. Dodaj je na tym urządzeniu z menu posta.
 Updating muted posts	Aktualizowanie wyciszonych postów

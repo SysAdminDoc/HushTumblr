@@ -604,6 +604,11 @@ Removes the tap-to-reveal blur only when Tumblr confirms this account may view t
 Show mutual markers	Tampilkan penanda saling mengikuti
 Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	Menandai blog yang mengikuti blog utama Anda dan Anda ikuti. Jika pengikut Anda banyak, hanya sebagian yang diperiksa.
 Mutual	Saling mengikuti
+Only posts from mutuals on Following	Hanya postingan dari yang saling mengikuti di Mengikuti
+Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers off. If it can't check all of them, nothing is hidden.	Menghapus postingan siapa pun yang tidak saling mengikuti denganmu dari Mengikuti. Reblog dihitung untuk orang yang me-reblog, dan postinganmu sendiri tetap ada. Untuk ini HushTumblr membaca daftar pengikutmu, meskipun Tampilkan penanda saling mengikuti nonaktif. Jika tidak semuanya bisa diperiksa, tidak ada yang disembunyikan.
+Still checking your mutuals. Pull to refresh in a moment.	Masih memeriksa siapa yang saling mengikuti. Segarkan sebentar lagi.
+Too many followers to check, so Following shows everyone.	Pengikut terlalu banyak untuk diperiksa, jadi Mengikuti menampilkan semua orang.
+Couldn't check your mutuals, so Following shows everyone.	Tidak bisa memeriksa siapa yang saling mengikuti, jadi Mengikuti menampilkan semua orang.
 Done	Selesai
 No muted posts or blog rules. Use a post's menu to add one on this device.	Tidak ada postingan yang dibisukan atau aturan blog. Gunakan menu postingan untuk menambahkannya di perangkat ini.
 Updating muted posts	Memperbarui postingan yang dibisukan

@@ -177,7 +177,8 @@ public enum PatchFamily {
     OPEN_EXACT_REBLOG(FamilyNames.OPEN_EXACT_REBLOG, "openExactReblog", null, Settings.OPEN_EXACT_REBLOG),
     RESTORE_DASHBOARD_PLACE(FamilyNames.RESTORE_DASHBOARD_PLACE, "restoreDashboardPlace", null, Settings.RESTORE_DASHBOARD_PLACE),
     MUTE_ROOT_POSTS(FamilyNames.MUTE_ROOT_POSTS, "muteRootPosts", null, Settings.MUTE_ROOT_POSTS),
-    SHOW_MUTUAL_MARKERS(FamilyNames.SHOW_MUTUAL_MARKERS, "showMutualMarkers", null, Settings.SHOW_MUTUAL_MARKERS),
+    SHOW_MUTUAL_MARKERS(FamilyNames.SHOW_MUTUAL_MARKERS, "showMutualMarkers", null, Settings.SHOW_MUTUAL_MARKERS,
+            Settings.ONLY_MUTUALS),
     REVEAL_ALLOWED_MATURE_CONTENT(FamilyNames.REVEAL_ALLOWED_MATURE_CONTENT, "revealAllowedMatureContent", null,
             Settings.REVEAL_ALLOWED_MATURE_CONTENT);
 

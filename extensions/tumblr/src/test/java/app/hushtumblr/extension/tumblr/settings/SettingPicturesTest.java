@@ -121,7 +121,8 @@ public class SettingPicturesTest {
             controller = null;
         }
         for (BooleanSetting setting : new BooleanSetting[] {Settings.HIDE_COMMUNITY_POSTS,
-                Settings.HIDE_UNJOINED_COMMUNITY_POSTS, Settings.TEXT_POSTS_ONLY_FOLLOWED, Settings.HIDE_COMMUNITY_TEXT_POSTS}) {
+                Settings.HIDE_UNJOINED_COMMUNITY_POSTS, Settings.TEXT_POSTS_ONLY_FOLLOWED, Settings.HIDE_COMMUNITY_TEXT_POSTS,
+                Settings.ONLY_MUTUALS}) {
             assertFalse(setting.key + " hides posts, which has nothing to picture", SettingPictures.has(setting.key));
         }
     }

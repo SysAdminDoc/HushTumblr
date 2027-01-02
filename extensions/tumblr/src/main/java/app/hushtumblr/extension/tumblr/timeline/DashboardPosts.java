@@ -18,6 +18,7 @@ import java.util.Set;
 
 import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
+import app.hushtumblr.extension.tumblr.mutual.MutualMarkers;
 import app.hushtumblr.extension.tumblr.rootmute.HushFeedTimeline;
 import app.hushtumblr.extension.tumblr.rootmute.RootPostMenu;
 import app.hushtumblr.extension.tumblr.rootmute.RootPostMutes;
@@ -64,6 +65,11 @@ import app.hushtumblr.extension.tumblr.settings.Settings;
  * <p>Hide asks takes answered asks off the dashboard too, a reblog of one included: a post whose own
  * layout, or a trail entry's, has Tumblr's ask part ({@link HushLayout}). A blog's page, a tag's
  * page, search and an inbox keep them.
+ *
+ * <p>Only posts from mutuals on Following (in Show mutual markers' family) goes by the blog that
+ * put a post there, the reblogger for a reblog, and by nothing else: {@link MutualMarkers} says
+ * whose posts stay, from the follower list it keeps for the markers, and answers nothing while it
+ * can't be sure, which leaves the page whole. Your own posts always stay.
  */
 public final class DashboardPosts {
     private DashboardPosts() {}
@@ -107,8 +113,10 @@ public final class DashboardPosts {
      */
     public static PostNote note(@Nullable Object post) {
         int facts = facts(post);
-        String id = null, root = null, fromBlog = null, rootBlog = null, parent = null;
+        String id = null, root = null, fromBlog = null, rootBlog = null, parent = null, blog = null;
         try {
+            HushPost value = PostRules.postOf(post);
+            if (value != null) blog = known(value.hushBlogName());
             if (post instanceof HushPostIds) {
                 HushPostIds ids = (HushPostIds) post;
                 id = known(ids.hushPostId());
@@ -123,15 +131,15 @@ public final class DashboardPosts {
                 rootBlog = source.hushRebloggedRootName();
             }
         } catch (Throwable unreadable) {
-            id = root = fromBlog = rootBlog = parent = null;
+            id = root = fromBlog = rootBlog = parent = blog = null;
         }
-        return facts == 0 && id == null && fromBlog == null && rootBlog == null ? PostNote.NONE
-                : new PostNote(facts, id, root, fromBlog, rootBlog, parent);
+        return facts == 0 && id == null && fromBlog == null && rootBlog == null && blog == null ? PostNote.NONE
+                : new PostNote(facts, id, root, fromBlog, rootBlog, parent, blog);
     }
 
     @Nullable
-    private static String known(@Nullable String id) {
-        return id == null || id.isEmpty() ? null : id;
+    private static String known(@Nullable String value) {
+        return value == null || value.isEmpty() ? null : value;
     }
 
     /**
@@ -182,7 +190,7 @@ public final class DashboardPosts {
     }
 
     /**
-     * [items], a page for [fragment], without the posts these nine switches take out when the
+     * [items], a page for [fragment], without the posts these ten switches take out when the
      * screen is the dashboard, or the community posts the two community switches take out when it's
      * one of the feeds {@link #onFeed} names. Any other screen, or a page they leave whole, gets
      * [items] itself back. Never throws.
@@ -211,24 +219,28 @@ public final class DashboardPosts {
             boolean communityText = PostRules.on(PatchFamily.Capability.TEXT_POSTS, FamilyNames.HIDE_TEXT_POSTS,
                     Settings.HIDE_COMMUNITY_TEXT_POSTS);
             boolean asks = PostRules.on(PatchFamily.Capability.ASK_POSTS, FamilyNames.HIDE_ASKS, Settings.HIDE_ASKS);
+            boolean mutuals = MutualMarkers.onlyMutuals();
             boolean community = communities || unjoined, text = onlyFollowed || communityText;
             if (!liked) family = (own || ownPosts) ? FamilyNames.HIDE_OWN_REBLOGS : yours ? FamilyNames.HIDE_REBLOGS_OF_YOURS
                     : followed ? FamilyNames.HIDE_FOLLOWED_IN_FOR_YOU : community ? FamilyNames.HIDE_SUGGESTED_COMMUNITIES
-                    : text ? FamilyNames.HIDE_TEXT_POSTS : FamilyNames.HIDE_ASKS;
-            if (!liked && !own && !ownPosts && !yours && !followed && !community && !text && !asks
+                    : text ? FamilyNames.HIDE_TEXT_POSTS : asks ? FamilyNames.HIDE_ASKS : FamilyNames.SHOW_MUTUAL_MARKERS;
+            if (!liked && !own && !ownPosts && !yours && !followed && !community && !text && !asks && !mutuals
                     || items == null || items.isEmpty()) return items;
             if (!RootPostMutes.onDashboard(fragment)) {
                 // Explore, a tag's page and a search's results lose community posts, and keep everything else.
                 if (!community || !onFeed(fragment)) return items;
-                liked = own = ownPosts = yours = followed = text = asks = false;
+                liked = own = ownPosts = yours = followed = text = asks = mutuals = false;
                 family = FamilyNames.HIDE_SUGGESTED_COMMUNITIES;
             }
             // Asked once the screen is known to be the dashboard, and only of the switch that needs it.
             followed = followed && onForYou(fragment);
             Set<String> blogs = yours ? accountBlogs() : Collections.emptySet();
-            if (!liked && !own && !ownPosts && !followed && blogs.isEmpty() && !community && !text && !asks) return items;
+            Set<String> mutual = mutuals && DashboardPlace.following(fragment) ? MutualMarkers.keptOnFollowing() : null;
+            if (!liked && !own && !ownPosts && !followed && blogs.isEmpty() && !community && !text && !asks
+                    && mutual == null) return items;
             List<Object> kept = new ArrayList<>(items.size());
-            int likedOut = 0, ownOut = 0, yoursOut = 0, followedOut = 0, communityOut = 0, textOut = 0, asksOut = 0;
+            int likedOut = 0, ownOut = 0, yoursOut = 0, followedOut = 0, communityOut = 0, textOut = 0, asksOut = 0,
+                    mutualOut = 0;
             for (Object item : items) {
                 PostNote note = noteOf(item);
                 int facts = note.facts;
@@ -239,6 +251,7 @@ public final class DashboardPosts {
                 else if (community && dropsCommunityPost(facts, communities)) communityOut++;
                 else if (text && dropsTextPost(facts, onlyFollowed, communityText)) textOut++;
                 else if (asks && (facts & ASK) != 0) asksOut++;
+                else if (mutual != null && note.blog != null && !note.is(OWN) && !named(note.blog, mutual)) mutualOut++;
                 else kept.add(item);
             }
             if (kept.size() == items.size()) return items;
@@ -249,12 +262,14 @@ public final class DashboardPosts {
             for (int i = 0; i < communityOut; i++) HookStatus.counted(FamilyNames.HIDE_SUGGESTED_COMMUNITIES, "community post removed");
             for (int i = 0; i < textOut; i++) HookStatus.counted(FamilyNames.HIDE_TEXT_POSTS, "dashboard text post removed");
             for (int i = 0; i < asksOut; i++) HookStatus.counted(FamilyNames.HIDE_ASKS, "ask removed");
+            for (int i = 0; i < mutualOut; i++) HookStatus.counted(FamilyNames.SHOW_MUTUAL_MARKERS, "post removed from Following");
             // Tumblr takes an empty page for the end of the feed, so the fragment is told to go on.
             if (kept.isEmpty()) TimelinePaging.emptied(likedOut > 0 ? FamilyNames.HIDE_LIKED_POSTS
                     : ownOut > 0 ? FamilyNames.HIDE_OWN_REBLOGS : yoursOut > 0 ? FamilyNames.HIDE_REBLOGS_OF_YOURS
                     : followedOut > 0 ? FamilyNames.HIDE_FOLLOWED_IN_FOR_YOU
                     : communityOut > 0 ? FamilyNames.HIDE_SUGGESTED_COMMUNITIES
-                    : textOut > 0 ? FamilyNames.HIDE_TEXT_POSTS : FamilyNames.HIDE_ASKS);
+                    : textOut > 0 ? FamilyNames.HIDE_TEXT_POSTS : asksOut > 0 ? FamilyNames.HIDE_ASKS
+                    : FamilyNames.SHOW_MUTUAL_MARKERS);
             return kept;
         } catch (Throwable failure) {
             HookStatus.threw(family, "dashboard page", failure);

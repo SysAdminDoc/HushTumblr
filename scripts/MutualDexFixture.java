@@ -97,8 +97,53 @@ public final class MutualDexFixture {
                 : Set.of(new ImmutableAnnotationElement("value", new ImmutableStringEncodedValue(value))));
     }
 
+    /** Only posts from mutuals on Following: each dashboard page goes through the extension first, and a card notes its post's blog. */
+    private static void pages(Map<String, ClassDef> classes, boolean patched) {
+        String timeline = "Lcom/tumblr/ui/fragment/TimelineFragment;", post = "Lcom/tumblr/rumblr/model/post/Post;", wrapper = "Lhj1;", card = "Lv0h;";
+        String item = "Lcom/tumblr/rumblr/model/TimelineObject;", payload = "Lcom/tumblr/rumblr/model/Timelineable;";
+        String facts = BASE + "timeline/DashboardPosts;", face = BASE + "timeline/HushPostFacts;", note = BASE + "timeline/PostNote;";
+        String root = BASE + "rootmute/RootPostMutes;", menu = BASE + "rootmute/RootPostMenu;";
+        FeatureDexFixture.addPostPages(classes, patched);
+        List<Instruction> made = new ArrayList<>(List.of(call(Opcode.INVOKE_DIRECT, OBJECT, "<init>", "V", new int[]{7}), end()));
+        List<Method> wrapped = new ArrayList<>();
+        if (patched) {
+            made.addAll(1, List.of(call(Opcode.INVOKE_STATIC, facts, "note", note, new int[]{8}, OBJECT), result(0, true),
+                    field(Opcode.IPUT_OBJECT, 0, 7, wrapper, "hushPostFacts", note)));
+            wrapped.add(method(wrapper, "hushPostFacts", note, PUBLIC, 2, List.of(field(Opcode.IGET_OBJECT, 0, 1, wrapper, "hushPostFacts", note), returns(0, true))));
+        }
+        wrapped.add(method(wrapper, "<init>", "V", CTOR, 9, made, post));
+        classes.put(wrapper, clazz(wrapper, OBJECT, patched ? List.of(payload, face) : List.of(payload),
+                patched ? List.of(nativeField(wrapper, "hushPostFacts", note, true)) : List.of(), wrapped));
+        classes.put(item, clazz(item, OBJECT, List.of(), List.of(), List.of(method(item, "getData", payload, PUBLIC, 2, List.of(integer(0, 0), returns(0, true))))));
+        classes.put("Ldal;", clazz("Ldal;", OBJECT, List.of(), List.of(), List.of(method("Ldal;", "l", payload, PUBLIC, 2, List.of(integer(0, 0), returns(0, true))))));
+        classes.put(card, clazz(card, "Ldal;", List.of(), List.of(), List.of()));
+        if (!patched) return;
+        classes.put(facts, clazz(facts, OBJECT, List.of(), List.of(), List.of(method(facts, "note", note, PUBLIC | STATIC, 2, List.of(integer(0, 0), returns(0, true)), OBJECT))));
+        classes.put(face, AccountDexFixture.contract(face, new String[]{"hushPostFacts"}, new String[]{note}, new String[][]{ {} }));
+        append(classes, root, null, List.of(method(root, "dashboardPage", LIST, PUBLIC | STATIC, 4, List.of(
+                call(Opcode.INVOKE_STATIC, "Lapp/hushtumblr/extension/shared/Utils;", "settingsReady", "Z", new int[]{}), result(0, false), returns(3, true)), OBJECT, OBJECT, LIST)));
+        List<Instruction> read = new ArrayList<>(List.of(new ImmutableInstruction22c(Opcode.INSTANCE_OF, 0, 1, new ImmutableTypeReference(card)),
+                new ImmutableInstruction21t(Opcode.IF_EQZ, 0, 1), type(Opcode.CHECK_CAST, 1, card),
+                call(Opcode.INVOKE_VIRTUAL, "Ldal;", "l", payload, new int[]{1}), result(0, true), returns(0, true),
+                new ImmutableInstruction22c(Opcode.INSTANCE_OF, 0, 1, new ImmutableTypeReference(item)),
+                new ImmutableInstruction21t(Opcode.IF_EQZ, 0, 1), type(Opcode.CHECK_CAST, 1, item),
+                call(Opcode.INVOKE_VIRTUAL, item, "getData", payload, new int[]{1}), result(0, true), returns(0, true), integer(0, 0), returns(0, true)));
+        branch(read, 1, 6); branch(read, 7, 12);
+        classes.put(menu, clazz(menu, OBJECT, List.of(), List.of(), List.of(method(menu, "cardPayload", OBJECT, PUBLIC | STATIC, 2, read, OBJECT))));
+        ClassDef fragment = classes.get(timeline); List<Method> methods = new ArrayList<>();
+        for (Method value : fragment.getMethods()) {
+            if (!value.getName().equals("n4")) { methods.add(value); continue; }
+            List<Instruction> body = new ArrayList<>(List.of(call(Opcode.INVOKE_STATIC, root, "dashboardPage", LIST, new int[]{3, 4, 5}, OBJECT, OBJECT, LIST), result(5, true)));
+            value.getImplementation().getInstructions().forEach(body::add);
+            methods.add(method(timeline, "n4", "V", PUBLIC, 9, body, value.getParameterTypes().stream().map(String::valueOf).toArray(String[]::new)));
+        }
+        classes.put(timeline, new ImmutableClassDef(timeline, fragment.getAccessFlags(), fragment.getSuperclass(), fragment.getInterfaces(),
+                fragment.getSourceFile(), fragment.getAnnotations(), fragment.getFields(), methods));
+    }
+
     static void add(Map<String, ClassDef> classes, boolean patched, String variant) {
         if (!classes.containsKey(USER)) AccountDexFixture.add(classes, patched);
+        pages(classes, patched);
         String[] fullArgs = parameters("Lv0h;Lr5n;Lbco;Lcom/tumblr/analytics/NavigationState;Lree;Lggf;Li13;Luan;ZZLjava/lang/String;Lmad;Lnu4;Lacp;Lhpc;Lwn4;Lnwa;Lg72;");
         List<Instruction> bind = AccountDexFixture.nops(128);
         bind.set(0, new ImmutableInstruction22x(Opcode.MOVE_OBJECT_FROM16, 2, 16));

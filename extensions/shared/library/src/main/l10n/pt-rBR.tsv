@@ -601,6 +601,11 @@ Removes the tap-to-reveal blur only when Tumblr confirms this account may view t
 Show mutual markers	Mostrar seguidores mútuos
 Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	Marca os blogs que seguem seu blog principal e que você segue. Se você tiver muitos seguidores, só uma parte é verificada.
 Mutual	Mútuos
+Only posts from mutuals on Following	Só posts de mútuos em Seguindo
+Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers off. If it can't check all of them, nothing is hidden.	Tira de Seguindo os posts de quem não é mútuo. Um reblog conta para quem reblogou, e seus próprios posts continuam. Para isso o HushTumblr lê sua lista de seguidores, mesmo com Mostrar seguidores mútuos desativado. Se não der para verificar todos, nada é ocultado.
+Still checking your mutuals. Pull to refresh in a moment.	Ainda verificando seus mútuos. Atualize daqui a pouco.
+Too many followers to check, so Following shows everyone.	Seguidores demais para verificar, então Seguindo mostra todo mundo.
+Couldn't check your mutuals, so Following shows everyone.	Não foi possível verificar seus mútuos, então Seguindo mostra todo mundo.
 Done	Concluído
 No muted posts or blog rules. Use a post's menu to add one on this device.	Nenhum post silenciado ou regra de blog. Use o menu de um post para silenciá-lo ou criar uma regra de blog neste dispositivo.
 Updating muted posts	Atualizando posts silenciados

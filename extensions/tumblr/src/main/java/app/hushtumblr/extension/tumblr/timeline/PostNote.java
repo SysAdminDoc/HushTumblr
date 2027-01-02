@@ -10,8 +10,8 @@ import androidx.annotation.Nullable;
 /**
  * What a post card keeps of its post for {@link DashboardPosts}. The wrapper Tumblr builds a card
  * around drops the post itself, so this is taken from the post while the wrapper is made: the
- * {@link DashboardPosts#facts} bits, the post's id and the id of the post it goes back to, and the
- * blogs it was reblogged from.
+ * {@link DashboardPosts#facts} bits, the post's id and the id of the post it goes back to, the blog
+ * that posted it and the blogs it was reblogged from.
  */
 public final class PostNote {
     /** The note of anything that isn't a post, or can't be read. */
@@ -26,6 +26,8 @@ public final class PostNote {
     @Nullable final String fromBlog, rootBlog;
     /** The id of the reblog this one was made from, the post {@link #fromBlog} holds, or null. */
     @Nullable final String parent;
+    /** The name of the blog that posted it, the reblogger for a reblog, or null when it can't be read. */
+    @Nullable final String blog;
     /** What {@link SeenPosts} settled when a dashboard page brought the post, or null anywhere else. */
     @Nullable volatile SeenPosts.Mark seen;
 
@@ -35,12 +37,18 @@ public final class PostNote {
 
     PostNote(int facts, @Nullable String id, @Nullable String root, @Nullable String fromBlog, @Nullable String rootBlog,
              @Nullable String parent) {
+        this(facts, id, root, fromBlog, rootBlog, parent, null);
+    }
+
+    PostNote(int facts, @Nullable String id, @Nullable String root, @Nullable String fromBlog, @Nullable String rootBlog,
+             @Nullable String parent, @Nullable String blog) {
         this.facts = facts;
         this.id = id;
         this.root = root;
         this.fromBlog = fromBlog;
         this.rootBlog = rootBlog;
         this.parent = parent;
+        this.blog = blog;
     }
 
     boolean is(int fact) {

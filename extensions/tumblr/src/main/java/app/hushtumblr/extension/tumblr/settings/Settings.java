@@ -45,6 +45,11 @@ import app.hushtumblr.extension.shared.settings.BooleanSetting;
 @SuppressWarnings("unused")
 public class Settings extends BaseSettings {
     public static final BooleanSetting SHOW_MUTUAL_MARKERS = new BooleanSetting("hushtumblr_show_mutual_markers", FALSE);
+    /**
+     * Posts leave Following unless a mutual of the primary blog, or a blog of the account's own, put
+     * them there ({@link app.hushtumblr.extension.tumblr.timeline.DashboardPosts}). Off to start.
+     */
+    public static final BooleanSetting ONLY_MUTUALS = new BooleanSetting("hushtumblr_only_mutuals_on_following", FALSE);
     public static final BooleanSetting REVEAL_ALLOWED_MATURE_CONTENT =
             new BooleanSetting("hushtumblr_reveal_allowed_mature_content", FALSE);
     public static final BooleanSetting MUTE_ROOT_POSTS = new BooleanSetting("hushtumblr_mute_root_posts", FALSE);

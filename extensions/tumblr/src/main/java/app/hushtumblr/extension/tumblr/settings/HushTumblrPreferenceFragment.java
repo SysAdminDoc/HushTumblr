@@ -824,6 +824,11 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Show mutual markers"),
                     L10n.t("Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some "
                         + "of them are checked."), SettingsIcons.ABOUT);
+            patchToggle(posts, context, build, PatchFamily.SHOW_MUTUAL_MARKERS, Settings.ONLY_MUTUALS,
+                    L10n.t("Only posts from mutuals on Following"),
+                    L10n.t("Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, "
+                        + "and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers "
+                        + "off. If it can't check all of them, nothing is hidden."), SettingsIcons.BLOCK);
             patchToggle(posts, context, build, PatchFamily.SHOW_POST_TIMESTAMPS, Settings.SHOW_POST_TIMESTAMPS,
                     L10n.t("Show post timestamps"),
                     L10n.t("Shows Tumblr's own timestamps on newly drawn post cards."), SettingsIcons.ABOUT);

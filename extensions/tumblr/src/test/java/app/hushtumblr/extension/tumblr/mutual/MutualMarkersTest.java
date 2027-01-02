@@ -32,6 +32,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.Shadows;
+import org.robolectric.shadows.ShadowToast;
 
 import app.hushtumblr.extension.shared.SettingsContextRule;
 import app.hushtumblr.extension.shared.Utils;
@@ -43,6 +44,7 @@ import app.hushtumblr.extension.tumblr.rootmute.RootPostMutes;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.PatchFamilyForTests;
 import app.hushtumblr.extension.tumblr.settings.Settings;
+import app.hushtumblr.extension.tumblr.timeline.TimelineItems;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30)
@@ -56,14 +58,14 @@ public class MutualMarkersTest {
         MatureAccountsForTests.reset(); MutualMarkers.resetForTests();
         PatchFamilyForTests.inBuild(EnumSet.allOf(PatchFamily.class));
         PatchFamilyForTests.capabilities(EnumSet.allOf(PatchFamily.Capability.class));
-        Settings.SHOW_MUTUAL_MARKERS.resetToDefault(); PauseForTests.resume();
-        clock = 1_000; MutualMarkers.clockForTests = () -> clock;
+        Settings.SHOW_MUTUAL_MARKERS.resetToDefault(); Settings.ONLY_MUTUALS.resetToDefault(); PauseForTests.resume();
+        ShadowToast.reset(); clock = 1_000; MutualMarkers.clockForTests = () -> clock;
         MutualMarkers.workerForTests = work::add;
         source = new Source(); MutualMarkers.sourceForTests(source);
     }
     @After public void restore() {
         MutualMarkers.resetForTests(); MatureAccountsForTests.restore();
-        Settings.SHOW_MUTUAL_MARKERS.resetToDefault(); PauseForTests.resume();
+        Settings.SHOW_MUTUAL_MARKERS.resetToDefault(); Settings.ONLY_MUTUALS.resetToDefault(); PauseForTests.resume();
         PatchFamilyForTests.inBuild(null); PatchFamilyForTests.capabilities(null);
     }
     private void enabled() { Settings.SHOW_MUTUAL_MARKERS.save(true); account("account-a", new Blog("primary", "primary-uuid", true), new Blog("side", "side-uuid", false)); }
@@ -281,6 +283,63 @@ public class MutualMarkersTest {
             assertTrue(attribution.getTop() >= name.getBottom()); assertEquals("Native source", attribution.getText().toString());
             MutualMarkers.clear(name);
         }
+    }
+
+    private static final String READING = "Still checking your mutuals. Pull to refresh in a moment.";
+    private static final String TOO_MANY = "Too many followers to check, so Following shows everyone.";
+    private static final String NO_ANSWER = "Couldn't check your mutuals, so Following shows everyone.";
+    /** A mutual's post and their reblog of a stranger, the account's own two blogs, then what goes: a stranger's post and their reblog of the mutual. */
+    private final List<Object> posts = List.of(TimelineItems.postFrom("Friend", null).getData(), TimelineItems.postFrom("friend", "stranger").getData(),
+            TimelineItems.postFrom("primary", null).getData(), TimelineItems.postFrom("side", null).getData(), TimelineItems.yourPostWith().getData(),
+            TimelineItems.postFrom("stranger", null).getData(), TimelineItems.postFrom("stranger", "friend").getData());
+    private void onlyMutuals() {
+        Settings.ONLY_MUTUALS.save(true);
+        account("account-a", new Blog("primary", "primary-uuid", true), new Blog("side", "side-uuid", false)); idle();
+    }
+    private static HushMutualPage friendAndStranger() {
+        return page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false)),
+                new Follower(false, new Blog("stranger", "stranger-uuid", false))), null);
+    }
+    private List<?> following() { return RootPostMutes.dashboardPage(TimelineItems.followingTab(), null, posts); }
+    private void assertEveryone(String toast) {
+        assertEquals(posts, following()); assertEquals(toast, ShadowToast.getTextOfLatestToast()); ShadowToast.reset();
+    }
+    private void assertMutualsOnly() {
+        assertEquals(posts.subList(0, 5), following()); assertNull(ShadowToast.getTextOfLatestToast());
+    }
+
+    @Test public void followingKeepsMutualsAndYourOwnBlogsOnceTheListIsIn() {
+        account("account-a", new Blog("primary", "primary-uuid", true)); assertFalse(Settings.ONLY_MUTUALS.get());
+        assertEveryone(null); assertTrue(work.isEmpty());
+        // The page that comes before the account's blogs stays whole, and the read starts once they're here.
+        RootPostMutes.logout(); RootPostMutes.credentialsChanged(); Settings.ONLY_MUTUALS.save(true); idle();
+        assertEveryone(READING); assertTrue(work.isEmpty());
+        onlyMutuals(); assertEquals(1, work.size()); assertEveryone(null); assertEquals(1, work.size());
+        source.pages.add(friendAndStranger()); run();
+        assertMutualsOnly(); assertEquals(1, source.executions); assertTrue(work.isEmpty());
+        assertEquals(posts, RootPostMutes.dashboardPage(TimelineItems.forYouTab(), null, posts));
+        // The markers are off, so a header stays Tumblr's.
+        TextView name = view("friend"); bind(name, "friend-uuid"); assertEquals("friend", name.getText().toString());
+        Settings.ONLY_MUTUALS.save(false); idle(); assertEveryone(null);
+    }
+    @Test public void anOldListFiltersWhileTheNextOneIsReadAndNotPastItsLimit() {
+        onlyMutuals(); following(); ShadowToast.reset(); source.pages.add(friendAndStranger()); run(); assertMutualsOnly();
+        clock += MutualMarkers.TTL; assertMutualsOnly(); assertEquals(1, work.size());
+        source.status = 500; source.pages.add(page(List.of(), null)); run(); assertMutualsOnly(); assertTrue(work.isEmpty());
+        clock += MutualMarkers.FILTER_TTL; assertEveryone(READING); assertEquals(1, work.size());
+        source.pages.add(page(List.of(), null)); run(); assertEveryone(NO_ANSWER); assertEveryone(null); assertTrue(work.isEmpty());
+    }
+    @Test public void aListThatMayMissAMutualOrIsAnotherAccountsHidesNothing() {
+        onlyMutuals(); following(); ShadowToast.reset();
+        source.pages.add(page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false)), new Object()), null)); run();
+        assertEveryone(NO_ANSWER);
+        MutualMarkers.resetForTests(); MutualMarkers.clockForTests = () -> clock; MutualMarkers.workerForTests = work::add; MutualMarkers.sourceForTests(source);
+        following(); ShadowToast.reset(); source.pages.clear();
+        for (int i = 0; i < MutualMarkers.MAX_PAGES; i++) source.pages.add(page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false))),
+                "/v2/blog/primary.tumblr.com/followers?offset=" + (i + 1) * 100));
+        run(); assertEveryone(TOO_MANY); assertTrue(work.isEmpty());
+        clock += MutualMarkers.PARTIAL_TTL; following(); ShadowToast.reset(); source.pages.add(friendAndStranger()); run(); assertMutualsOnly();
+        account("account-b", new Blog("other", "other-uuid", true)); idle(); assertEveryone(READING);
     }
 
     private static final class Account implements HushAccountIdentity, HushMutualAccount {

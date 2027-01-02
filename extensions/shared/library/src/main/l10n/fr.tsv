@@ -602,6 +602,11 @@ Removes the tap-to-reveal blur only when Tumblr confirms this account may view t
 Show mutual markers	Afficher les repères de mutus
 Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	Marque les blogs qui suivent votre blog principal quand vous les suivez aussi. Si vous avez beaucoup d'abonnés, seule une partie est vérifiée.
 Mutual	Mutu
+Only posts from mutuals on Following	Seulement les billets de mutus dans Abonnements
+Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers off. If it can't check all of them, nothing is hidden.	Retire d'Abonnements les billets de toute personne qui n'est pas un mutu. Un reblog compte pour la personne qui a reblogué, et vos propres billets restent. HushTumblr lit pour cela la liste de vos abonnés, même si Afficher les repères de mutus est désactivé. S'il ne peut pas la vérifier en entier, rien n'est masqué.
+Still checking your mutuals. Pull to refresh in a moment.	Vérification de vos mutus en cours. Actualisez dans un instant.
+Too many followers to check, so Following shows everyone.	Trop d'abonnés à vérifier, donc Abonnements affiche tout le monde.
+Couldn't check your mutuals, so Following shows everyone.	Impossible de vérifier vos mutus, donc Abonnements affiche tout le monde.
 Done	OK
 No muted posts or blog rules. Use a post's menu to add one on this device.	Aucun billet en sourdine ni règle de blog. Utilisez le menu d'un billet pour en ajouter sur cet appareil.
 Updating muted posts	Mise à jour des billets en sourdine

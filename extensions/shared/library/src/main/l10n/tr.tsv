@@ -604,6 +604,11 @@ Removes the tap-to-reveal blur only when Tumblr confirms this account may view t
 Show mutual markers	Karşılıklı takip işaretlerini göster
 Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	Ana bloğunu takip eden ve senin de takip ettiğin blogları işaretler. Takipçin çoksa yalnızca bir kısmı kontrol edilir.
 Mutual	Karşılıklı
+Only posts from mutuals on Following	Takip Edilenler'de yalnızca karşılıklı takiplerin gönderileri
+Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers off. If it can't check all of them, nothing is hidden.	Karşılıklı takipleşmediğin kişilerin gönderilerini Takip Edilenler'den kaldırır. Yeniden blog, onu yeniden bloglayan kişiye sayılır ve kendi gönderilerin kalır. HushTumblr bunun için takipçi listeni okur, Karşılıklı takip işaretlerini göster kapalıyken bile. Hepsini kontrol edemezse hiçbir şey gizlenmez.
+Still checking your mutuals. Pull to refresh in a moment.	Karşılıklı takiplerin hâlâ kontrol ediliyor. Birazdan yenile.
+Too many followers to check, so Following shows everyone.	Kontrol edilemeyecek kadar çok takipçin var, bu yüzden Takip Edilenler herkesi gösteriyor.
+Couldn't check your mutuals, so Following shows everyone.	Karşılıklı takiplerin kontrol edilemedi, bu yüzden Takip Edilenler herkesi gösteriyor.
 Done	Bitti
 No muted posts or blog rules. Use a post's menu to add one on this device.	Susturulan gönderi veya blog kuralı yok. Bu cihazda eklemek için bir gönderinin menüsünü kullan.
 Updating muted posts	Susturulan gönderiler güncelleniyor

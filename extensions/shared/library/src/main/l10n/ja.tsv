@@ -602,6 +602,11 @@ Removes the tap-to-reveal blur only when Tumblr confirms this account may view t
 Show mutual markers	相互フォローの印を表示
 Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	フォローしているブログがあなたのメインブログもフォローしている場合に、印を付けます。フォロワーが多い場合は、一部だけを確認します.
 Mutual	相互フォロー
+Only posts from mutuals on Following	「フォロー中」を相互フォローの投稿だけにする
+Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers off. If it can't check all of them, nothing is hidden.	相互フォローではない相手の投稿を「フォロー中」から取り除きます。リブログはリブログした人の投稿として数え、自分の投稿は残ります。このために HushTumblr はフォロワー一覧を読み取ります（「相互フォローの印を表示」がオフのときも同じです）。全員を確認できない場合は、何も隠しません.
+Still checking your mutuals. Pull to refresh in a moment.	相互フォローを確認中です。少し待ってから更新してください.
+Too many followers to check, so Following shows everyone.	フォロワーが多すぎて確認できないため、「フォロー中」には全員を表示します.
+Couldn't check your mutuals, so Following shows everyone.	相互フォローを確認できなかったため、「フォロー中」には全員を表示します.
 Done	完了
 No muted posts or blog rules. Use a post's menu to add one on this device.	ミュートした投稿やブログのルールはありません。この端末に追加するには、投稿のメニューを使ってください.
 Updating muted posts	ミュートした投稿を更新しています

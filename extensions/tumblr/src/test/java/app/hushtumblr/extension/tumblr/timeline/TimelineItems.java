@@ -531,6 +531,15 @@ public final class TimelineItems {
         }, false);
     }
 
+    /** A post of the blog [blog], or that blog's reblog of a post of [rebloggedFrom] when it isn't null. */
+    public static TimelineObject postFrom(String blog, String rebloggedFrom) {
+        return new TimelineObject(new Post(Collections.singletonList(new TextBlock("words")), null, null, null,
+                rebloggedFrom == null ? null : "100") {
+            @Override public String hushBlogName() { return blog; }
+            @Override public String hushRebloggedFromName() { return rebloggedFrom; }
+        }, false);
+    }
+
     /** A post with nothing but [tags] and a [summary]. */
     public static TimelineObject postTagged(String summary, String... tags) {
         return new TimelineObject(new Post(Collections.emptyList(), null, Arrays.asList(tags), summary, null), false);

@@ -15,6 +15,9 @@ import app.morphe.patches.tumblr.lookup.*
 import app.morphe.patches.tumblr.misc.extension.*
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
 import app.morphe.patches.tumblr.rootmute.accountIdentityPatch
+import app.morphe.patches.tumblr.rootmute.dashboardPagePatch
+import app.morphe.patches.tumblr.timeline.postBridgePatch
+import app.morphe.patches.tumblr.timeline.timelinePagingPatch
 import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.branchTarget
 import app.morphe.util.namedRegisters
@@ -51,15 +54,20 @@ private const val LIST = "Ljava/util/List;"
 private const val CALL = "Lretrofit2/Call;"
 private const val RESPONSE = "Lretrofit2/Response;"
 
+/**
+ * Its family also holds Only posts from mutuals on Following, which reads the same follower list and
+ * takes posts out in the dashboard page hook (`DashboardPosts`). It needs the name of the blog that
+ * posted each one, from the post bridge, and the paging hook for a page it empties.
+ */
 @Suppress("unused")
 val showMutualMarkersPatch = bytecodePatch(
     name = PATCH,
     description = "Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked. " +
-        "Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one.",
+        "A second switch leaves only your mutuals' posts on Following. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one.",
     default = true,
 ) {
     category("Posts")
-    dependsOn(accountIdentityPatch, settingsPatch, tumblrExtensionPatch)
+    dependsOn(accountIdentityPatch, settingsPatch, tumblrExtensionPatch, postBridgePatch, timelinePagingPatch, dashboardPagePatch)
     compatibleWith(*AppCompatibilities.tumblr())
     execute {
         requireStatusMethod("showMutualMarkers")

@@ -361,6 +361,7 @@ public class SettingsBackupTest {
                 Settings.MUTE_ROOT_POSTS,
                 Settings.REVEAL_ALLOWED_MATURE_CONTENT,
                 Settings.SHOW_MUTUAL_MARKERS,
+                Settings.ONLY_MUTUALS,
                 Settings.DARK_BACKGROUND,
                 Settings.DARK_BACKGROUND_WALLPAPER,
                 Settings.HIDE_BLOG_HEADER_IMAGES,

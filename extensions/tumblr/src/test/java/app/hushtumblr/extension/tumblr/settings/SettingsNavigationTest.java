@@ -207,6 +207,7 @@ public class SettingsNavigationTest {
                 {Settings.HIDE_JOIN_BUTTONS, "Posts"},
                 {Settings.ONE_NOTES_COUNT, "Posts"},
                 {Settings.FOOTER_BUTTONS_RIGHT, "Posts"},
+                {Settings.ONLY_MUTUALS, "Posts"},
                 {Settings.HIDE_SIDE_MENU, "Interface"},
                 {Settings.HIDE_NAME_BADGES, "Interface"},
                 {Settings.SQUARE_AVATARS, "Interface"},

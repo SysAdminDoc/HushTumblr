@@ -602,6 +602,11 @@ Removes the tap-to-reveal blur only when Tumblr confirms this account may view t
 Show mutual markers	显示互粉标记
 Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	为与你的主博客互相关注的博客显示标记。粉丝很多时只检查其中一部分.
 Mutual	互粉
+Only posts from mutuals on Following	“关注”中只看互粉的帖子
+Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers off. If it can't check all of them, nothing is hidden.	从“关注”中移除非互粉对象的帖子。转发算作转发者的帖子，你自己的帖子会保留。为此 HushTumblr 会读取你的粉丝列表，即使“显示互粉标记”已关闭。如果无法全部检查，就不会隐藏任何内容.
+Still checking your mutuals. Pull to refresh in a moment.	仍在检查你的互粉。请稍后刷新.
+Too many followers to check, so Following shows everyone.	粉丝太多，无法检查，因此“关注”显示所有人.
+Couldn't check your mutuals, so Following shows everyone.	无法检查你的互粉，因此“关注”显示所有人.
 Done	完成
 No muted posts or blog rules. Use a post's menu to add one on this device.	没有已屏蔽的帖子或博客规则。可通过帖子菜单在此设备上添加.
 Updating muted posts	正在更新已屏蔽的帖子

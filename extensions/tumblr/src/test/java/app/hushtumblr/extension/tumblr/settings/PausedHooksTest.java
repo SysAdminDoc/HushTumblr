@@ -552,6 +552,14 @@ public class PausedHooksTest {
         probes.put(Settings.MUTE_ROOT_POSTS, Collections.singletonList(() -> mutedRoot(context)));
         probes.put(Settings.REVEAL_ALLOWED_MATURE_CONTENT, Collections.singletonList(PausedHooksTest::matureCover));
         probes.put(Settings.SHOW_MUTUAL_MARKERS, Collections.singletonList(() -> mutualMarker(context)));
+        // A stranger's post leaves Following once the followers list is in.
+        // Hide text posts would take the mutual's post too, since this page's blogs aren't marked as followed.
+        probes.put(Settings.ONLY_MUTUALS, Collections.singletonList(() -> withoutSwitch(Settings.TEXT_POSTS_ONLY_FOLLOWED, () -> withAMutual(friend -> {
+            List<Object> posts = Arrays.asList(TimelineItems.postFrom("friend", null).getData(), TimelineItems.postFrom("stranger", null).getData());
+            RootPostMutes.dashboardPage(TimelineItems.followingTab(), null, posts);
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            return RootPostMutes.dashboardPage(TimelineItems.followingTab(), null, posts).size() == 1;
+        }))));
         return probes;
     }
 
@@ -737,6 +745,17 @@ public class PausedHooksTest {
     }
 
     private static boolean mutualMarker(Context context) {
+        return withAMutual(friend -> {
+            TextView name = new TextView(context);
+            name.setText("friend");
+            MutualMarkers.bind(name, friend, "friend");
+            Shadows.shadowOf(Looper.getMainLooper()).idle();
+            return !"friend".contentEquals(name.getText());
+        });
+    }
+
+    /** Whether [probe] changed something or asked for the followers list, for an account whose one follower is its mutual. */
+    private static boolean withAMutual(java.util.function.Predicate<ProbeBlog> probe) {
         resetHook(MutualMarkers.class);
         MatureAccountsForTests.reset();
         try {
@@ -765,11 +784,7 @@ public class PausedHooksTest {
                 @Override public void cancel(Object call) {}
             };
             testCall(MutualMarkers.class, "sourceForTests", new Class<?>[]{HushMutualSource.class}, source);
-            TextView name = new TextView(context);
-            name.setText("friend");
-            MutualMarkers.bind(name, friend, "friend");
-            Shadows.shadowOf(Looper.getMainLooper()).idle();
-            boolean changed = !"friend".contentEquals(name.getText());
+            boolean changed = probe.test(friend);
             if (requests[0] != 0) { assertEquals(1, requests[0]); assertTrue(changed); }
             return changed || requests[0] != 0;
         } finally { resetHook(MutualMarkers.class); MatureAccountsForTests.restore(); }

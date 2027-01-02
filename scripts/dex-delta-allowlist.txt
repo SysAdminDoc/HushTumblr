@@ -42,7 +42,7 @@ method Lcom/tumblr/rumblr/model/post/Post;->hushFollowed()Z 3585e037d5904b97c43b
 method Lcom/tumblr/rumblr/model/post/Post;->hushHeaderIcon()Ljava/lang/String; fe5e33f4008f634b91d279910b4f72be12aef7b43d236896f93b0e29d6549e59
 method Lcom/tumblr/rumblr/model/post/Post;->hushPaidContextKnown()Z 6ddc4d8f16f370011fa2803f73833c55efeba31f1d128019db61f827f271ed4d
 
-[Collapse long posts | Dim seen posts | Download all photos | Hide photo posts | Hide posts with these words | Hide reblogs | Hide repeated reblogs | Hide text posts | Hide video posts | Hide your own reblogs]
+[Collapse long posts | Dim seen posts | Download all photos | Hide asks | Hide photo posts | Hide posts with these words | Hide reblogs | Hide repeated reblogs | Hide text posts | Hide video posts | Hide your own reblogs | Mark posts you already reblogged | Open the exact reblog | Restore the dashboard position | Show mutual markers]
 implements Lcom/tumblr/rumblr/model/post/Post; Lapp/hushtumblr/extension/tumblr/timeline/HushPost;
 implements Lcom/tumblr/rumblr/model/post/ReblogTrail; Lapp/hushtumblr/extension/tumblr/timeline/HushTrail;
 implements Lcom/tumblr/rumblr/model/post/blocks/TextBlock; Lapp/hushtumblr/extension/tumblr/timeline/HushText;
@@ -240,7 +240,7 @@ method Lcom/tumblr/rumblr/model/post/blocks/ImageBlock;->hushPhotoSizes()Ljava/u
 method Lcom/tumblr/rumblr/model/post/blocks/MediaItem;->hushPhotoUrl()Ljava/lang/String; dd1e7686ac2adf77e2f16d0c4dacea32ee6717b421c3fe7c3151038fa6463380
 method Ljr2;->hushBlockPost()Ljava/lang/Object; 9dfc0b929d09ea3abfb9ff40313eb700f3f73371522f3bdbc764486e45ec35d4
 
-[Dim seen posts | Hide followed blogs in For you | Hide liked posts | Hide reblogs of your posts | Hide repeated reblogs | Hide suggested communities | Hide text posts | Hide your own reblogs | Mute posts locally]
+[Dim seen posts | Hide asks | Hide followed blogs in For you | Hide liked posts | Hide reblogs of your posts | Hide repeated reblogs | Hide suggested communities | Hide text posts | Hide your own reblogs | Mark posts you already reblogged | Mute posts locally | Open the exact reblog | Restore the dashboard position | Show mutual markers]
 field Lhj1;->hushPostFacts:Lapp/hushtumblr/extension/tumblr/timeline/PostNote; 01c2987b059c8dfc765747cac1285e595dd25e11018464cb658a52de0f6134b5
 implements Lcom/tumblr/ui/fragment/GraywaterDashboardFragment; Lapp/hushtumblr/extension/tumblr/rootmute/HushDashboardTimeline;
 implements Lcom/tumblr/tabbeddashboard/fragments/GraywaterTabFragment; Lapp/hushtumblr/extension/tumblr/rootmute/HushDashboardTimeline;

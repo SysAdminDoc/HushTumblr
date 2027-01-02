@@ -602,6 +602,11 @@ Removes the tap-to-reveal blur only when Tumblr confirms this account may view t
 Show mutual markers	맞팔로우 표시 보기
 Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	내가 팔로우하는 블로그가 내 기본 블로그를 팔로우하면 표시해 줘요. 팔로워가 아주 많으면 일부만 확인해요.
 Mutual	맞팔로우
+Only posts from mutuals on Following	‘팔로잉’에 맞팔로우 포스트만 보기
+Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers off. If it can't check all of them, nothing is hidden.	맞팔로우가 아닌 사람의 포스트를 ‘팔로잉’에서 숨겨요. 리블로그는 리블로그한 사람의 포스트로 보고, 내 포스트는 남아요. 이를 위해 HushTumblr가 팔로워 목록을 읽어요. 맞팔로우 표시 보기가 꺼져 있어도 읽어요. 전부 확인할 수 없으면 아무것도 숨기지 않아요.
+Still checking your mutuals. Pull to refresh in a moment.	아직 맞팔로우를 확인하고 있어요. 잠시 후 새로 고쳐 주세요.
+Too many followers to check, so Following shows everyone.	팔로워가 너무 많아 확인할 수 없어서 ‘팔로잉’에 모두 보여요.
+Couldn't check your mutuals, so Following shows everyone.	맞팔로우를 확인하지 못해서 ‘팔로잉’에 모두 보여요.
 Done	완료
 No muted posts or blog rules. Use a post's menu to add one on this device.	뮤트한 포스트나 블로그 규칙이 없어요. 이 기기에 추가하려면 포스트의 메뉴를 사용하세요.
 Updating muted posts	뮤트한 포스트 업데이트 중

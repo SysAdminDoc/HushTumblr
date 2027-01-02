@@ -619,6 +619,11 @@ Removes the tap-to-reveal blur only when Tumblr confirms this account may view t
 Show mutual markers	Отмечать взаимные подписки
 Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	Отмечает блоги, которые читают ваш основной блог, если вы тоже их читаете. Если читателей очень много, проверяется только часть.
 Mutual	Взаимная подписка
+Only posts from mutuals on Following	В «Подписках» только посты взаимных подписок
+Takes posts by anyone who isn't a mutual out of Following. A reblog counts for whoever reblogged it, and your own posts stay. HushTumblr reads your followers list for this, even with Show mutual markers off. If it can't check all of them, nothing is hidden.	Убирает из «Подписок» посты всех, с кем у вас нет взаимной подписки. Реблог считается постом того, кто его сделал, а ваши собственные посты остаются. Для этого HushTumblr читает список ваших читателей, даже если «Отмечать взаимные подписки» выключено. Если проверить всех нельзя, ничего не скрывается.
+Still checking your mutuals. Pull to refresh in a moment.	Взаимные подписки ещё проверяются. Обновите чуть позже.
+Too many followers to check, so Following shows everyone.	Читателей слишком много для проверки, поэтому в «Подписках» видны все.
+Couldn't check your mutuals, so Following shows everyone.	Не удалось проверить взаимные подписки, поэтому в «Подписках» видны все.
 Done	Готово
 No muted posts or blog rules. Use a post's menu to add one on this device.	Нет скрытых постов и правил для блогов. Добавьте их на этом устройстве через меню поста.
 Updating muted posts	Обновление скрытых постов

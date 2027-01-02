@@ -659,6 +659,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_mute_root_posts": return L10n.t("Mute posts locally");
             case "hushtumblr_reveal_allowed_mature_content": return L10n.t("Reveal allowed mature content");
             case "hushtumblr_show_mutual_markers": return L10n.t("Show mutual markers");
+            case "hushtumblr_only_mutuals_on_following": return L10n.t("Only posts from mutuals on Following");
             case "hushtumblr_hide_video_posts": return L10n.t("Hide video posts");
             case "hushtumblr_hide_photo_posts": return L10n.t("Hide photo posts");
             case "hushtumblr_hide_text_posts": return L10n.t("Hide text posts");
