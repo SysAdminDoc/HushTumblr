@@ -1898,16 +1898,27 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         return row;
     }
 
-    /** The saved percentage alone, as the list of sizes names it, at the end of the row's title line. */
+    /**
+     * The saved percentage alone, as the list of sizes names it, at the end of the row's title line.
+     * On a phone whose own font size is already the largest, a bigger size changes nothing, and the
+     * line under the title says so.
+     */
     private static String textSizeSummary(String saved) {
-        return textSizeShown(saved);
+        String shown = textSizeShown(saved);
+        return TextSize.noRoomFor(textSizeScale(saved))
+                ? L10n.f("%1$s. Your phone's font size already makes text as large as it goes.", shown) : shown;
     }
 
     /** The size [saved] names as the phone writes a percentage. One its row never offers reads as the default. */
     static String textSizeShown(String saved) {
-        String size = TextSettings.TEXT_SIZES.contains(saved) ? saved : TextSettings.TEXT_SIZE_PERCENT.defaultValue;
-        TextSize.Scale scale = TextSize.Scale.fromFile(size);
-        return scale == null ? size : scale.label();
+        TextSize.Scale scale = textSizeScale(saved);
+        return scale == null ? saved : scale.label();
+    }
+
+    @Nullable
+    private static TextSize.Scale textSizeScale(String saved) {
+        return TextSize.Scale.fromFile(
+                TextSettings.TEXT_SIZES.contains(saved) ? saved : TextSettings.TEXT_SIZE_PERCENT.defaultValue);
     }
 
     /** The sizes as a list, smallest first, with the saved one marked. A pick saves it at once. */

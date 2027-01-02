@@ -266,6 +266,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	Taille du texte
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Agrandit ou réduit le texte de Tumblr par rapport à la taille de police de votre téléphone. Choisissez la taille ci-dessous.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s. Avec la taille de police de votre téléphone, le texte est déjà aussi grand que possible.
 Size	Taille
 Couldn't save the size. Try again.	Impossible d'enregistrer la taille. Réessayez.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -562,9 +564,11 @@ Import muted posts	Importer des billets en sourdine
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Collez le JSON exporté depuis « Gérer les billets en sourdine ». Les entrées s'ajoutent à la liste de ce compte.
 Paste exported JSON	Coller le JSON exporté
 That doesn't look like a valid muted posts backup.	Cela ne ressemble pas à une sauvegarde valide de billets en sourdine.
-Copied %1$d muted entries as JSON for this account.	Entrées en sourdine copiées en JSON pour ce compte : %1$d.
+Copied %1$d muted entry as JSON for this account.	%1$d entrée en sourdine de ce compte copiée en JSON.
+Copied %1$d muted entries as JSON for this account.	%1$d entrées en sourdine de ce compte copiées en JSON.
 Couldn't copy muted posts. Try again.	Impossible de copier les billets en sourdine. Réessayez.
-Imported %1$d muted entries for this account.	Entrées en sourdine importées pour ce compte : %1$d.
+Imported %1$d muted entry for this account.	%1$d entrée en sourdine importée pour ce compte.
+Imported %1$d muted entries for this account.	%1$d entrées en sourdine importées pour ce compte.
 All entries in that backup are already on this account's list.	Toutes les entrées de cette sauvegarde sont déjà dans la liste de ce compte.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	L'importation dépasserait la limite de 500 entrées pour ce compte. Rien n'a été modifié.
 Post unmuted	Billet retiré de la sourdine

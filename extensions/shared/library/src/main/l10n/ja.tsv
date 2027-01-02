@@ -266,6 +266,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	文字サイズ
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Tumblrの文字を、端末のフォントサイズ設定による大きさよりも大きく、または小さくします。大きさは下で選べます.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s。スマートフォンのフォントサイズにより、文字はすでに最大の大きさです.
 Size	サイズ
 Couldn't save the size. Try again.	サイズを保存できませんでした。もう一度お試しください.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -562,8 +564,10 @@ Import muted posts	ミュートした投稿をインポート
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	「ミュートした投稿を管理」からエクスポートしたJSONを貼り付けてください。内容はこのアカウントのリストに追加されます.
 Paste exported JSON	エクスポートしたJSONを貼り付け
 That doesn't look like a valid muted posts backup.	ミュートした投稿の有効なバックアップではないようです.
+Copied %1$d muted entry as JSON for this account.	このアカウントのミュート項目%1$d件をJSONとしてコピーしました.
 Copied %1$d muted entries as JSON for this account.	このアカウントのミュート項目%1$d件をJSONとしてコピーしました.
 Couldn't copy muted posts. Try again.	ミュートした投稿をコピーできませんでした。もう一度お試しください.
+Imported %1$d muted entry for this account.	このアカウントにミュート項目%1$d件をインポートしました.
 Imported %1$d muted entries for this account.	このアカウントにミュート項目%1$d件をインポートしました.
 All entries in that backup are already on this account's list.	バックアップの項目は、すべてこのアカウントのリストに含まれています.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	インポートすると、このアカウントの上限の500件を超えてしまいます。何も変更されていません.

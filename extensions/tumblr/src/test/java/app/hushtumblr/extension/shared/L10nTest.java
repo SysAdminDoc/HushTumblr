@@ -251,6 +251,16 @@ public class L10nTest {
         assertEquals(String.format(ru.get(settings + "|few"), 3), L10n.quantity(russian, 3, setting, settings, 3));
         assertEquals(String.format(ru.get(settings + "|many"), 5), L10n.quantity(russian, 5, setting, settings, 5));
         assertEquals(String.format(ru.get(settings + "|many"), 11), L10n.quantity(russian, 11, setting, settings, 11));
+        // The muted-post list's count, which one fixed form used to say for every number.
+        String entry = "Imported %1$d muted entry for this account.";
+        String entries = "Imported %1$d muted entries for this account.";
+        Context poland = in(new Locale("pl", "PL"));
+        assertEquals("Zaimportowano 1 wyciszony wpis dla tego konta.", L10n.quantity(poland, 1, entry, entries, 1));
+        assertEquals("Zaimportowano 2 wyciszone wpisy dla tego konta.", L10n.quantity(poland, 2, entry, entries, 2));
+        assertEquals("Zaimportowano 5 wyciszonych wpisów dla tego konta.", L10n.quantity(poland, 5, entry, entries, 5));
+        assertEquals("Импортирована 1 скрытая запись для этого аккаунта.", L10n.quantity(russian, 1, entry, entries, 1));
+        assertEquals("Импортированы 2 скрытые записи для этого аккаунта.", L10n.quantity(russian, 2, entry, entries, 2));
+        assertEquals("Импортировано 5 скрытых записей для этого аккаунта.", L10n.quantity(russian, 5, entry, entries, 5));
     }
 
     @Test

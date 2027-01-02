@@ -266,6 +266,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	텍스트 크기
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	기기의 글꼴 크기 설정에 따른 것보다 Tumblr 텍스트를 더 크거나 작게 만들어요. 크기는 아래에서 고르세요.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s. 휴대전화의 글꼴 크기 때문에 글자가 이미 가장 커요.
 Size	크기
 Couldn't save the size. Try again.	크기를 저장하지 못했어요. 다시 시도해 주세요.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -562,8 +564,10 @@ Import muted posts	뮤트한 포스트 가져오기
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	‘뮤트한 포스트 관리’에서 내보낸 JSON을 붙여넣으세요. 항목은 이 계정의 목록에 합쳐져요.
 Paste exported JSON	내보낸 JSON 붙여넣기
 That doesn't look like a valid muted posts backup.	뮤트한 포스트의 올바른 백업이 아닌 것 같아요.
+Copied %1$d muted entry as JSON for this account.	이 계정의 뮤트 항목 %1$d개를 JSON으로 복사했어요.
 Copied %1$d muted entries as JSON for this account.	이 계정의 뮤트 항목 %1$d개를 JSON으로 복사했어요.
 Couldn't copy muted posts. Try again.	뮤트한 포스트를 복사하지 못했어요. 다시 시도해 주세요.
+Imported %1$d muted entry for this account.	이 계정에 뮤트 항목 %1$d개를 가져왔어요.
 Imported %1$d muted entries for this account.	이 계정에 뮤트 항목 %1$d개를 가져왔어요.
 All entries in that backup are already on this account's list.	백업에 있는 항목이 모두 이미 이 계정의 목록에 있어요.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	가져오면 이 계정의 한도인 500개를 넘게 돼요. 변경된 내용은 없어요.

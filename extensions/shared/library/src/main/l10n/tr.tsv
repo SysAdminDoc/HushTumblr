@@ -268,6 +268,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	Metin boyutu
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Tumblr'ın metnini telefonunun yazı tipi boyutundan daha büyük ya da küçük yapar. Boyutu aşağıdan seç.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s. Telefonunun yazı tipi boyutuyla metin zaten olabileceği en büyük boyutta.
 Size	Boyut
 Couldn't save the size. Try again.	Boyut kaydedilemedi. Tekrar dene.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -564,8 +566,10 @@ Import muted posts	Susturulan gönderileri içe aktar
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Susturulan gönderileri yönet ekranından dışa aktarılan JSON'u yapıştır. Kayıtlar bu hesabın listesiyle birleştirilir.
 Paste exported JSON	Dışa aktarılan JSON'u yapıştır
 That doesn't look like a valid muted posts backup.	Bu, geçerli bir susturulan gönderi yedeğine benzemiyor.
+Copied %1$d muted entry as JSON for this account.	Bu hesap için %1$d susturulmuş kayıt JSON olarak kopyalandı.
 Copied %1$d muted entries as JSON for this account.	Bu hesap için %1$d susturulmuş kayıt JSON olarak kopyalandı.
 Couldn't copy muted posts. Try again.	Susturulan gönderiler kopyalanamadı. Tekrar dene.
+Imported %1$d muted entry for this account.	Bu hesap için %1$d susturulmuş kayıt içe aktarıldı.
 Imported %1$d muted entries for this account.	Bu hesap için %1$d susturulmuş kayıt içe aktarıldı.
 All entries in that backup are already on this account's list.	Bu yedekteki tüm kayıtlar zaten bu hesabın listesinde var.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	İçe aktarma bu hesap için 500 kayıt sınırını aşar. Hiçbir şey değiştirilmedi.

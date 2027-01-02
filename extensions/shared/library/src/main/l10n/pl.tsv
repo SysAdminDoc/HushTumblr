@@ -277,6 +277,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	Rozmiar tekstu
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Powiększa lub zmniejsza tekst Tumblra względem rozmiaru czcionki w telefonie. Wybierz rozmiar poniżej.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s. Przy rozmiarze czcionki Twojego telefonu tekst jest już największy, jak się da.
 Size	Rozmiar
 Couldn't save the size. Try again.	Nie udało się zapisać rozmiaru. Spróbuj ponownie.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -573,9 +575,15 @@ Import muted posts	Importuj wyciszone posty
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Wklej JSON wyeksportowany z „Zarządzaj wyciszonymi postami”. Wpisy zostaną dołączone do listy tego konta.
 Paste exported JSON	Wklej wyeksportowany JSON
 That doesn't look like a valid muted posts backup.	To nie wygląda na prawidłową kopię zapasową wyciszonych postów.
-Copied %1$d muted entries as JSON for this account.	Wyciszone wpisy tego konta skopiowane jako JSON: %1$d.
+Copied %1$d muted entry as JSON for this account.	Skopiowano %1$d wyciszony wpis tego konta jako JSON.
+Copied %1$d muted entries as JSON for this account.	Skopiowano %1$d wyciszonego wpisu tego konta jako JSON.
+Copied %1$d muted entries as JSON for this account.|few	Skopiowano %1$d wyciszone wpisy tego konta jako JSON.
+Copied %1$d muted entries as JSON for this account.|many	Skopiowano %1$d wyciszonych wpisów tego konta jako JSON.
 Couldn't copy muted posts. Try again.	Nie udało się skopiować wyciszonych postów. Spróbuj ponownie.
-Imported %1$d muted entries for this account.	Wyciszone wpisy zaimportowane dla tego konta: %1$d.
+Imported %1$d muted entry for this account.	Zaimportowano %1$d wyciszony wpis dla tego konta.
+Imported %1$d muted entries for this account.	Zaimportowano %1$d wyciszonego wpisu dla tego konta.
+Imported %1$d muted entries for this account.|few	Zaimportowano %1$d wyciszone wpisy dla tego konta.
+Imported %1$d muted entries for this account.|many	Zaimportowano %1$d wyciszonych wpisów dla tego konta.
 All entries in that backup are already on this account's list.	Wszystkie wpisy z tej kopii zapasowej są już na liście tego konta.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	Import przekroczyłby limit 500 wpisów dla tego konta. Nic nie zostało zmienione.
 Post unmuted	Cofnięto wyciszenie posta

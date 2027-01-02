@@ -409,7 +409,8 @@ final class RootPostMuteUi {
                 }
                 clipboard.setPrimaryClip(ClipData.newPlainText(L10n.t("Manage muted posts"), json));
                 feedback.clearUndo();
-                feedback.message(L10n.f("Copied %1$d muted entries as JSON for this account.", current.roots.size()));
+                feedback.message(L10n.quantity(current.roots.size(), "Copied %1$d muted entry as JSON for this account.",
+                        "Copied %1$d muted entries as JSON for this account.", current.roots.size()));
             } catch (JSONException | RuntimeException failed) {
                 feedback.clearUndo();
                 feedback.message(L10n.t("Couldn't copy muted posts. Try again."));
@@ -486,7 +487,8 @@ final class RootPostMuteUi {
                         feedback.clearUndo();
                         feedback.message(L10n.t("All entries in that backup are already on this account's list."));
                     } else {
-                        feedback.offer(L10n.f("Imported %1$d muted entries for this account.", result.added), result.undo);
+                        feedback.offer(L10n.quantity(result.added, "Imported %1$d muted entry for this account.",
+                                "Imported %1$d muted entries for this account.", result.added), result.undo);
                     }
                 });
             });

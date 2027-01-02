@@ -268,6 +268,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	Ukuran teks
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Membuat teks Tumblr lebih besar atau lebih kecil dari ukuran font ponselmu. Pilih ukurannya di bawah.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s. Ukuran font ponselmu sudah membuat teks sebesar mungkin.
 Size	Ukuran
 Couldn't save the size. Try again.	Tidak dapat menyimpan ukuran. Coba lagi.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -564,8 +566,10 @@ Import muted posts	Impor postingan yang dibisukan
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Tempel JSON yang diekspor dari Kelola postingan yang dibisukan. Entri digabungkan ke daftar akun ini.
 Paste exported JSON	Tempel JSON hasil ekspor
 That doesn't look like a valid muted posts backup.	Itu tidak tampak seperti cadangan postingan yang dibisukan yang valid.
+Copied %1$d muted entry as JSON for this account.	%1$d entri yang dibisukan disalin sebagai JSON untuk akun ini.
 Copied %1$d muted entries as JSON for this account.	%1$d entri yang dibisukan disalin sebagai JSON untuk akun ini.
 Couldn't copy muted posts. Try again.	Tidak bisa menyalin postingan yang dibisukan. Coba lagi.
+Imported %1$d muted entry for this account.	%1$d entri yang dibisukan diimpor untuk akun ini.
 Imported %1$d muted entries for this account.	%1$d entri yang dibisukan diimpor untuk akun ini.
 All entries in that backup are already on this account's list.	Semua entri di cadangan itu sudah ada di daftar akun ini.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	Impor akan melebihi batas 500 entri untuk akun ini. Tidak ada yang diubah.

@@ -127,6 +127,15 @@ public final class TextSize {
     }
 
     /**
+     * Whether the phone's own font size leaves [scale] no room: a choice above 100% on a phone that's
+     * already at {@link #LARGEST_FONT_SCALE}, which comes out at the phone's own size.
+     */
+    public static boolean noRoomFor(@Nullable Scale scale) {
+        float phone = phoneScale();
+        return scale != null && scale.percent > 100 && target(phone, scale) <= phone + SAME;
+    }
+
+    /**
      * Sets [resources] to the choice. Nothing changes at 100% unless this class scaled them before.
      *
      * @return whether the resources' font scale changed

@@ -268,6 +268,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	Textgröße
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Macht den Text in Tumblr größer oder kleiner, als die Schriftgröße deines Telefons ihn macht. Darunter wählst du, wie groß.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s. Mit der Schriftgröße deines Telefons ist der Text schon so groß, wie es geht.
 Size	Größe
 Couldn't save the size. Try again.	Die Größe konnte nicht gespeichert werden. Versuch es noch mal.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -564,8 +566,10 @@ Import muted posts	Stummgeschaltete Posts importieren
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Füge JSON ein, das aus „Stummgeschaltete Posts verwalten“ exportiert wurde. Einträge werden in die Liste dieses Kontos übernommen.
 Paste exported JSON	Exportiertes JSON einfügen
 That doesn't look like a valid muted posts backup.	Das sieht nicht nach einer gültigen Sicherung stummgeschalteter Posts aus.
+Copied %1$d muted entry as JSON for this account.	%1$d stummgeschalteter Eintrag als JSON für dieses Konto kopiert.
 Copied %1$d muted entries as JSON for this account.	%1$d stummgeschaltete Einträge als JSON für dieses Konto kopiert.
 Couldn't copy muted posts. Try again.	Stummgeschaltete Posts konnten nicht kopiert werden. Versuch es noch einmal.
+Imported %1$d muted entry for this account.	%1$d stummgeschalteter Eintrag für dieses Konto importiert.
 Imported %1$d muted entries for this account.	%1$d stummgeschaltete Einträge für dieses Konto importiert.
 All entries in that backup are already on this account's list.	Alle Einträge dieser Sicherung stehen schon auf der Liste dieses Kontos.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	Der Import würde das Limit von 500 Einträgen für dieses Konto überschreiten. Nichts wurde geändert.

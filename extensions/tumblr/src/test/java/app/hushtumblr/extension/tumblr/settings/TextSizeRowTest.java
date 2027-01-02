@@ -23,6 +23,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
@@ -150,6 +151,24 @@ public class TextSizeRowTest {
             AlertDialog list = open(row);
             assertEquals("the default is the marked one", 3, list.getListView().getCheckedItemPosition());
             list.dismiss();
+        }
+    }
+
+    /** A phone already at the largest font size leaves a bigger size no room, and the row says that. */
+    @Test
+    public void aPhoneAtTheLargestFontSizeIsSaidWhereABiggerSizeDoesNothing() throws Exception {
+        TextSettings.TEXT_SIZE_PERCENT.save("130");
+        RuntimeEnvironment.setFontScale(2f);
+        try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
+            HushTumblrPreferenceFragment page = SettingsL10nTest.pageOf(SettingsL10nTest.show(controller.get()));
+            Preference row = page.findPreference(ROW);
+            assertEquals("130%. Your phone's font size already makes text as large as it goes.", String.valueOf(row.getSummary()));
+            // A smaller size still works there, so its row stays as it is.
+            open(row).getListView().performItemClick(null, 1, 1);
+            settle();
+            assertEquals("90%", String.valueOf(page.findPreference(ROW).getSummary()));
+        } finally {
+            RuntimeEnvironment.setFontScale(1f);
         }
     }
 

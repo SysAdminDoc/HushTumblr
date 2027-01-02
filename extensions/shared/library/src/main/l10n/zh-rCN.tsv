@@ -266,6 +266,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	文字大小
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	在手机字体大小的基础上，将 Tumblr 的文字调大或调小。在下方选择大小.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s。按照手机的字体大小，文字已经是最大的了.
 Size	大小
 Couldn't save the size. Try again.	无法保存大小。请重试.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -562,8 +564,10 @@ Import muted posts	导入已屏蔽的帖子
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	粘贴从“管理已屏蔽的帖子”导出的 JSON。条目会合并到此帐户的列表中.
 Paste exported JSON	粘贴导出的 JSON
 That doesn't look like a valid muted posts backup.	这似乎不是有效的已屏蔽帖子备份.
+Copied %1$d muted entry as JSON for this account.	已将此帐户的 %1$d 条屏蔽记录复制为 JSON.
 Copied %1$d muted entries as JSON for this account.	已将此帐户的 %1$d 条屏蔽记录复制为 JSON.
 Couldn't copy muted posts. Try again.	无法复制已屏蔽的帖子。请重试.
+Imported %1$d muted entry for this account.	已为此帐户导入 %1$d 条屏蔽记录.
 Imported %1$d muted entries for this account.	已为此帐户导入 %1$d 条屏蔽记录.
 All entries in that backup are already on this account's list.	该备份中的所有条目都已在此帐户的列表中.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	导入后会超过此帐户 500 条的上限。未做任何更改.

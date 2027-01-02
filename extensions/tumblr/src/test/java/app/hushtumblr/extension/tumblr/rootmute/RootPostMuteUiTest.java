@@ -986,6 +986,28 @@ public class RootPostMuteUiTest {
         dialog.dismiss();
     }
 
+    /** One entry is an entry. It used to say "Copied 1 muted entries". */
+    @Test public void copyingOneMutedPostSaysOneEntry() throws Exception {
+        mute("11");
+        AlertDialog dialog = RootPostMuteUi.manage(controller.get());
+        ShadowLooper.idleMainLooper();
+        View decor = dialog.getWindow().getDecorView();
+        ((Button) decor.findViewWithTag("root_mute_export")).performClick();
+        ShadowLooper.idleMainLooper();
+        assertTrue(shows(decor, "Copied 1 muted entry as JSON for this account."));
+        dialog.dismiss();
+    }
+
+    /** Whether some text view under [view] reads [text]. */
+    private static boolean shows(View view, String text) {
+        if (view instanceof TextView && text.contentEquals(((TextView) view).getText())) return true;
+        if (!(view instanceof ViewGroup)) return false;
+        for (int at = 0; at < ((ViewGroup) view).getChildCount(); at++) {
+            if (shows(((ViewGroup) view).getChildAt(at), text)) return true;
+        }
+        return false;
+    }
+
     @Test public void exportAndImportInsideManagerAreAccountScopedValidatedAndSupportUndo() throws Exception {
         mute("11");
         mute("reblogs:art-blog");
@@ -1057,6 +1079,7 @@ public class RootPostMuteUiTest {
         exportBtn.performClick();
         ShadowLooper.idleMainLooper();
         assertEquals("Export must clear previous Undo", View.GONE, undo.getVisibility());
+        assertTrue(shows(decor, "Copied 4 muted entries as JSON for this account."));
 
         // Account switch while import dialog is open closes both dialogs and refuses writes.
         importBtn.performClick();

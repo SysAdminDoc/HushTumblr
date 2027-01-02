@@ -265,6 +265,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	Tamanho do texto
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Deixa o texto do Tumblr maior ou menor do que o tamanho de fonte do seu celular. Escolha o tamanho abaixo.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s. Com o tamanho da fonte do seu celular, o texto já está o maior possível.
 Size	Tamanho
 Couldn't save the size. Try again.	Não foi possível salvar o tamanho. Tente de novo.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -561,8 +563,10 @@ Import muted posts	Importar posts silenciados
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Cole o JSON exportado de Gerenciar posts silenciados. As entradas são mescladas à lista desta conta.
 Paste exported JSON	Cole o JSON exportado
 That doesn't look like a valid muted posts backup.	Isso não parece um backup válido de posts silenciados.
+Copied %1$d muted entry as JSON for this account.	%1$d entrada silenciada copiada como JSON para esta conta.
 Copied %1$d muted entries as JSON for this account.	%1$d entradas silenciadas copiadas como JSON para esta conta.
 Couldn't copy muted posts. Try again.	Não foi possível copiar os posts silenciados. Tente novamente.
+Imported %1$d muted entry for this account.	%1$d entrada silenciada importada para esta conta.
 Imported %1$d muted entries for this account.	%1$d entradas silenciadas importadas para esta conta.
 All entries in that backup are already on this account's list.	Todas as entradas desse backup já estão na lista desta conta.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	A importação passaria do limite de 500 entradas para esta conta. Nada foi alterado.

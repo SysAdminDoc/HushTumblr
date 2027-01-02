@@ -279,6 +279,8 @@ Leaves the badges out after blog names in posts, replies and messages. A blog's 
 # context: the Text size switch on the Interface page and the Size row under it, whose summary names a percentage of the phone's own text size, such as 115%.
 Text size	Размер текста
 Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below.	Делает текст в Tumblr крупнее или мельче, чем задано размером шрифта телефона. Размер выбирается ниже.
+# context: the Size row under Text size. %1$s is the size picked, such as 130%
+%1$s. Your phone's font size already makes text as large as it goes.	%1$s. При размере шрифта вашего телефона текст уже максимально крупный.
 Size	Размер
 Couldn't save the size. Try again.	Не удалось сохранить размер. Попробуйте ещё раз.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
@@ -575,9 +577,15 @@ Import muted posts	Импорт скрытых постов
 Paste JSON exported from Manage muted posts. Entries merge into this account's list.	Вставьте JSON, экспортированный из «Управление скрытыми постами». Записи добавятся в список этого аккаунта.
 Paste exported JSON	Вставьте экспортированный JSON
 That doesn't look like a valid muted posts backup.	Это не похоже на корректную копию скрытых постов.
-Copied %1$d muted entries as JSON for this account.	Скопировано скрытых записей в JSON для этого аккаунта: %1$d.
+Copied %1$d muted entry as JSON for this account.	Скопирована %1$d скрытая запись этого аккаунта в формате JSON.
+Copied %1$d muted entries as JSON for this account.	Скопировано %1$d скрытой записи этого аккаунта в формате JSON.
+Copied %1$d muted entries as JSON for this account.|few	Скопированы %1$d скрытые записи этого аккаунта в формате JSON.
+Copied %1$d muted entries as JSON for this account.|many	Скопировано %1$d скрытых записей этого аккаунта в формате JSON.
 Couldn't copy muted posts. Try again.	Не удалось скопировать скрытые посты. Попробуйте ещё раз.
-Imported %1$d muted entries for this account.	Импортировано скрытых записей для этого аккаунта: %1$d.
+Imported %1$d muted entry for this account.	Импортирована %1$d скрытая запись для этого аккаунта.
+Imported %1$d muted entries for this account.	Импортировано %1$d скрытой записи для этого аккаунта.
+Imported %1$d muted entries for this account.|few	Импортированы %1$d скрытые записи для этого аккаунта.
+Imported %1$d muted entries for this account.|many	Импортировано %1$d скрытых записей для этого аккаунта.
 All entries in that backup are already on this account's list.	Все записи из этой копии уже есть в списке этого аккаунта.
 Import would exceed the 500-entry limit for this account. Nothing was changed.	Импорт превысит лимит в 500 записей для этого аккаунта. Ничего не изменено.
 Post unmuted	Пост снова показывается
