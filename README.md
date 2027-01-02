@@ -165,7 +165,7 @@ HushTumblr collects nothing and has no server. The release check is off until yo
 - **Patching fails with patches from more than one source.** Patch Tumblr with one source at a time. A patch from one source can change the code another source's patch looks for, and then patching stops.
 - **A switch seems to do nothing.** Feed filters work as pages load, so scroll or refresh. Tracking and ad changes wait for Tumblr to restart.
 - **"Something went wrong" when Tumblr opens, or you get logged out.** Tumblr has acknowledged both as bugs in its own app, so they happen without the patches too.
-- **A second Tumblr next to the regular one.** Turn on Expert mode in Morphe Manager and pick Morphe's Clone app patch along with HushTumblr's. Keep its `updatePermissions` and `updateProviders` options on. The copy installs beside your regular Tumblr under its own package name. Sign in to it with your email. `Fix push notifications` only works in the regular app, so don't count on notifications in the copy.
+- **A second Tumblr next to the regular one.** Turn on Expert mode in Morphe Manager and pick Morphe's Clone app patch along with HushTumblr's. Keep its `updatePermissions` and `updateProviders` options on. The copy installs beside your regular Tumblr under its own package name. Sign in to it with your email. `Fix push notifications` only works in the regular app, so don't count on notifications in the copy. Its auto-export file has that package name in it, so the two can keep their copies in the same folder.
 - **Anything else.** [Open an issue](https://github.com/SysAdminDoc/HushTumblr/issues/new/choose) with your HushTumblr and Tumblr versions.
 
 ## Supported version

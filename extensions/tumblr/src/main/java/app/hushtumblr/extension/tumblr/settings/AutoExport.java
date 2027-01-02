@@ -30,7 +30,7 @@ import app.hushtumblr.extension.shared.settings.Setting;
 import app.hushtumblr.extension.tumblr.ui.SaveFolder;
 
 /**
- * Auto-export: one copy of the settings file, {@link #FILE_NAME}, kept in a folder the person
+ * Auto-export: one copy of the settings file, {@link #fileName()}, kept in a folder the person
  * picked ({@link TextSettings#AUTO_EXPORT_FOLDER}). A signature conflict or a key change forces an
  * uninstall, and an uninstall erases Tumblr's data, the switches with it. The copy survives that,
  * and Import settings reads it back.
@@ -50,8 +50,21 @@ import app.hushtumblr.extension.tumblr.ui.SaveFolder;
 public final class AutoExport {
     private AutoExport() {}
 
-    /** The one file kept in the folder, replaced on every write. */
-    public static final String FILE_NAME = "hushtumblr-settings-auto.json";
+    /** The regular Tumblr's copy. */
+    static final String FILE_NAME = "hushtumblr-settings-auto.json";
+
+    /**
+     * The one file kept in the folder, replaced on every write. A second Tumblr installed beside the
+     * regular one has a package name of its own and puts it in the file's name, so the two can share a
+     * folder without writing over each other.
+     */
+    static String fileName() {
+        Context context = Utils.getContext();
+        String app = context == null ? TUMBLR : context.getPackageName();
+        return app.equals(TUMBLR) ? FILE_NAME : "hushtumblr-settings-auto-" + app + ".json";
+    }
+
+    private static final String TUMBLR = "com.tumblr";
 
     /** How long the settings stay unchanged before the copy is written. */
     static final long QUIET_MS = 3_000L;
@@ -154,7 +167,7 @@ public final class AutoExport {
         return SettingsBackup.create().getBytes(StandardCharsets.UTF_8);
     }
 
-    /** SHA-256 over the [folder] the copy is in and its [bytes], as hex. */
+    /** SHA-256 over the [folder] the copy is in, its name and its [bytes], as hex. */
     private static String hash(String folder, byte[] bytes) {
         MessageDigest digest;
         try {
@@ -163,6 +176,8 @@ public final class AutoExport {
             throw new IllegalStateException(impossible);
         }
         digest.update(folder.getBytes(StandardCharsets.UTF_8));
+        digest.update((byte) 0);
+        digest.update(fileName().getBytes(StandardCharsets.UTF_8));
         digest.update((byte) 0);
         StringBuilder hex = new StringBuilder(64);
         for (byte each : digest.digest(bytes)) {
@@ -212,7 +227,7 @@ public final class AutoExport {
     }
 
     /**
-     * Writes [bytes] over {@link #FILE_NAME} in [folder], or into a new file by that name. "wt"
+     * Writes [bytes] over {@link #fileName()} in [folder], or into a new file by that name. "wt"
      * truncates the old copy. A provider that refuses it gets a fresh file instead, since "w" over
      * a longer old copy can leave its tail past the new end.
      */
@@ -227,7 +242,7 @@ public final class AutoExport {
             }
         }
         Uri folderDocument = DocumentsContract.buildDocumentUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder));
-        Uri made = DocumentsContract.createDocument(resolver, folderDocument, SettingsBackupPreference.MIME_TYPE, FILE_NAME);
+        Uri made = DocumentsContract.createDocument(resolver, folderDocument, SettingsBackupPreference.MIME_TYPE, fileName());
         if (made == null) throw new FileNotFoundException("The folder made no file");
         writeTo(resolver, made, "w", bytes);
     }
@@ -237,9 +252,10 @@ public final class AutoExport {
     private static Uri find(ContentResolver resolver, Uri folder) {
         Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder));
         String[] columns = {DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME};
+        String name = fileName();
         try (Cursor rows = resolver.query(children, columns, null, null, null)) {
             while (rows != null && rows.moveToNext()) {
-                if (FILE_NAME.equals(rows.getString(1))) return DocumentsContract.buildDocumentUriUsingTree(folder, rows.getString(0));
+                if (name.equals(rows.getString(1))) return DocumentsContract.buildDocumentUriUsingTree(folder, rows.getString(0));
             }
         }
         return null;

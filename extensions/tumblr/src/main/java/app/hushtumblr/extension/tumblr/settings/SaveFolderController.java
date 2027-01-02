@@ -104,7 +104,7 @@ final class SaveFolderController {
             return L10n.f("The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.", name);
         }
         return L10n.f("Your settings are copied to %1$s as %2$s after every change. Tap to change.",
-                name, L10n.isolate(AutoExport.FILE_NAME));
+                name, L10n.isolate(AutoExport.fileName()));
     }
 
     /** No folder or a folder, with the one in use marked. */

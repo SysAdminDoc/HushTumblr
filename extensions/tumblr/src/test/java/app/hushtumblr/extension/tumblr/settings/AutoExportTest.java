@@ -73,14 +73,14 @@ public class AutoExportTest {
         assertEquals("nothing is written while changes keep coming", Collections.emptySet(), FakeFolder.names());
 
         settle(Duration.ofSeconds(2));
-        assertEquals(Collections.singleton(AutoExport.FILE_NAME), FakeFolder.names());
-        assertEquals("the copy is what Export settings writes", SettingsBackup.create(), FakeFolder.read(AutoExport.FILE_NAME));
-        assertTrue(SettingsBackup.parse(FakeFolder.read(AutoExport.FILE_NAME)).changes().isEmpty());
+        assertEquals(Collections.singleton(AutoExport.fileName()), FakeFolder.names());
+        assertEquals("the copy is what Export settings writes", SettingsBackup.create(), FakeFolder.read(AutoExport.fileName()));
+        assertTrue(SettingsBackup.parse(FakeFolder.read(AutoExport.fileName())).changes().isEmpty());
 
         Settings.HIDE_ADS.save(true);
         settle(Duration.ofSeconds(4));
-        assertEquals("the copy is replaced, not added to", Collections.singleton(AutoExport.FILE_NAME), FakeFolder.names());
-        assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.FILE_NAME));
+        assertEquals("the copy is replaced, not added to", Collections.singleton(AutoExport.fileName()), FakeFolder.names());
+        assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.fileName()));
         assertEquals(AutoExport.Outcome.SAVED, AutoExport.lastOutcome());
     }
 
@@ -92,22 +92,22 @@ public class AutoExportTest {
         AutoExport.watch();
         Settings.HIDE_ADS.save(false);
         settle(Duration.ofSeconds(4));
-        String before = FakeFolder.read(AutoExport.FILE_NAME);
+        String before = FakeFolder.read(AutoExport.fileName());
 
         Settings.HIDE_REBLOGS.save(true);
         AutoExport.resetForTests(); // The process ended: what it had queued is gone.
         settle(Duration.ofSeconds(4));
-        assertEquals("the change never reached the copy", before, FakeFolder.read(AutoExport.FILE_NAME));
+        assertEquals("the change never reached the copy", before, FakeFolder.read(AutoExport.fileName()));
         AutoExport.catchUp();
         settle(Duration.ofSeconds(4));
-        assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.FILE_NAME));
-        assertFalse("the file carries no trace of the hash", FakeFolder.read(AutoExport.FILE_NAME).contains(AutoExport.WRITTEN_KEY));
+        assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.fileName()));
+        assertFalse("the file carries no trace of the hash", FakeFolder.read(AutoExport.fileName()).contains(AutoExport.WRITTEN_KEY));
 
         // Same settings: the file isn't touched, which one put there by hand shows.
-        FakeFolder.put(AutoExport.FILE_NAME);
+        FakeFolder.put(AutoExport.fileName());
         AutoExport.catchUp();
         settle(Duration.ofSeconds(4));
-        assertEquals("a start with nothing new wrote anyway", "\u0001", FakeFolder.read(AutoExport.FILE_NAME));
+        assertEquals("a start with nothing new wrote anyway", "\u0001", FakeFolder.read(AutoExport.fileName()));
 
         // A write that failed is tried again by the next start, though no setting changed since.
         FakeFolder.refuse(RuntimeEnvironment.getApplication());
@@ -119,7 +119,20 @@ public class AutoExportTest {
         AutoExport.catchUp();
         settle(Duration.ofSeconds(4));
         assertEquals(AutoExport.Outcome.SAVED, AutoExport.lastOutcome());
-        assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.FILE_NAME));
+        assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.fileName()));
+    }
+
+    /** A cloned Tumblr, which the test's own package stands for, leaves the regular one's copy in the folder alone. */
+    @Test
+    public void aSecondTumblrKeepsACopyOfItsOwn() throws Exception {
+        String clone = RuntimeEnvironment.getApplication().getPackageName();
+        assertEquals("hushtumblr-settings-auto-" + clone + ".json", AutoExport.fileName());
+        FakeFolder.allow(RuntimeEnvironment.getApplication());
+        FakeFolder.put("hushtumblr-settings-auto.json");
+        TextSettings.AUTO_EXPORT_FOLDER.save(SaveFolder.saved(FakeFolder.PICKED, "Tumblr"));
+        assertEquals(AutoExport.Outcome.SAVED, AutoExport.write(RuntimeEnvironment.getApplication()));
+        assertEquals("the regular Tumblr's copy changed", "\u0001", FakeFolder.read("hushtumblr-settings-auto.json"));
+        assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.fileName()));
     }
 
     /** A folder Android closed, or one that won't take the file, shows on the row and stops nothing else. */
@@ -134,7 +147,7 @@ public class AutoExportTest {
         Settings.HIDE_REBLOGS.save(true);
         settle(Duration.ofSeconds(4));
         assertEquals(AutoExport.Outcome.FAILED, AutoExport.lastOutcome());
-        assertFalse(FakeFolder.names().contains(AutoExport.FILE_NAME));
+        assertFalse(FakeFolder.names().contains(AutoExport.fileName()));
         try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
             HushTumblrPreferenceFragment page = SettingsL10nTest.pageOf(SettingsL10nTest.show(controller.get()));
             assertEquals("The last copy to Tumblr didn't save. Check the folder is still there, or tap to pick another.",
