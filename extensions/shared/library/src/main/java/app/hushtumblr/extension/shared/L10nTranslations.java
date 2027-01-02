@@ -514,7 +514,7 @@ public final class L10nTranslations {
         keys[339] = "Makes newly opened Dark Mode screens black, or the dark color picked when patching. Open screens keep their colors until Tumblr restarts.";
         keys[340] = "Manage muted posts";
         keys[341] = "Mark posts you already reblogged";
-        keys[342] = "Marks blogs that follow your primary blog when you follow them.";
+        keys[342] = "Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.";
         keys[343] = "Match current post tags";
         keys[344] = "Match current post text";
         keys[345] = "Match my wallpaper";
@@ -1589,8 +1589,8 @@ public final class L10nTranslations {
                 + "Stummgeschaltete Posts verwalten\037"
                 // Mark posts you already reblogged
                 + "Bereits rebloggte Beitr\u00e4ge markieren\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "Markiert Blogs, die deinem Hauptblog folgen und denen du folgst.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "Markiert Blogs, die deinem Hauptblog folgen und denen du folgst. Bei sehr vielen Followern wird nur ein Teil gepr\u00fcft.\037"
                 // Match current post tags
                 + "Tags des aktuellen Beitrags pr\u00fcfen\037"
                 // Match current post text
@@ -3050,8 +3050,8 @@ public final class L10nTranslations {
                 + "Gestionar publicaciones silenciadas\037"
                 // Mark posts you already reblogged
                 + "Marcar publicaciones que ya reblogueaste\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "Marca los blogs que siguen a tu blog principal y a los que sigues.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "Marca los blogs que siguen a tu blog principal y a los que sigues. Si tienes muchos seguidores, solo se comprueba una parte.\037"
                 // Match current post tags
                 + "Buscar en las etiquetas de la publicaci\u00f3n actual\037"
                 // Match current post text
@@ -4511,8 +4511,8 @@ public final class L10nTranslations {
                 + "G\u00e9rer les billets en sourdine\037"
                 // Mark posts you already reblogged
                 + "Marquer les billets d\u00e9j\u00e0 reblogu\u00e9s\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "Marque les blogs qui suivent votre blog principal quand vous les suivez aussi.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "Marque les blogs qui suivent votre blog principal quand vous les suivez aussi. Si vous avez beaucoup d'abonn\u00e9s, seule une partie est v\u00e9rifi\u00e9e.\037"
                 // Match current post tags
                 + "Chercher dans les tags du billet actuel\037"
                 // Match current post text
@@ -5972,8 +5972,8 @@ public final class L10nTranslations {
                 + "Kelola postingan yang dibisukan\037"
                 // Mark posts you already reblogged
                 + "Tandai postingan yang sudah kamu reblog\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "Menandai blog yang mengikuti blog utama Anda dan Anda ikuti.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "Menandai blog yang mengikuti blog utama Anda dan Anda ikuti. Jika pengikut Anda banyak, hanya sebagian yang diperiksa.\037"
                 // Match current post tags
                 + "Cocokkan tag postingan saat ini\037"
                 // Match current post text
@@ -7433,8 +7433,8 @@ public final class L10nTranslations {
                 + "\u30df\u30e5\u30fc\u30c8\u3057\u305f\u6295\u7a3f\u3092\u7ba1\u7406\037"
                 // Mark posts you already reblogged
                 + "\u30ea\u30d6\u30ed\u30b0\u6e08\u307f\u306e\u6295\u7a3f\u306b\u5370\u3092\u3064\u3051\u308b\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "\u30d5\u30a9\u30ed\u30fc\u3057\u3066\u3044\u308b\u30d6\u30ed\u30b0\u304c\u3042\u306a\u305f\u306e\u30e1\u30a4\u30f3\u30d6\u30ed\u30b0\u3082\u30d5\u30a9\u30ed\u30fc\u3057\u3066\u3044\u308b\u5834\u5408\u306b\u3001\u5370\u3092\u4ed8\u3051\u307e\u3059.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "\u30d5\u30a9\u30ed\u30fc\u3057\u3066\u3044\u308b\u30d6\u30ed\u30b0\u304c\u3042\u306a\u305f\u306e\u30e1\u30a4\u30f3\u30d6\u30ed\u30b0\u3082\u30d5\u30a9\u30ed\u30fc\u3057\u3066\u3044\u308b\u5834\u5408\u306b\u3001\u5370\u3092\u4ed8\u3051\u307e\u3059\u3002\u30d5\u30a9\u30ed\u30ef\u30fc\u304c\u591a\u3044\u5834\u5408\u306f\u3001\u4e00\u90e8\u3060\u3051\u3092\u78ba\u8a8d\u3057\u307e\u3059.\037"
                 // Match current post tags
                 + "\u73fe\u5728\u306e\u6295\u7a3f\u306e\u30bf\u30b0\u3092\u5bfe\u8c61\u306b\u3059\u308b\037"
                 // Match current post text
@@ -8894,8 +8894,8 @@ public final class L10nTranslations {
                 + "\ubba4\ud2b8\ud55c \ud3ec\uc2a4\ud2b8 \uad00\ub9ac\037"
                 // Mark posts you already reblogged
                 + "\uc774\ubbf8 \ub9ac\ube14\ub85c\uadf8\ud55c \ud3ec\uc2a4\ud2b8 \ud45c\uc2dc\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "\ub0b4\uac00 \ud314\ub85c\uc6b0\ud558\ub294 \ube14\ub85c\uadf8\uac00 \ub0b4 \uae30\ubcf8 \ube14\ub85c\uadf8\ub97c \ud314\ub85c\uc6b0\ud558\uba74 \ud45c\uc2dc\ud574 \uc918\uc694.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "\ub0b4\uac00 \ud314\ub85c\uc6b0\ud558\ub294 \ube14\ub85c\uadf8\uac00 \ub0b4 \uae30\ubcf8 \ube14\ub85c\uadf8\ub97c \ud314\ub85c\uc6b0\ud558\uba74 \ud45c\uc2dc\ud574 \uc918\uc694. \ud314\ub85c\uc6cc\uac00 \uc544\uc8fc \ub9ce\uc73c\uba74 \uc77c\ubd80\ub9cc \ud655\uc778\ud574\uc694.\037"
                 // Match current post tags
                 + "\ud604\uc7ac \ud3ec\uc2a4\ud2b8\uc758 \ud0dc\uadf8\uc5d0\uc11c \ucc3e\uae30\037"
                 // Match current post text
@@ -10355,8 +10355,8 @@ public final class L10nTranslations {
                 + "Zarz\u0105dzaj wyciszonymi postami\037"
                 // Mark posts you already reblogged
                 + "Oznaczaj ju\u017c zreblogowane posty\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "Oznacza blogi, kt\u00f3re obserwuj\u0105 Tw\u00f3j g\u0142\u00f3wny blog, gdy Ty te\u017c je obserwujesz.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "Oznacza blogi, kt\u00f3re obserwuj\u0105 Tw\u00f3j g\u0142\u00f3wny blog, gdy Ty te\u017c je obserwujesz. Gdy obserwuj\u0105cych jest bardzo du\u017co, sprawdzana jest tylko cz\u0119\u015b\u0107.\037"
                 // Match current post tags
                 + "Szukaj w tagach bie\u017c\u0105cego posta\037"
                 // Match current post text
@@ -11816,8 +11816,8 @@ public final class L10nTranslations {
                 + "Gerenciar posts silenciados\037"
                 // Mark posts you already reblogged
                 + "Marcar posts que voc\u00ea j\u00e1 reblogou\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "Marca os blogs que seguem seu blog principal e que voc\u00ea segue.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "Marca os blogs que seguem seu blog principal e que voc\u00ea segue. Se voc\u00ea tiver muitos seguidores, s\u00f3 uma parte \u00e9 verificada.\037"
                 // Match current post tags
                 + "Buscar nas tags do post atual\037"
                 // Match current post text
@@ -13277,8 +13277,8 @@ public final class L10nTranslations {
                 + "\u0423\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u0441\u043a\u0440\u044b\u0442\u044b\u043c\u0438 \u043f\u043e\u0441\u0442\u0430\u043c\u0438\037"
                 // Mark posts you already reblogged
                 + "\u041e\u0442\u043c\u0435\u0447\u0430\u0442\u044c \u043f\u043e\u0441\u0442\u044b, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u0443\u0436\u0435 \u0440\u0435\u0431\u043b\u043e\u0433\u043d\u0443\u043b\u0438\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "\u041e\u0442\u043c\u0435\u0447\u0430\u0435\u0442 \u0431\u043b\u043e\u0433\u0438, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0447\u0438\u0442\u0430\u044e\u0442 \u0432\u0430\u0448 \u043e\u0441\u043d\u043e\u0432\u043d\u043e\u0439 \u0431\u043b\u043e\u0433, \u0435\u0441\u043b\u0438 \u0432\u044b \u0442\u043e\u0436\u0435 \u0438\u0445 \u0447\u0438\u0442\u0430\u0435\u0442\u0435.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "\u041e\u0442\u043c\u0435\u0447\u0430\u0435\u0442 \u0431\u043b\u043e\u0433\u0438, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0447\u0438\u0442\u0430\u044e\u0442 \u0432\u0430\u0448 \u043e\u0441\u043d\u043e\u0432\u043d\u043e\u0439 \u0431\u043b\u043e\u0433, \u0435\u0441\u043b\u0438 \u0432\u044b \u0442\u043e\u0436\u0435 \u0438\u0445 \u0447\u0438\u0442\u0430\u0435\u0442\u0435. \u0415\u0441\u043b\u0438 \u0447\u0438\u0442\u0430\u0442\u0435\u043b\u0435\u0439 \u043e\u0447\u0435\u043d\u044c \u043c\u043d\u043e\u0433\u043e, \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u0447\u0430\u0441\u0442\u044c.\037"
                 // Match current post tags
                 + "\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0442\u044c \u0442\u0435\u0433\u0438 \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e \u043f\u043e\u0441\u0442\u0430\037"
                 // Match current post text
@@ -13756,13 +13756,13 @@ public final class L10nTranslations {
                 // Tapping the blog a post was reblogged from, in its header, opens that reblog instead of the blog's newest posts.
                 + "\u041d\u0430\u0436\u0430\u0442\u0438\u0435 \u043d\u0430 \u0431\u043b\u043e\u0433, \u0438\u0437 \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u0440\u0435\u0431\u043b\u043e\u0433\u043d\u0443\u043b\u0438 \u043f\u043e\u0441\u0442, \u0432 \u0435\u0433\u043e \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u0435 \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u044d\u0442\u043e\u0442 \u0440\u0435\u0431\u043b\u043e\u0433, \u0430 \u043d\u0435 \u043d\u043e\u0432\u044b\u0435 \u043f\u043e\u0441\u0442\u044b \u0431\u043b\u043e\u0433\u0430.\037"
                 // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "\u0421\u043e\u043e\u0431\u0449\u0430\u0435\u0442 Android, \u0447\u0442\u043e \u044d\u0442\u043e \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 Tumblr, \u0447\u0442\u043e\u0431\u044b \u0432\u0445\u043e\u0434 \u0447\u0435\u0440\u0435\u0437 Google \u043c\u043e\u0433 \u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c \u0441 Morphe MicroG \u0438\u043b\u0438 \u043c\u043e\u0434\u0443\u043b\u0435\u043c XSpoofSignatures. \u041e\u0431\u044b\u0447\u043d\u044b\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u044b Google Play \u044d\u0442\u043e \u0438\u0433\u043d\u043e\u0440\u0438\u0440\u0443\u044e\u0442. \u042d\u0442\u043e \u0437\u0430\u0434\u0430\u043d\u043e \u043f\u0440\u0438 \u043f\u0430\u0442\u0447\u0438\u043d\u0433\u0435. \u0427\u0442\u043e\u0431\u044b \u0443\u0431\u0440\u0430\u0442\u044c \u044d\u0442\u043e, \u043f\u0440\u043e\u043f\u0430\u0442\u0447\u0438\u0442\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0437\u0430\u043d\u043e\u0432\u043e \u0431\u0435\u0437 \u044d\u0442\u043e\u0433\u043e \u043f\u0430\u0442\u0447\u0430.\037"
+                + "\u0421\u043e\u043e\u0431\u0449\u0430\u0435\u0442 Android, \u0447\u0442\u043e \u044d\u0442\u043e \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 Tumblr, \u0447\u0442\u043e\u0431\u044b \u0432\u0445\u043e\u0434 \u0447\u0435\u0440\u0435\u0437 Google \u043c\u043e\u0433 \u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c \u0441 Morphe MicroG \u0438\u043b\u0438 \u043c\u043e\u0434\u0443\u043b\u0435\u043c XSpoofSignatures. \u041e\u0431\u044b\u0447\u043d\u044b\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u044b Google Play \u044d\u0442\u043e \u0438\u0433\u043d\u043e\u0440\u0438\u0440\u0443\u044e\u0442. \u042d\u0442\u043e \u0437\u0430\u0434\u0430\u043d\u043e \u043f\u0440\u0438 \u043f\u0430\u0442\u0447\u0438\u043d\u0433\u0435. \u0427\u0442\u043e\u0431\u044b \u0443\u0431\u0440\u0430\u0442\u044c \u044d\u0442\u043e, \u043f\u0440\u043e\u043f\u0430\u0442\u0447\u0438\u0442\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0437\u0430\u043d\u043e\u0432\u043e \u0431\u0435\u0437 \u044d\u0442\u043e\u0433\u043e \u043f\u0430\u0442\u0447\u0430.\037",
                 // Text posts only from blogs you follow
-                + "\u0422\u0435\u043a\u0441\u0442\u043e\u0432\u044b\u0435 \u043f\u043e\u0441\u0442\u044b \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0442 \u0431\u043b\u043e\u0433\u043e\u0432, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u0447\u0438\u0442\u0430\u0435\u0442\u0435\037"
+                "\u0422\u0435\u043a\u0441\u0442\u043e\u0432\u044b\u0435 \u043f\u043e\u0441\u0442\u044b \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0442 \u0431\u043b\u043e\u0433\u043e\u0432, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u0447\u0438\u0442\u0430\u0435\u0442\u0435\037"
                 // Text size
-                + "\u0420\u0430\u0437\u043c\u0435\u0440 \u0442\u0435\u043a\u0441\u0442\u0430\037",
+                + "\u0420\u0430\u0437\u043c\u0435\u0440 \u0442\u0435\u043a\u0441\u0442\u0430\037"
                 // Text size percentage
-                "\u0420\u0430\u0437\u043c\u0435\u0440 \u0442\u0435\u043a\u0441\u0442\u0430 \u0432 \u043f\u0440\u043e\u0446\u0435\u043d\u0442\u0430\u0445\037"
+                + "\u0420\u0430\u0437\u043c\u0435\u0440 \u0442\u0435\u043a\u0441\u0442\u0430 \u0432 \u043f\u0440\u043e\u0446\u0435\u043d\u0442\u0430\u0445\037"
                 // That doesn't look like a valid muted posts backup.
                 + "\u042d\u0442\u043e \u043d\u0435 \u043f\u043e\u0445\u043e\u0436\u0435 \u043d\u0430 \u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u0443\u044e \u043a\u043e\u043f\u0438\u044e \u0441\u043a\u0440\u044b\u0442\u044b\u0445 \u043f\u043e\u0441\u0442\u043e\u0432.\037"
                 // That file is too big to be a font.
@@ -14738,8 +14738,8 @@ public final class L10nTranslations {
                 + "Susturulan g\u00f6nderileri y\u00f6net\037"
                 // Mark posts you already reblogged
                 + "Zaten yeniden bloglad\u0131\u011f\u0131n g\u00f6nderileri i\u015faretle\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "Ana blo\u011funu takip eden ve senin de takip etti\u011fin bloglar\u0131 i\u015faretler.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "Ana blo\u011funu takip eden ve senin de takip etti\u011fin bloglar\u0131 i\u015faretler. Takip\u00e7in \u00e7oksa yaln\u0131zca bir k\u0131sm\u0131 kontrol edilir.\037"
                 // Match current post tags
                 + "Ge\u00e7erli g\u00f6nderi etiketlerinde e\u015fle\u015ftir\037"
                 // Match current post text
@@ -16199,8 +16199,8 @@ public final class L10nTranslations {
                 + "\u7ba1\u7406\u5df2\u5c4f\u853d\u7684\u5e16\u5b50\037"
                 // Mark posts you already reblogged
                 + "\u6807\u8bb0\u5df2\u8f6c\u53d1\u8fc7\u7684\u5e16\u5b50\037"
-                // Marks blogs that follow your primary blog when you follow them.
-                + "\u4e3a\u4e0e\u4f60\u7684\u4e3b\u535a\u5ba2\u4e92\u76f8\u5173\u6ce8\u7684\u535a\u5ba2\u663e\u793a\u6807\u8bb0.\037"
+                // Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.
+                + "\u4e3a\u4e0e\u4f60\u7684\u4e3b\u535a\u5ba2\u4e92\u76f8\u5173\u6ce8\u7684\u535a\u5ba2\u663e\u793a\u6807\u8bb0\u3002\u7c89\u4e1d\u5f88\u591a\u65f6\u53ea\u68c0\u67e5\u5176\u4e2d\u4e00\u90e8\u5206.\037"
                 // Match current post tags
                 + "\u5339\u914d\u5f53\u524d\u5e16\u5b50\u6807\u7b7e\037"
                 // Match current post text

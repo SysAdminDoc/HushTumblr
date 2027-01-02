@@ -153,20 +153,42 @@ public class MutualMarkersTest {
                 "//api.tumblr.com/v2/blog/primary.tumblr.com/followers", "http://api.tumblr.com/v2/blog/primary.tumblr.com/followers",
                 "/v2/blog/primary.tumblr.com/posts", "https://x@api.tumblr.com/v2/blog/primary.tumblr.com/followers", "x".repeat(4097)};
         for (String next : bad) {
+            clock += MutualMarkers.LONGEST_RETRY;
             enabled(); source.pages.clear(); source.pages.add(page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false))), next));
             TextView name = view("friend"); bind(name, "friend-uuid"); run(); assertEquals("friend", name.getText().toString());
+            assertFalse(MutualMarkers.partial());
         }
-        enabled(); String cycle = "/v2/blog/primary.tumblr.com/followers?offset=100";
+        clock += MutualMarkers.LONGEST_RETRY; enabled(); String cycle = "/v2/blog/primary.tumblr.com/followers?offset=100";
         source.pages.clear(); source.pages.add(page(List.of(), cycle)); source.pages.add(page(List.of(), cycle));
         bind(view("friend"), "friend-uuid"); run(); assertTrue(work.isEmpty());
     }
-    @Test public void boundedPagesAndRowsFailOpenAndFailuresBackOff() {
+    /** A follower list past the page limit marks what those pages held, and isn't read again for an hour. */
+    @Test public void aListPastThePageLimitKeepsItsMutualsAsAPartialSet() {
         enabled(); for (int i = 0; i < MutualMarkers.MAX_PAGES; i++) source.pages.add(page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false))),
                 "/v2/blog/primary.tumblr.com/followers?offset=" + (i + 1) * 100));
-        TextView name = view("friend"); bind(name, "friend-uuid"); run(); assertEquals(MutualMarkers.MAX_PAGES, source.executions); assertEquals("friend", name.getText().toString());
-        for (int i = 0; i < 100; i++) bind(name, "friend-uuid"); assertTrue(work.isEmpty());
-        clock += MutualMarkers.RETRY; source.pages.clear(); source.pages.add(page(java.util.Collections.nCopies(101, new Object()), null));
-        bind(name, "friend-uuid"); run(); assertEquals("friend", name.getText().toString());
+        TextView name = view("friend"); bind(name, "friend-uuid"); run();
+        assertEquals(MutualMarkers.MAX_PAGES, source.executions); assertEquals("friend · Mutual", name.getText().toString());
+        assertTrue(MutualMarkers.partial());
+        // Tumblr sends the same account's details again during a session. The list stays.
+        enabled(); idle(); clock += MutualMarkers.PARTIAL_TTL - 1_001;
+        for (int i = 0; i < 100; i++) bind(name, "friend-uuid");
+        assertTrue(work.isEmpty()); assertEquals("friend · Mutual", name.getText().toString());
+        clock += 2_000; assertFalse(MutualMarkers.partial());
+        source.pages.add(page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false))), null));
+        bind(name, "friend-uuid"); run(); assertEquals("friend · Mutual", name.getText().toString()); assertFalse(MutualMarkers.partial());
+    }
+    /** Each failed read waits twice as long as the last, up to an hour, and the account's details coming in again don't cut it short. */
+    @Test public void failedReadsWaitLongerEachTimeForTheSameLogin() {
+        enabled(); TextView name = view("friend"); long wait = MutualMarkers.RETRY;
+        for (int failure = 0; failure < 9; failure++) {
+            source.pages.add(page(java.util.Collections.nCopies(101, new Object()), null));
+            bind(name, "friend-uuid"); run(); assertEquals("friend", name.getText().toString());
+            clock += wait - 1; enabled(); idle(); bind(name, "friend-uuid"); assertTrue("read again inside " + wait + " ms", work.isEmpty());
+            clock += 1; wait = Math.min(MutualMarkers.LONGEST_RETRY, wait * 2);
+        }
+        assertEquals(MutualMarkers.LONGEST_RETRY, wait); assertEquals(9, source.executions);
+        source.pages.add(page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false))), null));
+        bind(name, "friend-uuid"); run(); assertEquals("friend · Mutual", name.getText().toString());
     }
     @Test public void staleQueuedWorkAndCompletionsCannotCrossAccountEpochOrGeneration() {
         enabled(); TextView name = view("friend"); bind(name, "friend-uuid");

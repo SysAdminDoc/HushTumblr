@@ -568,7 +568,7 @@ Muted posts cleared	已屏蔽的帖子列表已清空
 Reveal allowed mature content	直接显示允许查看的成人内容
 Removes the tap-to-reveal blur only when Tumblr confirms this account may view the content.	仅当 Tumblr 确认此帐户可以查看该内容时，才移除需点按才能显示的模糊效果.
 Show mutual markers	显示互粉标记
-Marks blogs that follow your primary blog when you follow them.	为与你的主博客互相关注的博客显示标记.
+Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	为与你的主博客互相关注的博客显示标记。粉丝很多时只检查其中一部分.
 Mutual	互粉
 Done	完成
 No muted posts or blog rules. Use a post's menu to add one on this device.	没有已屏蔽的帖子或博客规则。可通过帖子菜单在此设备上添加.

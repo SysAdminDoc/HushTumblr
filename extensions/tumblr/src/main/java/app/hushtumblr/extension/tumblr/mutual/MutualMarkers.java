@@ -34,11 +34,22 @@ import app.hushtumblr.extension.tumblr.settings.FamilyNames;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.Settings;
 
-/** One bounded followers snapshot for the current primary blog, shared by every post header. */
+/**
+ * One bounded followers snapshot for the current primary blog, shared by every post header. A blog
+ * with more followers than {@link #MAX_PAGES} pages hold keeps the mutuals found in those pages as a
+ * partial snapshot ({@link #partial()}): each one is a real mutual, and a blog it doesn't name may
+ * still be one.
+ */
 public final class MutualMarkers {
     private MutualMarkers() {}
     static final int MAX_PAGES = 20, MAX_ENTRIES = 2_000;
     static final long TTL = 5 * 60_000L, TIMEOUT = 30_000L, RETRY = 60_000L;
+    /** A partial snapshot costs every page it's allowed, so it's kept longer than a whole one. */
+    static final long PARTIAL_TTL = 60 * 60_000L;
+    /** Each failed read for the same login doubles the wait before the next, up to this. */
+    static final long LONGEST_RETRY = 60 * 60_000L;
+    /** What the report counts for each snapshot that was read to its end, and for each that wasn't. */
+    static final String READ_WHOLE = "follower list read to the end", READ_IN_PART = "follower list read in part";
     private static final Object LOCK = new Object();
     private static final Map<TextView, Binding> BINDINGS = new WeakHashMap<>();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -58,6 +69,7 @@ public final class MutualMarkers {
     private static Cache cache;
     private static Request pending;
     private static Scope failedScope;
+    private static int failures;
     private static long retryAt;
     static LongSupplier clockForTests;
     static Consumer<Runnable> workerForTests;
@@ -72,6 +84,15 @@ public final class MutualMarkers {
         boolean same(Scope other) { return other != null && account.generation == other.account.generation
                 && account.credentialEpoch == other.account.credentialEpoch && account.nativeAccount == other.account.nativeAccount
                 && primaryUuid.equals(other.primaryUuid) && primaryHost.equals(other.primaryHost); }
+        /** The same account, signed in once, with the same primary blog. Tumblr sends its details again during a session. */
+        boolean sameLogin(Scope other) { return other != null && account.credentialEpoch == other.account.credentialEpoch
+                && account.accountKey.equals(other.account.accountKey)
+                && primaryUuid.equals(other.primaryUuid) && primaryHost.equals(other.primaryHost); }
+        /** Whether another account, or another sign-in, has taken this one's place. */
+        boolean replaced() {
+            RootPostMutes.AccountSnapshot now = RootPostMutes.accountSnapshot();
+            return RootPostMutes.credentialEpoch() != account.credentialEpoch || now != null && !now.accountKey.equals(account.accountKey);
+        }
     }
     private static final class Request {
         final Scope scope;
@@ -83,9 +104,11 @@ public final class MutualMarkers {
     private static final class Cache {
         final Scope scope;
         final Set<String> mutuals;
+        final boolean partial;
         final long expires;
-        Cache(Scope scope, Set<String> mutuals) {
-            this.scope = scope; this.mutuals = Collections.unmodifiableSet(new HashSet<>(mutuals)); expires = now() + TTL;
+        Cache(Scope scope, Set<String> mutuals, boolean partial) {
+            this.scope = scope; this.mutuals = Collections.unmodifiableSet(new HashSet<>(mutuals)); this.partial = partial;
+            expires = now() + (partial ? PARTIAL_TTL : TTL);
         }
     }
     private static final class Marker {}
@@ -171,14 +194,14 @@ public final class MutualMarkers {
         Request request;
         synchronized (LOCK) {
             long now = now();
-            if (cache != null && cache.scope.same(scope) && now < cache.expires) return;
+            if (cache != null && cache.scope.sameLogin(scope) && now < cache.expires) return;
             if (pending != null) {
                 if (pending.scope.same(scope) && now - pending.started < TIMEOUT) return;
                 boolean timedOut = pending.scope.same(scope);
                 cancel(pending); pending = null;
-                if (timedOut) { failedScope = scope; retryAt = now + RETRY; return; }
+                if (timedOut) { backOff(scope); return; }
             }
-            if (scope.same(failedScope) && now < retryAt) return;
+            if (scope.sameLogin(failedScope) && now < retryAt) return;
             pending = request = new Request(scope, source);
         }
         Runnable task = () -> read(request);
@@ -207,7 +230,7 @@ public final class MutualMarkers {
                 if (response.hushMutualStatus() != 200 || !(body instanceof HushMutualPage)) { failed(request); return; }
                 HushMutualPage result = (HushMutualPage) body;
                 List<?> users = result.hushMutualUsers();
-                if (users == null || users.size() > 100 || entries + users.size() > MAX_ENTRIES) { failed(request); return; }
+                if (users == null || users.size() > 100) { failed(request); return; }
                 entries += users.size();
                 for (Object value : users) if (value instanceof HushMutualFollower) {
                     HushMutualFollower user = (HushMutualFollower) value;
@@ -225,20 +248,28 @@ public final class MutualMarkers {
                 if (link != null && !(link instanceof HushMutualLink)) { failed(request); return; }
                 next = link == null ? null : ((HushMutualLink) link).hushMutualLink();
                 if (link != null && TextUtils.isEmpty(next)) { failed(request); return; }
-                if (next == null) {
-                    synchronized (LOCK) {
-                        if (!active(request)) { failed(request); return; }
-                        cache = new Cache(request.scope, mutuals); pending = null; failedScope = null;
-                    }
-                    MAIN.post(REFRESH); return;
-                }
+                if (next == null) { publish(request, mutuals, false); return; }
                 if (!safeNext(next, request.scope.primaryHost) || !links.add(next)) { failed(request); return; }
+                if (entries >= MAX_ENTRIES) break;
             }
-            failed(request);
+            publish(request, mutuals, true);
         } catch (Throwable failure) {
             failed(request);
             HookStatus.threw(FamilyNames.SHOW_MUTUAL_MARKERS, "mutual cache read", failure);
         }
+    }
+
+    private static void publish(Request request, Set<String> mutuals, boolean partial) {
+        synchronized (LOCK) {
+            if (!active(request)) { failed(request); return; }
+            cache = new Cache(request.scope, mutuals, partial); pending = null; failedScope = null; failures = 0;
+        }
+        HookStatus.counted(FamilyNames.SHOW_MUTUAL_MARKERS, partial ? READ_IN_PART : READ_WHOLE);
+        MAIN.post(REFRESH);
+    }
+    /** Whether the snapshot in use stopped at the page limit, so a blog it doesn't name may still be a mutual. */
+    static boolean partial() {
+        synchronized (LOCK) { return cache != null && cache.partial && now() < cache.expires; }
     }
 
     static boolean safeNext(String link, String primaryHost) {
@@ -261,13 +292,24 @@ public final class MutualMarkers {
     private static void failed(Request request) {
         synchronized (LOCK) {
             if (pending != request) return;
-            pending = null; cache = null; failedScope = request.scope; retryAt = now() + RETRY;
+            pending = null; cache = null; backOff(request.scope);
         }
         MAIN.post(REFRESH);
     }
+    /** Holds LOCK. The next read for [scope]'s login waits twice as long as the last wait did. */
+    private static void backOff(Scope scope) {
+        failures = scope.sameLogin(failedScope) ? failures + 1 : 1;
+        failedScope = scope; retryAt = now() + Math.min(LONGEST_RETRY, RETRY << Math.min(failures - 1, 10));
+    }
     private static void accountChanged() {
         MAIN.removeCallbacks(EXPIRED); scheduledFor = 0;
-        synchronized (LOCK) { if (pending != null) cancel(pending); pending = null; cache = null; failedScope = null; retryAt = 0; }
+        synchronized (LOCK) {
+            if (pending != null) cancel(pending);
+            pending = null;
+            // The same login's details coming in again leave the list, and the wait after a failure, as they were.
+            if (cache != null && cache.scope.replaced()) cache = null;
+            if (failedScope != null && failedScope.replaced()) { failedScope = null; failures = 0; retryAt = 0; }
+        }
         MAIN.post(REFRESH);
     }
     private static void refreshSafely() {
@@ -290,7 +332,7 @@ public final class MutualMarkers {
     }
     private static void apply(TextView view, Binding binding, boolean enabled, Cache snapshot) {
         if (!enabled || !binding.scope.current()) { clear(view); return; }
-        boolean mutual = snapshot != null && snapshot.scope.same(binding.scope) && now() < snapshot.expires && snapshot.mutuals.contains(binding.uuid);
+        boolean mutual = snapshot != null && snapshot.scope.sameLogin(binding.scope) && now() < snapshot.expires && snapshot.mutuals.contains(binding.uuid);
         if (!mutual) { removeMarker(view, binding); return; }
         if (hasMarker(view, binding)) return;
         if (!binding.nativeText.contentEquals(view.getText())) { BINDINGS.remove(view); return; }
@@ -332,7 +374,7 @@ public final class MutualMarkers {
         for (TextView view : new ArrayList<>(BINDINGS.keySet())) clear(view);
         MAIN.removeCallbacks(EXPIRED); MAIN.removeCallbacks(REFRESH);
         if (watched != null) watched.unregisterOnSharedPreferenceChangeListener(OPTION_CHANGED);
-        synchronized (LOCK) { if (pending != null) cancel(pending); pending = null; cache = null; failedScope = null; retryAt = 0; }
+        synchronized (LOCK) { if (pending != null) cancel(pending); pending = null; cache = null; failedScope = null; failures = 0; retryAt = 0; }
         source = new NativeMutualSource(); clockForTests = null; workerForTests = null; observing = false; watched = null; scheduledFor = 0;
     }
     static void sourceForTests(HushMutualSource value) { source = value; }

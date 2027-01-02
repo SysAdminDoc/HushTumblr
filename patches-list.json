@@ -3022,7 +3022,7 @@
     },
     {
       "name": "Show mutual markers",
-      "description": "Marks blogs that follow your primary blog when you follow them. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one.",
+      "description": "Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one.",
       "category": "Posts",
       "use": true,
       "dependencies": [

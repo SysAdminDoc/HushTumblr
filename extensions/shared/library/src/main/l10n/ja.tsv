@@ -568,7 +568,7 @@ Muted posts cleared	ミュートした投稿を消去しました
 Reveal allowed mature content	許可された成人向けコンテンツをぼかさず表示
 Removes the tap-to-reveal blur only when Tumblr confirms this account may view the content.	このアカウントでコンテンツを閲覧できるとTumblrが確認した場合にのみ、タップで解除するぼかしを取り除きます.
 Show mutual markers	相互フォローの印を表示
-Marks blogs that follow your primary blog when you follow them.	フォローしているブログがあなたのメインブログもフォローしている場合に、印を付けます.
+Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	フォローしているブログがあなたのメインブログもフォローしている場合に、印を付けます。フォロワーが多い場合は、一部だけを確認します.
 Mutual	相互フォロー
 Done	完了
 No muted posts or blog rules. Use a post's menu to add one on this device.	ミュートした投稿やブログのルールはありません。この端末に追加するには、投稿のメニューを使ってください.

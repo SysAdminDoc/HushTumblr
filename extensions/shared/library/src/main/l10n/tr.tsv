@@ -570,7 +570,7 @@ Muted posts cleared	Susturulan gönderiler temizlendi
 Reveal allowed mature content	İzin verilen yetişkin içeriğini göster
 Removes the tap-to-reveal blur only when Tumblr confirms this account may view the content.	Dokunarak kaldırılan bulanıklığı yalnızca Tumblr bu hesabın içeriği görebileceğini doğruladığında kaldırır.
 Show mutual markers	Karşılıklı takip işaretlerini göster
-Marks blogs that follow your primary blog when you follow them.	Ana bloğunu takip eden ve senin de takip ettiğin blogları işaretler.
+Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	Ana bloğunu takip eden ve senin de takip ettiğin blogları işaretler. Takipçin çoksa yalnızca bir kısmı kontrol edilir.
 Mutual	Karşılıklı
 Done	Bitti
 No muted posts or blog rules. Use a post's menu to add one on this device.	Susturulan gönderi veya blog kuralı yok. Bu cihazda eklemek için bir gönderinin menüsünü kullan.

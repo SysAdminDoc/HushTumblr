@@ -54,7 +54,7 @@ private const val RESPONSE = "Lretrofit2/Response;"
 @Suppress("unused")
 val showMutualMarkersPatch = bytecodePatch(
     name = PATCH,
-    description = "Marks blogs that follow your primary blog when you follow them. " +
+    description = "Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked. " +
         "Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one.",
     default = true,
 ) {

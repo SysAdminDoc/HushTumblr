@@ -581,7 +581,7 @@ Muted posts cleared	Скрытые посты очищены
 Reveal allowed mature content	Открывать разрешённый контент для взрослых
 Removes the tap-to-reveal blur only when Tumblr confirms this account may view the content.	Убирает размытие, которое снимается нажатием, только если Tumblr подтверждает, что этой учётной записи можно видеть этот контент.
 Show mutual markers	Отмечать взаимные подписки
-Marks blogs that follow your primary blog when you follow them.	Отмечает блоги, которые читают ваш основной блог, если вы тоже их читаете.
+Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	Отмечает блоги, которые читают ваш основной блог, если вы тоже их читаете. Если читателей очень много, проверяется только часть.
 Mutual	Взаимная подписка
 Done	Готово
 No muted posts or blog rules. Use a post's menu to add one on this device.	Нет скрытых постов и правил для блогов. Добавьте их на этом устройстве через меню поста.

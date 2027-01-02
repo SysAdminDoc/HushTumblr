@@ -568,7 +568,7 @@ Muted posts cleared	Liste en sourdine vidée
 Reveal allowed mature content	Afficher le contenu adulte autorisé
 Removes the tap-to-reveal blur only when Tumblr confirms this account may view the content.	Retire le flou qu'il faut toucher pour voir le contenu, seulement quand Tumblr confirme que ce compte y a accès.
 Show mutual markers	Afficher les repères de mutus
-Marks blogs that follow your primary blog when you follow them.	Marque les blogs qui suivent votre blog principal quand vous les suivez aussi.
+Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked.	Marque les blogs qui suivent votre blog principal quand vous les suivez aussi. Si vous avez beaucoup d'abonnés, seule une partie est vérifiée.
 Mutual	Mutu
 Done	OK
 No muted posts or blog rules. Use a post's menu to add one on this device.	Aucun billet en sourdine ni règle de blog. Utilisez le menu d'un billet pour en ajouter sur cet appareil.

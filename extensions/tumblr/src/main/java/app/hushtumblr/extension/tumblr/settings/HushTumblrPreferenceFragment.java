@@ -821,7 +821,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
             PreferenceCategory posts = category(screen, L10n.t("Posts"));
             patchToggle(posts, context, build, PatchFamily.SHOW_MUTUAL_MARKERS, Settings.SHOW_MUTUAL_MARKERS,
                     L10n.t("Show mutual markers"),
-                    L10n.t("Marks blogs that follow your primary blog when you follow them."), SettingsIcons.ABOUT);
+                    L10n.t("Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some "
+                        + "of them are checked."), SettingsIcons.ABOUT);
             patchToggle(posts, context, build, PatchFamily.SHOW_POST_TIMESTAMPS, Settings.SHOW_POST_TIMESTAMPS,
                     L10n.t("Show post timestamps"),
                     L10n.t("Shows Tumblr's own timestamps on newly drawn post cards."), SettingsIcons.ABOUT);
