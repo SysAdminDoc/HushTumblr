@@ -301,7 +301,7 @@ public class DexDiff {
             "once-call", "once-call <method reference>");
 
     private static final Map<String, Integer> MUTATION_COLUMNS = Map.ofEntries(
-            Map.entry("answers", 4), Map.entry("settings", 3), Map.entry("firebaseCertificate", 1), Map.entry("activityNotifications", 7), Map.entry("mutualActivity", 6), Map.entry("activityPaging", 3),
+            Map.entry("answers", 4), Map.entry("settings", 3), Map.entry("cloneAddress", 3), Map.entry("firebaseCertificate", 1), Map.entry("activityNotifications", 7), Map.entry("mutualActivity", 6), Map.entry("activityPaging", 3),
             Map.entry("settingsRow", 3), Map.entry("featureSwitch", 4), Map.entry("timelineList", 7), Map.entry("timelinePaging", 5),
             Map.entry("timelineCarousel", 3), Map.entry("paidPostBridge", 7), Map.entry("postJsonPresence", 3), Map.entry("imageDescriptions", 10), Map.entry("reviewPrompt", 3),
             Map.entry("crashReports", 3), Map.entry("krakenEvents", 6), Map.entry("blogNotificationReminder", 2), Map.entry("giftMessagePopup", 3), Map.entry("postLine", 6), Map.entry("videoLinkPress", 6), Map.entry("feedVideoTap", 4), Map.entry("fullScreenVideoFit", 2), Map.entry("imageSizes", 4), Map.entry("longPostRows", 6), Map.entry("exploreHeaderAd", 4), Map.entry("shareLinkTag", 5), Map.entry("longTrailRows", 4), Map.entry("longPostExpand", 17), Map.entry("fontChoice", 6),
@@ -3703,6 +3703,34 @@ public class DexDiff {
         }
 
         /** Fresh native UUID provenance and balanced request/credential epochs are shared by account features. */
+        /** The application's one method that builds the database's address, whose answer goes through the hook. */
+        void cloneAddress(Contract c) {
+            String text = c.strings.get(1), hook = c.strings.get(2);
+            List<Method> builders = new ArrayList<>();
+            Set<String> seen = new HashSet<>();
+            for (ClassDef cd = clean.classes.get(c.strings.get(0)); cd != null && seen.add(cd.getType()); cd = clean.classes.get(cd.getSuperclass()))
+                for (Method m : cd.getMethods()) if (isStatic(m) && descriptor(m).equals("()" + STRING_TYPE) && m.getImplementation() != null
+                        && Set.of(text).equals(new HashSet<>(clean.texts.getOrDefault(m.toString(), Set.of())))) builders.add(m);
+            Method old = unique(builders, "the database address of Tumblr's application");
+            if (old == null) return;
+            List<Instruction> was = instructions(old);
+            int end = firstIndex(was, 0, i -> i.getOpcode() == Opcode.RETURN_OBJECT);
+            if (end < 0 || was.stream().filter(i -> i.getOpcode() == Opcode.RETURN_OBJECT).count() != 1) {
+                fail("the database address " + old + " no longer has one return"); return;
+            }
+            Method m = actual(old);
+            List<Integer> sites = calls(m, hook, 1);
+            if (m == null || sites.size() != 1) return;
+            int at = sites.get(0), value = firstRegister(was.get(end));
+            List<Instruction> body = instructions(m);
+            if (!arguments(body.get(at)).equals(List.of(value)) || !movesTo(get(body, at + 1), value, Opcode.MOVE_RESULT_OBJECT)
+                    || get(body, at + 2) == null || body.get(at + 2).getOpcode() != Opcode.RETURN_OBJECT)
+                fail("the database address hook doesn't change the answer " + old + " hands back");
+            vouch(m, at, List.of(value));
+            remove(m, at, at + 2);
+            anchor(m, at, end, hook);
+        }
+
         void accountIdentity(Contract c) {
             if (users(c).stream().noneMatch(this::flag)) return;
             String hooks = c.strings.get(0), user = c.strings.get(1), request = c.strings.get(2), service = c.strings.get(3),
@@ -10090,6 +10118,7 @@ public class DexDiff {
                     case "answers": answers(c); break;
                     case "firebaseCertificate": firebaseCertificate(c); break;
                     case "settings": settings(c); break;
+                    case "cloneAddress": cloneAddress(c); break;
                     case "settingsRow": settingsRow(c); break;
                     case "featureSwitch": featureSwitch(c); break;
                     case "timelineList": timelineList(c); break;

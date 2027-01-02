@@ -60,5 +60,6 @@ val tumblrExtensionPatch = bytecodePatch {
             0,
             "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS_DESCRIPTOR->setContext(Landroid/content/Context;)V",
         )
+        followClonedDatabase()
     }
 }

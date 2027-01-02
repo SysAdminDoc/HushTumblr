@@ -59,6 +59,7 @@ public final class FeatureDexFixture {
     // type it takes, and a stand-in ending at Object would be a Context that isn't one.
     private static final String APP = "Lcom/tumblr/App;";
     private static final String CORE_APP = "Lcom/tumblr/CoreApp;";
+    private static final String CLONE_ADDRESS = "Lapp/hushtumblr/extension/tumblr/clone/CloneAddress;";
     private static final String ACTIVITY = "Lcom/tumblr/ui/activity/JumpoffActivity;";
     private static final String COMPONENT_ACTIVITY = "Lfixture/ComponentActivity;";
     // A blog's posts page is a subclass of the page every blog, likes and search page starts from.
@@ -254,7 +255,8 @@ public final class FeatureDexFixture {
         }
         app.add(end());
         classes.put(APP, new ArrayList<>());
-        classes.put(CORE_APP, new ArrayList<>(List.of(method(CORE_APP, "onCreate", VOID, false, 1, app))));
+        classes.put(CORE_APP, new ArrayList<>(List.of(method(CORE_APP, "onCreate", VOID, false, 1, app),
+                databaseAddress(patched ? "good" : "clean"))));
         List<Instruction> create = new ArrayList<>();
         if (patched) create.add(invoke(Opcode.INVOKE_STATIC, ref(ENTRY, "onActivityCreate", VOID, "Landroid/app/Activity;"), 0));
         create.add(end());
@@ -267,11 +269,24 @@ public final class FeatureDexFixture {
         return classes;
     }
 
+    /** CoreApp's address of its own database, which the patched build passes through the extension. */
+    private static Method databaseAddress(String variant) {
+        List<Instruction> body = new ArrayList<>(List.of(literal("content://", 0)));
+        if (!variant.equals("clean") && !variant.equals("missing")) {
+            body.add(invoke(Opcode.INVOKE_STATIC, ref(CLONE_ADDRESS, "provider", STRING, STRING), 0));
+            body.add(new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, variant.equals("dropped") ? 1 : 0));
+        }
+        body.add(new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0));
+        return method(CORE_APP, "V", STRING, true, 2, body);
+    }
+
     private static void extensions(Map<String, List<Method>> classes) {
         List<Method> flags = new ArrayList<>();
         FLAGS.forEach((name, value) -> flags.add(method(STATUS, name, "Z", true, 1,
                 List.of(new ImmutableInstruction11n(Opcode.CONST_4, 0, value ? 1 : 0), new ImmutableInstruction11x(Opcode.RETURN, 0)))));
         classes.put(STATUS, flags);
+        classes.put(CLONE_ADDRESS, List.of(method(CLONE_ADDRESS, "provider", STRING, true, 1,
+                List.of(new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0)), STRING)));
         classes.put(UTILS, List.of(method(UTILS, "setContext", VOID, true, 1, List.of(end()), CONTEXT),
                 method(UTILS, "settingsReady", "Z", true, 1,
                         List.of(new ImmutableInstruction11n(Opcode.CONST_4, 0, 1), new ImmutableInstruction11x(Opcode.RETURN, 0)))));
@@ -2340,6 +2355,12 @@ public final class FeatureDexFixture {
         reset();
         Map<String, List<Method>> settings = new LinkedHashMap<>(clean); settings.putAll(hosts(true));
         write(root, "feature-unselected", settings, true);
+        for (String variant : List.of("missing", "dropped")) {
+            Map<String, List<Method>> copy = new LinkedHashMap<>(settings);
+            List<Method> core = new ArrayList<>(copy.get(CORE_APP));
+            core.removeIf(m -> m.getName().equals("V")); core.add(databaseAddress(variant)); copy.put(CORE_APP, core);
+            write(root, "feature-clone-address-" + variant, copy, true);
+        }
         write(root, "feature-internal-dependencies", new LinkedHashMap<>(settings), true);
         Files.write(new File(root, "feature-internal-dependencies.selected").toPath(),
                 List.of("HushTumblr settings", "BytecodePatch", "ResourcePatch"), StandardCharsets.UTF_8);

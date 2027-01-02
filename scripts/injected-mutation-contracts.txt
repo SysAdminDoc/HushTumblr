@@ -130,6 +130,7 @@ mutation|settings|settings|Lcom/tumblr/App;|Lcom/tumblr/ui/activity/JumpoffActiv
 # The HushTumblr row in Tumblr's own Settings screen: its package, the field its first row is
 # titled with, and the extension's row hooks. The settings patch leaves the row out, with a
 # warning, when that screen changed shape, and then asks for none of it.
+mutation|settings|cloneAddress|Lcom/tumblr/App;|content://|Lapp/hushtumblr/extension/tumblr/clone/CloneAddress;->provider(Ljava/lang/String;)Ljava/lang/String;
 mutation|settings|settingsRow|Lcom/tumblr/settingshub/impl/hub/|Lcom/tumblr/core/ui/R$string;->settings_hub_row_preferences|Lapp/hushtumblr/extension/tumblr/settings/SettingsHubRow;
 mutation|settings|accountIdentity|Lapp/hushtumblr/extension/tumblr/rootmute/RootPostMutes;|Lcom/tumblr/UserInfo;|Lma6;|Lfa6;|Lj21;|Lzxc;|Lcom/tumblr/rumblr/response/UserInfoResponse;|Lapp/hushtumblr/extension/tumblr/rootmute/HushAccountIdentity;|Lcom/tumblr/UserInfo;->B:Ljava/lang/String;|muteRootPosts,revealAllowedMatureContent,showMutualMarkers,hideReblogsOfYours,dimSeenPosts
 mutation|settings|postJsonPresence|Lcom/tumblr/rumblr/model/post/Post;|Lcom/tumblr/rumblr/model/post/PostJsonAdapter;|hideAds,hideOwnReblogs,hideReblogsOfYours,hideFollowedInForYou,hideFeaturedPosts,muteRootPosts,hideTextPosts

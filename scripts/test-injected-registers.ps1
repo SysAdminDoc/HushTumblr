@@ -889,6 +889,8 @@ try {
     }
     $featureCases = [ordered]@{
         'feature-unselected' = $true
+        'feature-clone-address-missing' = $false
+        'feature-clone-address-dropped' = $false
         'feature-internal-dependencies' = $true
         'feature-unknown-public' = $false
         'feature-no-status' = $false
