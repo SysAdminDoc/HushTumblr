@@ -545,6 +545,8 @@ Shows Tumblr's own timestamps on newly drawn post cards.	Menampilkan waktu bawaa
 Restart Tumblr to apply these settings.	Mulai ulang Tumblr untuk menerapkan pengaturan ini.
 Visible image descriptions	Deskripsi gambar terlihat
 Shows author-provided image descriptions below images.	Menampilkan deskripsi gambar dari penulis di bawah gambar.
+# context: the button under a long image description that shows only its first lines
+Show all	Tampilkan semua
 photo image descriptions	deskripsi foto
 gallery image descriptions	deskripsi galeri
 Mute posts locally	Bisukan postingan secara lokal

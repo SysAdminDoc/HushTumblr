@@ -57,7 +57,7 @@ private const val CONTEXT = "Landroid/content/Context;"
 val visibleAltTextPatch = bytecodePatch(
     name = PATCH,
     description = "Shows author-provided image descriptions below each image, including galleries and reblogs. " +
-        "Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
+        "A long one shows its first five lines and a Show all button. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
     default = true,
 ) {
     category("Media")

@@ -30,6 +30,7 @@ import android.widget.TextView;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Locale;
 
@@ -66,6 +67,7 @@ public class AltTextCaptionsTest {
 
     @After public void restore() {
         AltTextCaptions.postTextAttributeForTests = null;
+        FoldingCaption.forgetForTests();
         Settings.SHOW_IMAGE_DESCRIPTIONS.resetToDefault();
         PatchFamilyForTests.inBuild(null);
         PatchFamilyForTests.capabilities(null);
@@ -80,7 +82,7 @@ public class AltTextCaptionsTest {
         assertEquals(2, image.parent.getChildCount());
         Settings.SHOW_IMAGE_DESCRIPTIONS.save(true);
         AltTextCaptions.photo(image, description("First description"));
-        TextView first = caption(image);
+        View first = image.parent.getChildAt(1);
         AltTextCaptions.photo(image, description("Second description"));
         assertNull(first.getParent());
         assertEquals("Second description", caption(image).getText().toString());
@@ -202,8 +204,10 @@ public class AltTextCaptionsTest {
             assertTrue("Every caption line must fit inside the caption view",
                     caption.getPaddingTop() + caption.getLayout().getHeight() + caption.getPaddingBottom()
                             <= caption.getHeight());
-            assertTrue(caption.getTop() >= image.frame.getBottom());
-            assertTrue(image.attribution.getTop() >= caption.getBottom());
+            View whole = (View) caption.getParent();
+            assertEquals("nothing is folded away", caption.getBottom(), whole.getHeight());
+            assertTrue(whole.getTop() >= image.frame.getBottom());
+            assertTrue(image.attribution.getTop() >= whole.getBottom());
             assertTrue(image.parent.getHeight() >= image.attribution.getBottom());
             assertEquals(View.LAYOUT_DIRECTION_RTL, caption.getLayoutDirection());
             int color = caption.getCurrentTextColor();
@@ -255,7 +259,60 @@ public class AltTextCaptionsTest {
 
     private static HushImageDescription description(String text) { return () -> text; }
 
-    private static TextView caption(Image image) { return (TextView) image.parent.getChildAt(1); }
+    /**
+     * A description past eight lines starts with five of them and a Show all button at least 48dp
+     * tall, which opens the rest in place. It's still open when the post comes back, in a new view.
+     */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void aLongDescriptionStartsFoldedAndStaysOpenOnceOpened() {
+        Settings.SHOW_IMAGE_DESCRIPTIONS.save(true);
+        Image image = image(context(false));
+        AltTextCaptions.photo(image, description(String.join("\n", Collections.nCopies(8, "a line"))));
+        measure(image);
+        TextView eight = caption(image);
+        assertEquals(8, eight.getLineCount());
+        assertEquals("eight lines show whole", eight.getBottom(), ((View) eight.getParent()).getHeight());
+        assertEquals(0, showAll(image).getHeight());
+
+        String long9 = String.join("\n", Collections.nCopies(9, "a line"));
+        AltTextCaptions.photo(image, description(long9));
+        measure(image);
+        TextView caption = caption(image);
+        View button = showAll(image);
+        assertEquals("five lines show", caption.getTotalPaddingTop() + caption.getLayout().getLineBottom(4)
+                + caption.getTotalPaddingBottom(), caption.getHeight());
+        assertTrue(button.getHeight() >= Math.round(48 * button.getResources().getDisplayMetrics().density));
+        assertEquals(caption.getBottom(), button.getTop());
+        assertTrue(image.attribution.getTop() >= ((View) button.getParent()).getBottom());
+        assertEquals("TalkBack reads the picture's own description", View.IMPORTANT_FOR_ACCESSIBILITY_NO,
+                button.getImportantForAccessibility());
+
+        button.performClick();
+        measure(image);
+        assertEquals(caption.getTotalPaddingTop() + caption.getLayout().getHeight() + caption.getTotalPaddingBottom(),
+                caption.getHeight());
+        assertEquals(0, button.getHeight());
+
+        // Scrolled away and back: the post is bound again, to another holder.
+        Image again = image(context(false));
+        AltTextCaptions.photo(again, description(long9));
+        measure(again);
+        assertEquals(caption.getHeight(), caption(again).getHeight());
+        assertEquals(0, showAll(again).getHeight());
+    }
+
+    private static void measure(Image image) {
+        image.parent.measure(View.MeasureSpec.makeMeasureSpec(540, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        image.parent.layout(0, 0, 540, image.parent.getMeasuredHeight());
+    }
+
+    private static TextView caption(Image image) {
+        return (TextView) ((ViewGroup) image.parent.getChildAt(1)).getChildAt(0);
+    }
+
+    private static View showAll(Image image) { return ((ViewGroup) image.parent.getChildAt(1)).getChildAt(1); }
 
     private static Image image(Context context) { return new Image(context); }
 

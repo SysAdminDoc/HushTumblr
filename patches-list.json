@@ -3648,7 +3648,7 @@
     },
     {
       "name": "Visible image descriptions",
-      "description": "Shows author-provided image descriptions below each image, including galleries and reblogs. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
+      "description": "Shows author-provided image descriptions below each image, including galleries and reblogs. A long one shows its first five lines and a Show all button. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
       "category": "Media",
       "use": true,
       "dependencies": [

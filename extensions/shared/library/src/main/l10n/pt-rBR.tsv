@@ -542,6 +542,8 @@ Shows Tumblr's own timestamps on newly drawn post cards.	Mostra as datas do pró
 Restart Tumblr to apply these settings.	Reinicie o Tumblr para aplicar essas configurações.
 Visible image descriptions	Descrições de imagens visíveis
 Shows author-provided image descriptions below images.	Mostra abaixo das imagens as descrições fornecidas por seus autores.
+# context: the button under a long image description that shows only its first lines
+Show all	Mostrar tudo
 photo image descriptions	descrições de fotos
 gallery image descriptions	descrições de galerias
 Mute posts locally	Silenciar posts localmente

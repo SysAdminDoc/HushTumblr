@@ -166,7 +166,7 @@ public final class L10nTranslations {
     }
 
     private static String[] keys() {
-        String[] keys = new String[759];
+        String[] keys = new String[760];
         keys0(keys);
         return keys;
     }
@@ -684,256 +684,257 @@ public final class L10nTranslations {
         keys[509] = "Share video link";
         keys[510] = "Share video links";
         keys[511] = "Sharper images";
-        keys[512] = "Show all settings as a list";
-        keys[513] = "Show categories as a grid";
-        keys[514] = "Show categories as rows";
-        keys[515] = "Show mutual markers";
-        keys[516] = "Show originals from %1$s again";
-        keys[517] = "Show post timestamps";
-        keys[518] = "Show reblogs from %1$s again";
-        keys[519] = "Show settings by category";
-        keys[520] = "Show tags on filtered posts";
-        keys[521] = "Shows Tumblr's own timestamps on newly drawn post cards.";
-        keys[522] = "Shows Y/N in reader-insert fics as the name you set below. Only the screen changes: what you copy, reblog or edit keeps Y/N.";
-        keys[523] = "Shows a post's notes as one count beside the comment button, in place of the separate reply, reblog and like counts.";
-        keys[524] = "Shows a still picture for blogs with a moving avatar.";
-        keys[525] = "Shows author-provided image descriptions below images.";
-        keys[526] = "Shows post text in the app's font and color instead of the script, serif and chat fonts and the colors its author picked. Links and code stay as they are.";
-        keys[527] = "Shows tall videos whole when you open them full screen, instead of cutting off the sides.";
-        keys[528] = "Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.";
-        keys[529] = "Sign in to your existing account";
-        keys[530] = "Size";
-        keys[531] = "Skip review prompts";
-        keys[532] = "Source code and issues";
-        keys[533] = "Split tags with commas";
-        keys[534] = "Spoof signature for Google sign-in";
-        keys[535] = "Square avatars";
-        keys[536] = "Start on another tab";
-        keys[537] = "Start tab";
-        keys[538] = "Status";
-        keys[539] = "Stays in while paused";
-        keys[540] = "Stops Tumblr asking Google Play for a newer Tumblr and showing Play's update prompt.";
-        keys[541] = "Stops Tumblr watching for screenshots and offering to save the post as an image.";
-        keys[542] = "Stops Tumblr's own tracking and ad measurement, and keeps LiveRamp's tracker from starting. Crashlytics crash reports stay off while this is on. Firebase and Google's analytics collection stay off until you patch again without it.";
-        keys[543] = "Stops the pop-up that asks what you think of the Tumblr app and then asks for a rating or feedback.";
-        keys[544] = "Stored only on this device for this Tumblr account. Tap a row to remove it. Up to 500 posts and blog rules are kept per account.";
-        keys[545] = "Strip photo location";
-        keys[546] = "Summary";
-        keys[547] = "Support HushTumblr";
-        keys[548] = "Supported links";
-        keys[549] = "Tab order";
-        keys[550] = "Tabs go in this order: %1$s.";
-        keys[551] = "Tabs, counts and appearance";
-        keys[552] = "Tag sets saved";
-        keys[553] = "Tag the asker";
-        keys[554] = "Tag the asker, %1$s";
-        keys[555] = "Tags";
-        keys[556] = "Tags and post content Tumblr hides for your account on every device, and its mature content choices.";
-        keys[557] = "Tags on this post: %s";
-        keys[558] = "Tags open the blog's tag search";
-        keys[559] = "Takes For you out of the tabs at the top of your dashboard.";
-        keys[560] = "Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.";
-        keys[561] = "Takes Tumblr TV's Watch it rows and video hub cards, and their headings, out of your dashboard and other feeds.";
-        keys[562] = "Takes ads and paid Blaze posts out of your dashboard and other feeds. Once Tumblr restarts, it stops asking for ads and its ad networks don't start.";
-        keys[563] = "Takes all of your own posts, originals and reblogs, out of your dashboard. Your blog, Drafts, Queue and single-post views still show them.";
-        keys[564] = "Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, search and your inbox still show them.";
-        keys[565] = "Takes every post shared to a community out of your dashboard, Explore, tag pages and search results. A community's own page still shows its posts.";
-        keys[566] = "Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.";
-        keys[567] = "Takes posts from blogs you follow out of the For you tab. Following still shows them.";
-        keys[568] = "Takes posts from communities you aren't in out of your dashboard, Explore, tag pages and search results, and keeps the ones you joined. Adds nothing while Hide community posts is on.";
-        keys[569] = "Takes posts out of your feeds when a hidden word matches one of the selected fields below.";
-        keys[570] = "Takes posts with a video anywhere in them, the reblogged part included, out of your dashboard and other feeds.";
-        keys[571] = "Takes posts with no pictures or video, the reblogged part included, out of your dashboard and other feeds.";
-        keys[572] = "Takes posts with pictures and no video, the reblogged part included, out of your dashboard and other feeds.";
-        keys[573] = "Takes reblogs out of your dashboard and other feeds, and keeps the posts people made themselves.";
-        keys[574] = "Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.";
-        keys[575] = "Takes the Communities tab out of the bottom bar and stops Communities tips in the post editor.";
-        keys[576] = "Takes the Explore and search button off the bottom bar.";
-        keys[577] = "Takes the Follow button out of the header of posts from blogs you don't follow yet.";
-        keys[578] = "Takes the Join button out of the header of community posts in your feeds.";
-        keys[579] = "Takes the More posts like this grid out from under a post you open, along with its heading.";
-        keys[580] = "Takes the Notifications button off the bottom bar.";
-        keys[581] = "Takes the Save button out of the footer under posts, when Tumblr shows one.";
-        keys[582] = "Takes the Search Tumblr text off Explore's search bar and leaves the icon.";
-        keys[583] = "Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.";
-        keys[584] = "Takes the blogs Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.";
-        keys[585] = "Takes the comment button out of the footer under posts.";
-        keys[586] = "Takes the communities Tumblr suggests you join, and their headings, out of your dashboard and other feeds.";
-        keys[587] = "Takes the dark background from your wallpaper's colors in place of the one picked when patching. Needs Android 12 or newer and Dark background color on. A new wallpaper shows after Tumblr restarts.";
-        keys[588] = "Takes the like button out of the footer under posts, and the reactions off community posts.";
-        keys[589] = "Takes the like, reblog and comment counts off the footer under posts and off a post's notes, and keeps the buttons.";
-        keys[590] = "Takes the people Tumblr adds out of the menu that opens when you long-press Tumblr's icon. They leave the share sheet's suggestions too.";
-        keys[591] = "Takes the posts Tumblr covers for your filtered tags and words out of your feeds.";
-        keys[592] = "Takes the posts Tumblr's staff feature under a Featured header out of your dashboard and other feeds.";
-        keys[593] = "Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.";
-        keys[594] = "Takes the reblog button out of the footer under posts.";
-        keys[595] = "Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.";
-        keys[596] = "Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.";
-        keys[597] = "Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?";
-        keys[598] = "Takes the share button out of the footer under posts.";
-        keys[599] = "Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.";
-        keys[600] = "Takes the tags off the bottom of posts in your dashboard and other feeds, and keeps the source link.";
-        keys[601] = "Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.";
-        keys[602] = "Tap a tab to move it up";
-        keys[603] = "Tap to apply changes";
-        keys[604] = "Tap to play feed videos";
-        keys[605] = "Tap to turn it back on.";
-        keys[606] = "Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.";
-        keys[607] = "Tapping the blog a post was reblogged from, in its header, opens that reblog instead of the blog's newest posts.";
-        keys[608] = "Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.";
-        keys[609] = "Text posts only from blogs you follow";
-        keys[610] = "Text size";
-        keys[611] = "Text size percentage";
-        keys[612] = "That doesn't look like a valid muted posts backup.";
-        keys[613] = "That file is too big to be a font.";
-        keys[614] = "That file is too large to be a settings file. Nothing was changed.";
-        keys[615] = "That file isn't readable text, so it may have been damaged on the way. Nothing was changed.";
-        keys[616] = "That file lists a setting twice, so there's no telling which value to use. Nothing was changed.";
-        keys[617] = "That isn't a HushTumblr settings file. Nothing was changed.";
-        keys[618] = "That isn't a font file. Nothing changed.";
-        keys[619] = "That settings file holds a value HushTumblr can't read. Nothing was changed.";
-        keys[620] = "That settings file is damaged or only partly downloaded. Nothing was changed.";
-        keys[621] = "That settings file was written by a newer HushTumblr than this one. Nothing was changed.";
-        keys[622] = "The active account changed. Reopen Manage muted posts to see its list.";
-        keys[623] = "The app holding that file is taking too long, so HushTumblr stopped waiting. Nothing was changed.";
-        keys[624] = "The app holding the last settings file still hasn't answered. Try again later.";
-        keys[625] = "The app holding the settings file is taking too long, so HushTumblr stopped waiting. That app may still finish saving it, so check the file before you rely on it.";
-        keys[626] = "The bottom bar keeps Tumblr's order.";
-        keys[627] = "The diagnostic report couldn't be saved yet. Try again in a moment.";
-        keys[628] = "The diagnostic report couldn't be saved. Try again.";
-        keys[629] = "The file %1$s couldn't be removed. Delete it from %2$s to turn HushTumblr back on.";
-        keys[630] = "The file %1$s couldn't be removed. Delete it from %2$s, then tap Resume again.";
-        keys[631] = "The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.";
-        keys[632] = "The list is empty. Tap to add a set, or save one from the tag screen.";
-        keys[633] = "The list is empty. Tap to add blog names.";
-        keys[634] = "The list is empty. Tap to add words or phrases.";
-        keys[635] = "The newest HushTumblr release is %1$s.";
-        keys[636] = "The post has those tags already.";
-        keys[637] = "The post is full. Not every tag fit.";
-        keys[638] = "The post is full. Take a tag off first.";
-        keys[639] = "The setting couldn't finish updating. Its saved value is shown.";
-        keys[640] = "The settings file was saved, but it doesn't read back as what was written. Save it again as a new file.";
-        keys[641] = "The word filter would hide this post for \u201c%1$s\u201d in %2$s.";
-        keys[642] = "The word filter would keep this post. None of the words to hide are in the selected fields.";
-        keys[643] = "The word filter would keep this post. \u201c%1$s\u201d in %2$s would hide it, but the allowed word \u201c%3$s\u201d in %4$s keeps it.";
-        keys[644] = "There are no words to hide yet, so the word filter keeps every post.";
-        keys[645] = "There's no diagnostic data to clear.";
-        keys[646] = "There's no diagnostic data to put back.";
-        keys[647] = "There's no import to undo.";
-        keys[648] = "This build doesn't include the parts that handle %1$s.";
-        keys[649] = "This build handles %1$s. It's missing the parts for %2$s.";
-        keys[650] = "This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.";
-        keys[651] = "This list is too large for a settings backup. Shorten it before saving. Your draft is still here.";
-        keys[652] = "This phone has no file picker, so there's no way to choose a file here.";
-        keys[653] = "This phone has no folder picker, so files keep going to Downloads.";
-        keys[654] = "This phone has no folder picker, so there's no folder to copy your settings to.";
-        keys[655] = "Touch and hold a tag to hide it";
-        keys[656] = "Touch and hold a word in a post to select it, then drag the handles and copy, share or translate the text.";
-        keys[657] = "Tracking and app permissions";
-        keys[658] = "Try a different word or clear the search.";
-        keys[659] = "Try again, or go back to Tumblr.";
-        keys[660] = "Try it on a post";
-        keys[661] = "Tumblr TV";
-        keys[662] = "Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.";
-        keys[663] = "Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.";
-        keys[664] = "Tumblr can see the switches with a red !, so leave those off if you'd rather keep that private.";
-        keys[665] = "Tumblr can see this.";
-        keys[666] = "Tumblr can't save to %1$s anymore, so files go to Downloads. Tap to pick a folder again.";
-        keys[667] = "Tumblr can't write to %1$s anymore, so your settings aren't being copied. Tap to pick a folder again.";
-        keys[668] = "Tumblr crashed or froze within a minute of starting three times in a row, so HushTumblr paused itself.";
-        keys[669] = "Tumblr data export help";
-        keys[670] = "Tumblr password help";
-        keys[671] = "Tumblr's access to the ad ID and Android's ad services is removed";
-        keys[672] = "Tumblr's color themes. Dark background color only changes the dark ones.";
-        keys[673] = "Tumblr's data export is separate from Export settings. To get a copy of your personal data, sign in on Tumblr's website with the account you're already using and ask for it in Settings, under Privacy. Tumblr's apps can't make that request. Exporting a blog's posts is a different Tumblr feature with its own help article.";
-        keys[674] = "Tumblr's order";
-        keys[675] = "Tumblr's original signature is added to the app";
-        keys[676] = "Tumblr's own event log";
-        keys[677] = "Tumblr's own settings";
-        keys[678] = "Tumblr's own switch for hiding the date on every post.";
-        keys[679] = "Tumblr's terms don't allow changed versions of its app like this one, but so far we haven't seen any reports of Tumblr accounts being suspended or banned for using HushTumblr. Switches with a red ! change what the app tells Automattic, the company behind Tumblr, so it can see when they're on.";
-        keys[680] = "Tumblr's web addresses are selected for this app in Android's settings, so their links open here.";
-        keys[681] = "TumblrMart buttons";
-        keys[682] = "Turn off screenshot sharing";
-        keys[683] = "Turn on %s first.";
-        keys[684] = "Turns off every HushTumblr switch except Debug logging the next time Tumblr starts. What you chose when you patched stays, and your choices are saved.";
-        keys[685] = "Turns the white Follow button at the top of a blog dark.";
-        keys[686] = "Turns the white search bar on Explore dark.";
-        keys[687] = "Type part of a post above to see what the word filter does with it.";
-        keys[688] = "Undo";
-        keys[689] = "Undo ended because a saved setting changed.";
-        keys[690] = "Undo import";
-        keys[691] = "Undoing import";
-        keys[692] = "Unfold long text";
-        keys[693] = "Unmute post";
-        keys[694] = "Unmute post %1$s";
-        keys[695] = "Unmute posts or clear this account's private list";
-        keys[696] = "Until you resume, every switch but Debug logging acts as if it were off. Changes made when you patched stay in.";
-        keys[697] = "Update instructions";
-        keys[698] = "Updates";
-        keys[699] = "Updating muted posts";
-        keys[700] = "Use one line of up to 40 characters.";
-        keys[701] = "Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.";
-        keys[702] = "Use the phone's font";
-        keys[703] = "Uses your phone's font. Tap to pick a .ttf or .otf file.";
-        keys[704] = "Using %1$s. Tap to pick another.";
-        keys[705] = "Version";
-        keys[706] = "Version, help and project details";
-        keys[707] = "Video link";
-        keys[708] = "Video link copied";
-        keys[709] = "Video saved to %1$s";
-        keys[710] = "Video saved to Downloads";
-        keys[711] = "Visible image descriptions";
-        keys[712] = "What to do";
-        keys[713] = "What you search for isn't added to the list under the search box. Searches already there stay until you remove them.";
-        keys[714] = "When a picture in your post has no description, a bar asks before it's posted, queued or scheduled. Drafts and private posts go through.";
-        keys[715] = "When ads are hidden, keep posts people paid to promote with Blaze. Other ads and post filters still apply.";
-        keys[716] = "When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.";
-        keys[717] = "When reblogs are hidden, keep ones shared to a community. Other post filters still apply.";
-        keys[718] = "When reblogs are hidden, keep ones where the reblogger added something of their own. Other post filters still apply.";
-        keys[719] = "When reblogs are hidden, keep ones with tags. Other post filters still apply.";
-        keys[720] = "When reblogs are hidden, keep reblogs from these blogs. Other post filters still apply.";
-        keys[721] = "When repeated reblogs are hidden, hide the ones where the blogger added something as well.";
-        keys[722] = "When several blogs you follow reblog the same post, your dashboard shows the first one and skips the rest until you refresh. Reblogs with something added stay.";
-        keys[723] = "When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.";
-        keys[724] = "When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.";
-        keys[725] = "When you reblog a post, its tags get a row of their own on the tag screen. Tap one to add it.";
-        keys[726] = "Whether Following puts the best posts first, and which suggested posts Tumblr adds to your dashboard.";
-        keys[727] = "Whether GIFs and videos play by themselves: always, only on Wi-Fi or never.";
-        keys[728] = "Which activity sends you a notification, for every blog or for one.";
-        keys[729] = "With Dim seen posts on, a refresh leaves them out. Posts still there from your last visit stay dimmed until you refresh.";
-        keys[730] = "With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.";
-        keys[731] = "Words saved";
-        keys[732] = "Words to hide";
-        keys[733] = "Y/N shows as %1$s";
-        keys[734] = "Y/N, y/n and (Y/N) standing alone in post text show as this name. Leave it empty to turn it off.";
-        keys[735] = "Year";
-        keys[736] = "You have the newest HushTumblr release.";
-        keys[737] = "You have those tags as %1$s";
-        keys[738] = "You paused HushTumblr.";
-        keys[739] = "Your choice is saved, but this build doesn't include the patch for it.";
-        keys[740] = "Your choices are saved. Tap Resume, then restart Tumblr.";
-        keys[741] = "Your name for Y/N";
-        keys[742] = "Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.";
-        keys[743] = "Your sets: %1$s";
-        keys[744] = "Your settings already match that file, so nothing will change.";
-        keys[745] = "Your settings are copied to %1$s as %2$s after every change. Tap to change.";
-        keys[746] = "Your switches are working.";
-        keys[747] = "Your tag sets";
-        keys[748] = "ad networks at launch";
-        keys[749] = "counts under a post";
-        keys[750] = "gallery image descriptions";
-        keys[751] = "long reblog trail entries";
-        keys[752] = "opening a cut post in place";
-        keys[753] = "photo image descriptions";
-        keys[754] = "reblogged before";
-        keys[755] = "tabs across the top";
-        keys[756] = "the Premium diamond";
-        keys[757] = "the side menu's rows";
-        keys[758] = "your folder";
+        keys[512] = "Show all";
+        keys[513] = "Show all settings as a list";
+        keys[514] = "Show categories as a grid";
+        keys[515] = "Show categories as rows";
+        keys[516] = "Show mutual markers";
+        keys[517] = "Show originals from %1$s again";
+        keys[518] = "Show post timestamps";
+        keys[519] = "Show reblogs from %1$s again";
+        keys[520] = "Show settings by category";
+        keys[521] = "Show tags on filtered posts";
+        keys[522] = "Shows Tumblr's own timestamps on newly drawn post cards.";
+        keys[523] = "Shows Y/N in reader-insert fics as the name you set below. Only the screen changes: what you copy, reblog or edit keeps Y/N.";
+        keys[524] = "Shows a post's notes as one count beside the comment button, in place of the separate reply, reblog and like counts.";
+        keys[525] = "Shows a still picture for blogs with a moving avatar.";
+        keys[526] = "Shows author-provided image descriptions below images.";
+        keys[527] = "Shows post text in the app's font and color instead of the script, serif and chat fonts and the colors its author picked. Links and code stay as they are.";
+        keys[528] = "Shows tall videos whole when you open them full screen, instead of cutting off the sides.";
+        keys[529] = "Shows whole posts instead of Keep reading or View post, and the full text of blog descriptions, Tumblr TV captions and reply previews.";
+        keys[530] = "Sign in to your existing account";
+        keys[531] = "Size";
+        keys[532] = "Skip review prompts";
+        keys[533] = "Source code and issues";
+        keys[534] = "Split tags with commas";
+        keys[535] = "Spoof signature for Google sign-in";
+        keys[536] = "Square avatars";
+        keys[537] = "Start on another tab";
+        keys[538] = "Start tab";
+        keys[539] = "Status";
+        keys[540] = "Stays in while paused";
+        keys[541] = "Stops Tumblr asking Google Play for a newer Tumblr and showing Play's update prompt.";
+        keys[542] = "Stops Tumblr watching for screenshots and offering to save the post as an image.";
+        keys[543] = "Stops Tumblr's own tracking and ad measurement, and keeps LiveRamp's tracker from starting. Crashlytics crash reports stay off while this is on. Firebase and Google's analytics collection stay off until you patch again without it.";
+        keys[544] = "Stops the pop-up that asks what you think of the Tumblr app and then asks for a rating or feedback.";
+        keys[545] = "Stored only on this device for this Tumblr account. Tap a row to remove it. Up to 500 posts and blog rules are kept per account.";
+        keys[546] = "Strip photo location";
+        keys[547] = "Summary";
+        keys[548] = "Support HushTumblr";
+        keys[549] = "Supported links";
+        keys[550] = "Tab order";
+        keys[551] = "Tabs go in this order: %1$s.";
+        keys[552] = "Tabs, counts and appearance";
+        keys[553] = "Tag sets saved";
+        keys[554] = "Tag the asker";
+        keys[555] = "Tag the asker, %1$s";
+        keys[556] = "Tags";
+        keys[557] = "Tags and post content Tumblr hides for your account on every device, and its mature content choices.";
+        keys[558] = "Tags on this post: %s";
+        keys[559] = "Tags open the blog's tag search";
+        keys[560] = "Takes For you out of the tabs at the top of your dashboard.";
+        keys[561] = "Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.";
+        keys[562] = "Takes Tumblr TV's Watch it rows and video hub cards, and their headings, out of your dashboard and other feeds.";
+        keys[563] = "Takes ads and paid Blaze posts out of your dashboard and other feeds. Once Tumblr restarts, it stops asking for ads and its ad networks don't start.";
+        keys[564] = "Takes all of your own posts, originals and reblogs, out of your dashboard. Your blog, Drafts, Queue and single-post views still show them.";
+        keys[565] = "Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, search and your inbox still show them.";
+        keys[566] = "Takes every post shared to a community out of your dashboard, Explore, tag pages and search results. A community's own page still shows its posts.";
+        keys[567] = "Takes other people's reblogs of your posts out of your dashboard. Your blog and the rest of Tumblr still show them.";
+        keys[568] = "Takes posts from blogs you follow out of the For you tab. Following still shows them.";
+        keys[569] = "Takes posts from communities you aren't in out of your dashboard, Explore, tag pages and search results, and keeps the ones you joined. Adds nothing while Hide community posts is on.";
+        keys[570] = "Takes posts out of your feeds when a hidden word matches one of the selected fields below.";
+        keys[571] = "Takes posts with a video anywhere in them, the reblogged part included, out of your dashboard and other feeds.";
+        keys[572] = "Takes posts with no pictures or video, the reblogged part included, out of your dashboard and other feeds.";
+        keys[573] = "Takes posts with pictures and no video, the reblogged part included, out of your dashboard and other feeds.";
+        keys[574] = "Takes reblogs out of your dashboard and other feeds, and keeps the posts people made themselves.";
+        keys[575] = "Takes text posts shared to a community out of your dashboard and keeps the community's photo and video posts.";
+        keys[576] = "Takes the Communities tab out of the bottom bar and stops Communities tips in the post editor.";
+        keys[577] = "Takes the Explore and search button off the bottom bar.";
+        keys[578] = "Takes the Follow button out of the header of posts from blogs you don't follow yet.";
+        keys[579] = "Takes the Join button out of the header of community posts in your feeds.";
+        keys[580] = "Takes the More posts like this grid out from under a post you open, along with its heading.";
+        keys[581] = "Takes the Notifications button off the bottom bar.";
+        keys[582] = "Takes the Save button out of the footer under posts, when Tumblr shows one.";
+        keys[583] = "Takes the Search Tumblr text off Explore's search bar and leaves the icon.";
+        keys[584] = "Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.";
+        keys[585] = "Takes the blogs Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.";
+        keys[586] = "Takes the comment button out of the footer under posts.";
+        keys[587] = "Takes the communities Tumblr suggests you join, and their headings, out of your dashboard and other feeds.";
+        keys[588] = "Takes the dark background from your wallpaper's colors in place of the one picked when patching. Needs Android 12 or newer and Dark background color on. A new wallpaper shows after Tumblr restarts.";
+        keys[589] = "Takes the like button out of the footer under posts, and the reactions off community posts.";
+        keys[590] = "Takes the like, reblog and comment counts off the footer under posts and off a post's notes, and keeps the buttons.";
+        keys[591] = "Takes the people Tumblr adds out of the menu that opens when you long-press Tumblr's icon. They leave the share sheet's suggestions too.";
+        keys[592] = "Takes the posts Tumblr covers for your filtered tags and words out of your feeds.";
+        keys[593] = "Takes the posts Tumblr's staff feature under a Featured header out of your dashboard and other feeds.";
+        keys[594] = "Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.";
+        keys[595] = "Takes the reblog button out of the footer under posts.";
+        keys[596] = "Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.";
+        keys[597] = "Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.";
+        keys[598] = "Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?";
+        keys[599] = "Takes the share button out of the footer under posts.";
+        keys[600] = "Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.";
+        keys[601] = "Takes the tags off the bottom of posts in your dashboard and other feeds, and keeps the source link.";
+        keys[602] = "Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.";
+        keys[603] = "Tap a tab to move it up";
+        keys[604] = "Tap to apply changes";
+        keys[605] = "Tap to play feed videos";
+        keys[606] = "Tap to turn it back on.";
+        keys[607] = "Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.";
+        keys[608] = "Tapping the blog a post was reblogged from, in its header, opens that reblog instead of the blog's newest posts.";
+        keys[609] = "Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.";
+        keys[610] = "Text posts only from blogs you follow";
+        keys[611] = "Text size";
+        keys[612] = "Text size percentage";
+        keys[613] = "That doesn't look like a valid muted posts backup.";
+        keys[614] = "That file is too big to be a font.";
+        keys[615] = "That file is too large to be a settings file. Nothing was changed.";
+        keys[616] = "That file isn't readable text, so it may have been damaged on the way. Nothing was changed.";
+        keys[617] = "That file lists a setting twice, so there's no telling which value to use. Nothing was changed.";
+        keys[618] = "That isn't a HushTumblr settings file. Nothing was changed.";
+        keys[619] = "That isn't a font file. Nothing changed.";
+        keys[620] = "That settings file holds a value HushTumblr can't read. Nothing was changed.";
+        keys[621] = "That settings file is damaged or only partly downloaded. Nothing was changed.";
+        keys[622] = "That settings file was written by a newer HushTumblr than this one. Nothing was changed.";
+        keys[623] = "The active account changed. Reopen Manage muted posts to see its list.";
+        keys[624] = "The app holding that file is taking too long, so HushTumblr stopped waiting. Nothing was changed.";
+        keys[625] = "The app holding the last settings file still hasn't answered. Try again later.";
+        keys[626] = "The app holding the settings file is taking too long, so HushTumblr stopped waiting. That app may still finish saving it, so check the file before you rely on it.";
+        keys[627] = "The bottom bar keeps Tumblr's order.";
+        keys[628] = "The diagnostic report couldn't be saved yet. Try again in a moment.";
+        keys[629] = "The diagnostic report couldn't be saved. Try again.";
+        keys[630] = "The file %1$s couldn't be removed. Delete it from %2$s to turn HushTumblr back on.";
+        keys[631] = "The file %1$s couldn't be removed. Delete it from %2$s, then tap Resume again.";
+        keys[632] = "The last copy to %1$s didn't save. Check the folder is still there, or tap to pick another.";
+        keys[633] = "The list is empty. Tap to add a set, or save one from the tag screen.";
+        keys[634] = "The list is empty. Tap to add blog names.";
+        keys[635] = "The list is empty. Tap to add words or phrases.";
+        keys[636] = "The newest HushTumblr release is %1$s.";
+        keys[637] = "The post has those tags already.";
+        keys[638] = "The post is full. Not every tag fit.";
+        keys[639] = "The post is full. Take a tag off first.";
+        keys[640] = "The setting couldn't finish updating. Its saved value is shown.";
+        keys[641] = "The settings file was saved, but it doesn't read back as what was written. Save it again as a new file.";
+        keys[642] = "The word filter would hide this post for \u201c%1$s\u201d in %2$s.";
+        keys[643] = "The word filter would keep this post. None of the words to hide are in the selected fields.";
+        keys[644] = "The word filter would keep this post. \u201c%1$s\u201d in %2$s would hide it, but the allowed word \u201c%3$s\u201d in %4$s keeps it.";
+        keys[645] = "There are no words to hide yet, so the word filter keeps every post.";
+        keys[646] = "There's no diagnostic data to clear.";
+        keys[647] = "There's no diagnostic data to put back.";
+        keys[648] = "There's no import to undo.";
+        keys[649] = "This build doesn't include the parts that handle %1$s.";
+        keys[650] = "This build handles %1$s. It's missing the parts for %2$s.";
+        keys[651] = "This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.";
+        keys[652] = "This list is too large for a settings backup. Shorten it before saving. Your draft is still here.";
+        keys[653] = "This phone has no file picker, so there's no way to choose a file here.";
+        keys[654] = "This phone has no folder picker, so files keep going to Downloads.";
+        keys[655] = "This phone has no folder picker, so there's no folder to copy your settings to.";
+        keys[656] = "Touch and hold a tag to hide it";
+        keys[657] = "Touch and hold a word in a post to select it, then drag the handles and copy, share or translate the text.";
+        keys[658] = "Tracking and app permissions";
+        keys[659] = "Try a different word or clear the search.";
+        keys[660] = "Try again, or go back to Tumblr.";
+        keys[661] = "Try it on a post";
+        keys[662] = "Tumblr TV";
+        keys[663] = "Tumblr and the ad companies inside it see an empty advertising ID with ad tracking limited, as if you deleted your ad ID in Android settings.";
+        keys[664] = "Tumblr can no longer use Google's ad ID permission or Android's ad services. This was set when you patched. Patch again without it to bring them back.";
+        keys[665] = "Tumblr can see the switches with a red !, so leave those off if you'd rather keep that private.";
+        keys[666] = "Tumblr can see this.";
+        keys[667] = "Tumblr can't save to %1$s anymore, so files go to Downloads. Tap to pick a folder again.";
+        keys[668] = "Tumblr can't write to %1$s anymore, so your settings aren't being copied. Tap to pick a folder again.";
+        keys[669] = "Tumblr crashed or froze within a minute of starting three times in a row, so HushTumblr paused itself.";
+        keys[670] = "Tumblr data export help";
+        keys[671] = "Tumblr password help";
+        keys[672] = "Tumblr's access to the ad ID and Android's ad services is removed";
+        keys[673] = "Tumblr's color themes. Dark background color only changes the dark ones.";
+        keys[674] = "Tumblr's data export is separate from Export settings. To get a copy of your personal data, sign in on Tumblr's website with the account you're already using and ask for it in Settings, under Privacy. Tumblr's apps can't make that request. Exporting a blog's posts is a different Tumblr feature with its own help article.";
+        keys[675] = "Tumblr's order";
+        keys[676] = "Tumblr's original signature is added to the app";
+        keys[677] = "Tumblr's own event log";
+        keys[678] = "Tumblr's own settings";
+        keys[679] = "Tumblr's own switch for hiding the date on every post.";
+        keys[680] = "Tumblr's terms don't allow changed versions of its app like this one, but so far we haven't seen any reports of Tumblr accounts being suspended or banned for using HushTumblr. Switches with a red ! change what the app tells Automattic, the company behind Tumblr, so it can see when they're on.";
+        keys[681] = "Tumblr's web addresses are selected for this app in Android's settings, so their links open here.";
+        keys[682] = "TumblrMart buttons";
+        keys[683] = "Turn off screenshot sharing";
+        keys[684] = "Turn on %s first.";
+        keys[685] = "Turns off every HushTumblr switch except Debug logging the next time Tumblr starts. What you chose when you patched stays, and your choices are saved.";
+        keys[686] = "Turns the white Follow button at the top of a blog dark.";
+        keys[687] = "Turns the white search bar on Explore dark.";
+        keys[688] = "Type part of a post above to see what the word filter does with it.";
+        keys[689] = "Undo";
+        keys[690] = "Undo ended because a saved setting changed.";
+        keys[691] = "Undo import";
+        keys[692] = "Undoing import";
+        keys[693] = "Unfold long text";
+        keys[694] = "Unmute post";
+        keys[695] = "Unmute post %1$s";
+        keys[696] = "Unmute posts or clear this account's private list";
+        keys[697] = "Until you resume, every switch but Debug logging acts as if it were off. Changes made when you patched stay in.";
+        keys[698] = "Update instructions";
+        keys[699] = "Updates";
+        keys[700] = "Updating muted posts";
+        keys[701] = "Use one line of up to 40 characters.";
+        keys[702] = "Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.";
+        keys[703] = "Use the phone's font";
+        keys[704] = "Uses your phone's font. Tap to pick a .ttf or .otf file.";
+        keys[705] = "Using %1$s. Tap to pick another.";
+        keys[706] = "Version";
+        keys[707] = "Version, help and project details";
+        keys[708] = "Video link";
+        keys[709] = "Video link copied";
+        keys[710] = "Video saved to %1$s";
+        keys[711] = "Video saved to Downloads";
+        keys[712] = "Visible image descriptions";
+        keys[713] = "What to do";
+        keys[714] = "What you search for isn't added to the list under the search box. Searches already there stay until you remove them.";
+        keys[715] = "When a picture in your post has no description, a bar asks before it's posted, queued or scheduled. Drafts and private posts go through.";
+        keys[716] = "When ads are hidden, keep posts people paid to promote with Blaze. Other ads and post filters still apply.";
+        keys[717] = "When long posts are collapsed, photos don't count toward the length, so a post is cut for its text alone.";
+        keys[718] = "When reblogs are hidden, keep ones shared to a community. Other post filters still apply.";
+        keys[719] = "When reblogs are hidden, keep ones where the reblogger added something of their own. Other post filters still apply.";
+        keys[720] = "When reblogs are hidden, keep ones with tags. Other post filters still apply.";
+        keys[721] = "When reblogs are hidden, keep reblogs from these blogs. Other post filters still apply.";
+        keys[722] = "When repeated reblogs are hidden, hide the ones where the blogger added something as well.";
+        keys[723] = "When several blogs you follow reblog the same post, your dashboard shows the first one and skips the rest until you refresh. Reblogs with something added stay.";
+        keys[724] = "When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.";
+        keys[725] = "When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere.";
+        keys[726] = "When you reblog a post, its tags get a row of their own on the tag screen. Tap one to add it.";
+        keys[727] = "Whether Following puts the best posts first, and which suggested posts Tumblr adds to your dashboard.";
+        keys[728] = "Whether GIFs and videos play by themselves: always, only on Wi-Fi or never.";
+        keys[729] = "Which activity sends you a notification, for every blog or for one.";
+        keys[730] = "With Dim seen posts on, a refresh leaves them out. Posts still there from your last visit stay dimmed until you refresh.";
+        keys[731] = "With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.";
+        keys[732] = "Words saved";
+        keys[733] = "Words to hide";
+        keys[734] = "Y/N shows as %1$s";
+        keys[735] = "Y/N, y/n and (Y/N) standing alone in post text show as this name. Leave it empty to turn it off.";
+        keys[736] = "Year";
+        keys[737] = "You have the newest HushTumblr release.";
+        keys[738] = "You have those tags as %1$s";
+        keys[739] = "You paused HushTumblr.";
+        keys[740] = "Your choice is saved, but this build doesn't include the patch for it.";
+        keys[741] = "Your choices are saved. Tap Resume, then restart Tumblr.";
+        keys[742] = "Your name for Y/N";
+        keys[743] = "Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.";
+        keys[744] = "Your sets: %1$s";
+        keys[745] = "Your settings already match that file, so nothing will change.";
+        keys[746] = "Your settings are copied to %1$s as %2$s after every change. Tap to change.";
+        keys[747] = "Your switches are working.";
+        keys[748] = "Your tag sets";
+        keys[749] = "ad networks at launch";
+        keys[750] = "counts under a post";
+        keys[751] = "gallery image descriptions";
+        keys[752] = "long reblog trail entries";
+        keys[753] = "opening a cut post in place";
+        keys[754] = "photo image descriptions";
+        keys[755] = "reblogged before";
+        keys[756] = "tabs across the top";
+        keys[757] = "the Premium diamond";
+        keys[758] = "the side menu's rows";
+        keys[759] = "your folder";
     }
 
-    /** de, 743 rows. */
+    /** de, 744 rows. */
     private static final class De {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -1960,6 +1961,8 @@ public final class L10nTranslations {
                 + "Videolinks teilen\037"
                 // Sharper images
                 + "Sch\u00e4rfere Bilder\037"
+                // Show all
+                + "Alles anzeigen\037"
                 // Show all settings as a list
                 + "Alle Einstellungen als Liste zeigen\037"
                 // Show categories as a grid
@@ -2456,7 +2459,7 @@ public final class L10nTranslations {
                 + "deinem Ordner"));
     }
 
-    /** es, 743 rows. */
+    /** es, 744 rows. */
     private static final class Es {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -3483,6 +3486,8 @@ public final class L10nTranslations {
                 + "Compartir enlaces de videos\037"
                 // Sharper images
                 + "Im\u00e1genes m\u00e1s n\u00edtidas\037"
+                // Show all
+                + "Mostrar todo\037"
                 // Show all settings as a list
                 + "Mostrar todos los ajustes en una lista\037"
                 // Show categories as a grid
@@ -3979,7 +3984,7 @@ public final class L10nTranslations {
                 + "tu carpeta"));
     }
 
-    /** fr, 743 rows. */
+    /** fr, 744 rows. */
     private static final class Fr {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -5006,6 +5011,8 @@ public final class L10nTranslations {
                 + "Partager les liens des vid\u00e9os\037"
                 // Sharper images
                 + "Images plus nettes\037"
+                // Show all
+                + "Tout afficher\037"
                 // Show all settings as a list
                 + "Afficher tous les r\u00e9glages en liste\037"
                 // Show categories as a grid
@@ -5502,7 +5509,7 @@ public final class L10nTranslations {
                 + "votre dossier"));
     }
 
-    /** in, 743 rows. */
+    /** in, 744 rows. */
     private static final class In {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -6529,6 +6536,8 @@ public final class L10nTranslations {
                 + "Bagikan tautan video\037"
                 // Sharper images
                 + "Gambar lebih tajam\037"
+                // Show all
+                + "Tampilkan semua\037"
                 // Show all settings as a list
                 + "Tampilkan semua pengaturan sebagai daftar\037"
                 // Show categories as a grid
@@ -7025,7 +7034,7 @@ public final class L10nTranslations {
                 + "foldermu"));
     }
 
-    /** ja, 743 rows. */
+    /** ja, 744 rows. */
     private static final class Ja {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -8052,6 +8061,8 @@ public final class L10nTranslations {
                 + "\u52d5\u753b\u306e\u30ea\u30f3\u30af\u3092\u5171\u6709\037"
                 // Sharper images
                 + "\u753b\u50cf\u3092\u3088\u308a\u9bae\u660e\u306b\u8868\u793a\037"
+                // Show all
+                + "\u3059\u3079\u3066\u8868\u793a\037"
                 // Show all settings as a list
                 + "\u3059\u3079\u3066\u306e\u8a2d\u5b9a\u3092\u30ea\u30b9\u30c8\u3067\u8868\u793a\037"
                 // Show categories as a grid
@@ -8505,11 +8516,11 @@ public final class L10nTranslations {
                 // You have those tags as %1$s
                 + "\u305d\u308c\u3089\u306e\u30bf\u30b0\u306f%1$s\u3068\u3057\u3066\u4fdd\u5b58\u6e08\u307f\u3067\u3059\037"
                 // You paused HushTumblr.
-                + "HushTumblr\u3092\u4e00\u6642\u505c\u6b62\u3057\u3066\u3044\u307e\u3059.\037"
+                + "HushTumblr\u3092\u4e00\u6642\u505c\u6b62\u3057\u3066\u3044\u307e\u3059.\037",
                 // Your choice is saved, but this build doesn't include the patch for it.
-                + "\u8a2d\u5b9a\u306f\u4fdd\u5b58\u3055\u308c\u307e\u3057\u305f\u304c\u3001\u3053\u306e\u30d3\u30eb\u30c9\u306b\u306f\u5bfe\u5fdc\u3059\u308b\u30d1\u30c3\u30c1\u304c\u542b\u307e\u308c\u3066\u3044\u307e\u305b\u3093.\037",
+                "\u8a2d\u5b9a\u306f\u4fdd\u5b58\u3055\u308c\u307e\u3057\u305f\u304c\u3001\u3053\u306e\u30d3\u30eb\u30c9\u306b\u306f\u5bfe\u5fdc\u3059\u308b\u30d1\u30c3\u30c1\u304c\u542b\u307e\u308c\u3066\u3044\u307e\u305b\u3093.\037"
                 // Your choices are saved. Tap Resume, then restart Tumblr.
-                "\u8a2d\u5b9a\u306f\u4fdd\u5b58\u3055\u308c\u3066\u3044\u307e\u3059\u3002\u300c\u518d\u958b\u300d\u3092\u30bf\u30c3\u30d7\u3057\u3066\u304b\u3089\u3001Tumblr\u3092\u518d\u8d77\u52d5\u3057\u3066\u304f\u3060\u3055\u3044.\037"
+                + "\u8a2d\u5b9a\u306f\u4fdd\u5b58\u3055\u308c\u3066\u3044\u307e\u3059\u3002\u300c\u518d\u958b\u300d\u3092\u30bf\u30c3\u30d7\u3057\u3066\u304b\u3089\u3001Tumblr\u3092\u518d\u8d77\u52d5\u3057\u3066\u304f\u3060\u3055\u3044.\037"
                 // Your name for Y/N
                 + "Y/N\u306b\u5165\u308c\u308b\u540d\u524d\037"
                 // Your saved lists are too large for a settings backup. Shorten them before exporting. The existing file wasn't changed.
@@ -8548,7 +8559,7 @@ public final class L10nTranslations {
                 + "\u9078\u629e\u3057\u305f\u30d5\u30a9\u30eb\u30c0"));
     }
 
-    /** ko, 743 rows. */
+    /** ko, 744 rows. */
     private static final class Ko {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -9575,6 +9586,8 @@ public final class L10nTranslations {
                 + "\ub3d9\uc601\uc0c1 \ub9c1\ud06c \uacf5\uc720\037"
                 // Sharper images
                 + "\ub354 \uc120\uba85\ud55c \uc774\ubbf8\uc9c0\037"
+                // Show all
+                + "\ubaa8\ub450 \ubcf4\uae30\037"
                 // Show all settings as a list
                 + "\ubaa8\ub4e0 \uc124\uc815\uc744 \ubaa9\ub85d\uc73c\ub85c \ubcf4\uae30\037"
                 // Show categories as a grid
@@ -10071,7 +10084,7 @@ public final class L10nTranslations {
                 + "\ub0b4 \ud3f4\ub354"));
     }
 
-    /** pl, 759 rows. */
+    /** pl, 760 rows. */
     private static final class Pl {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -11098,6 +11111,8 @@ public final class L10nTranslations {
                 + "Udost\u0119pniaj linki do film\u00f3w\037"
                 // Sharper images
                 + "Ostrzejsze obrazy\037"
+                // Show all
+                + "Poka\u017c wszystko\037"
                 // Show all settings as a list
                 + "Poka\u017c wszystkie ustawienia jako list\u0119\037"
                 // Show categories as a grid
@@ -11594,7 +11609,7 @@ public final class L10nTranslations {
                 + "wybrany folder"));
     }
 
-    /** pt-rBR, 743 rows. */
+    /** pt-rBR, 744 rows. */
     private static final class Pt_rBR {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -12621,6 +12636,8 @@ public final class L10nTranslations {
                 + "Compartilhar links de v\u00eddeos\037"
                 // Sharper images
                 + "Imagens mais n\u00edtidas\037"
+                // Show all
+                + "Mostrar tudo\037"
                 // Show all settings as a list
                 + "Mostrar todas as configura\u00e7\u00f5es em lista\037"
                 // Show categories as a grid
@@ -13117,7 +13134,7 @@ public final class L10nTranslations {
                 + "sua pasta"));
     }
 
-    /** ru, 759 rows. */
+    /** ru, 760 rows. */
     private static final class Ru {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -14144,6 +14161,8 @@ public final class L10nTranslations {
                 + "\u0414\u0435\u043b\u0438\u0442\u044c\u0441\u044f \u0441\u0441\u044b\u043b\u043a\u0430\u043c\u0438 \u043d\u0430 \u0432\u0438\u0434\u0435\u043e\037"
                 // Sharper images
                 + "\u0411\u043e\u043b\u0435\u0435 \u0447\u0451\u0442\u043a\u0438\u0435 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f\037"
+                // Show all
+                + "\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0432\u0441\u0451\037"
                 // Show all settings as a list
                 + "\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0432\u0441\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u0441\u043f\u0438\u0441\u043a\u043e\u043c\037"
                 // Show categories as a grid
@@ -14640,7 +14659,7 @@ public final class L10nTranslations {
                 + "\u0432\u0430\u0448\u0443 \u043f\u0430\u043f\u043a\u0443"));
     }
 
-    /** tr, 743 rows. */
+    /** tr, 744 rows. */
     private static final class Tr {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -15667,6 +15686,8 @@ public final class L10nTranslations {
                 + "Video ba\u011flant\u0131lar\u0131n\u0131 payla\u015f\037"
                 // Sharper images
                 + "Daha net resimler\037"
+                // Show all
+                + "T\u00fcm\u00fcn\u00fc g\u00f6ster\037"
                 // Show all settings as a list
                 + "T\u00fcm ayarlar\u0131 liste olarak g\u00f6ster\037"
                 // Show categories as a grid
@@ -16163,7 +16184,7 @@ public final class L10nTranslations {
                 + "senin klas\u00f6r\u00fcn"));
     }
 
-    /** zh-rCN, 743 rows. */
+    /** zh-rCN, 744 rows. */
     private static final class Zh_rCN {
         static final Map<String, String> TABLE = new Table(unpack(
                 // %1$d item in that file isn't a setting this version of HushTumblr knows, so it'll be left out.
@@ -17190,6 +17211,8 @@ public final class L10nTranslations {
                 + "\u5206\u4eab\u89c6\u9891\u94fe\u63a5\037"
                 // Sharper images
                 + "\u66f4\u6e05\u6670\u7684\u56fe\u7247\037"
+                // Show all
+                + "\u663e\u793a\u5168\u90e8\037"
                 // Show all settings as a list
                 + "\u4ee5\u5217\u8868\u663e\u793a\u6240\u6709\u8bbe\u7f6e\037"
                 // Show categories as a grid

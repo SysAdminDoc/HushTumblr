@@ -556,6 +556,8 @@ Shows Tumblr's own timestamps on newly drawn post cards.	Показывает с
 Restart Tumblr to apply these settings.	Перезапустите Tumblr, чтобы применить эти настройки.
 Visible image descriptions	Видимые описания изображений
 Shows author-provided image descriptions below images.	Показывает под изображениями описания, добавленные автором.
+# context: the button under a long image description that shows only its first lines
+Show all	Показать всё
 photo image descriptions	описания фото
 gallery image descriptions	описания изображений в галереях
 Mute posts locally	Скрывать посты на устройстве

@@ -545,6 +545,8 @@ Shows Tumblr's own timestamps on newly drawn post cards.	Yeni çizilen gönderi 
 Restart Tumblr to apply these settings.	Bu ayarları uygulamak için Tumblr'ı yeniden başlat.
 Visible image descriptions	Görünür resim açıklamaları
 Shows author-provided image descriptions below images.	Yazarın sağladığı resim açıklamalarını resimlerin altında gösterir.
+# context: the button under a long image description that shows only its first lines
+Show all	Tümünü göster
 photo image descriptions	fotoğraf açıklamaları
 gallery image descriptions	galeri açıklamaları
 Mute posts locally	Gönderileri bu cihazda sustur

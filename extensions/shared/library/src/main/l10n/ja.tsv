@@ -543,6 +543,8 @@ Shows Tumblr's own timestamps on newly drawn post cards.	新しく表示され�
 Restart Tumblr to apply these settings.	これらの設定を反映するには、Tumblrを再起動してください.
 Visible image descriptions	画像の説明を表示
 Shows author-provided image descriptions below images.	投稿者が付けた画像の説明を、画像の下に表示します.
+# context: the button under a long image description that shows only its first lines
+Show all	すべて表示
 photo image descriptions	単体の画像の説明
 gallery image descriptions	ギャラリーの画像の説明
 Mute posts locally	投稿をこの端末でミュート

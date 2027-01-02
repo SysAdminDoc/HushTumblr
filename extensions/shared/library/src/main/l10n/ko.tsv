@@ -543,6 +543,8 @@ Shows Tumblr's own timestamps on newly drawn post cards.	새로 표시되는 포
 Restart Tumblr to apply these settings.	이 설정을 적용하려면 Tumblr를 다시 시작하세요.
 Visible image descriptions	이미지 설명 표시
 Shows author-provided image descriptions below images.	작성자가 입력한 이미지 설명을 이미지 아래에 보여 줘요.
+# context: the button under a long image description that shows only its first lines
+Show all	모두 보기
 photo image descriptions	사진 이미지 설명
 gallery image descriptions	갤러리 이미지 설명
 Mute posts locally	이 기기에서 포스트 뮤트

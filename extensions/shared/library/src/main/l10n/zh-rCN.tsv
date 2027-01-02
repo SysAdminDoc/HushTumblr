@@ -543,6 +543,8 @@ Shows Tumblr's own timestamps on newly drawn post cards.	在新加载的帖子�
 Restart Tumblr to apply these settings.	重启 Tumblr 以应用这些设置.
 Visible image descriptions	显示图像描述
 Shows author-provided image descriptions below images.	在图片下方显示作者提供的图像描述.
+# context: the button under a long image description that shows only its first lines
+Show all	显示全部
 photo image descriptions	单张图片的图像描述
 gallery image descriptions	图集的图像描述
 Mute posts locally	在本机屏蔽帖子

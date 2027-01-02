@@ -40,7 +40,7 @@ public final class AltTextCaptions {
     private AltTextCaptions() {}
 
     // Neither side owns a view's lifetime. An old caption can still be removed if its frame moved.
-    private static final Map<View, WeakReference<TextView>> CAPTIONS = new WeakHashMap<>();
+    private static final Map<View, WeakReference<View>> CAPTIONS = new WeakHashMap<>();
 
     public static void photo(Object holder, Object block) {
         bind(holder, block, false);
@@ -104,8 +104,9 @@ public final class AltTextCaptions {
                 layout.setMarginStart(imageLayout.getMarginStart());
                 layout.setMarginEnd(imageLayout.getMarginEnd());
             }
-            parent.addView(caption, imageIndex + 1, layout);
-            synchronized (CAPTIONS) { CAPTIONS.put(frame, new WeakReference<>(caption)); }
+            View folding = new FoldingCaption(caption);
+            parent.addView(folding, imageIndex + 1, layout);
+            synchronized (CAPTIONS) { CAPTIONS.put(frame, new WeakReference<>(folding)); }
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.VISIBLE_ALT_TEXT, "image caption", failure);
         }
@@ -113,9 +114,9 @@ public final class AltTextCaptions {
 
     private static void clear(View frame) {
         if (frame == null) return;
-        WeakReference<TextView> previous;
+        WeakReference<View> previous;
         synchronized (CAPTIONS) { previous = CAPTIONS.remove(frame); }
-        TextView caption = previous == null ? null : previous.get();
+        View caption = previous == null ? null : previous.get();
         if (caption != null && caption.getParent() instanceof ViewGroup) {
             ((ViewGroup) caption.getParent()).removeView(caption);
         }
