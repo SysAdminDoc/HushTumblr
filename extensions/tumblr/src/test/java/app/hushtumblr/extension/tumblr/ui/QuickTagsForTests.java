@@ -19,11 +19,13 @@ import android.widget.TextView;
 
 import com.tumblr.model.CanvasPostData;
 import com.tumblr.posts.postform.blocks.AskWrapper;
+import com.tumblr.rumblr.model.blog.TagV2;
 
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.shadows.ShadowLooper;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -95,6 +97,36 @@ public final class QuickTagsForTests {
         ShadowLooper.idleMainLooper();
     }
 
+    /**
+     * A post in Tumblr's timeline, `hj1` in 47.7.0.108, which keeps its tags in {@code A} beside
+     * lists of other things, and answers its id by name.
+     */
+    static class TimelinePost {
+        final List<Object> blocks = new ArrayList<>(Collections.singletonList("a block"));
+        private final String b;
+        List<TagV2> A = new ArrayList<>();
+
+        TimelinePost(String id, String... tags) {
+            b = id;
+            for (String tag : tags) A.add(new TagV2(tag));
+        }
+
+        public String getId() {
+            return b;
+        }
+    }
+
+    /** Tumblr starts a reblog of [post] and opens its tag screen on the draft. */
+    void openToReblog(TimelinePost post) {
+        QuickTags.reblogging(post);
+        openFor(CanvasPostData.reblogOf(post.getId()));
+    }
+
+    /** The buttons for the reblogged post's tags, none when their row isn't there. */
+    List<Button> postTags() {
+        return buttons(QuickTags.POST_TAGS);
+    }
+
     /** The post's tags, as a person reads them. */
     List<String> onPost() {
         List<String> found = new ArrayList<>();
@@ -107,11 +139,15 @@ public final class QuickTagsForTests {
 
     /** The buttons in our row, none when it isn't there. */
     List<Button> buttons() {
+        return buttons(QuickTags.ROW);
+    }
+
+    private List<Button> buttons(String tag) {
         List<Button> found = new ArrayList<>();
-        ViewGroup row = screen.findViewWithTag(QuickTags.ROW);
+        ViewGroup row = screen.findViewWithTag(tag);
         if (row == null || row.getVisibility() != View.VISIBLE) return found;
-        ViewGroup sets = (ViewGroup) row.getChildAt(0);
-        for (int i = 0; i < sets.getChildCount(); i++) found.add((Button) sets.getChildAt(i));
+        ViewGroup inside = (ViewGroup) row.getChildAt(0);
+        for (int i = 0; i < inside.getChildCount(); i++) if (inside.getChildAt(i) instanceof Button) found.add((Button) inside.getChildAt(i));
         return found;
     }
 
@@ -127,5 +163,12 @@ public final class QuickTagsForTests {
         QuickTagsForTests tumblr = new QuickTagsForTests(RuntimeEnvironment.getApplication());
         tumblr.openFor(new CanvasPostData(new AskWrapper("staff")));
         return tumblr.screen.findViewWithTag(QuickTags.ASKER) != null;
+    }
+
+    /** PausedHooksTest's probe for Offer the post's tags: a reblog of a tagged post offers them. */
+    public static boolean thePostsTagsAreOffered() {
+        QuickTagsForTests tumblr = new QuickTagsForTests(RuntimeEnvironment.getApplication());
+        tumblr.openToReblog(new TimelinePost("803", "birds"));
+        return !tumblr.postTags().isEmpty();
     }
 }

@@ -313,7 +313,7 @@ public class DexDiff {
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
-            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 3), Map.entry("postTextSelection", 3),
+            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 5), Map.entry("postTextSelection", 3),
             Map.entry("nameBadges", 3), Map.entry("filteredCoverTags", 4), Map.entry("footerLayout", 4),
             Map.entry("avatarShapes", 4));
 
@@ -6154,7 +6154,8 @@ public class DexDiff {
          * Quick tags. One method takes the tag screen's views and reads the gap between its
          * suggestions, and it hands the first three views to the hook before anything else. The
          * one method of its class that takes the post being tagged hands itself and the post to
-         * the post hook first thing.
+         * the post hook first thing. The method that logs the post a reblog is of hands that post
+         * to the reblog hook as soon as it's cast to its class.
          */
         void quickTags(Contract c) {
             String views = "(Landroid/widget/EditText;Landroidx/recyclerview/widget/RecyclerView;Landroid/view/ViewGroup;Landroid/widget/TextView;Landroid/view/ViewGroup;";
@@ -6174,6 +6175,16 @@ public class DexDiff {
                 List<Integer> handed = post == null ? List.of() : List.of(parameter(post, -1), parameter(post, 0));
                 found = post != null && hookAt(post, actual(post), 0, c.strings.get(2), handed, -1, handed) && found;
             }
+            Method start = unique(clean.holding(c.strings.get(3)), "the method that starts a reblog's draft");
+            int cast = -1, reblogged = -1;
+            if (start != null) for (Instruction i : instructions(start)) {
+                if (c.strings.get(3).equals(literal(i))) break;
+                cast++;
+                if (i.getOpcode() == Opcode.CHECK_CAST) reblogged = cast;
+            }
+            if (start != null && reblogged < 0) fail("a reblog's draft doesn't cast the post it's of before it logs it");
+            List<Integer> given = reblogged < 0 ? List.of() : List.of(firstRegister(instructions(start).get(reblogged)));
+            found = reblogged >= 0 && hookAt(start, actual(start), reblogged + 1, c.strings.get(4), given, -1, given) && found;
             capability(c.callee, found);
         }
 

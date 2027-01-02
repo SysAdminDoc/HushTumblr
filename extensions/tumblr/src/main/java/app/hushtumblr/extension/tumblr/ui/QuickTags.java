@@ -28,6 +28,7 @@ import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -48,13 +49,38 @@ import app.hushtumblr.extension.tumblr.settings.TagSets;
  */
 public final class QuickTags {
     static final String ROW = "hushtumblr_quick_tags", SAVE = "hushtumblr_save_tags", ASKER = "hushtumblr_tag_the_asker";
+    static final String POST_TAGS = "hushtumblr_post_tags";
     static final String ADDED = "tag set added";
-    private static final String ASKER_STEP = "asker";
+    private static final String ASKER_STEP = "asker", REBLOG_STEP = "reblogged post";
     /** The class Tumblr keeps an ask in while it's answered. Kept by name for its parcel. */
     static final String ASK = "com.tumblr.posts.postform.blocks.AskWrapper";
+    /** A tag as Tumblr's API sends it with a post. Kept by name for its JSON. */
+    static final String TAG = "com.tumblr.rumblr.model.blog.TagV2";
+    private static final int REBLOGS_KEPT = 20;
 
-    /** The asker of the ask each open tag screen's box is tagging, by box. */
-    private static final Map<EditText, String> ASKERS = new WeakHashMap<>();
+    /** What the post being tagged offers beside the sets. */
+    private static final class Offer {
+        @Nullable final String asker;
+        final List<String> tags;
+
+        Offer(@Nullable String asker, List<String> tags) {
+            this.asker = asker;
+            this.tags = tags;
+        }
+    }
+
+    /** What the post each open tag screen's box is tagging offers, by box. */
+    private static final Map<EditText, Offer> OFFERS = new WeakHashMap<>();
+    /**
+     * The tags of the last posts picked to reblog, by the post's id. The reblog's draft keeps that
+     * id and none of the tags, and it reaches the tag screen as a copy, so the id is what they share.
+     */
+    private static final Map<String, List<String>> REBLOGGED =
+            Collections.synchronizedMap(new LinkedHashMap<String, List<String>>(16, 0.75f, true) {
+                @Override protected boolean removeEldestEntry(Map.Entry<String, List<String>> eldest) {
+                    return size() > REBLOGS_KEPT;
+                }
+            });
     /** The row and the tags beside each box the row was put on, so a late asker can fill it again. */
     private static final Map<EditText, Bound> ROWS = new WeakHashMap<>();
 
@@ -80,22 +106,12 @@ public final class QuickTags {
             if (!wanted() || !(suggestions.getParent() instanceof LinearLayout)) return;
             LinearLayout screen = (LinearLayout) suggestions.getParent();
             if (screen.getOrientation() != LinearLayout.VERTICAL) return;
-            View old = screen.findViewWithTag(ROW);
-            if (old != null) screen.removeView(old);
+            remove(screen, ROW);
 
-            Context context = box.getContext();
-            HorizontalScrollView row = new HorizontalScrollView(context);
-            row.setTag(ROW);
-            row.setHorizontalScrollBarEnabled(false);
-            row.setClipToPadding(false);
-            int edge = dp(context, 12);
-            row.setPaddingRelative(edge, 0, edge, 0);
-            LinearLayout sets = new LinearLayout(context);
-            sets.setGravity(Gravity.CENTER_VERTICAL);
-            row.addView(sets, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            HorizontalScrollView row = row(box.getContext(), ROW);
             fill(row, box, tags);
-            screen.addView(row, screen.indexOfChild(suggestions), new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            screen.addView(row, screen.indexOfChild(suggestions), wide());
+            showPostTags(row, box, tags);
             ROWS.put(box, new Bound(row, tags));
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.QUICK_TAGS, "tag screen", failure);
@@ -103,32 +119,113 @@ public final class QuickTags {
     }
 
     /**
-     * Called when Tumblr hands its tag [screen] the [post] being tagged, which it does before the
-     * screen's views are set up on the full page and after on the sheet. An ask being answered
-     * carries its asker, whose blog name is kept for the screen's box, and the row is filled again
-     * once the views are there.
+     * Called when Tumblr starts a reblog of [post], with the post as its timeline keeps it. The
+     * post's own tags are kept by its id until the tag screen gets the draft. Nothing is read while
+     * the switch is off.
      */
-    public static void post(Object screen, Object post) {
+    public static void reblogging(Object post) {
         try {
-            if (!wanted() || !Settings.QUICK_TAGS_ASKER.get()) return;
-            String asker = asker(post);
-            Utils.runOnMainThread(() -> offer(screen, asker));
+            if (!wanted() || !Settings.QUICK_TAGS_REBLOG.get()) return;
+            Method id = post.getClass().getMethod("getId");
+            id.setAccessible(true);
+            Object key = id.invoke(post);
+            if (key instanceof String) REBLOGGED.put((String) key, tags(post));
         } catch (Throwable failure) {
-            HookStatus.threw(FamilyNames.QUICK_TAGS, ASKER_STEP, failure);
+            HookStatus.threw(FamilyNames.QUICK_TAGS, REBLOG_STEP, failure);
         }
     }
 
-    private static void offer(Object screen, @Nullable String asker) {
+    /**
+     * Called when Tumblr hands its tag [screen] the [post] being tagged, which it does before the
+     * screen's views are set up on the full page and after on the sheet. An ask being answered
+     * carries its asker and a reblog carries the id of the post it's of, so what either offers is
+     * kept for the screen's box, and the rows are filled again once the views are there.
+     */
+    public static void post(Object screen, Object post) {
+        try {
+            if (!wanted() || !Settings.QUICK_TAGS_ASKER.get() && !Settings.QUICK_TAGS_REBLOG.get()) return;
+            Offer offer = new Offer(askerOffered(post), tagsOffered(post));
+            Utils.runOnMainThread(() -> offer(screen, offer));
+        } catch (Throwable failure) {
+            HookStatus.threw(FamilyNames.QUICK_TAGS, "tagged post", failure);
+        }
+    }
+
+    private static void offer(Object screen, Offer offer) {
         try {
             EditText box = box(screen);
             if (box == null) return;
-            if (asker == null) ASKERS.remove(box);
-            else ASKERS.put(box, asker);
+            OFFERS.put(box, offer);
             Bound bound = ROWS.get(box);
-            if (bound != null) press(bound.row, () -> fill(bound.row, box, bound.tags));
+            if (bound == null) return;
+            press(bound.row, () -> {
+                fill(bound.row, box, bound.tags);
+                showPostTags(bound.row, box, bound.tags);
+            });
+        } catch (Throwable failure) {
+            HookStatus.threw(FamilyNames.QUICK_TAGS, "tagged post", failure);
+        }
+    }
+
+    /** Read apart from the tags, so one that can't be read leaves the other. */
+    @Nullable
+    private static String askerOffered(Object post) {
+        try {
+            return Settings.QUICK_TAGS_ASKER.get() ? asker(post) : null;
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.QUICK_TAGS, ASKER_STEP, failure);
+            return null;
         }
+    }
+
+    private static List<String> tagsOffered(Object post) {
+        try {
+            return Settings.QUICK_TAGS_REBLOG.get() ? reblogged(post) : Collections.emptyList();
+        } catch (Throwable failure) {
+            HookStatus.threw(FamilyNames.QUICK_TAGS, REBLOG_STEP, failure);
+            return Collections.emptyList();
+        }
+    }
+
+    /** The tags of the post [draft] reblogs, known by the id the draft keeps in one of its Strings. None for any other post. */
+    private static List<String> reblogged(@Nullable Object draft) throws IllegalAccessException {
+        if (draft == null || REBLOGGED.isEmpty()) return Collections.emptyList();
+        for (Class<?> type = draft.getClass(); type != null && type != Object.class; type = type.getSuperclass()) {
+            for (Field field : type.getDeclaredFields()) {
+                if (Modifier.isStatic(field.getModifiers()) || field.getType() != String.class) continue;
+                field.setAccessible(true);
+                Object value = field.get(draft);
+                List<String> tags = value == null ? null : REBLOGGED.get((String) value);
+                if (tags != null) return tags;
+            }
+        }
+        return Collections.emptyList();
+    }
+
+    /**
+     * The tags on [post], in its order. The post keeps them in the one of its lists that holds
+     * {@link #TAG}s, and each answers its name from its one public method that answers a String. The
+     * patch checks both shapes.
+     */
+    static List<String> tags(Object post) throws ReflectiveOperationException {
+        List<String> found = new ArrayList<>();
+        for (Class<?> type = post.getClass(); type != null && type != Object.class; type = type.getSuperclass()) {
+            for (Field field : type.getDeclaredFields()) {
+                if (Modifier.isStatic(field.getModifiers()) || field.getType() != List.class) continue;
+                field.setAccessible(true);
+                Object list = field.get(post);
+                if (!(list instanceof List)) continue;
+                for (Object one : (List<?>) list) {
+                    // A list of anything else is known by its first.
+                    if (one == null || !one.getClass().getName().equals(TAG)) break;
+                    String name = name(one);
+                    String tag = name == null ? "" : name.trim();
+                    // A comma would end the tag early in Tumblr's box.
+                    if (!tag.isEmpty() && tag.indexOf(',') < 0 && !found.contains(tag)) found.add(tag);
+                }
+            }
+        }
+        return found;
     }
 
     /**
@@ -149,21 +246,25 @@ public final class QuickTags {
                 break;
             }
         }
-        if (ask == null) return null;
+        String asker = ask == null ? null : name(ask);
+        if (asker == null) return null;
+        String blog = asker.trim();
+        // Tumblr names every anonymous asker this, in any case.
+        return blog.isEmpty() || blog.equalsIgnoreCase("Anonymous") ? null : blog;
+    }
+
+    /** What the one public method of [model] that takes nothing and answers a String says, or null without exactly one. */
+    @Nullable
+    private static String name(Object model) throws ReflectiveOperationException {
         Method name = null;
-        for (Method method : ask.getClass().getDeclaredMethods()) {
+        for (Method method : model.getClass().getDeclaredMethods()) {
             if (Modifier.isStatic(method.getModifiers()) || !Modifier.isPublic(method.getModifiers())
                     || method.getParameterTypes().length != 0 || method.getReturnType() != String.class
                     || method.getName().equals("toString")) continue;
             if (name != null) return null;
             name = method;
         }
-        if (name == null) return null;
-        Object asker = name.invoke(ask);
-        if (!(asker instanceof String)) return null;
-        String blog = ((String) asker).trim();
-        // Tumblr names every anonymous asker this, in any case.
-        return blog.isEmpty() || blog.equalsIgnoreCase("Anonymous") ? null : blog;
+        return name == null ? null : (String) name.invoke(model);
     }
 
     /** The screen's one box, which it keeps as its views are set up. */
@@ -186,10 +287,59 @@ public final class QuickTags {
         return Settings.QUICK_TAGS.get();
     }
 
+    /** A row of ours that scrolls sideways, empty, found again by [tag]. */
+    private static HorizontalScrollView row(Context context, String tag) {
+        HorizontalScrollView row = new HorizontalScrollView(context);
+        row.setTag(tag);
+        row.setHorizontalScrollBarEnabled(false);
+        row.setClipToPadding(false);
+        int edge = dp(context, 12);
+        row.setPaddingRelative(edge, 0, edge, 0);
+        LinearLayout inside = new LinearLayout(context);
+        inside.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(inside, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return row;
+    }
+
+    private static LinearLayout.LayoutParams wide() {
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+
+    private static void remove(ViewGroup screen, String tag) {
+        View old = screen.findViewWithTag(tag);
+        if (old != null) screen.removeView(old);
+    }
+
+    /** The reblogged post's tags in a row under the [sets], there only while it has any. */
+    private static void showPostTags(View sets, EditText box, ViewGroup tags) {
+        LinearLayout screen = (LinearLayout) sets.getParent();
+        remove(screen, POST_TAGS);
+        Offer offer = OFFERS.get(box);
+        if (offer == null || offer.tags.isEmpty() || !Settings.QUICK_TAGS_REBLOG.get()) return;
+        Context context = box.getContext();
+        HorizontalScrollView row = row(context, POST_TAGS);
+        LinearLayout inside = (LinearLayout) row.getChildAt(0);
+        TextView from = new TextView(context);
+        from.setText(L10n.t("From this post"));
+        from.setTextSize(14);
+        from.setTextColor(box.getCurrentTextColor() | 0xFF000000);
+        from.setPaddingRelative(dp(context, 4), 0, dp(context, 8), 0);
+        inside.addView(from);
+        for (String tag : offer.tags) {
+            Button button = button(box, "#" + tag);
+            button.setContentDescription(L10n.f("Add the tag %1$s", L10n.isolate(tag)));
+            List<String> one = Collections.singletonList(tag);
+            button.setOnClickListener(view -> press(row, () -> add(box, tags, one)));
+            inside.addView(button);
+        }
+        screen.addView(row, screen.indexOfChild(sets) + 1, wide());
+    }
+
     private static void fill(HorizontalScrollView row, EditText box, ViewGroup tags) {
         LinearLayout sets = (LinearLayout) row.getChildAt(0);
         sets.removeAllViews();
-        String asker = Settings.QUICK_TAGS_ASKER.get() ? ASKERS.get(box) : null;
+        Offer offer = OFFERS.get(box);
+        String asker = offer != null && Settings.QUICK_TAGS_ASKER.get() ? offer.asker : null;
         if (asker != null) {
             Button button = button(box, asker);
             button.setTag(ASKER);
@@ -210,11 +360,18 @@ public final class QuickTags {
         sets.addView(save);
     }
 
-    /** A pause or the switch going off while the screen is open takes the row away at the next tap. */
+    /** A pause or the switch going off while the screen is open takes the rows away at the next tap. */
     private static void press(View row, Runnable action) {
         try {
-            if (wanted()) action.run();
-            else row.setVisibility(View.GONE);
+            if (wanted()) {
+                action.run();
+                return;
+            }
+            ViewGroup screen = (ViewGroup) row.getParent();
+            for (String tag : new String[] {ROW, POST_TAGS}) {
+                View ours = screen.findViewWithTag(tag);
+                if (ours != null) ours.setVisibility(View.GONE);
+            }
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.QUICK_TAGS, "tag set", failure);
         }

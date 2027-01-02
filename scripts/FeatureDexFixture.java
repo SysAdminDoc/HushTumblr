@@ -1075,11 +1075,13 @@ public final class FeatureDexFixture {
 
     /**
      * What sets up Tumblr's tag screen, Quick tags' quickTagRow: the method that takes its views and
-     * reads the gap between the suggestions, and its class's method that takes the post. Unless
-     * clean, the box, suggestions and tags go to the hook first, and the screen and its post to the
-     * post hook. "missing" leaves the first out, "missing-post" the second, "late" calls the first
-     * after the box is kept, "wrong-views" starts one view too far and "wrong-post" hands the post
-     * alone. The hooks ask for the settings first unless "uncontrolled".
+     * reads the gap between the suggestions, its class's method that takes the post, and the one
+     * that starts a reblog's draft. Unless clean, the box, suggestions and tags go to the hook first,
+     * the screen and its post to the post hook, and the post a reblog is of to the reblog hook.
+     * "missing" leaves the first out, "missing-post" the second and "missing-reblog" the third,
+     * "late" calls the first after the box is kept and "late-reblog" the third after the id is read,
+     * "wrong-views" starts one view too far, "wrong-post" hands the post alone and "wrong-reblog"
+     * the draft. The hooks ask for the settings first unless "uncontrolled".
      */
     private static void tagScreen(Map<String, List<Method>> classes, String variant) {
         String screen = "Lk9m;", box = "Landroid/widget/EditText;", group = "Landroid/view/ViewGroup;", helper = BASE + "ui/QuickTags;";
@@ -1100,12 +1102,27 @@ public final class FeatureDexFixture {
         if (variant.equals("late")) setup.add(hook);
         setup.add(new ImmutableInstruction21c(Opcode.SGET, 0, new ImmutableFieldReference("Lcom/tumblr/R$dimen;", "advanced_post_options_tag_pill_space", "I")));
         setup.add(end());
+        // Two locals, then this in v2 and the row the reblog starts from in v3.
+        String canvas = "Lcom/tumblr/model/CanvasPostData;", reblogged = "Lhj1;", line = "Ldal;";
+        Instruction reblog = invoke(Opcode.INVOKE_STATIC, ref(helper, "reblogging", VOID, OBJECT), variant.equals("wrong-reblog") ? 2 : 0);
+        List<Instruction> draft = new ArrayList<>(List.of(
+                invoke(Opcode.INVOKE_VIRTUAL, ref(line, "l", "Lcom/tumblr/rumblr/model/Timelineable;"), 3),
+                new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0),
+                new ImmutableInstruction21c(Opcode.CHECK_CAST, 0, new ImmutableTypeReference(reblogged))));
+        if (!List.of("clean", "missing-reblog", "late-reblog").contains(variant)) draft.add(reblog);
+        draft.add(literal("Reblogging post id: ", 1));
+        draft.add(invoke(Opcode.INVOKE_VIRTUAL, ref(reblogged, "getId", STRING), 0));
+        draft.add(new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 1));
+        if (variant.equals("late-reblog")) draft.add(reblog);
+        draft.add(member(Opcode.IPUT_OBJECT, 1, 2, canvas, "F", STRING));
+        draft.add(end());
+        classes.put(canvas, List.of(method(canvas, "start", VOID, false, 4, draft, line)));
         // Two locals, then this in v2 and the views from v3.
         classes.put(screen, List.of(method(screen, "e", VOID, false, 9, setup, box, "Landroidx/recyclerview/widget/RecyclerView;", group,
                 "Landroid/widget/TextView;", group, "I"), posted));
         List<Instruction> asks = variant.equals("uncontrolled") ? List.of(end()) : List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0), end());
         if (!variant.equals("clean")) classes.put(helper, List.of(method(helper, "bind", VOID, true, 4, asks, box, "Landroid/view/View;", group),
-                method(helper, "post", VOID, true, 3, asks, OBJECT, OBJECT)));
+                method(helper, "post", VOID, true, 3, asks, OBJECT, OBJECT), method(helper, "reblogging", VOID, true, 2, asks, OBJECT)));
     }
 
     /**
@@ -1490,14 +1507,14 @@ public final class FeatureDexFixture {
                 default -> "doesn't take what its rule hands it";
             });
         }
-        for (String variant : List.of("good", "missing", "missing-post", "late", "wrong-views", "wrong-post", "uncontrolled")) {
+        for (String variant : List.of("good", "missing", "missing-post", "missing-reblog", "late", "late-reblog", "wrong-views", "wrong-post", "wrong-reblog", "uncontrolled")) {
             reset(); enable("quickTags");
             Map<String, List<Method>> classes = new LinkedHashMap<>(settings);
             tagScreen(classes, variant);
             smallCase(root, "feature-small-quick-tags-" + variant, classes, "quickTags", switch (variant) {
                 case "good" -> "";
-                case "missing", "missing-post" -> "has 0 calls";
-                case "late" -> "is not where its rule puts it";
+                case "missing", "missing-post", "missing-reblog" -> "has 0 calls";
+                case "late", "late-reblog" -> "is not where its rule puts it";
                 case "uncontrolled" -> "no compiled family control";
                 default -> "doesn't take what its rule hands it";
             });

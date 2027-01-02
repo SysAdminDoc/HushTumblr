@@ -668,6 +668,14 @@ Tag the asker	Fragesteller taggen
 When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.	Wenn du eine Frage beantwortest, bietet die Reihe von „Schnelle Tags“ auch den Blognamen der fragenden Person als Tag an. Bei anonymen Fragen gibt es nichts.
 # context: what a screen reader says for the asker's button on Tumblr's tag screen. %1$s is the asker's blog name.
 Tag the asker, %1$s	Fragesteller taggen: %1$s
+# context: a switch on the Posts page under Quick tags. The tags are the ones already on the post you're reblogging.
+Offer the post's tags	Tags des Beitrags anbieten
+# context: the Offer the post's tags switch. The tag screen is where Tumblr asks for a reblog's tags.
+When you reblog a post, its tags get a row of their own on the tag screen. Tap one to add it.	Wenn du einen Beitrag rebloggst, bekommen seine Tags eine eigene Reihe auf dem Tag-Bildschirm. Tippe auf einen, um ihn hinzuzufügen.
+# context: the label at the start of that row on Tumblr's tag screen. Keep it short. The reblogged post's tags follow it.
+From this post	Aus diesem Beitrag
+# context: what a screen reader says for one of those tags. %1$s is the tag.
+Add the tag %1$s	Tag %1$s hinzufügen
 # context: the row under Quick tags that opens the list of sets.
 Your tag sets	Deine Tag-Sets
 # context: that row's summary with nothing in it.

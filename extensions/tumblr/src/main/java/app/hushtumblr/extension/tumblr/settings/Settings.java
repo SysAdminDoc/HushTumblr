@@ -78,6 +78,12 @@ public class Settings extends BaseSettings {
      */
     public static final BooleanSetting QUICK_TAGS_ASKER =
             new BooleanSetting("hushtumblr_tag_the_asker", FALSE);
+    /**
+     * Reblogging a post with tags, those tags get a row of their own under the sets. An option of
+     * {@link #QUICK_TAGS}, read as a reblog starts and as the tag screen gets it. Off to start.
+     */
+    public static final BooleanSetting QUICK_TAGS_REBLOG =
+            new BooleanSetting("hushtumblr_offer_post_tags", FALSE);
     public static final BooleanSetting FIT_FULL_SCREEN_VIDEOS = new BooleanSetting("hushtumblr_fit_full_screen_videos", FALSE);
     /** Full screen stays on the blog (#28). Read as each post opens full screen, so it needs no restart. */
     public static final BooleanSetting FULL_SCREEN_STAYS_ON_BLOG = new BooleanSetting("hushtumblr_full_screen_stays_on_blog", FALSE);

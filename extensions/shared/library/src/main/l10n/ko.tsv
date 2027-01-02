@@ -666,6 +666,14 @@ Tag the asker	질문자 태그
 When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.	질문에 답할 때 빠른 태그 줄에 질문자의 블로그 이름도 태그로 보여 줘요. 익명 질문에는 아무것도 보여 주지 않아요.
 # context: what a screen reader says for the asker's button on Tumblr's tag screen. %1$s is the asker's blog name.
 Tag the asker, %1$s	질문자 %1$s 태그 추가
+# context: a switch on the Posts page under Quick tags. The tags are the ones already on the post you're reblogging.
+Offer the post's tags	포스트의 태그 보여 주기
+# context: the Offer the post's tags switch. The tag screen is where Tumblr asks for a reblog's tags.
+When you reblog a post, its tags get a row of their own on the tag screen. Tap one to add it.	포스트를 리블로그할 때 그 포스트의 태그를 태그 화면의 별도 줄에 보여 줘요. 하나를 탭하면 추가돼요.
+# context: the label at the start of that row on Tumblr's tag screen. Keep it short. The reblogged post's tags follow it.
+From this post	이 포스트의 태그
+# context: what a screen reader says for one of those tags. %1$s is the tag.
+Add the tag %1$s	태그 %1$s 추가
 # context: the row under Quick tags that opens the list of sets.
 Your tag sets	내 태그 세트
 # context: that row's summary with nothing in it.

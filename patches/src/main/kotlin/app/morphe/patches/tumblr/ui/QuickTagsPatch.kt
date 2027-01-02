@@ -13,10 +13,13 @@ import app.morphe.patches.shared.compat.AppCompatibilities
 import app.morphe.patches.tumblr.lookup.fieldRef
 import app.morphe.patches.tumblr.lookup.instructionList
 import app.morphe.patches.tumblr.lookup.isStatic
+import app.morphe.patches.tumblr.lookup.methodRef
 import app.morphe.patches.tumblr.lookup.mutableOf
 import app.morphe.patches.tumblr.lookup.only
 import app.morphe.patches.tumblr.lookup.requireExtensionHook
 import app.morphe.patches.tumblr.lookup.requireShape
+import app.morphe.patches.tumblr.lookup.stringRef
+import app.morphe.patches.tumblr.lookup.strings
 import app.morphe.patches.tumblr.misc.extension.EXTENSION_PACKAGE
 import app.morphe.patches.tumblr.misc.extension.enableCapability
 import app.morphe.patches.tumblr.misc.extension.enableStatus
@@ -25,10 +28,16 @@ import app.morphe.patches.tumblr.misc.extension.requireStatusMethod
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.EXTENSION_ROOT
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
+import app.morphe.util.isBranchTarget
 import app.morphe.util.isJumpTarget
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Field
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val PATCH = "Quick tags"
 private const val EDIT_TEXT = "Landroid/widget/EditText;"
@@ -40,12 +49,18 @@ internal const val QUICK_TAGS_HOOK =
 internal const val QUICK_TAGS_POST_HOOK =
     "$EXTENSION_PACKAGE/ui/QuickTags;->post(Ljava/lang/Object;Ljava/lang/Object;)V"
 
+internal const val QUICK_TAGS_REBLOG_HOOK =
+    "$EXTENSION_PACKAGE/ui/QuickTags;->reblogging(Ljava/lang/Object;)V"
+
 /** The post the tag screen is handed, and the kind a post being made or answered is. Both keep their names. */
 internal const val POST_DATA = "Lcom/tumblr/model/PostData;"
-private const val CANVAS_POST = "Lcom/tumblr/model/CanvasPostData;"
+internal const val CANVAS_POST = "Lcom/tumblr/model/CanvasPostData;"
 
 /** Where an answer keeps its ask, and so its asker. Kept by name for its parcel, as `QuickTags.ASK` reads it. */
 internal const val ASK = "Lcom/tumblr/posts/postform/blocks/AskWrapper;"
+
+/** What Tumblr logs as it starts a reblog's draft, with the post's id after it. */
+internal const val REBLOG_LOG = "Reblogging post id: "
 
 /** The views Tumblr hands the class that runs a tag screen: the box, the suggestions, the tags, the error line and the drop area. */
 private val TAG_VIEWS = listOf(EDIT_TEXT, "Landroidx/recyclerview/widget/RecyclerView;", VIEW_GROUP, "Landroid/widget/TextView;", VIEW_GROUP)
@@ -67,13 +82,18 @@ internal const val TAG_GAP = "advanced_post_options_tag_pill_space"
  *
  * In Tumblr 47.7.0.108 those are `k9m.e` and `k9m.c`, `CanvasPostData.M` and `AskWrapper.k`
  * (2026-12-25).
+ *
+ * A reblog's draft keeps the id of the post it's of and none of its tags. The [CANVAS_POST]
+ * constructor that logs [REBLOG_LOG] has that post in hand, so it goes to `QuickTags.reblogging`,
+ * which keeps its tags by its id until the tag screen gets the draft. The post is `hj1` there, its
+ * tags a List of [TAG_MODEL] (2027-01-01).
  */
 @Suppress("unused")
 val quickTagsPatch = bytecodePatch(
     name = PATCH,
     description = "Adds a row of your own tag sets to the screen where you tag a post or reblog, so one tap puts a" +
-        " whole set on it. It can also offer the asker's blog name when you answer an ask. Starts off. Turn it on" +
-        " in Tumblr settings > HushTumblr > Posts.",
+        " whole set on it. It can also offer the asker's blog name when you answer an ask, and a post's own tags when you" +
+        " reblog it. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
     default = true,
 ) {
     category("Posts")
@@ -85,11 +105,13 @@ val quickTagsPatch = bytecodePatch(
         requireStatusMethod("quickTagRow")
         val setup = resolveTagScreen()
         val post = resolveTaggedPost(setup)
+        val reblog = resolveReblogStart()
         setup.addInstructions(
             0,
             "invoke-static/range { ${setup.parameterRegister(0)} .. ${setup.parameterRegister(2)} }, $QUICK_TAGS_HOOK",
         )
         post.addInstructions(0, "invoke-static/range { p0 .. ${post.parameterRegister(0)} }, $QUICK_TAGS_POST_HOOK")
+        reblog.method.addInstructions(reblog.at, "invoke-static { v${reblog.post} }, $QUICK_TAGS_REBLOG_HOOK")
         enableCapability("quickTagRow")
         enableStatus("quickTags")
     }
@@ -128,12 +150,41 @@ internal fun BytecodePatchContext.resolveTaggedPost(setup: MutableMethod): Mutab
     requireShape(PATCH, canvas != null && canvas.fields.count { !it.isStaticField() && it.type == ASK } == 1,
         "a post being made doesn't keep exactly one ask")
     val ask = classDefByOrNull(ASK)
-    requireShape(PATCH, ask != null && ask.methods.count { it.readsAsker() } == 1, "an ask doesn't answer exactly one name")
+    requireShape(PATCH, ask != null && ask.methods.count { it.answersOneName() } == 1, "an ask doesn't answer exactly one name")
     return post
 }
 
-/** A public instance method that takes nothing and answers a String, other than `toString`, as `QuickTags.asker` looks for. */
-private fun Method.readsAsker(): Boolean = !isStatic() && AccessFlags.PUBLIC.isSet(accessFlags) && parameterTypes.isEmpty() &&
+/** Where a reblog's draft starts: in front of instruction [at] of [method], with the post it's of in v[post]. */
+internal class ReblogStart(val method: MutableMethod, val at: Int, val post: Int)
+
+/** Finds the constructor a reblog's draft is made in, and checks the post's id and tags can be read by their shapes. */
+internal fun BytecodePatchContext.resolveReblogStart(): ReblogStart {
+    requireExtensionHook(PATCH, QUICK_TAGS_REBLOG_HOOK)
+    val start = classDefByOrNull(CANVAS_POST)?.methods?.filter { REBLOG_LOG in it.strings() }.orEmpty()
+        .only(PATCH, "the method that starts a reblog's draft")
+    val body = start.instructionList()
+    val cast = body.indices.take(body.indexOfFirst { it.stringRef() == REBLOG_LOG })
+        .filter { body[it].opcode == Opcode.CHECK_CAST }
+        .only(PATCH, "the post a reblog's draft is made from")
+    val register = (body[cast] as OneRegisterInstruction).registerA
+    requireShape(PATCH, register <= 15, "the reblogged post is in v$register, past what the added call can name")
+    requireShape(PATCH, !start.isBranchTarget(cast + 1), "something in the reblog's draft jumps past its post")
+    val post = classDefByOrNull(body[cast].typeRef()!!)
+    requireShape(PATCH, post != null && post.methods.any {
+        it.name == "getId" && !it.isStatic() && it.parameterTypes.isEmpty() && it.returnType == "Ljava/lang/String;"
+    }, "the reblogged post doesn't answer its id")
+    requireShape(PATCH, post!!.fields.any { !it.isStaticField() && it.type == "Ljava/util/List;" } && post.methods.any { method ->
+        method.name == "<init>" && method.instructionList().any { it.methodRef()?.definingClass?.startsWith(TAG_MODEL.dropLast(1)) == true }
+    }, "the reblogged post doesn't keep its tags")
+    val tag = classDefByOrNull(TAG_MODEL)
+    requireShape(PATCH, tag != null && tag.methods.count { it.answersOneName() } == 1, "a tag doesn't answer exactly one name")
+    return ReblogStart(mutableOf(start), cast + 1, register)
+}
+
+private fun Instruction.typeRef(): String? = ((this as? ReferenceInstruction)?.reference as? TypeReference)?.type
+
+/** A public instance method that takes nothing and answers a String, other than `toString`, as `QuickTags.name` looks for. */
+private fun Method.answersOneName(): Boolean = !isStatic() && AccessFlags.PUBLIC.isSet(accessFlags) && parameterTypes.isEmpty() &&
     returnType == "Ljava/lang/String;" && name != "toString"
 
 private fun Field.isStaticField(): Boolean = AccessFlags.STATIC.isSet(accessFlags)

@@ -106,6 +106,7 @@ final class Sketches {
         toggle(Settings.FOOTER_BUTTONS_RIGHT, Sketches::footerButtonsRight);
         toggle(Settings.QUICK_TAGS, Sketches::quickTags);
         toggle(Settings.QUICK_TAGS_ASKER, Sketches::tagTheAsker);
+        toggle(Settings.QUICK_TAGS_REBLOG, Sketches::offerPostTags);
         // Interface: the bottom bar.
         toggle(Settings.HIDE_TUMBLR_TV, (p, on) -> hideTab(p, on, TV));
         toggle(Settings.HIDE_COMMUNITIES_TAB, (p, on) -> hideTab(p, on, COMMUNITIES));
@@ -670,6 +671,26 @@ final class Sketches {
         p.rect(x, at, x + 20, at + 9, 4.5f, p.block);
         p.rect(x + 23, at, Math.min(x + 43, WIDTH - 4), at + 9, 4.5f, p.block);
         at += 15;
+        for (int n = 0; at < TABS_TOP; n++, at += 11) p.rect(4, at, n % 2 == 0 ? 46 : 34, at + 3, 1.5f, p.line);
+        p.navigationBar();
+    }
+
+    /** The same screen in a reblog: the row of sets, then the post's own tags in a row under it, in the accent. */
+    private static void offerPostTags(Phone p, boolean on) {
+        p.statusBar();
+        float at = STATUS + 6;
+        p.rect(4, at, 30, at + 6, 3, p.soft);
+        p.rect(33, at + 2, 52, at + 4, 1, p.line);
+        at += 12;
+        p.rect(4, at, 24, at + 9, 4.5f, p.block);
+        p.rect(27, at, 47, at + 9, 4.5f, p.block);
+        at += 12;
+        if (on) {
+            p.rect(4, at, 20, at + 9, 4.5f, p.accent);
+            p.rect(23, at, 45, at + 9, 4.5f, p.accent);
+            at += 12;
+        }
+        at += 3;
         for (int n = 0; at < TABS_TOP; n++, at += 11) p.rect(4, at, n % 2 == 0 ? 46 : 34, at + 3, 1.5f, p.line);
         p.navigationBar();
     }

@@ -847,6 +847,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Tag the asker"),
                     L10n.t("When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing."),
                     SettingsIcons.POSTS);
+            patchToggle(posts, context, build, PatchFamily.QUICK_TAGS, Settings.QUICK_TAGS_REBLOG,
+                    L10n.t("Offer the post's tags"),
+                    L10n.t("When you reblog a post, its tags get a row of their own on the tag screen. Tap one to add it."),
+                    SettingsIcons.POSTS);
             if (build.contains(PatchFamily.QUICK_TAGS)) posts.addPreference(mark(wordListEditor.tagSetsRow(context), SettingsIcons.POSTS));
             patchToggle(posts, context, build, PatchFamily.SHARPER_IMAGES, Settings.SHARPER_IMAGES,
                     L10n.t("Sharper images"),

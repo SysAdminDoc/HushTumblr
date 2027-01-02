@@ -67,6 +67,7 @@ public class QuickTagsTest {
         PatchFamilyForTests.capabilities(null);
         Settings.QUICK_TAGS.resetToDefault();
         Settings.QUICK_TAGS_ASKER.resetToDefault();
+        Settings.QUICK_TAGS_REBLOG.resetToDefault();
         TextSettings.TAG_SETS.resetToDefault();
         HookStatus.clear();
     }
@@ -193,6 +194,47 @@ public class QuickTagsTest {
     public void withTheOptionOffTheAskerIsntOffered() {
         tumblr.openFor(new CanvasPostData(new AskWrapper("staff")));
         assertEquals(Arrays.asList("art", "cats", "Save these tags"), labels(tumblr.buttons()));
+    }
+
+    @Test
+    public void aReblogOffersThePostsTagsInARowOfTheirOwn() {
+        Settings.QUICK_TAGS_REBLOG.save(true);
+        tumblr.openToReblog(new QuickTagsForTests.TimelinePost("801", "birds", "my art", "one, two", "birds"));
+        assertEquals("a tag a comma would split isn't offered", Arrays.asList("#birds", "#my art"), labels(tumblr.postTags()));
+        assertEquals("the sets stay as they were", Arrays.asList("art", "cats", "Save these tags"), labels(tumblr.buttons()));
+        assertEquals(2, tumblr.screen.indexOfChild(tumblr.screen.findViewWithTag(QuickTags.POST_TAGS)));
+        assertEquals(3, tumblr.screen.indexOfChild(tumblr.suggestions));
+        assertTrue("nothing is added without a tap", tumblr.onPost().isEmpty());
+        tumblr.postTags().get(1).performClick();
+        assertEquals(Collections.singletonList("#my art"), tumblr.onPost());
+
+        // The screen got ready again keeps one row of each.
+        tumblr.open();
+        assertEquals(4, tumblr.screen.getChildCount());
+
+        // A post with no tags, one never picked to reblog and a new post get no extra row.
+        QuickTags.reblogging(new QuickTagsForTests.TimelinePost("802"));
+        for (Object post : new Object[] {CanvasPostData.reblogOf("802"), CanvasPostData.reblogOf("800"), new CanvasPostData()}) {
+            QuickTagsForTests other = new QuickTagsForTests(RuntimeEnvironment.getApplication());
+            other.openFor(post);
+            assertEquals(3, other.screen.getChildCount());
+        }
+
+        Settings.QUICK_TAGS.save(false);
+        tumblr.postTags().get(0).performClick();
+        assertEquals("the switch going off takes both rows away", 1, tumblr.onPost().size());
+        assertTrue(tumblr.postTags().isEmpty());
+        assertTrue(tumblr.buttons().isEmpty());
+    }
+
+    @Test
+    public void withTheOptionOffAPostsTagsArentOffered() {
+        tumblr.openToReblog(new QuickTagsForTests.TimelinePost("804", "birds"));
+        assertEquals(3, tumblr.screen.getChildCount());
+        // Turned on after the reblog was started, there is nothing kept to offer.
+        Settings.QUICK_TAGS_REBLOG.save(true);
+        tumblr.openFor(CanvasPostData.reblogOf("804"));
+        assertEquals(3, tumblr.screen.getChildCount());
     }
 
     @Test

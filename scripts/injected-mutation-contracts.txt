@@ -242,8 +242,9 @@ mutation|postTextStyle|plainPostText|Lapp/hushtumblr/extension/tumblr/ui/PlainPo
 mutation|readerNameText|readerName|Lapp/hushtumblr/extension/tumblr/ui/ReaderName;->factory(Landroid/text/Spannable$Factory;Ljava/lang/Object;)Landroid/text/Spannable$Factory;|Failed to parse color from
 # The tag screen's setup hands its box, suggestions and tags to the first hook first thing, and the
 # gap between its suggestions finds it. Its class's one method that takes the post hands itself and
-# the post to the second hook first thing, for an ask's asker.
-mutation|quickTagRow|quickTags|Lapp/hushtumblr/extension/tumblr/ui/QuickTags;->bind(Landroid/widget/EditText;Landroid/view/View;Landroid/view/ViewGroup;)V|advanced_post_options_tag_pill_space|Lapp/hushtumblr/extension/tumblr/ui/QuickTags;->post(Ljava/lang/Object;Ljava/lang/Object;)V
+# the post to the second hook first thing, for an ask's asker. The constructor that logs the post a
+# reblog is of hands that post to the third, for its tags.
+mutation|quickTagRow|quickTags|Lapp/hushtumblr/extension/tumblr/ui/QuickTags;->bind(Landroid/widget/EditText;Landroid/view/View;Landroid/view/ViewGroup;)V|advanced_post_options_tag_pill_space|Lapp/hushtumblr/extension/tumblr/ui/QuickTags;->post(Ljava/lang/Object;Ljava/lang/Object;)V|Reblogging post id: |Lapp/hushtumblr/extension/tumblr/ui/QuickTags;->reblogging(Ljava/lang/Object;)V
 # Explore's search bar and a blog's Follow item are each handed to their hook right after Tumblr's own
 # code keeps them. Then the two ids and the blog header whose menu builder keeps the item.
 mutation|darkControls|darkControls|Lapp/hushtumblr/extension/tumblr/ui/DarkControls;->exploreSearchBar(Landroid/view/View;)V|Lapp/hushtumblr/extension/tumblr/ui/DarkControls;->blogFollowButton(Landroid/view/MenuItem;)V|Lcom/tumblr/R$id;->search_bar|Lcom/tumblr/R$id;->action_follow|Lcom/tumblr/ui/fragment/BlogHeaderFragment;

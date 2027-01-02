@@ -666,6 +666,14 @@ Tag the asker	添加提问者标签
 When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.	回答提问时，快捷标签栏也会把提问者的博客名作为标签提供。匿名提问不会提供任何标签.
 # context: what a screen reader says for the asker's button on Tumblr's tag screen. %1$s is the asker's blog name.
 Tag the asker, %1$s	添加提问者标签：%1$s
+# context: a switch on the Posts page under Quick tags. The tags are the ones already on the post you're reblogging.
+Offer the post's tags	提供帖子的标签
+# context: the Offer the post's tags switch. The tag screen is where Tumblr asks for a reblog's tags.
+When you reblog a post, its tags get a row of their own on the tag screen. Tap one to add it.	转发帖子时，该帖子的标签会在标签页面单独显示一行。点按即可添加.
+# context: the label at the start of that row on Tumblr's tag screen. Keep it short. The reblogged post's tags follow it.
+From this post	来自此帖子
+# context: what a screen reader says for one of those tags. %1$s is the tag.
+Add the tag %1$s	添加标签“%1$s”
 # context: the row under Quick tags that opens the list of sets.
 Your tag sets	你的标签组
 # context: that row's summary with nothing in it.

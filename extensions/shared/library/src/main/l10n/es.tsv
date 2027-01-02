@@ -668,6 +668,14 @@ Tag the asker	Etiquetar a quien pregunta
 When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.	Cuando respondes una pregunta, la fila de Etiquetas rápidas también ofrece como etiqueta el nombre del blog de quien pregunta. Las preguntas anónimas no ofrecen nada.
 # context: what a screen reader says for the asker's button on Tumblr's tag screen. %1$s is the asker's blog name.
 Tag the asker, %1$s	Etiquetar a quien pregunta: %1$s
+# context: a switch on the Posts page under Quick tags. The tags are the ones already on the post you're reblogging.
+Offer the post's tags	Ofrecer las etiquetas de la publicación
+# context: the Offer the post's tags switch. The tag screen is where Tumblr asks for a reblog's tags.
+When you reblog a post, its tags get a row of their own on the tag screen. Tap one to add it.	Cuando reblogueas una publicación, sus etiquetas tienen una fila propia en la pantalla de etiquetas. Toca una para añadirla.
+# context: the label at the start of that row on Tumblr's tag screen. Keep it short. The reblogged post's tags follow it.
+From this post	De esta publicación
+# context: what a screen reader says for one of those tags. %1$s is the tag.
+Add the tag %1$s	Añadir la etiqueta %1$s
 # context: the row under Quick tags that opens the list of sets.
 Your tag sets	Tus grupos de etiquetas
 # context: that row's summary with nothing in it.

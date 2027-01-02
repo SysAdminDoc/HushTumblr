@@ -679,6 +679,14 @@ Tag the asker	Тег автора вопроса
 When you answer an ask, the Quick tags row also offers the asker's blog name as a tag. Anonymous asks offer nothing.	Когда вы отвечаете на вопрос, ряд «Быстрых тегов» также предлагает имя блога автора вопроса как тег. Для анонимных вопросов ничего не предлагается.
 # context: what a screen reader says for the asker's button on Tumblr's tag screen. %1$s is the asker's blog name.
 Tag the asker, %1$s	Добавить тег автора вопроса, %1$s
+# context: a switch on the Posts page under Quick tags. The tags are the ones already on the post you're reblogging.
+Offer the post's tags	Предлагать теги поста
+# context: the Offer the post's tags switch. The tag screen is where Tumblr asks for a reblog's tags.
+When you reblog a post, its tags get a row of their own on the tag screen. Tap one to add it.	Когда вы делаете реблог, теги исходного поста получают свой ряд на экране тегов. Нажмите на тег, чтобы добавить его.
+# context: the label at the start of that row on Tumblr's tag screen. Keep it short. The reblogged post's tags follow it.
+From this post	Из этого поста
+# context: what a screen reader says for one of those tags. %1$s is the tag.
+Add the tag %1$s	Добавить тег %1$s
 # context: the row under Quick tags that opens the list of sets.
 Your tag sets	Ваши наборы тегов
 # context: that row's summary with nothing in it.

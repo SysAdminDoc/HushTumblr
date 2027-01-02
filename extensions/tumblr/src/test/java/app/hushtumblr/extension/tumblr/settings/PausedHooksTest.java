@@ -475,6 +475,8 @@ public class PausedHooksTest {
         probes.put(Settings.QUICK_TAGS, Collections.singletonList(QuickTagsForTests::theSetsAreOffered));
         // Answering a named blog's ask, its name joins the row.
         probes.put(Settings.QUICK_TAGS_ASKER, Collections.singletonList(() -> withSwitch(Settings.QUICK_TAGS, QuickTagsForTests::theAskerIsOffered)));
+        // A reblog's tag screen lists the tags of the post it's of.
+        probes.put(Settings.QUICK_TAGS_REBLOG, Collections.singletonList(() -> withSwitch(Settings.QUICK_TAGS, QuickTagsForTests::thePostsTagsAreOffered)));
         // A tall video opened full screen is fitted whole instead of filling the screen's height.
         probes.put(Settings.FIT_FULL_SCREEN_VIDEOS, Collections.singletonList(() -> !VideoFit.fillsHeight(true)));
         // A post opened full screen from a blog's posts goes on into that blog's page.
