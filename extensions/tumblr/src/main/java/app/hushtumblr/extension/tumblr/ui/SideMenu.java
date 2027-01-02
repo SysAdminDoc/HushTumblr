@@ -22,11 +22,12 @@ import app.hushtumblr.extension.tumblr.settings.Settings;
  * <p>Tumblr 47.3.0.110's new dashboard header has a menu button that opens a side drawer. One
  * method builds the drawer's rows into a list, one {@code List.add} per row, and the drawer lists
  * Explore, Communities, Activity, TumblrMart and Go Premium whatever the tab and TumblrMart
- * switches say. The patch swaps the {@code add} of each of those five rows for the matching hook
- * here, which adds the row unless the switch that hides that place elsewhere is on: Hide the
- * Explore tab, Hide the Communities tab, Hide the Notifications tab (the drawer calls it
- * Activity) and Hide the diamond and TumblrMart for the last two. A switch whose patch isn't in the
- * build leaves its row alone.
+ * switches say, and Saved for an account with Tumblr's Save feature. The patch swaps the
+ * {@code add} of each of those six rows for the matching hook here, which adds the row unless the
+ * switch that hides that place elsewhere is on: Hide the Explore tab, Hide the Save button, Hide
+ * the Communities tab, Hide the Notifications tab (the drawer calls it Activity) and Hide the
+ * diamond and TumblrMart for the last two. A switch whose patch isn't in the build leaves its row
+ * alone.
  *
  * <p>The rows are built with the header, so a change shows once Tumblr restarts. With Hide the
  * side menu on there's no drawer to build, and none of this is asked.
@@ -39,6 +40,11 @@ public final class SideMenu {
     /** Replaces the {@code add} of the drawer's Explore row. Never throws. */
     public static boolean explore(@Nullable List<Object> rows, @Nullable Object row) {
         return add(rows, row, PatchFamily.HIDE_EXPLORE_TAB, Settings.HIDE_EXPLORE_TAB);
+    }
+
+    /** Replaces the {@code add} of the drawer's Saved row, where Tumblr adds one. Never throws. */
+    public static boolean saved(@Nullable List<Object> rows, @Nullable Object row) {
+        return add(rows, row, PatchFamily.HIDE_SAVE_BUTTON, Settings.HIDE_SAVE_BUTTON);
     }
 
     /** Replaces the {@code add} of the drawer's Communities row. Never throws. */

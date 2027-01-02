@@ -23,7 +23,7 @@ import org.junit.Test
 import org.junit.experimental.categories.Category
 
 /**
- * The side menu's builder in each declared build. Explore, Communities, Activity, TumblrMart and Go
+ * The side menu's builder in each declared build. Explore, Saved, Communities, Activity, TumblrMart and Go
  * Premium each have their `List.add` swapped for their own hook, on the same list and row, while
  * Home, Messages, Inbox, You and Settings keep Tumblr's add and the rest of the method is unchanged.
  * The patch turns its switch and both targets on. The flag's claim is FlagPatchesFixtureTest's.
@@ -31,7 +31,7 @@ import org.junit.experimental.categories.Category
 @Category(FixtureTests::class)
 class HideSideMenuFixtureTest {
     @Test
-    fun `each declared build sends the five hidden places' rows through their hooks`() {
+    fun `each declared build sends the six hidden places' rows through their hooks`() {
         for (build in Fixtures.declaredBuilds()) {
             val classes = FixtureDex.classesWhere(build, { true }) { method ->
                 method.instructionList().any { it.fieldRef()?.let { f -> f.definingClass == CORE_STRINGS && f.name == SIDE_MENU_HOME } == true }
@@ -39,13 +39,13 @@ class HideSideMenuFixtureTest {
             val context = PatchContexts.of(ExtensionDex.classes() + classes)
             val sites = context.resolveSideMenuRows()
             assertEquals("${build.name}: the hooked rows, in Tumblr's order",
-                listOf(SIDE_MENU_EXPLORE_HOOK, SIDE_MENU_COMMUNITIES_HOOK, SIDE_MENU_ACTIVITY_HOOK, SIDE_MENU_TUMBLRMART_HOOK,
-                    SIDE_MENU_PREMIUM_HOOK), sites.map { it.hook })
+                listOf(SIDE_MENU_EXPLORE_HOOK, SIDE_MENU_SAVED_HOOK, SIDE_MENU_COMMUNITIES_HOOK, SIDE_MENU_ACTIVITY_HOOK,
+                    SIDE_MENU_TUMBLRMART_HOOK, SIDE_MENU_PREMIUM_HOOK), sites.map { it.hook })
             val method = sites.first().method
             val key = "${method.definingClass}->${method.name}"
             val before = method.instructionList()
             val adds = before.indices.filter { before[it].isAdd() }
-            assertEquals("$key: eleven rows, five of them hooked", 11, adds.size)
+            assertEquals("$key: eleven rows, six of them hooked", 11, adds.size)
 
             hideSideMenuPatch.execute(context)
 
@@ -63,7 +63,7 @@ class HideSideMenuFixtureTest {
                 assertEquals("$key@$at: Tumblr's own code", before[at].opcode, after[at].opcode)
                 assertEquals("$key@$at: Tumblr's own call", before[at].methodRef()?.toString(), after[at].methodRef()?.toString())
             }
-            assertEquals("$key: Home, Saved, Messages, Inbox, You and Settings keep Tumblr's add", 6, after.count { it.isAdd() })
+            assertEquals("$key: Home, Messages, Inbox, You and Settings keep Tumblr's add", 5, after.count { it.isAdd() })
             for (flag in listOf("hideSideMenu", "sideMenuFlags", "sideMenuRows")) {
                 val first = context.mutableClassDefBy(SETTINGS_STATUS).methods.single { it.name == flag }
                     .implementation!!.instructions.first()

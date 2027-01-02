@@ -310,7 +310,7 @@ public class DexDiff {
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
             Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 9), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("pictureReminder", 4), Map.entry("textScale", 4), Map.entry("recentsPreview", 2),
-            Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
+            Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 13),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
             Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 5), Map.entry("postTextSelection", 3),
@@ -6466,11 +6466,12 @@ public class DexDiff {
 
         /**
          * Hide the side menu's row hooks. The side menu's builder is the one no-argument instance
-         * method returning a List that reads Home's label (s5). Explore, Communities, Activity and
-         * TumblrMart (s6 to s9) each read their label and add the row made from it with the next
+         * method returning a List that reads Home's label (s6). Explore, Saved, Communities, Activity
+         * and TumblrMart (s7 to s11) each read their label and add the row made from it with the next
          * List.add; Go Premium is the last add, of the row a maker of the builder's own class hands
-         * back, and that maker reads s10. Each of those five adds becomes its hook (s0 to s4) in
-         * place, on the same list and row, and every other add stays Tumblr's.
+         * back, and that maker reads s12. Each of those six adds becomes its hook (s0 to s5) in
+         * place, on the same list and row, and every other add stays Tumblr's. The row an add takes
+         * was handed back or constructed by the instruction before it.
          */
         void sideMenuRows(Contract c) {
             List<String> s = c.strings;
@@ -6479,15 +6480,15 @@ public class DexDiff {
             for (ClassDef owner : clean.classes.values()) {
                 if (owner.getType().startsWith(OWN)) continue;
                 for (Method m : owner.getMethods()) if (m.getImplementation() != null && !isStatic(m) && descriptor(m).equals("()Ljava/util/List;")
-                        && instructions(m).stream().anyMatch(i -> i.getOpcode() == Opcode.SGET && names(field(i), s.get(5)))) builders.add(m);
+                        && instructions(m).stream().anyMatch(i -> i.getOpcode() == Opcode.SGET && names(field(i), s.get(6)))) builders.add(m);
             }
             Method old = unique(builders, "the side menu's builder");
             if (old == null) { capability(c.callee, false); return; }
             List<Instruction> was = instructions(old);
             List<Integer> adds = callSites(was, add);
             List<Integer> sites = new ArrayList<>();
-            for (int n = 0; n < 4; n++) {
-                String label = s.get(6 + n);
+            for (int n = 0; n < 5; n++) {
+                String label = s.get(7 + n);
                 int read = firstIndex(was, 0, i -> i.getOpcode() == Opcode.SGET && names(field(i), label));
                 int at = read < 0 ? -1 : adds.stream().filter(a -> a > read).findFirst().orElse(-1);
                 if (at < 0) fail("the side menu's builder " + old + " no longer adds a row made from " + label);
@@ -6499,24 +6500,27 @@ public class DexDiff {
             MethodReference maker = makerCall == Opcode.INVOKE_DIRECT || makerCall == Opcode.INVOKE_DIRECT_RANGE ? called(was.get(last - 2)) : null;
             Method made = maker != null && maker.getDefiningClass().equals(old.getDefiningClass()) ? clean.methods.get(maker.toString()) : null;
             boolean premium = made != null && made.getImplementation() != null
-                    && instructions(made).stream().anyMatch(i -> i.getOpcode() == Opcode.SGET && names(field(i), s.get(10)));
+                    && instructions(made).stream().anyMatch(i -> i.getOpcode() == Opcode.SGET && names(field(i), s.get(12)));
             if (!premium) fail("the side menu's builder " + old + " no longer adds its Go Premium row last");
             sites.add(premium ? last : -1);
             Method m = actual(old);
             boolean found = m != null && !sites.contains(-1);
-            for (int n = 0; n < 5 && found; n++) {
+            for (int n = 0; n < 6 && found; n++) {
                 List<Integer> hooked = calls(m, s.get(n), 1);
                 int at = sites.get(n);
                 Instruction before = was.get(at);
                 List<Integer> registers = arguments(before);
+                Instruction maker2 = get(was, at - 1);
+                boolean constructed = called(maker2) != null && called(maker2).getName().equals("<init>") && registers.size() == 2
+                        && arguments(maker2).get(0).equals(registers.get(1));
                 boolean shaped = hooked.size() == 1 && hooked.get(0) == at && registers.size() == 2
-                        && movesTo(get(was, at - 1), registers.get(1), Opcode.MOVE_RESULT_OBJECT)
+                        && (constructed || movesTo(maker2, registers.get(1), Opcode.MOVE_RESULT_OBJECT))
                         && arguments(instructions(m).get(at)).equals(registers);
                 if (!shaped) { fail(s.get(n) + " doesn't take over the add of its own row, on the same list and row, in " + m); found = false; break; }
                 vouch(m, at, registers);
                 edits.computeIfAbsent(m.toString(), k -> new FeatureEdits()).replacements.put(at, before);
             }
-            if (found && callSites(instructions(m), add).size() != adds.size() - 5) {
+            if (found && callSites(instructions(m), add).size() != adds.size() - 6) {
                 fail("the side menu's builder " + m + " lost a row Hide the side menu doesn't hook");
                 found = false;
             }

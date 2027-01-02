@@ -30,7 +30,7 @@ import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.PatchFamilyForTests;
 import app.hushtumblr.extension.tumblr.settings.Settings;
 
-/** Which of the side menu's rows Tumblr gets to add, by the tab and TumblrMart switches. */
+/** Which of the side menu's rows Tumblr gets to add, by the tab, Save button and TumblrMart switches. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30)
 public class SideMenuTest {
@@ -48,6 +48,7 @@ public class SideMenuTest {
         PatchFamilyForTests.inBuild(null);
         PatchFamilyForTests.capabilities(null);
         Settings.HIDE_EXPLORE_TAB.resetToDefault();
+        Settings.HIDE_SAVE_BUTTON.resetToDefault();
         Settings.HIDE_COMMUNITIES_TAB.resetToDefault();
         Settings.HIDE_NOTIFICATIONS_TAB.resetToDefault();
         Settings.HIDE_TUMBLRMART.resetToDefault();
@@ -57,37 +58,42 @@ public class SideMenuTest {
 
     @Test
     public void withEverySwitchOffTheMenuKeepsAllItsRows() {
-        assertEquals(Arrays.asList("Home", "Explore", "Communities", "Activity", "TumblrMart", "Go Premium"), build());
+        assertEquals(Arrays.asList("Home", "Explore", "Saved", "Communities", "Activity", "TumblrMart", "Go Premium"), build());
     }
 
     @Test
     public void eachSwitchTakesOutOnlyItsOwnRows() {
         Settings.HIDE_EXPLORE_TAB.save(true);
-        assertEquals(Arrays.asList("Home", "Communities", "Activity", "TumblrMart", "Go Premium"), build());
+        assertEquals(Arrays.asList("Home", "Saved", "Communities", "Activity", "TumblrMart", "Go Premium"), build());
         Settings.HIDE_EXPLORE_TAB.resetToDefault();
 
+        Settings.HIDE_SAVE_BUTTON.save(true);
+        assertEquals(Arrays.asList("Home", "Explore", "Communities", "Activity", "TumblrMart", "Go Premium"), build());
+        Settings.HIDE_SAVE_BUTTON.resetToDefault();
+
         Settings.HIDE_COMMUNITIES_TAB.save(true);
-        assertEquals(Arrays.asList("Home", "Explore", "Activity", "TumblrMart", "Go Premium"), build());
+        assertEquals(Arrays.asList("Home", "Explore", "Saved", "Activity", "TumblrMart", "Go Premium"), build());
         Settings.HIDE_COMMUNITIES_TAB.resetToDefault();
 
         Settings.HIDE_NOTIFICATIONS_TAB.save(true);
-        assertEquals(Arrays.asList("Home", "Explore", "Communities", "TumblrMart", "Go Premium"), build());
+        assertEquals(Arrays.asList("Home", "Explore", "Saved", "Communities", "TumblrMart", "Go Premium"), build());
         Settings.HIDE_NOTIFICATIONS_TAB.resetToDefault();
 
         Settings.HIDE_TUMBLRMART.save(true);
         assertEquals("TumblrMart and Go Premium go together",
-                Arrays.asList("Home", "Explore", "Communities", "Activity"), build());
+                Arrays.asList("Home", "Explore", "Saved", "Communities", "Activity"), build());
     }
 
     @Test
     public void everySwitchOnLeavesHomeAndCountsEachRow() {
         Settings.HIDE_EXPLORE_TAB.save(true);
+        Settings.HIDE_SAVE_BUTTON.save(true);
         Settings.HIDE_COMMUNITIES_TAB.save(true);
         Settings.HIDE_NOTIFICATIONS_TAB.save(true);
         Settings.HIDE_TUMBLRMART.save(true);
         assertEquals(Arrays.asList("Home"), build());
         String report = String.join("\n", HookStatus.report());
-        assertTrue(report, report.contains(SideMenu.ROW_LEFT_OUT + " 5"));
+        assertTrue(report, report.contains(SideMenu.ROW_LEFT_OUT + " 6"));
     }
 
     @Test
@@ -95,14 +101,18 @@ public class SideMenuTest {
         Settings.HIDE_EXPLORE_TAB.save(true);
         Settings.HIDE_TUMBLRMART.save(true);
         PatchFamilyForTests.inBuild(EnumSet.complementOf(EnumSet.of(PatchFamily.HIDE_EXPLORE_TAB)));
-        assertEquals(Arrays.asList("Home", "Explore", "Communities", "Activity"), build());
+        assertEquals(Arrays.asList("Home", "Explore", "Saved", "Communities", "Activity"), build());
+
+        Settings.HIDE_SAVE_BUTTON.save(true);
+        PatchFamilyForTests.inBuild(EnumSet.complementOf(EnumSet.of(PatchFamily.HIDE_SAVE_BUTTON)));
+        assertEquals(Arrays.asList("Home", "Saved", "Communities", "Activity"), build());
     }
 
     @Test
     public void pauseAColdStartOrABuildWithoutTheRowHookKeepTumblrsRows() {
         Settings.HIDE_EXPLORE_TAB.save(true);
         Settings.HIDE_TUMBLRMART.save(true);
-        List<String> all = Arrays.asList("Home", "Explore", "Communities", "Activity", "TumblrMart", "Go Premium");
+        List<String> all = Arrays.asList("Home", "Explore", "Saved", "Communities", "Activity", "TumblrMart", "Go Premium");
 
         PauseForTests.pause(HushTumblrPause.Reason.SWITCH);
         assertEquals("paused", all, build());
@@ -126,6 +136,7 @@ public class SideMenuTest {
         List<Object> rows = new ArrayList<>();
         rows.add("Home");
         SideMenu.explore(rows, "Explore");
+        SideMenu.saved(rows, "Saved");
         SideMenu.communities(rows, "Communities");
         SideMenu.activity(rows, "Activity");
         SideMenu.tumblrMart(rows, "TumblrMart");

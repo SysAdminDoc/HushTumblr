@@ -386,7 +386,7 @@ Takes the comment button out of the footer under posts.	Gönderilerin altındaki
 Hide the share button	Paylaş düğmesini gizle
 Takes the share button out of the footer under posts.	Gönderilerin altındaki paylaş düğmesini kaldırır.
 Hide the Save button	Kaydet düğmesini gizle
-Takes the Save button out of the footer under posts, when Tumblr shows one.	Tumblr gösterdiğinde gönderilerin altındaki kaydet düğmesini kaldırır.
+Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.	Tumblr gösterdiğinde, gönderilerin altındaki çubuktan Kaydet düğmesini ve yan menüden Kaydedilenler satırını kaldırır.
 # context: the bottom bar's unread badges, the small dots and numbers on the Dashboard, Communities and Notifications tabs, one switch per tab. Use Tumblr's own names for the tabs in your language.
 Hide unread dots	Okunmadı noktalarını gizle
 Hide the Dashboard count	Pano sayacını gizle

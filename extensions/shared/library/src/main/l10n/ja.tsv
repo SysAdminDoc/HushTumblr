@@ -384,7 +384,7 @@ Takes the comment button out of the footer under posts.	投稿の下のフッタ
 Hide the share button	共有ボタンを非表示
 Takes the share button out of the footer under posts.	投稿の下のフッターから、共有ボタンを取り除きます.
 Hide the Save button	保存ボタンを非表示
-Takes the Save button out of the footer under posts, when Tumblr shows one.	投稿の下のフッターにTumblrが保存ボタンを表示する場合、そのボタンを取り除きます.
+Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.	Tumblrが表示する場合に、投稿の下のフッターから保存ボタンを、サイドメニューから「保存済み」の項目を取り除きます.
 # context: the bottom bar's unread badges, the small dots and numbers on the Dashboard, Communities and Notifications tabs, one switch per tab. Use Tumblr's own names for the tabs in your language.
 Hide unread dots	未読バッジを非表示
 Hide the Dashboard count	ダッシュボードの未読数を非表示

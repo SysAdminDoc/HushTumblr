@@ -103,7 +103,7 @@ There are 95 patches.
 | `Hide the For you tab` | Takes For you out of the tabs at the top of your dashboard. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide the dashboard tab row` | Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide the Notifications tab` | Takes the Notifications button off the bottom bar. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
-| `Hide the Save button` | Takes the Save button out of the footer under posts in your dashboard and other feeds, when Tumblr shows one. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
+| `Hide the Save button` | Takes the Save button out of the footer under posts in your dashboard and other feeds, and the Saved row out of the side menu, when Tumblr shows them. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Hide the ad-free banner` | Hides the banner on your dashboard that asks you to pay for Ad-Free Browsing. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Hide the comment button` | Takes the comment button out of the footer under posts in your dashboard and other feeds. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Hide the diamond and TumblrMart` | Hides the Premium diamond and the TumblrMart button at the top of your dashboard, Explore and notifications. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |

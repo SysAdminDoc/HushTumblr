@@ -397,7 +397,7 @@ Takes the comment button out of the footer under posts.	Убирает кноп�
 Hide the share button	Скрывать кнопку «Поделиться»
 Takes the share button out of the footer under posts.	Убирает кнопку «Поделиться» с панели под постами.
 Hide the Save button	Скрывать кнопку «Сохранить»
-Takes the Save button out of the footer under posts, when Tumblr shows one.	Убирает кнопку «Сохранить» с панели под постами, если Tumblr её показывает.
+Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.	Убирает кнопку «Сохранить» с панели под постами и строку «Сохраненные» из бокового меню, если Tumblr их показывает.
 # context: the bottom bar's unread badges, the small dots and numbers on the Dashboard, Communities and Notifications tabs, one switch per tab. Use Tumblr's own names for the tabs in your language.
 Hide unread dots	Скрывать точки непрочитанного
 Hide the Dashboard count	Скрывать счётчик вкладки «Лента»

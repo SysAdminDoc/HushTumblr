@@ -26,6 +26,7 @@ import app.morphe.patches.tumblr.misc.extension.requireStatusMethod
 import app.morphe.patches.tumblr.misc.extension.tumblrExtensionPatch
 import app.morphe.patches.tumblr.misc.settings.EXTENSION_ROOT
 import app.morphe.patches.tumblr.misc.settings.settingsPatch
+import app.morphe.util.namedRegisters
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
@@ -37,6 +38,7 @@ private const val PATCH = "Hide the side menu"
 internal const val SIDE_MENU = "$EXTENSION_PACKAGE/ui/SideMenu;"
 private const val ROW_HOOK_SHAPE = "(Ljava/util/List;Ljava/lang/Object;)Z"
 internal const val SIDE_MENU_EXPLORE_HOOK = "$SIDE_MENU->explore$ROW_HOOK_SHAPE"
+internal const val SIDE_MENU_SAVED_HOOK = "$SIDE_MENU->saved$ROW_HOOK_SHAPE"
 internal const val SIDE_MENU_COMMUNITIES_HOOK = "$SIDE_MENU->communities$ROW_HOOK_SHAPE"
 internal const val SIDE_MENU_ACTIVITY_HOOK = "$SIDE_MENU->activity$ROW_HOOK_SHAPE"
 internal const val SIDE_MENU_TUMBLRMART_HOOK = "$SIDE_MENU->tumblrMart$ROW_HOOK_SHAPE"
@@ -57,6 +59,7 @@ internal const val SIDE_MENU_ACTIVITY_LABEL = "$APP_STRINGS->activity"
 /** The rows the builder makes in place, each by the label it reads, with the hook that adds it. */
 internal val SIDE_MENU_LABELED_ROWS = listOf(
     "$APP_STRINGS->explore" to SIDE_MENU_EXPLORE_HOOK,
+    "$CORE_STRINGS->side_nav_row_saved" to SIDE_MENU_SAVED_HOOK,
     SIDE_MENU_COMMUNITIES_LABEL to SIDE_MENU_COMMUNITIES_HOOK,
     SIDE_MENU_ACTIVITY_LABEL to SIDE_MENU_ACTIVITY_HOOK,
     "$APP_STRINGS->tumblrmart" to SIDE_MENU_TUMBLRMART_HOOK,
@@ -68,11 +71,12 @@ internal class SideMenuSite(val method: MutableMethod, val at: Int, val hook: St
 /**
  * Tumblr 47.3.0.110's new dashboard header comes with a menu button and a side drawer behind the
  * server flag SIDE_NAVIGATION_DRAWER. The drawer lists Explore, Communities, Activity, TumblrMart and
- * Go Premium whatever the tab and TumblrMart switches say (#26).
+ * Go Premium whatever the tab and TumblrMart switches say (#26). 47.7.0.108 lists Saved after Explore
+ * too, for an account Tumblr gives its Save feature.
  *
  * The flag goes in the extension's claim table, so the feature switch hook answers off while the
  * switch is on and the dashboard keeps its classic header. While the menu stays, its builder
- * (`g0k.a` in 47.4.1.100) adds each row with `List.add`; the adds of those five rows go through
+ * (`g0k.a` in 47.4.1.100) adds each row with `List.add`; the adds of those six rows go through
  * `SideMenu`, which leaves a row out when the switch that hides that place elsewhere is on.
  */
 @Suppress("unused")
@@ -102,7 +106,7 @@ val hideSideMenuPatch = bytecodePatch(
 }
 
 /**
- * The `List.add` of each hooked row in the side menu's builder, Explore, Communities, Activity,
+ * The `List.add` of each hooked row in the side menu's builder, Explore, Saved, Communities, Activity,
  * TumblrMart and Go Premium in that order, throwing when the builder is missing or doubled, or when
  * a row isn't added the way the hooks expect.
  *
@@ -159,12 +163,18 @@ internal fun BytecodePatchContext.sideMenuBuilder(patch: String): Pair<ClassDef,
     return builders.only(patch, "the method that builds the side menu's rows")
 }
 
-/** The add at [at], checked to hand the list the row made right before it. */
+/**
+ * The add at [at], checked to hand the list the row made right before it: what a maker hands back,
+ * or, for Saved in 47.7.0.108, a row whose own constructor ran last.
+ */
 private fun site(method: MutableMethod, body: List<Instruction>, at: Int, hook: String, where: String): SideMenuSite {
     val call = body[at] as FiveRegisterInstruction
     requireShape(PATCH, call.registerCount == 2, "$where's add at $at doesn't name a list and a row")
     val made = body[at - 1]
-    requireShape(PATCH, made.opcode == Opcode.MOVE_RESULT_OBJECT && (made as OneRegisterInstruction).registerA == call.registerD,
+    val handedBack = made.opcode == Opcode.MOVE_RESULT_OBJECT && (made as OneRegisterInstruction).registerA == call.registerD
+    val constructed = made.opcode in setOf(Opcode.INVOKE_DIRECT, Opcode.INVOKE_DIRECT_RANGE) &&
+        made.methodRef()?.name == "<init>" && made.namedRegisters().firstOrNull() == call.registerD
+    requireShape(PATCH, handedBack || constructed,
         "$where's add at $at isn't handed the row made right before it")
     requireShape(PATCH, call.registerC <= 15 && call.registerD <= 15, "$where's add at $at names a register the hook call can't")
     return SideMenuSite(method, at, hook, call.registerC, call.registerD)

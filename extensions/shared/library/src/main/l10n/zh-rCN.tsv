@@ -384,7 +384,7 @@ Takes the comment button out of the footer under posts.	移除帖子底部的“
 Hide the share button	隐藏“分享”按钮
 Takes the share button out of the footer under posts.	移除帖子底部的“分享”按钮.
 Hide the Save button	隐藏“保存”按钮
-Takes the Save button out of the footer under posts, when Tumblr shows one.	当 Tumblr 显示“保存”按钮时，将其从帖子底部移除.
+Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.	在 Tumblr 显示时，从帖子底部栏移除“保存”按钮，并从侧边菜单移除“已保存”一行.
 # context: the bottom bar's unread badges, the small dots and numbers on the Dashboard, Communities and Notifications tabs, one switch per tab. Use Tumblr's own names for the tabs in your language.
 Hide unread dots	隐藏未读圆点
 Hide the Dashboard count	隐藏“首页”计数

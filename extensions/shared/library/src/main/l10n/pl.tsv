@@ -395,7 +395,7 @@ Takes the comment button out of the footer under posts.	Usuwa przycisk komentarz
 Hide the share button	Ukryj przycisk udostępniania
 Takes the share button out of the footer under posts.	Usuwa przycisk udostępniania z paska pod postami.
 Hide the Save button	Ukryj przycisk Zapisz
-Takes the Save button out of the footer under posts, when Tumblr shows one.	Usuwa przycisk Zapisz z paska pod postami, jeśli Tumblr go pokazuje.
+Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.	Usuwa przycisk Zapisz z paska pod postami i wiersz Zapisane z menu bocznego, jeśli Tumblr je pokazuje.
 # context: the bottom bar's unread badges, the small dots and numbers on the Dashboard, Communities and Notifications tabs, one switch per tab. Use Tumblr's own names for the tabs in your language.
 Hide unread dots	Ukryj kropki nieprzeczytanych
 Hide the Dashboard count	Ukryj licznik karty Kokpit

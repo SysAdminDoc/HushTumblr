@@ -383,7 +383,7 @@ Takes the comment button out of the footer under posts.	Tira o botão de comenta
 Hide the share button	Ocultar o botão de compartilhar
 Takes the share button out of the footer under posts.	Tira o botão de compartilhar do rodapé dos posts.
 Hide the Save button	Ocultar o botão de salvar
-Takes the Save button out of the footer under posts, when Tumblr shows one.	Tira o botão de salvar do rodapé dos posts, quando o Tumblr mostra um.
+Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.	Tira o botão de salvar do rodapé dos posts e a linha Posts salvos do menu lateral, quando o Tumblr os mostra.
 # context: the bottom bar's unread badges, the small dots and numbers on the Dashboard, Communities and Notifications tabs, one switch per tab. Use Tumblr's own names for the tabs in your language.
 Hide unread dots	Ocultar os pontos de não lidos
 Hide the Dashboard count	Ocultar a contagem do Painel

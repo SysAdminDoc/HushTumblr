@@ -35,8 +35,9 @@ internal const val HIDE_SAVE_HOOK = "$POST_FOOTER->hideSaveButton()Z"
 @Suppress("unused")
 val hideSaveButtonPatch = bytecodePatch(
     name = PATCH,
-    description = "Takes the Save button out of the footer under posts in your dashboard and other feeds, when" +
-        " Tumblr shows one. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
+    description = "Takes the Save button out of the footer under posts in your dashboard and other feeds, and the" +
+        " Saved row out of the side menu, when Tumblr shows them. Starts off. Turn it on in Tumblr settings >" +
+        " HushTumblr > Posts.",
     default = true,
 ) {
     category("Posts")

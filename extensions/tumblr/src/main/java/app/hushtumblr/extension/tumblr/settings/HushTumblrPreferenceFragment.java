@@ -936,7 +936,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                         + "posts."), SettingsIcons.BLOCK);
             patchToggle(posts, context, build, PatchFamily.HIDE_SAVE_BUTTON, Settings.HIDE_SAVE_BUTTON,
                     L10n.t("Hide the Save button"), L10n.t("Takes the Save button out of the footer under posts, "
-                        + "when Tumblr shows one."), SettingsIcons.BLOCK);
+                        + "and the Saved row out of the side menu, when Tumblr shows them."), SettingsIcons.BLOCK);
             patchToggle(posts, context, build, PatchFamily.FOOTER_BUTTONS_RIGHT, Settings.FOOTER_BUTTONS_RIGHT,
                     L10n.t("Footer buttons on the right"), L10n.t("Groups the reply, reblog and like buttons together "
                         + "at the right of the footer under posts, the way older Tumblr versions did, instead of "

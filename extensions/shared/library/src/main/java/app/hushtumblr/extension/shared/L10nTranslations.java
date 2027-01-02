@@ -757,7 +757,7 @@ public final class L10nTranslations {
         keys[582] = "Takes the Join button out of the header of community posts in your feeds.";
         keys[583] = "Takes the More posts like this grid out from under a post you open, along with its heading.";
         keys[584] = "Takes the Notifications button off the bottom bar.";
-        keys[585] = "Takes the Save button out of the footer under posts, when Tumblr shows one.";
+        keys[585] = "Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.";
         keys[586] = "Takes the Search Tumblr text off Explore's search bar and leaves the icon.";
         keys[587] = "Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.";
         keys[588] = "Takes the blogs Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.";
@@ -2110,8 +2110,8 @@ public final class L10nTranslations {
                 + "Entfernt das Raster \u201eMehr Beitr\u00e4ge wie dieser\u201c samt \u00dcberschrift unter einem Beitrag, den du \u00f6ffnest.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "Entfernt die Schaltfl\u00e4che Benachrichtigungen aus der unteren Leiste.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "Nimmt den Speichern-Button aus der Leiste unter Beitr\u00e4gen, wenn Tumblr einen zeigt.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "Nimmt den Speichern-Button aus der Leiste unter Beitr\u00e4gen und die Zeile \u201eGespeichert\u201c aus dem Seitenmen\u00fc, wenn Tumblr sie zeigt.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "Entfernt den Text \u201eTumblr durchsuchen\u201c aus der Suchleiste in Entdecken und l\u00e4sst das Symbol stehen.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -3641,8 +3641,8 @@ public final class L10nTranslations {
                 + "Quita la cuadr\u00edcula M\u00e1s publicaciones como esta, con su t\u00edtulo, de debajo de una publicaci\u00f3n que abres.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "Quita el bot\u00f3n de Notificaciones de la barra inferior.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "Quita el bot\u00f3n Guardar del pie de las publicaciones, cuando Tumblr lo muestra.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "Quita el bot\u00f3n Guardar del pie de las publicaciones y la fila Guardadas del men\u00fa lateral, cuando Tumblr los muestra.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "Quita el texto Buscar en Tumblr de la barra de b\u00fasqueda de Explorar y deja el icono.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -5172,8 +5172,8 @@ public final class L10nTranslations {
                 + "Retire la grille de billets similaires sous un billet que vous ouvrez, avec son titre.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "Retire le bouton Notifications de la barre du bas.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "Retire le bouton Enregistrer de la barre sous les billets, quand Tumblr en affiche un.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "Retire le bouton Enregistrer de la barre sous les billets et la ligne Conserv\u00e9s du menu lat\u00e9ral, quand Tumblr les affiche.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "Retire le texte \u00ab Chercher sur Tumblr \u00bb de la barre de recherche d'Explorer et laisse l'ic\u00f4ne.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -6703,8 +6703,8 @@ public final class L10nTranslations {
                 + "Menghapus kisi Postingan lain seperti ini beserta judulnya dari bawah postingan yang kamu buka.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "Menghapus tombol Notifikasi dari bilah bawah.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "Menghapus tombol simpan dari bagian bawah postingan, saat Tumblr menampilkannya.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "Menghapus tombol simpan dari bagian bawah postingan dan baris Saved dari menu samping, saat Tumblr menampilkannya.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "Menghapus teks Cari Tumblr dari bilah pencarian Jelajahi dan menyisakan ikonnya.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -8234,8 +8234,8 @@ public final class L10nTranslations {
                 + "\u958b\u3044\u305f\u6295\u7a3f\u306e\u4e0b\u306b\u4e26\u3076\u95a2\u9023\u6295\u7a3f\u3092\u3001\u898b\u51fa\u3057\u3054\u3068\u53d6\u308a\u9664\u304d\u307e\u3059.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "\u4e0b\u90e8\u30d0\u30fc\u304b\u3089\u3001\u901a\u77e5\u30dc\u30bf\u30f3\u3092\u53d6\u308a\u9664\u304d\u307e\u3059.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "\u6295\u7a3f\u306e\u4e0b\u306e\u30d5\u30c3\u30bf\u30fc\u306bTumblr\u304c\u4fdd\u5b58\u30dc\u30bf\u30f3\u3092\u8868\u793a\u3059\u308b\u5834\u5408\u3001\u305d\u306e\u30dc\u30bf\u30f3\u3092\u53d6\u308a\u9664\u304d\u307e\u3059.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "Tumblr\u304c\u8868\u793a\u3059\u308b\u5834\u5408\u306b\u3001\u6295\u7a3f\u306e\u4e0b\u306e\u30d5\u30c3\u30bf\u30fc\u304b\u3089\u4fdd\u5b58\u30dc\u30bf\u30f3\u3092\u3001\u30b5\u30a4\u30c9\u30e1\u30cb\u30e5\u30fc\u304b\u3089\u300c\u4fdd\u5b58\u6e08\u307f\u300d\u306e\u9805\u76ee\u3092\u53d6\u308a\u9664\u304d\u307e\u3059.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "\u300c\u63a2\u7d22\u300d\u306e\u691c\u7d22\u30d0\u30fc\u304b\u3089\u300cTumblr\u3092\u691c\u7d22\u300d\u306e\u6587\u5b57\u3092\u53d6\u308a\u9664\u304d\u3001\u30a2\u30a4\u30b3\u30f3\u3060\u3051\u3092\u6b8b\u3057\u307e\u3059.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -8533,11 +8533,11 @@ public final class L10nTranslations {
                 // With Dim seen posts on, a refresh leaves them out. Posts still there from your last visit stay dimmed until you refresh.
                 + "\u300c\u65e2\u8aad\u306e\u6295\u7a3f\u3092\u8584\u304f\u8868\u793a\u300d\u304c\u30aa\u30f3\u306e\u3068\u304d\u3001\u66f4\u65b0\u3059\u308b\u3068\u65e2\u8aad\u306e\u6295\u7a3f\u304c\u8868\u793a\u3055\u308c\u306a\u304f\u306a\u308a\u307e\u3059\u3002\u524d\u56de\u304b\u3089\u6b8b\u3063\u3066\u3044\u308b\u6295\u7a3f\u306f\u3001\u66f4\u65b0\u3059\u308b\u307e\u3067\u8584\u304f\u8868\u793a\u3055\u308c\u307e\u3059.\037"
                 // With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.
-                + "\u300c\u30ea\u30d6\u30ed\u30b0\u6e08\u307f\u306e\u6295\u7a3f\u306b\u5370\u3092\u3064\u3051\u308b\u300d\u304c\u30aa\u30f3\u306e\u3068\u304d\u3001\u6b21\u306b\u8aad\u307f\u8fbc\u3093\u3060\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u306b\u306f\u8868\u793a\u3055\u308c\u307e\u305b\u3093\u3002\u81ea\u5206\u306e\u6295\u7a3f\u3068\u30ea\u30d6\u30ed\u30b0\u306f\u305d\u306e\u307e\u307e\u8868\u793a\u3055\u308c\u307e\u3059.\037"
+                + "\u300c\u30ea\u30d6\u30ed\u30b0\u6e08\u307f\u306e\u6295\u7a3f\u306b\u5370\u3092\u3064\u3051\u308b\u300d\u304c\u30aa\u30f3\u306e\u3068\u304d\u3001\u6b21\u306b\u8aad\u307f\u8fbc\u3093\u3060\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u306b\u306f\u8868\u793a\u3055\u308c\u307e\u305b\u3093\u3002\u81ea\u5206\u306e\u6295\u7a3f\u3068\u30ea\u30d6\u30ed\u30b0\u306f\u305d\u306e\u307e\u307e\u8868\u793a\u3055\u308c\u307e\u3059.\037",
                 // Words saved
-                + "\u30ef\u30fc\u30c9\u3092\u4fdd\u5b58\u3057\u307e\u3057\u305f\037",
+                "\u30ef\u30fc\u30c9\u3092\u4fdd\u5b58\u3057\u307e\u3057\u305f\037"
                 // Words to hide
-                "\u975e\u8868\u793a\u306b\u3059\u308b\u30ef\u30fc\u30c9\037"
+                + "\u975e\u8868\u793a\u306b\u3059\u308b\u30ef\u30fc\u30c9\037"
                 // Y/N shows as %1$s
                 + "Y/N\u3092%1$s\u3068\u3057\u3066\u8868\u793a\037"
                 // Y/N, y/n and (Y/N) standing alone in post text show as this name. Leave it empty to turn it off.
@@ -9765,8 +9765,8 @@ public final class L10nTranslations {
                 + "\ud3ec\uc2a4\ud2b8\ub97c \uc5f4\uc5c8\uc744 \ub54c \uc544\ub798\uc5d0 \ub098\uc624\ub294 \ube44\uc2b7\ud55c \ud3ec\uc2a4\ud2b8 \ubaa9\ub85d\uc744 \uc81c\ubaa9\uacfc \ud568\uaed8 \uc228\uaca8\uc694.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "\ud558\ub2e8 \ubc14\uc5d0\uc11c \uc54c\ub9bc \ubc84\ud2bc\uc744 \ube7c\uc694.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "\ud3ec\uc2a4\ud2b8 \uc544\ub798 \ud478\ud130\uc5d0 Tumblr\uac00 \uc800\uc7a5 \ubc84\ud2bc\uc744 \ud45c\uc2dc\ud558\uba74 \uadf8 \ubc84\ud2bc\uc744 \uc228\uaca8\uc694.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "Tumblr\uac00 \ud45c\uc2dc\ud558\ub294 \uacbd\uc6b0 \ud3ec\uc2a4\ud2b8 \uc544\ub798 \ud478\ud130\uc758 \uc800\uc7a5 \ubc84\ud2bc\uacfc \uc0ac\uc774\ub4dc \uba54\ub274\uc758 \uc800\uc7a5\ub428 \ud56d\ubaa9\uc744 \uc228\uaca8\uc694.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "\u2018\ub458\ub7ec\ubcf4\uae30\u2019\uc758 \uac80\uc0c9\ucc3d\uc5d0\uc11c \u2018Tumblr \uac80\uc0c9\u2019 \ubb38\uad6c\ub97c \ube7c\uace0 \uc544\uc774\ucf58\ub9cc \ub0a8\uaca8\uc694.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -11296,8 +11296,8 @@ public final class L10nTranslations {
                 + "Usuwa siatk\u0119 podobnych post\u00f3w pod otwartym postem, razem z jej nag\u0142\u00f3wkiem.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "Usuwa przycisk Powiadomienia z dolnego paska.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "Usuwa przycisk Zapisz z paska pod postami, je\u015bli Tumblr go pokazuje.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "Usuwa przycisk Zapisz z paska pod postami i wiersz Zapisane z menu bocznego, je\u015bli Tumblr je pokazuje.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "Usuwa napis \u201eSzukaj na Tumblrze\u201d z paska wyszukiwania na karcie Odkrywaj i zostawia ikon\u0119.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -12827,8 +12827,8 @@ public final class L10nTranslations {
                 + "Tira a grade Mais posts como este, com o t\u00edtulo, de baixo de um post que voc\u00ea abre.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "Tira o bot\u00e3o de Notifica\u00e7\u00f5es da barra de baixo.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "Tira o bot\u00e3o de salvar do rodap\u00e9 dos posts, quando o Tumblr mostra um.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "Tira o bot\u00e3o de salvar do rodap\u00e9 dos posts e a linha Posts salvos do menu lateral, quando o Tumblr os mostra.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "Tira o texto Buscar no Tumblr da barra de busca do Explorar e deixa o \u00edcone.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -14358,8 +14358,8 @@ public final class L10nTranslations {
                 + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u0441\u0435\u0442\u043a\u0443 \u00ab\u0411\u043e\u043b\u044c\u0448\u0435 \u043f\u043e\u0445\u043e\u0436\u0438\u0445 \u043f\u043e\u0441\u0442\u043e\u0432\u00bb \u0432\u043c\u0435\u0441\u0442\u0435 \u0441 \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u043e\u043c \u0438\u0437-\u043f\u043e\u0434 \u043e\u0442\u043a\u0440\u044b\u0442\u043e\u0433\u043e \u043f\u043e\u0441\u0442\u0430.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u0441 \u043d\u0438\u0436\u043d\u0435\u0439 \u043f\u0430\u043d\u0435\u043b\u0438 \u043a\u043d\u043e\u043f\u043a\u0443 \u00ab\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f\u00bb.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u043a\u043d\u043e\u043f\u043a\u0443 \u00ab\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c\u00bb \u0441 \u043f\u0430\u043d\u0435\u043b\u0438 \u043f\u043e\u0434 \u043f\u043e\u0441\u0442\u0430\u043c\u0438, \u0435\u0441\u043b\u0438 Tumblr \u0435\u0451 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u043a\u043d\u043e\u043f\u043a\u0443 \u00ab\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c\u00bb \u0441 \u043f\u0430\u043d\u0435\u043b\u0438 \u043f\u043e\u0434 \u043f\u043e\u0441\u0442\u0430\u043c\u0438 \u0438 \u0441\u0442\u0440\u043e\u043a\u0443 \u00ab\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043d\u044b\u0435\u00bb \u0438\u0437 \u0431\u043e\u043a\u043e\u0432\u043e\u0433\u043e \u043c\u0435\u043d\u044e, \u0435\u0441\u043b\u0438 Tumblr \u0438\u0445 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u0442\u0435\u043a\u0441\u0442 \u00ab\u041f\u043e\u0438\u0441\u043a \u0432 Tumblr\u00bb \u0438\u0437 \u0441\u0442\u0440\u043e\u043a\u0438 \u043f\u043e\u0438\u0441\u043a\u0430 \u0432 \u00ab\u041e\u0431\u0437\u043e\u0440\u0435\u00bb, \u043e\u0441\u0442\u0430\u0432\u043b\u044f\u044f \u0437\u043d\u0430\u0447\u043e\u043a.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -15889,8 +15889,8 @@ public final class L10nTranslations {
                 + "A\u00e7t\u0131\u011f\u0131n bir g\u00f6nderinin alt\u0131ndaki Buna benzer di\u011fer g\u00f6nderiler \u0131zgaras\u0131n\u0131 ba\u015fl\u0131\u011f\u0131yla birlikte kald\u0131r\u0131r.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "Bildirimler d\u00fc\u011fmesini alt \u00e7ubuktan kald\u0131r\u0131r.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "Tumblr g\u00f6sterdi\u011finde g\u00f6nderilerin alt\u0131ndaki kaydet d\u00fc\u011fmesini kald\u0131r\u0131r.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "Tumblr g\u00f6sterdi\u011finde, g\u00f6nderilerin alt\u0131ndaki \u00e7ubuktan Kaydet d\u00fc\u011fmesini ve yan men\u00fcden Kaydedilenler sat\u0131r\u0131n\u0131 kald\u0131r\u0131r.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "Ke\u015ffet'in arama \u00e7ubu\u011fundan Tumblr'da ara yaz\u0131s\u0131n\u0131 kald\u0131r\u0131r ve simgeyi b\u0131rak\u0131r.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.
@@ -17420,8 +17420,8 @@ public final class L10nTranslations {
                 + "\u79fb\u9664\u4f60\u6253\u5f00\u7684\u5e16\u5b50\u4e0b\u65b9\u7684\u201c\u66f4\u591a\u7c7b\u4f3c\u5e16\u5b50\u201d\u7f51\u683c\u53ca\u5176\u6807\u9898.\037"
                 // Takes the Notifications button off the bottom bar.
                 + "\u4ece\u5e95\u90e8\u680f\u79fb\u9664\u201c\u901a\u77e5\u201d\u6309\u94ae.\037"
-                // Takes the Save button out of the footer under posts, when Tumblr shows one.
-                + "\u5f53 Tumblr \u663e\u793a\u201c\u4fdd\u5b58\u201d\u6309\u94ae\u65f6\uff0c\u5c06\u5176\u4ece\u5e16\u5b50\u5e95\u90e8\u79fb\u9664.\037"
+                // Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.
+                + "\u5728 Tumblr \u663e\u793a\u65f6\uff0c\u4ece\u5e16\u5b50\u5e95\u90e8\u680f\u79fb\u9664\u201c\u4fdd\u5b58\u201d\u6309\u94ae\uff0c\u5e76\u4ece\u4fa7\u8fb9\u83dc\u5355\u79fb\u9664\u201c\u5df2\u4fdd\u5b58\u201d\u4e00\u884c.\037"
                 // Takes the Search Tumblr text off Explore's search bar and leaves the icon.
                 + "\u79fb\u9664\u201c\u53d1\u73b0\u201d\u9875\u641c\u7d22\u680f\u4e0a\u7684\u201c\u641c\u7d22 Tumblr\u201d\u6587\u5b57\uff0c\u53ea\u4fdd\u7559\u56fe\u6807.\037"
                 // Takes the Tumblr TV tab out of the bottom bar, and keeps sign-up from sending you there.

@@ -384,7 +384,7 @@ Takes the comment button out of the footer under posts.	포스트 아래 푸터�
 Hide the share button	공유 버튼 숨기기
 Takes the share button out of the footer under posts.	포스트 아래 푸터에서 공유 버튼을 숨겨요.
 Hide the Save button	저장 버튼 숨기기
-Takes the Save button out of the footer under posts, when Tumblr shows one.	포스트 아래 푸터에 Tumblr가 저장 버튼을 표시하면 그 버튼을 숨겨요.
+Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.	Tumblr가 표시하는 경우 포스트 아래 푸터의 저장 버튼과 사이드 메뉴의 저장됨 항목을 숨겨요.
 # context: the bottom bar's unread badges, the small dots and numbers on the Dashboard, Communities and Notifications tabs, one switch per tab. Use Tumblr's own names for the tabs in your language.
 Hide unread dots	안 읽음 표시 숨기기
 Hide the Dashboard count	대시보드의 안 읽은 개수 숨기기

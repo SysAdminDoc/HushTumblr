@@ -386,7 +386,7 @@ Takes the comment button out of the footer under posts.	Nimmt den Kommentar-Butt
 Hide the share button	Teilen-Button ausblenden
 Takes the share button out of the footer under posts.	Nimmt den Teilen-Button aus der Leiste unter Beiträgen.
 Hide the Save button	Speichern-Button ausblenden
-Takes the Save button out of the footer under posts, when Tumblr shows one.	Nimmt den Speichern-Button aus der Leiste unter Beiträgen, wenn Tumblr einen zeigt.
+Takes the Save button out of the footer under posts, and the Saved row out of the side menu, when Tumblr shows them.	Nimmt den Speichern-Button aus der Leiste unter Beiträgen und die Zeile „Gespeichert“ aus dem Seitenmenü, wenn Tumblr sie zeigt.
 # context: the bottom bar's unread badges, the small dots and numbers on the Dashboard, Communities and Notifications tabs, one switch per tab. Use Tumblr's own names for the tabs in your language.
 Hide unread dots	Ungelesen-Punkte ausblenden
 Hide the Dashboard count	Dashboard-Zähler ausblenden
