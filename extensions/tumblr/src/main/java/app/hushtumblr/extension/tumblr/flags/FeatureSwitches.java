@@ -87,7 +87,10 @@ public final class FeatureSwitches {
         // check. The two triggers only end their routes into the manager earlier:
         // INTERSTITIAL_ADS_BLOG_OPENING_TRIGGERS the one a blog opened from notifications, messages
         // and notes takes (crb.o), INTERSTITIAL_ADS_POST_OPEN_TRIGGER the one a post opened from
-        // notifications, notes and the post route sxg.a takes (crb.p). Two interstitial flags stay
+        // notifications, notes and the post route sxg.a takes (crb.p). The third route, from a blog's
+        // name on a post (crb.n), has no flag of its own and ends at the same check. Nothing else in
+        // 47.7.0.108 starts a full-screen ad: Google's app-open ad is only reached from its ad
+        // inspector, and its rewarded ad from a button you press. Two interstitial flags stay
         // Tumblr's, and both are read only past the manager's check: CAP_ON_PRESENTATION (crb.m,
         // after an ad has been shown) and CLIENT_COOLDOWN (orb.a, asked by crb.m and by the
         // preloader arb.c, whose load wt.z tests the Nimbus flag again through iu.k's q59

@@ -186,6 +186,34 @@ class FlagPatchesFixtureTest {
         }
     }
 
+    /**
+     * Tumblr starts every full-screen ad of its own from one call in that show method, past the flag's
+     * test, so a route added later (the one from a blog's name on a post has no flag of its own) still
+     * ends there.
+     */
+    @Test
+    fun `One method behind Hide ads' flag starts every full-screen ad`() {
+        for (build in Fixtures.declaredBuilds()) {
+            val manager = FixtureDex.methodsWhere(build, { true }) { "Interstitial Ad - Skipping: flag off" in it.strings() }
+                .single()
+            val body = manager.instructionList()
+            val skipped = body.indexOfFirst { it.stringRef() == "Interstitial Ad - Skipping: flag off" }
+            val shows = body.withIndex().filter { (_, instruction) ->
+                instruction.opcode == Opcode.INVOKE_INTERFACE && instruction.methodRef()?.let {
+                    it.returnType == "V" && it.parameterTypes.firstOrNull()?.toString() == "Landroid/app/Activity;"
+                } == true
+            }
+            assertEquals("${build.name}: calls that show an ad", 1, shows.size)
+            assertTrue("${build.name}: the ad is shown before the flag's test", shows.single().index > skipped)
+            val show = shows.single().value.methodRef()
+            val callers = FixtureDex.methodsWhere(build, { true }) { method ->
+                method.instructionList().any { it.methodRef() == show }
+            }
+            assertEquals("${build.name}: methods that show a full-screen ad",
+                listOf("${manager.definingClass}->${manager.name}"), callers.map { "${it.definingClass}->${it.name}" })
+        }
+    }
+
     private val returnOpcodes = setOf(Opcode.RETURN_VOID, Opcode.RETURN, Opcode.RETURN_WIDE, Opcode.RETURN_OBJECT)
 
     /** The index of the instruction the branch at [index] lands on. */
