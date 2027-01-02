@@ -854,7 +854,7 @@ Hide the For you tab	「あなたへのオススメ」タブを非表示
 Takes For you out of the tabs at the top of your dashboard.	ダッシュボード上部のタブから「あなたへのオススメ」を取り除きます.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.
 Hide the dashboard tab row	ダッシュボードのタブの列を非表示
-Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.	ダッシュボードの上部からタブの列を取り除きます。横にスワイプすれば、これまでどおりタブを切り替えられます.
+Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.	ダッシュボードの上部からタブの列を取り除きます。Tumblr自体の設定でオフにしていなければ、横にスワイプしてこれまでどおりタブを切り替えられます.
 Hide the HushTumblr shortcut	HushTumblrのショートカットを非表示
 Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Tumblrのアイコンを長押ししたときに開くメニューから、HushTumblrの設定を取り除きます。この画面は、Tumblrのロゴ、ホームタブ、Tumblrの設定からも開けます.
 Hide people shortcuts	ユーザーのショートカットを非表示

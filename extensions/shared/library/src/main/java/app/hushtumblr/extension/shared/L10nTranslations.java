@@ -750,7 +750,7 @@ public final class L10nTranslations {
         keys[575] = "Takes the posts you've already liked out of your dashboard. Your likes and the rest of Tumblr still show them.";
         keys[576] = "Takes the reblog button out of the footer under posts.";
         keys[577] = "Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.";
-        keys[578] = "Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.";
+        keys[578] = "Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.";
         keys[579] = "Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?";
         keys[580] = "Takes the share button out of the footer under posts.";
         keys[581] = "Takes the tags Tumblr suggests you follow, and their headings, out of your dashboard and other feeds.";
@@ -2071,8 +2071,8 @@ public final class L10nTranslations {
                 + "Nimmt den Reblog-Button aus der Leiste unter Beitr\u00e4gen.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "Entfernt die Reblogs, die du gemacht hast, aus deinem Dashboard. Dein Blog und der Rest von Tumblr zeigen sie weiterhin.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "Entfernt die Reihe der Tabs oben in deinem Dashboard. Zwischen den Tabs wischst du weiter seitlich.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "Entfernt die Reihe der Tabs oben in deinem Dashboard. Zwischen den Tabs wischst du weiter seitlich, au\u00dfer du hast das in Tumblrs eigenen Einstellungen ausgeschaltet.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "Entfernt die Reihe mit Tag-Karten wie Staff Picks und Trending samt \u00dcberschrift aus deinem Dashboard. Tumblr gibt der Reihe verschiedene \u00dcberschriften, etwa \u201eHast du die schon gesehen?\u201c.\037"
                 // Takes the share button out of the footer under posts.
@@ -3552,8 +3552,8 @@ public final class L10nTranslations {
                 + "Quita el bot\u00f3n de reblogueo del pie de las publicaciones.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "Quita los reblogs que hiciste de tu panel. Tu blog y el resto de Tumblr los siguen mostrando.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "Quita la fila de pesta\u00f1as de la parte superior del Panel. Puedes seguir deslizando de lado para cambiar de pesta\u00f1a.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "Quita la fila de pesta\u00f1as de la parte superior del Panel. Puedes seguir deslizando de lado para cambiar de pesta\u00f1a, a menos que lo hayas desactivado en los ajustes de Tumblr.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "Quita de tu panel la fila de tarjetas de etiquetas como Staff Picks y Trending, con su encabezado. Tumblr le pone a esa fila encabezados distintos.\037"
                 // Takes the share button out of the footer under posts.
@@ -5033,8 +5033,8 @@ public final class L10nTranslations {
                 + "Retire le bouton Rebloguer de la barre sous les billets.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "Retire vos reblogs de votre tableau de bord. Ils restent visibles sur votre blog et dans le reste de Tumblr.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "Retire la rang\u00e9e d'onglets en haut de votre tableau de bord. Vous pouvez toujours balayer sur le c\u00f4t\u00e9 pour passer d'un onglet \u00e0 l'autre.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "Retire la rang\u00e9e d'onglets en haut de votre tableau de bord. Vous pouvez toujours balayer sur le c\u00f4t\u00e9 pour passer d'un onglet \u00e0 l'autre, sauf si vous l'avez d\u00e9sactiv\u00e9 dans les param\u00e8tres de Tumblr.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "Retire de votre tableau de bord la rang\u00e9e de cartes de tags, comme S\u00e9lection Tumblr et Tendances, avec son titre. Tumblr donne \u00e0 cette rang\u00e9e des titres vari\u00e9s.\037"
                 // Takes the share button out of the footer under posts.
@@ -6514,8 +6514,8 @@ public final class L10nTranslations {
                 + "Menghapus tombol reblog dari bagian bawah postingan.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "Menghapus reblog yang kamu buat dari dasbor. Blogmu dan bagian lain Tumblr tetap menampilkannya.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "Menghapus baris tab di bagian atas dasbor. Kamu tetap bisa menggeser ke samping untuk pindah tab.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "Menghapus baris tab di bagian atas dasbor. Kamu tetap bisa menggeser ke samping untuk pindah tab, kecuali kamu mematikannya di setelan Tumblr sendiri.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "Menghapus baris kartu tag seperti Staff Picks dan Trending beserta judulnya dari dasbor. Tumblr memberi baris itu judul yang berbeda-beda.\037"
                 // Takes the share button out of the footer under posts.
@@ -7995,8 +7995,8 @@ public final class L10nTranslations {
                 + "\u6295\u7a3f\u306e\u4e0b\u306e\u30d5\u30c3\u30bf\u30fc\u304b\u3089\u3001\u30ea\u30d6\u30ed\u30b0\u30dc\u30bf\u30f3\u3092\u53d6\u308a\u9664\u304d\u307e\u3059.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "\u81ea\u5206\u304c\u3057\u305f\u30ea\u30d6\u30ed\u30b0\u3092\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u304b\u3089\u53d6\u308a\u9664\u304d\u307e\u3059\u3002\u81ea\u5206\u306e\u30d6\u30ed\u30b0\u3084Tumblr\u306e\u307b\u304b\u306e\u5834\u6240\u306b\u306f\u5f15\u304d\u7d9a\u304d\u8868\u793a\u3055\u308c\u307e\u3059.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u306e\u4e0a\u90e8\u304b\u3089\u30bf\u30d6\u306e\u5217\u3092\u53d6\u308a\u9664\u304d\u307e\u3059\u3002\u6a2a\u306b\u30b9\u30ef\u30a4\u30d7\u3059\u308c\u3070\u3001\u3053\u308c\u307e\u3067\u3069\u304a\u308a\u30bf\u30d6\u3092\u5207\u308a\u66ff\u3048\u3089\u308c\u307e\u3059.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u306e\u4e0a\u90e8\u304b\u3089\u30bf\u30d6\u306e\u5217\u3092\u53d6\u308a\u9664\u304d\u307e\u3059\u3002Tumblr\u81ea\u4f53\u306e\u8a2d\u5b9a\u3067\u30aa\u30d5\u306b\u3057\u3066\u3044\u306a\u3051\u308c\u3070\u3001\u6a2a\u306b\u30b9\u30ef\u30a4\u30d7\u3057\u3066\u3053\u308c\u307e\u3067\u3069\u304a\u308a\u30bf\u30d6\u3092\u5207\u308a\u66ff\u3048\u3089\u308c\u307e\u3059.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "\u300c\u30b9\u30bf\u30c3\u30d5\u306e\u30aa\u30b9\u30b9\u30e1\u300d\u3084\u300c\u4eba\u6c17\u300d\u306a\u3069\u306e\u30bf\u30b0\u30ab\u30fc\u30c9\u306e\u5217\u3092\u3001\u898b\u51fa\u3057\u3054\u3068\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u304b\u3089\u53d6\u308a\u9664\u304d\u307e\u3059\u3002Tumblr\u304c\u3053\u306e\u5217\u306b\u4ed8\u3051\u308b\u898b\u51fa\u3057\u306f\u305d\u306e\u3068\u304d\u3069\u304d\u3067\u5909\u308f\u308a\u307e\u3059.\037"
                 // Takes the share button out of the footer under posts.
@@ -9476,8 +9476,8 @@ public final class L10nTranslations {
                 + "\ud3ec\uc2a4\ud2b8 \uc544\ub798 \ud478\ud130\uc5d0\uc11c \ub9ac\ube14\ub85c\uadf8 \ubc84\ud2bc\uc744 \uc228\uaca8\uc694.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "\ub0b4\uac00 \ud55c \ub9ac\ube14\ub85c\uadf8\ub97c \ub300\uc2dc\ubcf4\ub4dc\uc5d0\uc11c \uc228\uaca8\uc694. \ub0b4 \ube14\ub85c\uadf8\uc640 Tumblr\uc758 \ub2e4\ub978 \uacf3\uc5d0\uc11c\ub294 \uacc4\uc18d \ubcf4\uc5ec\uc694.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "\ub300\uc2dc\ubcf4\ub4dc \uc0c1\ub2e8\uc758 \ud0ed \uc904\uc744 \uc228\uaca8\uc694. \uc606\uc73c\ub85c \ubc00\uc5b4\uc11c \uc5ec\uc804\ud788 \ud0ed \uc0ac\uc774\ub97c \uc774\ub3d9\ud560 \uc218 \uc788\uc5b4\uc694.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "\ub300\uc2dc\ubcf4\ub4dc \uc0c1\ub2e8\uc758 \ud0ed \uc904\uc744 \uc228\uaca8\uc694. Tumblr \uc790\uccb4 \uc124\uc815\uc5d0\uc11c \ub044\uc9c0 \uc54a\uc558\ub2e4\uba74 \uc606\uc73c\ub85c \ubc00\uc5b4\uc11c \uc5ec\uc804\ud788 \ud0ed \uc0ac\uc774\ub97c \uc774\ub3d9\ud560 \uc218 \uc788\uc5b4\uc694.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "\u2018\uc2a4\ud0dc\ud504 \ucd94\ucc9c\u2019, \u2018\uc694\uc998 \ub728\ub294\u2019 \uac19\uc740 \ud0dc\uadf8 \uce74\ub4dc \uc904\uc744 \uc81c\ubaa9\uacfc \ud568\uaed8 \ub300\uc2dc\ubcf4\ub4dc\uc5d0\uc11c \uc228\uaca8\uc694. Tumblr\uac00 \uc774 \uc904\uc5d0 \ubd99\uc774\ub294 \uc81c\ubaa9\uc740 \uadf8\ub54c\uadf8\ub54c \ub2ec\ub77c\uc694.\037"
                 // Takes the share button out of the footer under posts.
@@ -10957,8 +10957,8 @@ public final class L10nTranslations {
                 + "Usuwa przycisk reblogowania z paska pod postami.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "Usuwa Twoje reblogi z kokpitu. Nadal wida\u0107 je na Twoim blogu i w reszcie Tumblra.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "Usuwa rz\u0105d kart z g\u00f3ry kokpitu. Nadal mo\u017cesz przesuwa\u0107 palcem w bok, aby przechodzi\u0107 mi\u0119dzy kartami.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "Usuwa rz\u0105d kart z g\u00f3ry kokpitu. Nadal mo\u017cesz przesuwa\u0107 palcem w bok, aby przechodzi\u0107 mi\u0119dzy kartami, chyba \u017ce wy\u0142\u0105czono to w ustawieniach Tumblra.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "Usuwa z kokpitu rz\u0105d kart z tagami, takich jak Wyb\u00f3r ekipy i Rosn\u0105ca popularno\u015b\u0107, razem z nag\u0142\u00f3wkiem. Tumblr nadaje temu rz\u0119dowi r\u00f3\u017cne nag\u0142\u00f3wki.\037"
                 // Takes the share button out of the footer under posts.
@@ -12438,8 +12438,8 @@ public final class L10nTranslations {
                 + "Tira o bot\u00e3o de reblogue do rodap\u00e9 dos posts.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "Tira os reblogs que voc\u00ea fez do seu painel. Seu blog e o resto do Tumblr continuam mostrando esses reblogs.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "Tira a linha de abas do topo do seu painel. Voc\u00ea ainda pode deslizar para os lados para trocar de aba.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "Tira a linha de abas do topo do seu painel. Voc\u00ea ainda pode deslizar para os lados para trocar de aba, a menos que tenha desativado isso nas configura\u00e7\u00f5es do pr\u00f3prio Tumblr.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "Tira do seu painel a linha de cards de tags como Staff Picks e Trending, junto com o t\u00edtulo. O Tumblr d\u00e1 t\u00edtulos diferentes a essa linha.\037"
                 // Takes the share button out of the footer under posts.
@@ -13919,8 +13919,8 @@ public final class L10nTranslations {
                 + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u043a\u043d\u043e\u043f\u043a\u0443 \u0440\u0435\u0431\u043b\u043e\u0433\u0430 \u0441 \u043f\u0430\u043d\u0435\u043b\u0438 \u043f\u043e\u0434 \u043f\u043e\u0441\u0442\u0430\u043c\u0438.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u0432\u0430\u0448\u0438 \u0440\u0435\u0431\u043b\u043e\u0433\u0438 \u0438\u0437 \u0432\u0430\u0448\u0435\u0439 \u043b\u0435\u043d\u0442\u044b. \u0412 \u0432\u0430\u0448\u0435\u043c \u0431\u043b\u043e\u0433\u0435 \u0438 \u0432 \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u043e\u043c Tumblr \u043e\u043d\u0438 \u043f\u043e-\u043f\u0440\u0435\u0436\u043d\u0435\u043c\u0443 \u0432\u0438\u0434\u043d\u044b.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u0440\u044f\u0434 \u0432\u043a\u043b\u0430\u0434\u043e\u043a \u0432\u0432\u0435\u0440\u0445\u0443 \u043b\u0435\u043d\u0442\u044b. \u041f\u0435\u0440\u0435\u043a\u043b\u044e\u0447\u0430\u0442\u044c\u0441\u044f \u043c\u0435\u0436\u0434\u0443 \u0432\u043a\u043b\u0430\u0434\u043a\u0430\u043c\u0438 \u043f\u043e-\u043f\u0440\u0435\u0436\u043d\u0435\u043c\u0443 \u043c\u043e\u0436\u043d\u043e \u0441\u0432\u0430\u0439\u043f\u043e\u043c \u0432 \u0441\u0442\u043e\u0440\u043e\u043d\u0443.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u0440\u044f\u0434 \u0432\u043a\u043b\u0430\u0434\u043e\u043a \u0432\u0432\u0435\u0440\u0445\u0443 \u043b\u0435\u043d\u0442\u044b. \u041f\u0435\u0440\u0435\u043a\u043b\u044e\u0447\u0430\u0442\u044c\u0441\u044f \u043c\u0435\u0436\u0434\u0443 \u0432\u043a\u043b\u0430\u0434\u043a\u0430\u043c\u0438 \u043f\u043e-\u043f\u0440\u0435\u0436\u043d\u0435\u043c\u0443 \u043c\u043e\u0436\u043d\u043e \u0441\u0432\u0430\u0439\u043f\u043e\u043c \u0432 \u0441\u0442\u043e\u0440\u043e\u043d\u0443, \u0435\u0441\u043b\u0438 \u0432\u044b \u043d\u0435 \u043e\u0442\u043a\u043b\u044e\u0447\u0438\u043b\u0438 \u044d\u0442\u043e \u0432 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445 \u0441\u0430\u043c\u043e\u0433\u043e Tumblr.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "\u0423\u0431\u0438\u0440\u0430\u0435\u0442 \u0438\u0437 \u0432\u0430\u0448\u0435\u0439 \u043b\u0435\u043d\u0442\u044b \u0440\u044f\u0434 \u043a\u0430\u0440\u0442\u043e\u0447\u0435\u043a \u0442\u0435\u0433\u043e\u0432 \u0432\u0440\u043e\u0434\u0435 Staff Picks \u0438 Trending \u0432\u043c\u0435\u0441\u0442\u0435 \u0441 \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u043e\u043c. \u0417\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u0438 \u0443 \u044d\u0442\u043e\u0433\u043e \u0440\u044f\u0434\u0430 \u0431\u044b\u0432\u0430\u044e\u0442 \u0440\u0430\u0437\u043d\u044b\u0435.\037"
                 // Takes the share button out of the footer under posts.
@@ -13932,11 +13932,11 @@ public final class L10nTranslations {
                 // Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.
                 + "\u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u043e\u0435 \u0432\u0438\u0434\u0435\u043e \u0432 \u043b\u0435\u043d\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u0432\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0435\u0433\u043e \u043f\u0440\u044f\u043c\u043e \u0442\u0430\u043c. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0432\u043e \u0432\u0440\u0435\u043c\u044f \u0432\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0435\u043d\u0438\u044f, \u0447\u0442\u043e\u0431\u044b \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0435\u0433\u043e \u043d\u0430 \u0432\u0435\u0441\u044c \u044d\u043a\u0440\u0430\u043d.\037"
                 // Tap a tab to move it up
-                + "\u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u0432\u043a\u043b\u0430\u0434\u043a\u0443, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0434\u043d\u044f\u0442\u044c \u0435\u0451 \u0432\u044b\u0448\u0435\037"
+                + "\u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u0432\u043a\u043b\u0430\u0434\u043a\u0443, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0434\u043d\u044f\u0442\u044c \u0435\u0451 \u0432\u044b\u0448\u0435\037",
                 // Tap to apply changes
-                + "\u041d\u0430\u0436\u043c\u0438\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u043f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f\037",
+                "\u041d\u0430\u0436\u043c\u0438\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u043f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f\037"
                 // Tap to play feed videos
-                "\u0412\u0438\u0434\u0435\u043e \u0432 \u043b\u0435\u043d\u0442\u0435 \u043f\u043e \u043d\u0430\u0436\u0430\u0442\u0438\u044e\037"
+                + "\u0412\u0438\u0434\u0435\u043e \u0432 \u043b\u0435\u043d\u0442\u0435 \u043f\u043e \u043d\u0430\u0436\u0430\u0442\u0438\u044e\037"
                 // Tap to turn it back on.
                 + "\u041d\u0430\u0436\u043c\u0438\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u0441\u043d\u043e\u0432\u0430 \u0432\u043a\u043b\u044e\u0447\u0438\u0442\u044c.\037"
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
@@ -15400,8 +15400,8 @@ public final class L10nTranslations {
                 + "G\u00f6nderilerin alt\u0131ndaki RB d\u00fc\u011fmesini kald\u0131r\u0131r.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "Yapt\u0131\u011f\u0131n yeniden bloglar\u0131 panondan kald\u0131r\u0131r. Blogun ve Tumblr'\u0131n geri kalan\u0131 onlar\u0131 g\u00f6stermeye devam eder.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "Panonun \u00fcst\u00fcndeki sekme sat\u0131r\u0131n\u0131 kald\u0131r\u0131r. Sekmeler aras\u0131nda yine yana kayd\u0131rarak ge\u00e7ebilirsin.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "Panonun \u00fcst\u00fcndeki sekme sat\u0131r\u0131n\u0131 kald\u0131r\u0131r. Tumblr'\u0131n kendi ayarlar\u0131nda kapatmad\u0131ysan sekmeler aras\u0131nda yine yana kayd\u0131rarak ge\u00e7ebilirsin.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "Panondaki Staff Picks ve Trending gibi etiket kartlar\u0131 sat\u0131r\u0131n\u0131 ba\u015fl\u0131\u011f\u0131yla birlikte kald\u0131r\u0131r. Tumblr bu sat\u0131ra farkl\u0131 ba\u015fl\u0131klar verir.\037"
                 // Takes the share button out of the footer under posts.
@@ -16881,8 +16881,8 @@ public final class L10nTranslations {
                 + "\u79fb\u9664\u5e16\u5b50\u5e95\u90e8\u7684\u201c\u8f6c\u53d1\u201d\u6309\u94ae.\037"
                 // Takes the reblogs you made out of your dashboard. Your blog and the rest of Tumblr still show them.
                 + "\u4ece\u9996\u9875\u79fb\u9664\u4f60\u8f6c\u53d1\u7684\u5e16\u5b50\u3002\u4f60\u7684\u535a\u5ba2\u548c Tumblr \u7684\u5176\u4ed6\u4f4d\u7f6e\u4ecd\u4f1a\u663e\u793a.\037"
-                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.
-                + "\u79fb\u9664\u9996\u9875\u9876\u90e8\u7684\u4e00\u6392\u6807\u7b7e\u9875\u3002\u4f60\u4ecd\u53ef\u5de6\u53f3\u6ed1\u52a8\u5207\u6362\u6807\u7b7e\u9875.\037"
+                // Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.
+                + "\u79fb\u9664\u9996\u9875\u9876\u90e8\u7684\u4e00\u6392\u6807\u7b7e\u9875\u3002\u4f60\u4ecd\u53ef\u5de6\u53f3\u6ed1\u52a8\u5207\u6362\u6807\u7b7e\u9875\uff0c\u9664\u975e\u4f60\u5728 Tumblr \u81ea\u5df1\u7684\u8bbe\u7f6e\u91cc\u5173\u95ed\u4e86\u6b64\u529f\u80fd.\037"
                 // Takes the row of tag cards like Staff Picks and Trending, and its heading, out of your dashboard. Tumblr gives that row different headings, like Have you seen these lately?
                 + "\u4ece\u9996\u9875\u79fb\u9664\u201c\u5b98\u535a\u7cbe\u9009\u201d\u201c\u70ed\u95e8\u201d\u7b49\u6807\u7b7e\u5361\u7247\u884c\u53ca\u5176\u6807\u9898\u3002Tumblr \u7ed9\u8fd9\u4e00\u884c\u8d77\u7684\u6807\u9898\u5e76\u4e0d\u56fa\u5b9a.\037"
                 // Takes the share button out of the footer under posts.

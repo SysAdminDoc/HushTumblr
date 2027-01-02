@@ -84,8 +84,8 @@ internal class TabRowSites(val made: Method, val row: Int, val tabs: Int, val sh
 @Suppress("unused")
 val hideDashboardTabRowPatch = bytecodePatch(
     name = "Hide the dashboard tab row",
-    description = "Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab." +
-        " Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
+    description = "Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab," +
+        " unless you turned that off in Tumblr's own settings. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface.",
     default = true,
 ) {
     category("Navigation")

@@ -854,7 +854,7 @@ Hide the For you tab	隐藏“为你”标签页
 Takes For you out of the tabs at the top of your dashboard.	从首页顶部的标签页中移除“为你”.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.
 Hide the dashboard tab row	隐藏首页的标签页栏
-Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.	移除首页顶部的一排标签页。你仍可左右滑动切换标签页.
+Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.	移除首页顶部的一排标签页。你仍可左右滑动切换标签页，除非你在 Tumblr 自己的设置里关闭了此功能.
 Hide the HushTumblr shortcut	隐藏 HushTumblr 快捷方式
 Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	从长按 Tumblr 图标时打开的菜单中移除 HushTumblr 设置。你仍可通过 Tumblr 标志、“首页”标签页和 Tumblr 的设置打开此页面.
 Hide people shortcuts	隐藏联系人快捷方式

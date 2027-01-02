@@ -856,7 +856,7 @@ Hide the For you tab	Ocultar la pestaña A tu medida
 Takes For you out of the tabs at the top of your dashboard.	Quita A tu medida de las pestañas de la parte superior del Panel.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.
 Hide the dashboard tab row	Ocultar la fila de pestañas del Panel
-Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.	Quita la fila de pestañas de la parte superior del Panel. Puedes seguir deslizando de lado para cambiar de pestaña.
+Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.	Quita la fila de pestañas de la parte superior del Panel. Puedes seguir deslizando de lado para cambiar de pestaña, a menos que lo hayas desactivado en los ajustes de Tumblr.
 Hide the HushTumblr shortcut	Ocultar el acceso directo de HushTumblr
 Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Quita la configuración de HushTumblr del menú que se abre al mantener pulsado el icono de Tumblr. El logotipo de Tumblr, la pestaña Inicio y la configuración de Tumblr siguen abriendo esta pantalla.
 Hide people shortcuts	Ocultar los accesos directos de personas

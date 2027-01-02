@@ -854,7 +854,7 @@ Hide the For you tab	Masquer l'onglet Pour vous
 Takes For you out of the tabs at the top of your dashboard.	Retire Pour vous des onglets en haut de votre tableau de bord.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.
 Hide the dashboard tab row	Masquer les onglets du tableau de bord
-Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.	Retire la rangée d'onglets en haut de votre tableau de bord. Vous pouvez toujours balayer sur le côté pour passer d'un onglet à l'autre.
+Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.	Retire la rangée d'onglets en haut de votre tableau de bord. Vous pouvez toujours balayer sur le côté pour passer d'un onglet à l'autre, sauf si vous l'avez désactivé dans les paramètres de Tumblr.
 Hide the HushTumblr shortcut	Masquer le raccourci HushTumblr
 Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Retire les réglages de HushTumblr du menu qui s'ouvre quand vous appuyez longuement sur l'icône de Tumblr. Le logo Tumblr, l'onglet Accueil et les réglages de Tumblr ouvrent toujours cet écran.
 Hide people shortcuts	Masquer les raccourcis vers des personnes

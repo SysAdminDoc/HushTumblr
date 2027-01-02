@@ -854,7 +854,7 @@ Hide the For you tab	‘내 취향’ 탭 숨기기
 Takes For you out of the tabs at the top of your dashboard.	대시보드 상단의 탭에서 ‘내 취향’을 빼요.
 # context: the Hide the dashboard tab row switch on the Interface page. The row is the tabs at the top of the dashboard (Following, For you and the rest); use the word for tab the For you rows above use.
 Hide the dashboard tab row	대시보드 탭 줄 숨기기
-Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab.	대시보드 상단의 탭 줄을 숨겨요. 옆으로 밀어서 여전히 탭 사이를 이동할 수 있어요.
+Takes the row of tabs off the top of your dashboard. You can still swipe sideways from tab to tab, unless you turned that off in Tumblr's own settings.	대시보드 상단의 탭 줄을 숨겨요. Tumblr 자체 설정에서 끄지 않았다면 옆으로 밀어서 여전히 탭 사이를 이동할 수 있어요.
 Hide the HushTumblr shortcut	HushTumblr 바로가기 숨기기
 Takes HushTumblr settings out of the menu that opens when you long-press Tumblr's icon. The Tumblr logo, the Home tab and Tumblr's settings still open this screen.	Tumblr 아이콘을 길게 누르면 열리는 메뉴에서 HushTumblr 설정을 빼요. 이 화면은 Tumblr 로고, 홈 탭, Tumblr 설정에서도 열 수 있어요.
 Hide people shortcuts	사람 바로가기 숨기기
