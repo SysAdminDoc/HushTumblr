@@ -31,11 +31,13 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.SwitchPreference;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import android.widget.EditText;
@@ -1180,6 +1182,35 @@ public class SettingsDialogTest {
 
         assertNull("the settings stayed open", activity.getFragmentManager().findFragmentByTag(TAG));
         assertFalse("Back finished the host activity", activity.isFinishing());
+    }
+
+    /**
+     * Nothing resizes an edge-to-edge window for the keyboard, so the settings pad for it: the page
+     * and the restart button end above the keys, and closing them gives the room back. Sideways, the
+     * camera's cutout is kept clear as well.
+     */
+    @Test
+    @Config(sdk = {30, 37})
+    public void theKeyboardAndTheCutoutStayOffThePage() {
+        SettingsDialog dialog = show(controller.get());
+        ViewGroup root = (ViewGroup) dialog.getView().findViewById(SettingsDialog.CONTAINER_ID).getParent();
+        WindowInsets.Builder bars = new WindowInsets.Builder()
+                .setInsets(WindowInsets.Type.systemBars(), Insets.of(0, 24, 0, 30))
+                .setInsets(WindowInsets.Type.displayCutout(), Insets.of(40, 0, 0, 0));
+        root.dispatchApplyWindowInsets(bars.setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, 500))
+                .setVisible(WindowInsets.Type.ime(), true).build());
+        assertEquals("the keyboard is taller than the buttons", 500, root.getPaddingBottom());
+        assertEquals(24, root.getPaddingTop());
+        assertEquals("the cutout", 40, root.getPaddingLeft());
+        root.measure(View.MeasureSpec.makeMeasureSpec(640, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(1280, View.MeasureSpec.EXACTLY));
+        root.layout(0, 0, 640, 1280);
+        assertTrue("the page ends above the keyboard",
+                root.findViewById(SettingsDialog.CONTAINER_ID).getBottom() <= 1280 - 500);
+
+        root.dispatchApplyWindowInsets(bars.setInsets(WindowInsets.Type.ime(), Insets.NONE)
+                .setVisible(WindowInsets.Type.ime(), false).build());
+        assertEquals("the keyboard closed", 30, root.getPaddingBottom());
     }
 
     /**

@@ -23,6 +23,8 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.view.accessibility.AccessibilityManager;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.BaseAdapter;
@@ -451,6 +453,9 @@ final class RootPostMuteUi {
             childDialog = importDialog;
             importDialog.show();
             ScreenColors.dialog(importDialog);
+            // Import and Cancel stay above the keyboard, and the box scrolls, as in the word lists.
+            Window window = importDialog.getWindow();
+            if (window != null) window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             importDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(ignored -> {
                 if (!ready() || busy) { closeChildDialog(); return; }
                 Set<String> decoded;

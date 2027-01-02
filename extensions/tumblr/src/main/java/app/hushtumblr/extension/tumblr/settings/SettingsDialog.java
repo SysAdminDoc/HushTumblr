@@ -393,10 +393,13 @@ public final class SettingsDialog extends DialogFragment {
         root.addView(restartBar);
 
         // Tumblr targets a recent API, so its windows are edge to edge: keep the bars off the
-        // content.
+        // content. The keyboard too, since nothing resizes an edge-to-edge window for it: the last
+        // search results and the restart button would sit behind the keys (HushGram's fix for the
+        // same window, 44d800905). And the camera's cutout, which the bars don't cover sideways.
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             } else {
                 // Android 10 has no inset types, and these are the same bars there.
