@@ -178,6 +178,75 @@ public class PhotoMetadataTest {
         assertTrue(contains(stripped, "http://ns.adobe.com/xap/1.0/") && contains(stripped, new String(SCAN, StandardCharsets.US_ASCII)));
     }
 
+    /** A motion photo with an HDR picture, its clip and Samsung's block behind them, then one whose HDR picture stands apart. */
+    @Test public void aMotionPhotoLosesItsClipAndKeepsItsHdrPicture() throws Exception {
+        String gainMap = "Item:Semantic=\"GainMap\" Item:Mime=\"image/jpeg\" Item:Length=\"4242\"";
+        String xmp = "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">"
+                + "<rdf:Description xmlns:GCamera=\"http://ns.google.com/photos/1.0/camera/\" xmlns:hdrgm=\"http://ns.adobe.com/hdr-gain-map/1.0/\""
+                + " xmlns:Container=\"http://ns.google.com/photos/1.0/container/\" xmlns:Item=\"http://ns.google.com/photos/1.0/container/item/\""
+                + " hdrgm:Version=\"1.0\" GCamera:MotionPhoto=\"1\" GCamera:MotionPhotoVersion=\"1\" GCamera:MicroVideoOffset=\"9306\">"
+                + "<GCamera:MicroVideo>1</GCamera:MicroVideo><Container:Directory><rdf:Seq>"
+                + "<rdf:li><Container:Item " + gainMap + "/></rdf:li>"
+                + "<rdf:li><Container:Item Item:Mime=\"video/mp4\" Item:Length=\"9306\" Item:Semantic=\"MotionPhoto\"/></rdf:li>"
+                + "</rdf:Seq></Container:Directory></rdf:Description></rdf:RDF></x:xmpmeta>";
+        byte[] hdr = picture("Exif\0\0".getBytes(StandardCharsets.US_ASCII), wordyTiff());
+        // The clip's own bytes hold what looks like the start of a picture.
+        byte[] clip = "\0\0\0\u0018ftypmp42 a clip with sound \u00FF\u00D8\u00FF\u00E1 MCC_Data 310 SEFT".getBytes(StandardCharsets.ISO_8859_1);
+        byte[] main = picture("http://ns.adobe.com/xap/1.0/\0".getBytes(StandardCharsets.US_ASCII), xmp.getBytes(StandardCharsets.UTF_8));
+
+        byte[] stripped = PhotoMetadata.strip(joined(main, hdr, clip));
+
+        assertEquals("the file doesn't end with its HDR picture", main.length + hdr.length, stripped.length);
+        assertFalse("the HDR picture's own names are still there", contains(stripped, "Ada Artist"));
+        assertArrayEquals("the HDR picture's data changed", Arrays.copyOfRange(hdr, hdr.length - SCAN.length - 2, hdr.length),
+                Arrays.copyOfRange(stripped, stripped.length - SCAN.length - 2, stripped.length));
+        String text = new String(stripped, StandardCharsets.UTF_8);
+        Document packet = parse(text.substring(text.indexOf("<x:xmpmeta"), text.indexOf("</x:xmpmeta>") + 12));
+        Element described = (Element) packet.getElementsByTagNameNS("*", "Description").item(0);
+        assertEquals("0", described.getAttribute("GCamera:MotionPhoto"));
+        assertEquals("0000", described.getAttribute("GCamera:MicroVideoOffset"));
+        assertEquals("0", packet.getElementsByTagNameNS("*", "MicroVideo").item(0).getTextContent());
+        assertEquals("0000", ((Element) packet.getElementsByTagNameNS("*", "Item").item(1)).getAttribute("Item:Length"));
+        assertEquals("1.0", described.getAttribute("hdrgm:Version"));
+        assertTrue("the gain map's entry changed", text.contains(gainMap));
+
+        // Bytes that are neither a picture nor padding stand before the second picture, and only the file's list finds it.
+        byte[] gap = "not a picture".getBytes(StandardCharsets.US_ASCII);
+        int listBlock = 2 + 4 + 4; // The block's start in the file: past SOI, the segment's head and its name.
+        ByteBuffer list = ByteBuffer.allocate(58);
+        list.put(new byte[]{'M', 'M', 0, 42}).putInt(8).putShort((short) 1);
+        entry(list, 0xB002, 7, 32, 26);
+        list.putInt(0);
+        int listed = 2 + 4 + 4 + list.capacity() + 4 + SCAN.length + 2 + gap.length - listBlock;
+        list.putInt(0x20030000).putInt(0).putInt(0).putInt(0).putInt(0).putInt(hdr.length).putInt(listed).putInt(0);
+        ByteArrayOutputStream apart = new ByteArrayOutputStream();
+        apart.write(new byte[]{(byte) 0xFF, (byte) 0xD8});
+        segment(apart, 0xE2, "MPF\0".getBytes(StandardCharsets.US_ASCII), list.array());
+        apart.write(new byte[]{(byte) 0xFF, (byte) 0xDA, 0, 2});
+        apart.write(SCAN);
+        apart.write(new byte[]{(byte) 0xFF, (byte) 0xD9});
+        byte[] spaced = PhotoMetadata.strip(joined(apart.toByteArray(), gap, hdr, clip));
+        assertEquals("the listed picture is cut off", apart.size() + gap.length + hdr.length, spaced.length);
+        assertFalse(contains(spaced, "ftyp"));
+    }
+
+    /** A whole JPEG with one APP1 segment. Its scan holds a stuffed FF and a restart, which don't end it. */
+    private static byte[] picture(byte[]... app1) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.write(new byte[]{(byte) 0xFF, (byte) 0xD8});
+        segment(out, 0xE1, app1);
+        out.write(new byte[]{(byte) 0xFF, (byte) 0xDA, 0, 2, 7, (byte) 0xFF, 0, 9, (byte) 0xFF, (byte) 0xD3});
+        out.write(SCAN);
+        out.write(new byte[]{(byte) 0xFF, (byte) 0xD9});
+        return out.toByteArray();
+    }
+
+    private static byte[] joined(byte[]... parts) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        for (byte[] part : parts) out.write(part);
+        return out.toByteArray();
+    }
+
     @Test public void startsOffAndFollowsTheSwitchPauseAndAMissingHook() {
         assertFalse(Settings.STRIP_PHOTO_LOCATION.defaultValue);
         assertFalse(Settings.STRIP_PHOTO_LOCATION.rebootApp);

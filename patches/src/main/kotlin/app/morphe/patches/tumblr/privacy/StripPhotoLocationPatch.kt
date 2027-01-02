@@ -28,8 +28,8 @@ internal const val PHOTO_METADATA_HOOK = "$EXTENSION_PACKAGE/privacy/PhotoMetada
 val stripPhotoLocationPatch = bytecodePatch(
     name = PATCH,
     description = "Takes the location out of the JPEG photos you post, along with the place names, people's names and captions" +
-        " written into them, the camera's serial numbers and maker notes, and the small preview picture. The photo keeps its" +
-        " rotation and HDR, and the file on your phone isn't changed. Avatars, headers, message pictures, PNG, GIF and" +
+        " written into them, the camera's serial numbers and maker notes, the small preview picture, and the short clip in a" +
+        " motion photo. The photo keeps its rotation and HDR, and the file on your phone isn't changed. Avatars, headers, message pictures, PNG, GIF and" +
         " video go up as before. Starts off. Turn it on in Tumblr settings > HushTumblr > Privacy.",
     default = true,
 ) {

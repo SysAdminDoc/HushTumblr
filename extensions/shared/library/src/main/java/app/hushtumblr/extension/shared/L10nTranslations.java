@@ -504,7 +504,7 @@ public final class L10nTranslations {
         keys[329] = "Installed patches and switches";
         keys[330] = "Interface";
         keys[331] = "It supports Tumblr %1$s.";
-        keys[332] = "JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.";
+        keys[332] = "JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.";
         keys[333] = "Jump";
         keys[334] = "Jump to a month";
         keys[335] = "Jump to a section";
@@ -1604,8 +1604,8 @@ public final class L10nTranslations {
                 + "Oberfl\u00e4che\037"
                 // It supports Tumblr %1$s.
                 + "Es unterst\u00fctzt Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "JPEG-Fotos, die du postest, werden ohne Aufnahmeort, eingetragene Namen und Bildtexte, Seriennummern der Kamera und die kleine Vorschau hochgeladen. Drehung und HDR bleiben erhalten, und die Datei auf deinem Handy bleibt, wie sie ist. Profilbilder, Header und Bilder in Nachrichten werden wie bisher hochgeladen.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "JPEG-Fotos, die du postest, werden ohne Aufnahmeort, eingetragene Namen und Bildtexte, Seriennummern der Kamera, die kleine Vorschau und den Clip eines Bewegungsfotos hochgeladen. Drehung und HDR bleiben erhalten, und die Datei auf deinem Handy bleibt, wie sie ist. Profilbilder, Header und Bilder in Nachrichten werden wie bisher hochgeladen.\037"
                 // Jump
                 + "Springen\037"
                 // Jump to a month
@@ -3135,8 +3135,8 @@ public final class L10nTranslations {
                 + "Interfaz\037"
                 // It supports Tumblr %1$s.
                 + "Es compatible con Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "Las fotos JPEG que publicas se suben sin el lugar donde se tomaron, sin los nombres y descripciones escritos en ellas, sin los n\u00fameros de serie de la c\u00e1mara y sin la vista previa peque\u00f1a. Conservan su orientaci\u00f3n y el HDR, y la copia de tu tel\u00e9fono queda como est\u00e1. Los avatares, los encabezados y las fotos de los mensajes se suben como antes.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Las fotos JPEG que publicas se suben sin el lugar donde se tomaron, sin los nombres y descripciones escritos en ellas, sin los n\u00fameros de serie de la c\u00e1mara, sin la vista previa peque\u00f1a y sin el clip de las fotos en movimiento. Conservan su orientaci\u00f3n y el HDR, y la copia de tu tel\u00e9fono queda como est\u00e1. Los avatares, los encabezados y las fotos de los mensajes se suben como antes.\037"
                 // Jump
                 + "Ir\037"
                 // Jump to a month
@@ -4666,8 +4666,8 @@ public final class L10nTranslations {
                 + "Interface\037"
                 // It supports Tumblr %1$s.
                 + "Il est pr\u00e9vu pour Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "Les photos JPEG que vous publiez sont envoy\u00e9es sans le lieu de prise de vue, sans les noms et l\u00e9gendes qui y sont \u00e9crits, sans les num\u00e9ros de s\u00e9rie de l'appareil et sans le petit aper\u00e7u. Elles gardent leur orientation et le HDR, et la copie sur votre t\u00e9l\u00e9phone reste telle quelle. Les avatars, les en-t\u00eates et les images des messages sont envoy\u00e9s comme avant.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Les photos JPEG que vous publiez sont envoy\u00e9es sans le lieu de prise de vue, sans les noms et l\u00e9gendes qui y sont \u00e9crits, sans les num\u00e9ros de s\u00e9rie de l'appareil, sans le petit aper\u00e7u et sans le clip des photos anim\u00e9es. Elles gardent leur orientation et le HDR, et la copie sur votre t\u00e9l\u00e9phone reste telle quelle. Les avatars, les en-t\u00eates et les images des messages sont envoy\u00e9s comme avant.\037"
                 // Jump
                 + "Aller\037"
                 // Jump to a month
@@ -6197,8 +6197,8 @@ public final class L10nTranslations {
                 + "Antarmuka\037"
                 // It supports Tumblr %1$s.
                 + "Rilis ini mendukung Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "Foto JPEG yang Anda posting diunggah tanpa lokasi pengambilannya, nama dan keterangan yang tertulis di dalamnya, nomor seri kamera, atau pratinjau kecilnya. Rotasi dan HDR-nya tetap, dan salinan di ponsel Anda tidak berubah. Avatar, header, dan gambar di pesan diunggah seperti biasa.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Foto JPEG yang Anda posting diunggah tanpa lokasi pengambilannya, nama dan keterangan yang tertulis di dalamnya, nomor seri kamera, pratinjau kecilnya, atau klip foto geraknya. Rotasi dan HDR-nya tetap, dan salinan di ponsel Anda tidak berubah. Avatar, header, dan gambar di pesan diunggah seperti biasa.\037"
                 // Jump
                 + "Lompat\037"
                 // Jump to a month
@@ -7728,8 +7728,8 @@ public final class L10nTranslations {
                 + "\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30fc\u30b9\037"
                 // It supports Tumblr %1$s.
                 + "Tumblr %1$s\u306b\u5bfe\u5fdc\u3057\u3066\u3044\u307e\u3059.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "\u6295\u7a3f\u3059\u308bJPEG\u5199\u771f\u304b\u3089\u3001\u64ae\u5f71\u5834\u6240\u3001\u66f8\u304d\u8fbc\u307e\u308c\u305f\u540d\u524d\u3084\u8aac\u660e\u6587\u3001\u30ab\u30e1\u30e9\u306e\u30b7\u30ea\u30a2\u30eb\u756a\u53f7\u3001\u5c0f\u3055\u306a\u30d7\u30ec\u30d3\u30e5\u30fc\u3092\u53d6\u308a\u9664\u3044\u3066\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9\u3057\u307e\u3059\u3002\u5411\u304d\u3068HDR\u306f\u305d\u306e\u307e\u307e\u3067\u3001\u7aef\u672b\u5185\u306e\u5199\u771f\u306f\u5909\u308f\u308a\u307e\u305b\u3093\u3002\u30a2\u30a4\u30b3\u30f3\u3001\u30d8\u30c3\u30c0\u30fc\u3001\u30e1\u30c3\u30bb\u30fc\u30b8\u306e\u753b\u50cf\u306f\u3053\u308c\u307e\u3067\u3069\u304a\u308a\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9\u3055\u308c\u307e\u3059.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "\u6295\u7a3f\u3059\u308bJPEG\u5199\u771f\u304b\u3089\u3001\u64ae\u5f71\u5834\u6240\u3001\u66f8\u304d\u8fbc\u307e\u308c\u305f\u540d\u524d\u3084\u8aac\u660e\u6587\u3001\u30ab\u30e1\u30e9\u306e\u30b7\u30ea\u30a2\u30eb\u756a\u53f7\u3001\u5c0f\u3055\u306a\u30d7\u30ec\u30d3\u30e5\u30fc\u3001\u30e2\u30fc\u30b7\u30e7\u30f3\u30d5\u30a9\u30c8\u306e\u52d5\u753b\u3092\u53d6\u308a\u9664\u3044\u3066\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9\u3057\u307e\u3059\u3002\u5411\u304d\u3068HDR\u306f\u305d\u306e\u307e\u307e\u3067\u3001\u7aef\u672b\u5185\u306e\u5199\u771f\u306f\u5909\u308f\u308a\u307e\u305b\u3093\u3002\u30a2\u30a4\u30b3\u30f3\u3001\u30d8\u30c3\u30c0\u30fc\u3001\u30e1\u30c3\u30bb\u30fc\u30b8\u306e\u753b\u50cf\u306f\u3053\u308c\u307e\u3067\u3069\u304a\u308a\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9\u3055\u308c\u307e\u3059.\037"
                 // Jump
                 + "\u79fb\u52d5\037"
                 // Jump to a month
@@ -8531,11 +8531,11 @@ public final class L10nTranslations {
                 // Which activity sends you a notification, for every blog or for one.
                 + "\u3069\u306e\u30a2\u30af\u30c6\u30a3\u30d3\u30c6\u30a3\u3067\u901a\u77e5\u3092\u53d7\u3051\u53d6\u308b\u304b\u3092\u3001\u3059\u3079\u3066\u306e\u30d6\u30ed\u30b0\u307e\u305f\u306f\u30d6\u30ed\u30b0\u3054\u3068\u306b\u8a2d\u5b9a\u3057\u307e\u3059.\037"
                 // With Dim seen posts on, a refresh leaves them out. Posts still there from your last visit stay dimmed until you refresh.
-                + "\u300c\u65e2\u8aad\u306e\u6295\u7a3f\u3092\u8584\u304f\u8868\u793a\u300d\u304c\u30aa\u30f3\u306e\u3068\u304d\u3001\u66f4\u65b0\u3059\u308b\u3068\u65e2\u8aad\u306e\u6295\u7a3f\u304c\u8868\u793a\u3055\u308c\u306a\u304f\u306a\u308a\u307e\u3059\u3002\u524d\u56de\u304b\u3089\u6b8b\u3063\u3066\u3044\u308b\u6295\u7a3f\u306f\u3001\u66f4\u65b0\u3059\u308b\u307e\u3067\u8584\u304f\u8868\u793a\u3055\u308c\u307e\u3059.\037"
+                + "\u300c\u65e2\u8aad\u306e\u6295\u7a3f\u3092\u8584\u304f\u8868\u793a\u300d\u304c\u30aa\u30f3\u306e\u3068\u304d\u3001\u66f4\u65b0\u3059\u308b\u3068\u65e2\u8aad\u306e\u6295\u7a3f\u304c\u8868\u793a\u3055\u308c\u306a\u304f\u306a\u308a\u307e\u3059\u3002\u524d\u56de\u304b\u3089\u6b8b\u3063\u3066\u3044\u308b\u6295\u7a3f\u306f\u3001\u66f4\u65b0\u3059\u308b\u307e\u3067\u8584\u304f\u8868\u793a\u3055\u308c\u307e\u3059.\037",
                 // With Mark posts you already reblogged on, they're left out of your dashboard the next time it loads. Your own posts and reblogs stay.
-                + "\u300c\u30ea\u30d6\u30ed\u30b0\u6e08\u307f\u306e\u6295\u7a3f\u306b\u5370\u3092\u3064\u3051\u308b\u300d\u304c\u30aa\u30f3\u306e\u3068\u304d\u3001\u6b21\u306b\u8aad\u307f\u8fbc\u3093\u3060\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u306b\u306f\u8868\u793a\u3055\u308c\u307e\u305b\u3093\u3002\u81ea\u5206\u306e\u6295\u7a3f\u3068\u30ea\u30d6\u30ed\u30b0\u306f\u305d\u306e\u307e\u307e\u8868\u793a\u3055\u308c\u307e\u3059.\037",
+                "\u300c\u30ea\u30d6\u30ed\u30b0\u6e08\u307f\u306e\u6295\u7a3f\u306b\u5370\u3092\u3064\u3051\u308b\u300d\u304c\u30aa\u30f3\u306e\u3068\u304d\u3001\u6b21\u306b\u8aad\u307f\u8fbc\u3093\u3060\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u306b\u306f\u8868\u793a\u3055\u308c\u307e\u305b\u3093\u3002\u81ea\u5206\u306e\u6295\u7a3f\u3068\u30ea\u30d6\u30ed\u30b0\u306f\u305d\u306e\u307e\u307e\u8868\u793a\u3055\u308c\u307e\u3059.\037"
                 // Words saved
-                "\u30ef\u30fc\u30c9\u3092\u4fdd\u5b58\u3057\u307e\u3057\u305f\037"
+                + "\u30ef\u30fc\u30c9\u3092\u4fdd\u5b58\u3057\u307e\u3057\u305f\037"
                 // Words to hide
                 + "\u975e\u8868\u793a\u306b\u3059\u308b\u30ef\u30fc\u30c9\037"
                 // Y/N shows as %1$s
@@ -9259,8 +9259,8 @@ public final class L10nTranslations {
                 + "\uc778\ud130\ud398\uc774\uc2a4\037"
                 // It supports Tumblr %1$s.
                 + "\uc9c0\uc6d0\ud558\ub294 \ubc84\uc804: Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "\uc62c\ub9ac\ub294 JPEG \uc0ac\uc9c4\uc5d0\uc11c \ucd2c\uc601 \uc704\uce58, \uc0ac\uc9c4\uc5d0 \uc801\ud78c \uc774\ub984\uacfc \uc124\uba85, \uce74\uba54\ub77c \uc77c\ub828\ubc88\ud638, \uc791\uc740 \ubbf8\ub9ac\ubcf4\uae30\ub97c \ube7c\uace0 \uc5c5\ub85c\ub4dc\ud574\uc694. \uc0ac\uc9c4 \ubc29\ud5a5\uacfc HDR\uc740 \uadf8\ub300\ub85c\uc774\uace0, \ud734\ub300\uc804\ud654\uc5d0 \uc788\ub294 \uc0ac\uc9c4\uc740 \ubc14\ub00c\uc9c0 \uc54a\uc544\uc694. \ud504\ub85c\ud544 \uc0ac\uc9c4, \ud5e4\ub354, \uba54\uc2dc\uc9c0 \uc0ac\uc9c4\uc740 \uc804\uacfc \uac19\uc774 \uc62c\ub77c\uac00\uc694.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "\uc62c\ub9ac\ub294 JPEG \uc0ac\uc9c4\uc5d0\uc11c \ucd2c\uc601 \uc704\uce58, \uc0ac\uc9c4\uc5d0 \uc801\ud78c \uc774\ub984\uacfc \uc124\uba85, \uce74\uba54\ub77c \uc77c\ub828\ubc88\ud638, \uc791\uc740 \ubbf8\ub9ac\ubcf4\uae30, \ubaa8\uc158 \ud3ec\ud1a0\uc758 \ub3d9\uc601\uc0c1\uc744 \ube7c\uace0 \uc5c5\ub85c\ub4dc\ud574\uc694. \uc0ac\uc9c4 \ubc29\ud5a5\uacfc HDR\uc740 \uadf8\ub300\ub85c\uc774\uace0, \ud734\ub300\uc804\ud654\uc5d0 \uc788\ub294 \uc0ac\uc9c4\uc740 \ubc14\ub00c\uc9c0 \uc54a\uc544\uc694. \ud504\ub85c\ud544 \uc0ac\uc9c4, \ud5e4\ub354, \uba54\uc2dc\uc9c0 \uc0ac\uc9c4\uc740 \uc804\uacfc \uac19\uc774 \uc62c\ub77c\uac00\uc694.\037"
                 // Jump
                 + "\uc774\ub3d9\037"
                 // Jump to a month
@@ -10790,8 +10790,8 @@ public final class L10nTranslations {
                 + "Interfejs\037"
                 // It supports Tumblr %1$s.
                 + "Obs\u0142uguje Tumblra %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "Publikowane zdj\u0119cia JPEG trafiaj\u0105 na Tumblr bez miejsca wykonania, zapisanych w nich nazwisk i podpis\u00f3w, numer\u00f3w seryjnych aparatu i ma\u0142ego podgl\u0105du. Zachowuj\u0105 obr\u00f3t i HDR, a kopia na telefonie zostaje bez zmian. Awatary, nag\u0142\u00f3wki i zdj\u0119cia w wiadomo\u015bciach s\u0105 wysy\u0142ane tak jak dot\u0105d.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Publikowane zdj\u0119cia JPEG trafiaj\u0105 na Tumblr bez miejsca wykonania, zapisanych w nich nazwisk i podpis\u00f3w, numer\u00f3w seryjnych aparatu, ma\u0142ego podgl\u0105du i klipu ze zdj\u0119cia ruchomego. Zachowuj\u0105 obr\u00f3t i HDR, a kopia na telefonie zostaje bez zmian. Awatary, nag\u0142\u00f3wki i zdj\u0119cia w wiadomo\u015bciach s\u0105 wysy\u0142ane tak jak dot\u0105d.\037"
                 // Jump
                 + "Przejd\u017a\037"
                 // Jump to a month
@@ -12321,8 +12321,8 @@ public final class L10nTranslations {
                 + "Interface\037"
                 // It supports Tumblr %1$s.
                 + "Compat\u00edvel com o Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "As fotos JPEG que voc\u00ea posta sobem sem o local onde foram tiradas, os nomes e legendas escritos nelas, os n\u00fameros de s\u00e9rie da c\u00e2mera e a miniatura. Elas mant\u00eam a rota\u00e7\u00e3o e o HDR, e a c\u00f3pia no seu celular fica como est\u00e1. Avatares, cabe\u00e7alhos e fotos de mensagens sobem como antes.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "As fotos JPEG que voc\u00ea posta sobem sem o local onde foram tiradas, os nomes e legendas escritos nelas, os n\u00fameros de s\u00e9rie da c\u00e2mera, a miniatura e o clipe de fotos com movimento. Elas mant\u00eam a rota\u00e7\u00e3o e o HDR, e a c\u00f3pia no seu celular fica como est\u00e1. Avatares, cabe\u00e7alhos e fotos de mensagens sobem como antes.\037"
                 // Jump
                 + "Ir\037"
                 // Jump to a month
@@ -13852,8 +13852,8 @@ public final class L10nTranslations {
                 + "\u0418\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441\037"
                 // It supports Tumblr %1$s.
                 + "\u041e\u043d \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "JPEG-\u0444\u043e\u0442\u043e, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u043f\u0443\u0431\u043b\u0438\u043a\u0443\u0435\u0442\u0435, \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044e\u0442\u0441\u044f \u0431\u0435\u0437 \u043c\u0435\u0441\u0442\u0430 \u0441\u044a\u0451\u043c\u043a\u0438, \u0437\u0430\u043f\u0438\u0441\u0430\u043d\u043d\u044b\u0445 \u0432 \u043d\u0438\u0445 \u0438\u043c\u0451\u043d \u0438 \u043f\u043e\u0434\u043f\u0438\u0441\u0435\u0439, \u0441\u0435\u0440\u0438\u0439\u043d\u044b\u0445 \u043d\u043e\u043c\u0435\u0440\u043e\u0432 \u043a\u0430\u043c\u0435\u0440\u044b \u0438 \u043c\u0430\u043b\u0435\u043d\u044c\u043a\u043e\u0433\u043e \u043f\u0440\u0435\u0432\u044c\u044e. \u041f\u043e\u0432\u043e\u0440\u043e\u0442 \u0438 HDR \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044e\u0442\u0441\u044f, \u0430 \u043a\u043e\u043f\u0438\u044f \u043d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435 \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u0431\u0435\u0437 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439. \u0410\u0432\u0430\u0442\u0430\u0440\u044b, \u0448\u0430\u043f\u043a\u0438 \u0438 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0438 \u0432 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f\u0445 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044e\u0442\u0441\u044f \u043a\u0430\u043a \u0440\u0430\u043d\u044c\u0448\u0435.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "JPEG-\u0444\u043e\u0442\u043e, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u043f\u0443\u0431\u043b\u0438\u043a\u0443\u0435\u0442\u0435, \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044e\u0442\u0441\u044f \u0431\u0435\u0437 \u043c\u0435\u0441\u0442\u0430 \u0441\u044a\u0451\u043c\u043a\u0438, \u0437\u0430\u043f\u0438\u0441\u0430\u043d\u043d\u044b\u0445 \u0432 \u043d\u0438\u0445 \u0438\u043c\u0451\u043d \u0438 \u043f\u043e\u0434\u043f\u0438\u0441\u0435\u0439, \u0441\u0435\u0440\u0438\u0439\u043d\u044b\u0445 \u043d\u043e\u043c\u0435\u0440\u043e\u0432 \u043a\u0430\u043c\u0435\u0440\u044b, \u043c\u0430\u043b\u0435\u043d\u044c\u043a\u043e\u0433\u043e \u043f\u0440\u0435\u0432\u044c\u044e \u0438 \u0440\u043e\u043b\u0438\u043a\u0430 \u0438\u0437 \u0436\u0438\u0432\u043e\u0433\u043e \u0444\u043e\u0442\u043e. \u041f\u043e\u0432\u043e\u0440\u043e\u0442 \u0438 HDR \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044e\u0442\u0441\u044f, \u0430 \u043a\u043e\u043f\u0438\u044f \u043d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435 \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u0431\u0435\u0437 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439. \u0410\u0432\u0430\u0442\u0430\u0440\u044b, \u0448\u0430\u043f\u043a\u0438 \u0438 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0438 \u0432 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f\u0445 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044e\u0442\u0441\u044f \u043a\u0430\u043a \u0440\u0430\u043d\u044c\u0448\u0435.\037"
                 // Jump
                 + "\u041f\u0435\u0440\u0435\u0439\u0442\u0438\037"
                 // Jump to a month
@@ -15383,8 +15383,8 @@ public final class L10nTranslations {
                 + "Aray\u00fcz\037"
                 // It supports Tumblr %1$s.
                 + "Tumblr %1$s s\u00fcr\u00fcmlerini destekler.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "Payla\u015ft\u0131\u011f\u0131n JPEG foto\u011fraflar, \u00e7ekildikleri yer, i\u00e7lerine yaz\u0131lm\u0131\u015f adlar ve a\u00e7\u0131klamalar, kameran\u0131n seri numaralar\u0131 ve k\u00fc\u00e7\u00fck \u00f6nizleme olmadan y\u00fcklenir. D\u00f6nd\u00fcrmeleri ve HDR'leri korunur, telefonundaki kopya da oldu\u011fu gibi kal\u0131r. Avatarlar, ba\u015fl\u0131k resimleri ve mesajlardaki resimler eskisi gibi y\u00fcklenir.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Payla\u015ft\u0131\u011f\u0131n JPEG foto\u011fraflar, \u00e7ekildikleri yer, i\u00e7lerine yaz\u0131lm\u0131\u015f adlar ve a\u00e7\u0131klamalar, kameran\u0131n seri numaralar\u0131, k\u00fc\u00e7\u00fck \u00f6nizleme ve hareketli foto\u011fraf\u0131n klibi olmadan y\u00fcklenir. D\u00f6nd\u00fcrmeleri ve HDR'leri korunur, telefonundaki kopya da oldu\u011fu gibi kal\u0131r. Avatarlar, ba\u015fl\u0131k resimleri ve mesajlardaki resimler eskisi gibi y\u00fcklenir.\037"
                 // Jump
                 + "Git\037"
                 // Jump to a month
@@ -16914,8 +16914,8 @@ public final class L10nTranslations {
                 + "\u754c\u9762\037"
                 // It supports Tumblr %1$s.
                 + "\u5b83\u652f\u6301 Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
-                + "\u4f60\u53d1\u5e03\u7684 JPEG \u7167\u7247\u4e0a\u4f20\u65f6\u4e0d\u5e26\u62cd\u6444\u5730\u70b9\u3001\u5199\u5728\u7167\u7247\u91cc\u7684\u59d3\u540d\u548c\u8bf4\u660e\u3001\u76f8\u673a\u5e8f\u5217\u53f7\u548c\u5c0f\u9884\u89c8\u56fe\u3002\u7167\u7247\u65b9\u5411\u548c HDR \u4fdd\u6301\u4e0d\u53d8\uff0c\u624b\u673a\u91cc\u7684\u539f\u56fe\u4e5f\u4e0d\u4f1a\u6539\u52a8\u3002\u5934\u50cf\u3001\u9875\u5934\u56fe\u548c\u79c1\u4fe1\u56fe\u7247\u7167\u65e7\u4e0a\u4f20.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers, the small preview or a motion photo's clip. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "\u4f60\u53d1\u5e03\u7684 JPEG \u7167\u7247\u4e0a\u4f20\u65f6\u4e0d\u5e26\u62cd\u6444\u5730\u70b9\u3001\u5199\u5728\u7167\u7247\u91cc\u7684\u59d3\u540d\u548c\u8bf4\u660e\u3001\u76f8\u673a\u5e8f\u5217\u53f7\u3001\u5c0f\u9884\u89c8\u56fe\u548c\u52a8\u6001\u7167\u7247\u91cc\u7684\u77ed\u89c6\u9891\u3002\u7167\u7247\u65b9\u5411\u548c HDR \u4fdd\u6301\u4e0d\u53d8\uff0c\u624b\u673a\u91cc\u7684\u539f\u56fe\u4e5f\u4e0d\u4f1a\u6539\u52a8\u3002\u5934\u50cf\u3001\u9875\u5934\u56fe\u548c\u79c1\u4fe1\u56fe\u7247\u7167\u65e7\u4e0a\u4f20.\037"
                 // Jump
                 + "\u8df3\u8f6c\037"
                 // Jump to a month

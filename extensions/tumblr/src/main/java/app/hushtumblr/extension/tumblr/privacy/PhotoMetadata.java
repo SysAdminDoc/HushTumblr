@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TreeSet;
 
 import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
@@ -47,6 +48,11 @@ import okhttp3.Response;
  * byline, and the file's comments go blank whole, as nothing in them draws the picture. In XMP only
  * the values that tell go ({@link XmpText}), since HDR keeps its own there. The file on the phone is
  * never opened, only the bytes on their way out. PNG, GIF and video parts go as Tumblr wrote them.
+ *
+ * <p>A motion photo is a JPEG with a short video behind the picture, sound and all, and Samsung
+ * adds a block of its own there that can name the country. No program needs either to show the
+ * photo, so the file ends where its last picture does. HDR keeps a second picture right behind the
+ * first, which stays and is blanked like the first.
  */
 public final class PhotoMetadata implements Interceptor {
     private static final PhotoMetadata INSTANCE = new PhotoMetadata();
@@ -69,6 +75,9 @@ public final class PhotoMetadata implements Interceptor {
     private static final int STRIP_OFFSETS = 0x0111, STRIP_LENGTHS = 0x0117, PREVIEW_OFFSET = 0x0201, PREVIEW_LENGTH = 0x0202;
 
     private static final byte[] EXIF_HEADER = {'E', 'x', 'i', 'f', 0, 0};
+    /** What the segment that lists a file's pictures opens with, and the entry its list is in. */
+    private static final byte[] PICTURES_HEADER = {'M', 'P', 'F', 0};
+    private static final int PICTURES = 0xB002, PICTURE_ENTRY = 16;
     /** The longest name an APP1 segment opens with before its NUL: XMP's namespace and its extension's. */
     private static final int MOST_APP1_NAME = 64;
     /**
@@ -164,30 +173,93 @@ public final class PhotoMetadata implements Interceptor {
 
     /**
      * [jpeg] with its location, serial numbers, maker note, small preview and the names and words
-     * written into it blanked, at the same length. Anything that isn't a JPEG comes back as it is.
-     * An EXIF block too broken to walk keeps only its orientation, and an XMP packet too broken to
-     * read goes blank.
+     * written into it blanked where they stand, and ending where its last picture does. Anything
+     * that isn't a JPEG comes back as it is. An EXIF block too broken to walk keeps only its
+     * orientation, and an XMP packet too broken to read goes blank. A file whose first picture has
+     * no end to find keeps its length.
      */
     public static byte[] strip(byte[] jpeg) {
-        if (jpeg == null || jpeg.length < 4 || (jpeg[0] & 0xFF) != 0xFF || (jpeg[1] & 0xFF) != 0xD8) return jpeg;
+        if (jpeg == null || jpeg.length < 4 || !isPicture(jpeg, 0)) return jpeg;
         byte[] out = jpeg.clone();
+        // Where a picture may start: behind the one before it, or where the file's own list says.
+        TreeSet<Integer> starts = new TreeSet<>();
+        starts.add(0);
+        int kept = 0;
+        while (!starts.isEmpty()) {
+            int start = starts.pollFirst();
+            if (start < kept || !isPicture(out, start)) continue;
+            int end = pictureEnd(out, blankPicture(jpeg, out, start, starts));
+            if (end < 0) {
+                if (start == 0) return out;
+                continue;
+            }
+            kept = end;
+            int next = end;
+            while (next < out.length && out[next] == 0) next++;
+            starts.add(next);
+        }
+        return kept == out.length ? out : Arrays.copyOf(out, kept);
+    }
+
+    /** Whether a JPEG picture starts at [at]. */
+    private static boolean isPicture(byte[] b, int at) {
+        return at + 2 <= b.length && (b[at] & 0xFF) == 0xFF && (b[at + 1] & 0xFF) == 0xD8;
+    }
+
+    /**
+     * Where the picture ends, right after its closing marker, read from the marker at [at]. -1 when
+     * the file breaks off or stops making sense first.
+     */
+    private static int pictureEnd(byte[] b, int at) {
+        while (at >= 0 && at + 2 <= b.length && (b[at] & 0xFF) == 0xFF) {
+            int marker = b[at + 1] & 0xFF;
+            if (marker == 0xFF) {
+                at++;
+                continue;
+            }
+            if (marker == 0xD9) return at + 2;
+            if (at + 4 > b.length) return -1;
+            int length = ((b[at + 2] & 0xFF) << 8) | (b[at + 3] & 0xFF);
+            if (length < 2) return -1;
+            at += 2 + length;
+            // A scan's data runs on behind its header. In it an FF is followed by a zero or a restart's number.
+            if (marker == 0xDA) while (at + 2 <= b.length && !endsScan(b, at)) at++;
+        }
+        return -1;
+    }
+
+    private static boolean endsScan(byte[] b, int at) {
+        int next = b[at + 1] & 0xFF;
+        return (b[at] & 0xFF) == 0xFF && next != 0 && (next < 0xD0 || next > 0xD7);
+    }
+
+    /**
+     * Blanks what tells in front of the picture that starts at [from] of [out], and adds the other
+     * pictures it lists to [starts]. Answers where its first scan starts, or -1 when its segments
+     * can't be followed there.
+     */
+    private static int blankPicture(byte[] jpeg, byte[] out, int from, TreeSet<Integer> starts) {
         // The pieces of each extended XMP packet by its MD5, each from its header to its end.
         Map<String, List<int[]>> extensions = new LinkedHashMap<>();
         List<int[]> packets = new ArrayList<>();
-        int at = 2;
-        while (at + 4 <= out.length) {
+        int at = from + 2, scan = -1;
+        while (at + 2 <= out.length) {
             if ((out[at] & 0xFF) != 0xFF) break;
             int marker = out[at + 1] & 0xFF;
             if (marker == 0xFF) {
                 at++;
                 continue;
             }
-            // The picture's own data starts at SOS, and nothing after it is read.
-            if (marker == 0xDA || marker == 0xD9) break;
+            // The picture's own data starts at SOS.
+            if (marker == 0xDA || marker == 0xD9) {
+                scan = at;
+                break;
+            }
             if (marker == 0x01 || (marker >= 0xD0 && marker <= 0xD7)) {
                 at += 2;
                 continue;
             }
+            if (at + 4 > out.length) break;
             int length = ((out[at + 2] & 0xFF) << 8) | (out[at + 3] & 0xFF);
             int start = at + 4, end = at + 2 + length;
             if (length < 2 || end > out.length) break;
@@ -207,6 +279,11 @@ public final class PhotoMetadata implements Interceptor {
                         packets.add(new int[]{named + 1, end});
                     }
                 }
+            } else if (marker == 0xE2 && startsWith(out, start, end, PICTURES_HEADER)) {
+                int tiff = start + PICTURES_HEADER.length;
+                for (long offset : new Tiff(out, tiff, end).pictures()) {
+                    if (offset > 0 && tiff + offset < out.length) starts.add((int) (tiff + offset));
+                }
             } else if (marker == 0xED) {
                 // Photoshop's resources, its IPTC block and its own preview among them. A long block runs on
                 // into the next segment with no name of its own, so what follows a name is zeroed in each.
@@ -220,7 +297,7 @@ public final class PhotoMetadata implements Interceptor {
         for (Map.Entry<String, List<int[]>> extension : extensions.entrySet()) {
             cleanExtension(out, extension.getKey(), extension.getValue(), packets);
         }
-        return out;
+        return scan;
     }
 
     /**
@@ -356,6 +433,26 @@ public final class PhotoMetadata implements Interceptor {
                 if (u16(entry) == ORIENTATION && u16(entry + 2) == 3) return u16(entry + 8);
             }
             return 0;
+        }
+
+        /** How far from the block's start each picture this list names begins, none when it can't be read. */
+        List<Long> pictures() {
+            List<Long> offsets = new ArrayList<>();
+            try {
+                header();
+                long ifd = u32(4);
+                int count = u16(ifd);
+                for (int k = 0; k < count; k++) {
+                    long entry = ifd + 2 + 12L * k;
+                    if (u16(entry) != PICTURES) continue;
+                    long list = u32(entry + 8), bytes = u32(entry + 4);
+                    check(list, bytes);
+                    for (long each = list; each + PICTURE_ENTRY <= list + bytes; each += PICTURE_ENTRY) offsets.add(u32(each + 8));
+                }
+            } catch (RuntimeException unreadable) {
+                offsets.clear();
+            }
+            return offsets;
         }
 
         /** Takes the location and identifying entries out of the directory at [ifd], and their values. */

@@ -19,6 +19,9 @@ import java.util.Set;
  * camera itself, keeps its tag, and its text turns to spaces. The packet keeps its length and still
  * parses.
  *
+ * <p>A motion photo's packet also says that a clip follows the picture, and how long it is. The
+ * clip doesn't go up, so those numbers turn to zeros, which a reader takes for no clip.
+ *
  * <p>Properties go by their own name without the prefix, since a file picks its prefixes. Names
  * under {@code rdf:}, {@code xml:} and {@code xmlns:} are the packet's own structure and stay.
  */
@@ -40,6 +43,12 @@ final class XmpText {
             "hierarchicalsubject", "weightedflatsubject", "tagslist", "lastkeywordxmp", "lastkeywordiptc", "keywords",
             "imageuniqueid")));
 
+    /** Lower case. What says a clip follows the picture: Android's name for it and the older one. */
+    private static final Set<String> CLIP = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "motionphoto", "microvideo", "microvideooffset")));
+    /** What a file's list of its parts calls the clip, and where that entry says how long it is. */
+    private static final String CLIP_PART = "MotionPhoto", PART_KIND = "semantic", PART_LENGTH = "length";
+
     /**
      * Blanks those values in the packet at [from, end) of [b], in place. Answers whether the packet
      * could be read to its end. When it couldn't, what's blanked so far isn't all of it.
@@ -57,10 +66,13 @@ final class XmpText {
         int at = from, depth = 0;
         // The depth of the property being blanked, or 0 outside one.
         int hiding = 0;
+        // The same for one that says a clip follows.
+        int clip = 0;
         while (at < end) {
             if (b[at] != '<') {
                 if (b[at] == 0 && depth > 0) throw new IllegalStateException("not UTF-8 text");
                 if (hiding > 0) blank(b, at, at + 1);
+                else if (clip > 0) zero(b, at, at + 1);
                 at++;
                 continue;
             }
@@ -78,14 +90,19 @@ final class XmpText {
                 at = past(b, at, end, ">");
                 if (--depth < 0) throw new IllegalStateException("a close with no open");
                 if (depth < hiding) hiding = 0;
+                if (depth < clip) clip = 0;
             } else {
                 int name = at + 1;
                 at = nameEnd(b, name, end);
                 depth++;
                 if (hiding == 0 && tells(b, name, at)) hiding = depth;
+                if (clip == 0 && CLIP.contains(local(b, name, at))) clip = depth;
+                boolean clipPart = false;
+                int length = -1, lengthEnd = -1;
                 while (true) {
                     at = space(b, at, end);
                     if (at >= end) throw new IllegalStateException("an open tag");
+                    if (clipPart && length >= 0) zero(b, length, lengthEnd);
                     if (b[at] == '>') {
                         at++;
                         break;
@@ -95,6 +112,7 @@ final class XmpText {
                         at += 2;
                         depth--;
                         if (depth < hiding) hiding = 0;
+                        if (depth < clip) clip = 0;
                         break;
                     }
                     int key = at;
@@ -109,6 +127,13 @@ final class XmpText {
                     while (at < end && b[at] != quote) at++;
                     if (at >= end) throw new IllegalStateException("an open value");
                     if (tells(b, key, keyEnd) || hiding > 0 && !structure(b, key, keyEnd)) blank(b, value, at);
+                    String named = local(b, key, keyEnd);
+                    if (CLIP.contains(named)) zero(b, value, at);
+                    else if (named.equals(PART_KIND)) clipPart = at - value == CLIP_PART.length() && starts(b, value, at, CLIP_PART);
+                    else if (named.equals(PART_LENGTH)) {
+                        length = value;
+                        lengthEnd = at;
+                    }
                     at++;
                 }
             }
@@ -138,6 +163,10 @@ final class XmpText {
 
     private static void blank(byte[] b, int from, int end) {
         for (int k = from; k < end; k++) if (!space(b[k])) b[k] = ' ';
+    }
+
+    private static void zero(byte[] b, int from, int end) {
+        for (int k = from; k < end; k++) if (b[k] >= '1' && b[k] <= '9') b[k] = '0';
     }
 
     private static boolean space(byte each) {
