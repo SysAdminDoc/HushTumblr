@@ -199,8 +199,17 @@ public class MutualMarkersTest {
         bind(name, "friend-uuid"); source.duringExecute = () -> RootPostMutes.credentialsChanging(); run();
         assertEquals("friend", name.getText().toString()); assertEquals(1, source.cancelled);
         RootPostMutes.credentialsChanged(); enabled(); source.pages.clear(); source.pages.add(page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false))), null));
-        bind(name, "friend-uuid"); source.duringExecute = () -> account("account-a", new Blog("primary", "primary-uuid", true)); run();
-        assertEquals("friend", name.getText().toString());
+        bind(name, "friend-uuid"); source.duringExecute = () -> account("account-b", new Blog("primary", "primary-uuid", true)); run();
+        assertEquals("friend", name.getText().toString()); assertEquals(2, source.cancelled);
+    }
+    /** Tumblr sends the same account's details again during a session. A read under way goes on, and so do the markers on screen. */
+    @Test public void theSameLoginsDetailsComingInAgainKeepTheReadAndTheMarkers() {
+        enabled(); source.pages.add(page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false))), null));
+        TextView name = view("friend"), later = view("friend"); bind(name, "friend-uuid");
+        source.duringExecute = () -> { enabled(); idle(); bind(later, "friend-uuid"); }; run();
+        assertEquals(0, source.cancelled); assertEquals(1, source.executions); assertTrue(work.isEmpty());
+        assertEquals("friend · Mutual", name.getText().toString()); assertEquals("friend · Mutual", later.getText().toString());
+        enabled(); idle(); assertEquals("friend · Mutual", name.getText().toString());
     }
     @Test public void accountObserverRemovesExistingMarkersBeforePrivateMuteStorageIsReady() {
         enabled(); source.pages.add(page(List.of(new Follower(true, new Blog("friend", "friend-uuid", false))), null));

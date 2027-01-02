@@ -81,9 +81,6 @@ public final class MutualMarkers {
             this.account = account; primaryUuid = uuid; primaryHost = host;
         }
         boolean current() { return RootPostMutes.isCurrent(account); }
-        boolean same(Scope other) { return other != null && account.generation == other.account.generation
-                && account.credentialEpoch == other.account.credentialEpoch && account.nativeAccount == other.account.nativeAccount
-                && primaryUuid.equals(other.primaryUuid) && primaryHost.equals(other.primaryHost); }
         /** The same account, signed in once, with the same primary blog. Tumblr sends its details again during a session. */
         boolean sameLogin(Scope other) { return other != null && account.credentialEpoch == other.account.credentialEpoch
                 && account.accountKey.equals(other.account.accountKey)
@@ -196,10 +193,10 @@ public final class MutualMarkers {
             long now = now();
             if (cache != null && cache.scope.sameLogin(scope) && now < cache.expires) return;
             if (pending != null) {
-                if (pending.scope.same(scope) && now - pending.started < TIMEOUT) return;
-                boolean timedOut = pending.scope.same(scope);
+                boolean ours = pending.scope.sameLogin(scope);
+                if (ours && now - pending.started < TIMEOUT) return;
                 cancel(pending); pending = null;
-                if (timedOut) { backOff(scope); return; }
+                if (ours) { backOff(scope); return; }
             }
             if (scope.sameLogin(failedScope) && now < retryAt) return;
             pending = request = new Request(scope, source);
@@ -209,7 +206,7 @@ public final class MutualMarkers {
         else if (!Utils.runOnBackgroundThread(task)) failed(request);
     }
     private static boolean active(Request request) {
-        synchronized (LOCK) { return pending == request && request.source == source && request.scope.current()
+        synchronized (LOCK) { return pending == request && request.source == source && !request.scope.replaced()
                 && now() - request.started < TIMEOUT && enabled(); }
     }
     private static void read(Request request) {
@@ -304,9 +301,8 @@ public final class MutualMarkers {
     private static void accountChanged() {
         MAIN.removeCallbacks(EXPIRED); scheduledFor = 0;
         synchronized (LOCK) {
-            if (pending != null) cancel(pending);
-            pending = null;
-            // The same login's details coming in again leave the list, and the wait after a failure, as they were.
+            // The same login's details coming in again leave the read under way, the list and the wait after a failure as they were.
+            if (pending != null && pending.scope.replaced()) { cancel(pending); pending = null; }
             if (cache != null && cache.scope.replaced()) cache = null;
             if (failedScope != null && failedScope.replaced()) { failedScope = null; failures = 0; retryAt = 0; }
         }
@@ -331,7 +327,7 @@ public final class MutualMarkers {
         schedule(snapshot);
     }
     private static void apply(TextView view, Binding binding, boolean enabled, Cache snapshot) {
-        if (!enabled || !binding.scope.current()) { clear(view); return; }
+        if (!enabled || binding.scope.replaced()) { clear(view); return; }
         boolean mutual = snapshot != null && snapshot.scope.sameLogin(binding.scope) && now() < snapshot.expires && snapshot.mutuals.contains(binding.uuid);
         if (!mutual) { removeMarker(view, binding); return; }
         if (hasMarker(view, binding)) return;
