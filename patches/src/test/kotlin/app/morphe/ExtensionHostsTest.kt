@@ -120,9 +120,12 @@ class ExtensionHostsTest {
     }
 
     private companion object {
-        /** Literal hosts the README's Privacy section explains. */
+        /**
+         * Literal hosts the README's Privacy section explains, and ns.adobe.com. That one is the name
+         * extended XMP opens with inside a JPEG, which Strip photo location looks for. Nothing asks it.
+         */
         val ALLOWED_HOSTS = setOf("github.com", "api.github.com", "gitlab.com", "www.gnu.org",
-            "help.tumblr.com", "ko-fi.com")
+            "help.tumblr.com", "ko-fi.com", "ns.adobe.com")
         const val RELEASE_CHECK =
             "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/settings/ReleaseCheck.java"
         val TRANSPORTS = listOf(
@@ -139,6 +142,9 @@ class ExtensionHostsTest {
             // Strip photo location: blanks the location in the photos of a post save on its way out and
             // sends nothing of its own. It names OkHttpClient to sit in front of Tumblr's own client.
             "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/privacy/PhotoMetadata.java",
+            // D#40: changes the one request a picked month sends, a blog's own posts or likes, so it starts
+            // there. It names OkHttpClient to sit in front of Tumblr's own client and opens nothing.
+            "extensions/tumblr/src/main/java/app/hushtumblr/extension/tumblr/ui/MonthJumpPages.java",
         )
         val URL = Regex("""(?:https?|wss?)://([A-Za-z0-9.-]+)""")
         val NETWORK = Regex(
