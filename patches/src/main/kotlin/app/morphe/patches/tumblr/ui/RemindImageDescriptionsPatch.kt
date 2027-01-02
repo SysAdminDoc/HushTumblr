@@ -77,7 +77,7 @@ val remindImageDescriptionsPatch = bytecodePatch(
         " settings > HushTumblr > Posts.",
     default = true,
 ) {
-    category("Posts")
+    category("Media")
     dependsOn(settingsPatch, tumblrExtensionPatch)
     compatibleWith(*AppCompatibilities.tumblr())
 

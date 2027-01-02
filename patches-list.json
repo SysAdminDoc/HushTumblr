@@ -2905,7 +2905,7 @@
     {
       "name": "Remind me about image descriptions",
       "description": "Asks before you post, queue or schedule a picture that has no description, and takes you to the picture so you can add one. Posting anyway is one tap. Drafts and private posts go through. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts.",
-      "category": "Posts",
+      "category": "Media",
       "use": true,
       "dependencies": [
         "BytecodePatch",
