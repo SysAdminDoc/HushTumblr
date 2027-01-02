@@ -28,7 +28,7 @@ The latest release is [v0.0.14](https://github.com/SysAdminDoc/HushTumblr/releas
 ## Install
 
 1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager) 2.13.0 or newer.
-2. Add HushTumblr as a patch source: https://morphe.software/add-source?github=SysAdminDoc%2FHushTumblr
+2. Add HushTumblr as a patch source: https://morphe.software/add-source?github=SysAdminDoc%2FHushTumblr. If that only opens a web page, open the **Sources** tab in Morphe Manager, tap **+** at the top, paste `https://github.com/SysAdminDoc/HushTumblr` into **Source URL** and tap **Add**.
 3. Download the Tumblr 47.7.0.108 bundle (`.apkm`, version code 1470700108) from [APKMirror](https://www.apkmirror.com/apk/tumblr-inc/tumblr/tumblr-social-media-art-47-7-0-108-release/).
 4. Patch it with the default selection. That's every patch except Spoof signature for Google sign-in, which you can pick after turning on **Settings → Advanced → Expert mode** in Morphe Manager.
 5. Uninstall stock Tumblr, then install the patched app. Your blogs and follows come back when you sign in, but drafts kept only on the phone don't.
