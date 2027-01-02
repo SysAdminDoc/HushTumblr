@@ -133,11 +133,17 @@ class ActivityNotificationsFixtureTest {
             assertEquals(plan.options, (asked[plan.requestAt] as RegisterRangeInstruction).startRegister)
             assertEquals(Opcode.MOVE_RESULT_OBJECT, asked[plan.requestAt + 1].opcode)
             assertEquals(plan.options, (asked[plan.requestAt + 1] as OneRegisterInstruction).registerA)
-            val sent = asked[plan.requestAt + 2]
+            for ((at, hook, register) in listOf(Triple(2, ACTIVITY_ROWS_HOOK, plan.rows), Triple(4, ACTIVITY_GROUPS_HOOK, plan.groups))) {
+                assertEquals(hook, asked[plan.requestAt + at].methodRef().toString())
+                assertEquals(listOf(register), asked[plan.requestAt + at].namedRegisters())
+                assertEquals(Opcode.MOVE_RESULT_OBJECT, asked[plan.requestAt + at + 1].opcode)
+                assertEquals(register, (asked[plan.requestAt + at + 1] as OneRegisterInstruction).registerA)
+            }
+            val sent = asked[plan.requestAt + 6]
             assertEquals(ACTIVITY_SERVICE, sent.methodRef()!!.definingClass)
-            assertEquals("${build.name}: the options are the request's second argument, after the service and the blog",
-                plan.options, sent.namedRegisters()[2])
-            assertEquals(request.map { it.second }, asked.filterIndexed { index, _ -> index != plan.requestAt && index != plan.requestAt + 1 }.map { it.opcode })
+            assertEquals("${build.name}: the options, the format and the groups follow the service and the blog",
+                listOf(plan.options, plan.rows, plan.groups), sent.namedRegisters().subList(2, 5))
+            assertEquals(request.map { it.second }, asked.filterIndexed { index, _ -> index !in plan.requestAt until plan.requestAt + 6 }.map { it.opcode })
             assertTrue("${build.name}: rollups is the option Tumblr's own Custom filter sets", rollups.getValue(build))
             val drawn = plan.button.instructionList()
             assertEquals(ACTIVITY_LABEL_HOOK, drawn[plan.labelAt].methodRef().toString())
@@ -153,6 +159,14 @@ class ActivityNotificationsFixtureTest {
             val classes = FixtureDex.classes(build, setOf(ACTIVITY_RESPONSE, ACTIVITY_MODEL, ACTIVITY_TYPE) + mutualClasses(build))
             val context = PatchContexts.of(ExtensionDex.classes() + classes.values)
             filterActivityNotificationsPatch.execute(context)
+
+            val generic = context.mutableClassDefBy(GENERIC_ACTIVITY_BRIDGE.model)
+            assertTrue("${build.name}: a generic row", HUSH_GENERIC_ACTIVITY in generic.interfaces)
+            val named = generic.methods.single { it.name == "hushSubtype" }.instructionList().first().methodRef().toString()
+            val kept = generic.methods.single { it.toString() == named }.instructionList().first().fieldRef().toString()
+            val described = generic.methods.single { it.name == "toString" }
+            assertEquals("${build.name}: a generic row names its kind",
+                described.instructionList().mapNotNull { it.fieldRef()?.toString() }[described.strings().filter { it.endsWith("=") }.indexOf(", subtype=")], kept)
 
             for (bridge in MUTED_ACTIVITY_BRIDGES) {
                 val model = context.mutableClassDefBy(bridge.model)
@@ -212,7 +226,7 @@ class ActivityNotificationsFixtureTest {
 
     /** The models with a mutual flag and their adapters, then the request, the screen's state and the filter button, which R8 renames. */
     private fun mutualClasses(build: File): Set<String> = mutualClasses.getOrPut(build) {
-        (MUTUAL_ACTIVITY_BRIDGES + MUTED_ACTIVITY_BRIDGES).flatMap { listOf(it.model, it.adapter) }.toSet() +
+        (MUTUAL_ACTIVITY_BRIDGES + MUTED_ACTIVITY_BRIDGES + GENERIC_ACTIVITY_BRIDGE).flatMap { listOf(it.model, it.adapter) }.toSet() +
             FixtureDex.methodsWhere(build, { true }) { method ->
                 val strings = method.strings()
                 if ("rollups" in strings) rollups[build] = true

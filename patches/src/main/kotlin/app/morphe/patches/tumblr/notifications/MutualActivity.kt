@@ -34,9 +34,12 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 private const val PATCH = "Filter activity notifications"
 private const val STRING = "Ljava/lang/String;"
 private const val MAP = "Ljava/util/Map;"
+private const val BOOLEAN = "Ljava/lang/Boolean;"
 
 internal const val HUSH_MUTUAL_ACTIVITY = "$EXTENSION_PACKAGE/notifications/HushMutualActivity;"
 internal const val ACTIVITY_REQUEST_HOOK = "$ACTIVITY_FILTER->request($MAP)$MAP"
+internal const val ACTIVITY_ROWS_HOOK = "$ACTIVITY_FILTER->genericRows($BOOLEAN)$BOOLEAN"
+internal const val ACTIVITY_GROUPS_HOOK = "$ACTIVITY_FILTER->genericGroups($BOOLEAN)$BOOLEAN"
 internal const val ACTIVITY_LABEL_HOOK = "$ACTIVITY_FILTER->label($STRING)$STRING"
 
 /** Tumblr's own service. The first page takes options, a later one only the link the server sent. */
@@ -58,7 +61,7 @@ internal val MUTUAL_ACTIVITY_BRIDGES = listOf(
 /** Everything Activity only from mutuals changes, found before any of it is touched. */
 internal class MutualActivityPlan(
     val bridges: List<ResolvedBridge>,
-    val request: MutableMethod, val requestAt: Int, val options: Int,
+    val request: MutableMethod, val requestAt: Int, val options: Int, val rows: Int, val groups: Int,
     val button: MutableMethod, val labelAt: Int, val label: Int,
 )
 
@@ -67,12 +70,16 @@ internal class MutualActivityPlan(
  *  - The models of the activity items about one blog, whose `mutuals` flag the bridge hands over
  *    (`g()` in LikeActivityNotification; the name differs from model to model).
  *  - The one call that asks for the list's first page (`hk$c.invokeSuspend`), whichever way Tumblr
- *    put its options together: `activityNotifications` on [ACTIVITY_SERVICE], with a map second.
+ *    put its options together: `activityNotifications` on [ACTIVITY_SERVICE], with a map second. Then
+ *    come two Booleans, null unless the account's GENERIC_ACTIVITY_FORMATTING and
+ *    GENERIC_ACTIVITY_ROLLUPS flags are on: whether the server sends each row in its generic format.
  *  - The filter button above the list (`bf.c`), a Compose function: the one place it turns its
  *    label's resource into text, a static (int, Composer, int)String call.
  */
 internal fun BytecodePatchContext.resolveMutualActivity(): MutualActivityPlan {
     requireExtensionHook(PATCH, ACTIVITY_REQUEST_HOOK)
+    requireExtensionHook(PATCH, ACTIVITY_ROWS_HOOK)
+    requireExtensionHook(PATCH, ACTIVITY_GROUPS_HOOK)
     requireExtensionHook(PATCH, ACTIVITY_LABEL_HOOK)
     val bridges = resolveBridges(MUTUAL_ACTIVITY_BRIDGES)
 
@@ -84,10 +91,13 @@ internal fun BytecodePatchContext.resolveMutualActivity(): MutualActivityPlan {
     val request = asking.only(PATCH, "the request for the activity list")
     val sent = request.instructionList()
     val send = sent.indices.filter { asks(sent[it]) }.only(PATCH, "the call that asks for the activity list")
-    // The service itself comes first, then the blog's name and the options.
-    val options = sent[send].namedRegisters().getOrNull(2)
-    requireShape(PATCH, options != null && options < 256 && !request.isJumpTarget(send) &&
-        sent.drop(send + 1).none { options in it.namedRegisters() }, "the activity request still needs its options after it's sent")
+    // The service itself comes first, then the blog's name, the options and the two questions about the format.
+    requireShape(PATCH, sent[send].methodRef()!!.parameterTypes.drop(2).take(2).map(CharSequence::toString) == listOf(BOOLEAN, BOOLEAN),
+        "the activity request doesn't say which format it wants right after its options")
+    val taken = sent[send].namedRegisters().drop(2).take(3)
+    requireShape(PATCH, taken.size == 3 && taken.all { it < 256 } && !request.isJumpTarget(send) &&
+        sent.drop(send + 1).none { later -> later.namedRegisters().any { it in taken } }, "the activity request still needs its options after it's sent")
+    val (options, rows, groups) = taken
 
     val button = classDefByStrings(ACTIVITY_FILTER_NOTE, StringComparisonType.STARTS_WITH)
         .filter { !it.type.startsWith(EXTENSION_ROOT) }.distinctBy { it.type }
@@ -103,7 +113,7 @@ internal fun BytecodePatchContext.resolveMutualActivity(): MutualActivityPlan {
     requireShape(PATCH, button.isStatic() && drawn[read + 1].opcode == Opcode.MOVE_RESULT_OBJECT && !button.isJumpTarget(read + 2),
         "the filter button doesn't keep the text it reads")
     return MutualActivityPlan(
-        bridges, mutableOf(request), send, options!!, mutableOf(button), read + 2, (drawn[read + 1] as OneRegisterInstruction).registerA,
+        bridges, mutableOf(request), send, options, rows, groups, mutableOf(button), read + 2, (drawn[read + 1] as OneRegisterInstruction).registerA,
     )
 }
 
@@ -115,6 +125,10 @@ internal fun BytecodePatchContext.addMutualActivity(plan: MutualActivityPlan) {
         """
             invoke-static/range { v${plan.options} .. v${plan.options} }, $ACTIVITY_REQUEST_HOOK
             move-result-object v${plan.options}
+            invoke-static/range { v${plan.rows} .. v${plan.rows} }, $ACTIVITY_ROWS_HOOK
+            move-result-object v${plan.rows}
+            invoke-static/range { v${plan.groups} .. v${plan.groups} }, $ACTIVITY_GROUPS_HOOK
+            move-result-object v${plan.groups}
         """,
     )
     plan.button.addInstructions(

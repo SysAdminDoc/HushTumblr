@@ -47,18 +47,8 @@ public final class ActivityNotifications {
                     || items == null || items.isEmpty()) return items;
             HookStatus.invoked(FamilyNames.FILTER_ACTIVITY_NOTIFICATIONS);
             int emptied = EMPTIED.getAndSet(0);
-            EnumSet<Kind> hidden = EnumSet.noneOf(Kind.class);
-            if (Settings.HIDE_NOTIFICATION_LIKES.get()) hidden.add(Kind.LIKES);
-            if (Settings.HIDE_NOTIFICATION_REBLOGS.get()) hidden.add(Kind.REBLOGS);
-            if (Settings.HIDE_NOTIFICATION_REPLIES.get()) hidden.add(Kind.REPLIES);
-            if (Settings.HIDE_NOTIFICATION_FOLLOWS.get()) hidden.add(Kind.FOLLOWS);
-            if (Settings.HIDE_NOTIFICATION_MENTIONS.get()) hidden.add(Kind.MENTIONS);
-            if (Settings.HIDE_NOTIFICATION_ASKS.get()) hidden.add(Kind.ASKS);
-            if (Settings.HIDE_NOTIFICATION_BOOPS.get()) hidden.add(Kind.BOOPS);
-            boolean mutualsOnly = Settings.ACTIVITY_FROM_MUTUALS.get()
-                    && PatchFamily.Capability.MUTUAL_ACTIVITY.installed();
-            boolean mutedPosts = Settings.HIDE_MUTED_ACTIVITY.get()
-                    && PatchFamily.Capability.MUTED_ACTIVITY.installed();
+            EnumSet<Kind> hidden = hidden();
+            boolean mutualsOnly = mutualsOnly(), mutedPosts = mutedPosts();
             if (hidden.isEmpty() && !mutualsOnly && !mutedPosts) return items;
 
             List<Object> kept = null;
@@ -87,11 +77,30 @@ public final class ActivityNotifications {
         }
     }
 
+    private static EnumSet<Kind> hidden() {
+        EnumSet<Kind> hidden = EnumSet.noneOf(Kind.class);
+        if (Settings.HIDE_NOTIFICATION_LIKES.get()) hidden.add(Kind.LIKES);
+        if (Settings.HIDE_NOTIFICATION_REBLOGS.get()) hidden.add(Kind.REBLOGS);
+        if (Settings.HIDE_NOTIFICATION_REPLIES.get()) hidden.add(Kind.REPLIES);
+        if (Settings.HIDE_NOTIFICATION_FOLLOWS.get()) hidden.add(Kind.FOLLOWS);
+        if (Settings.HIDE_NOTIFICATION_MENTIONS.get()) hidden.add(Kind.MENTIONS);
+        if (Settings.HIDE_NOTIFICATION_ASKS.get()) hidden.add(Kind.ASKS);
+        if (Settings.HIDE_NOTIFICATION_BOOPS.get()) hidden.add(Kind.BOOPS);
+        return hidden;
+    }
+
     private static boolean removes(Object item, EnumSet<Kind> hidden, boolean mutualsOnly) {
         if (!(item instanceof HushActivityNotification)) return false;
         try {
-            Kind kind = kind(((HushActivityNotification) item).hushNotificationType());
-            if (kind == null) return false;
+            String generic = item instanceof HushGenericActivity ? ((HushGenericActivity) item).hushSubtype() : null;
+            Kind kind = kind(generic == null ? ((HushActivityNotification) item).hushNotificationType() : named(generic));
+            if (kind == null) {
+                // Tumblr's app has no type for these, so a diagnostics report says what the server calls them.
+                if (generic != null && generic.matches("[a-z0-9_]{1,40}")) {
+                    HookStatus.counted(FamilyNames.FILTER_ACTIVITY_NOTIFICATIONS, "kept " + generic + " row");
+                }
+                return false;
+            }
             // A grouped item names blogs without saying which are mutuals, so it stays.
             return hidden.contains(kind) || mutualsOnly && item instanceof HushMutualActivity
                     && !((HushMutualActivity) item).hushFromMutual();
@@ -111,6 +120,10 @@ public final class ActivityNotifications {
             HookStatus.threw(FamilyNames.FILTER_ACTIVITY_NOTIFICATIONS, "muted post", failure);
             return false;
         }
+    }
+
+    private static boolean mutedPosts() {
+        return PatchFamily.Capability.MUTED_ACTIVITY.installed() && Settings.HIDE_MUTED_ACTIVITY.get();
     }
 
     private static boolean mutualsOnly() {
@@ -136,6 +149,33 @@ public final class ActivityNotifications {
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.FILTER_ACTIVITY_NOTIFICATIONS, "activity request", failure);
             return options;
+        }
+    }
+
+    /**
+     * Runs right after {@link #request}, on whether Tumblr asks for every row in its generic format.
+     * Its server decides that for each account. A generic row has no mutual or mute flag and says what
+     * it is in another place, so while one of these filters is on the request leaves the question out
+     * and the server sends the rows they can read. Null is what Tumblr sends when it doesn't ask.
+     */
+    public static Boolean genericRows(Boolean asked) {
+        return readsRows() ? null : asked;
+    }
+
+    /** The same for grouped rows, which Tumblr asks for on their own. */
+    public static Boolean genericGroups(Boolean asked) {
+        return readsRows() ? null : asked;
+    }
+
+    private static boolean readsRows() {
+        if (!Utils.settingsReady()) return false;
+        try {
+            return PatchFamily.FILTER_ACTIVITY_NOTIFICATIONS.inBuild()
+                    && PatchFamily.Capability.ACTIVITY_NOTIFICATION_LIST.installed()
+                    && (!hidden().isEmpty() || mutualsOnly() || mutedPosts());
+        } catch (Throwable failure) {
+            HookStatus.threw(FamilyNames.FILTER_ACTIVITY_NOTIFICATIONS, "activity format", failure);
+            return false;
         }
     }
 
@@ -173,6 +213,15 @@ public final class ActivityNotifications {
             HookStatus.threw(FamilyNames.FILTER_ACTIVITY_NOTIFICATIONS, "activity filter label", failure);
             return text;
         }
+    }
+
+    /** The server's name for a kind as Tumblr's enum has it, so "reblog_naked" is "ReblogNaked". */
+    private static String named(String subtype) {
+        StringBuilder name = new StringBuilder(subtype.length());
+        for (String word : subtype.split("_")) {
+            if (!word.isEmpty()) name.append(Character.toUpperCase(word.charAt(0))).append(word, 1, word.length());
+        }
+        return name.toString();
     }
 
     /** Only these exact kept enum names are known. Conversations and moderation notices stay. */

@@ -57,6 +57,14 @@ internal val MUTED_ACTIVITY_BRIDGES = listOf(
     )
 }
 
+internal const val HUSH_GENERIC_ACTIVITY = "$EXTENSION_PACKAGE/notifications/HushGenericActivity;"
+
+/** The one model for every row in the server's generic format, which names the kind it stands for. */
+internal val GENERIC_ACTIVITY_BRIDGE = ModelBridge(
+    "Lcom/tumblr/rumblr/model/activity/GenericActivityNotification;", HUSH_GENERIC_ACTIVITY,
+    listOf(BridgeGetter("hushSubtype", "subtype", STRING)),
+)
+
 /** The in-app response is distinct from NotificationsResponse, which is also used for push. */
 @Suppress("unused")
 val filterActivityNotificationsPatch = bytecodePatch(
@@ -76,7 +84,7 @@ val filterActivityNotificationsPatch = bytecodePatch(
         requireStatusMethod("mutedActivity")
         val plan = resolveActivityNotifications()
         val mutuals = resolveMutualActivity()
-        val muted = resolveBridges(MUTED_ACTIVITY_BRIDGES)
+        val muted = resolveBridges(MUTED_ACTIVITY_BRIDGES + GENERIC_ACTIVITY_BRIDGE)
         val paging = resolveActivityPaging()
         val model = mutableClassDefBy(ACTIVITY_MODEL)
         model.interfaces.add(HUSH_ACTIVITY)

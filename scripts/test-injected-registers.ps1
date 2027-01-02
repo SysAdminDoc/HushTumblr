@@ -973,6 +973,9 @@ try {
         'feature-activity-mutual-lost-request' = $false
         'feature-activity-mutual-missing-label' = $false
         'feature-activity-mutual-lost-label' = $false
+        'feature-activity-mutual-missing-rows' = $false
+        'feature-activity-mutual-lost-groups' = $false
+        'feature-activity-generic-wrong-field' = $false
         'feature-activity-muted-missing-item' = $false
         'feature-activity-muted-wrong-flag' = $false
         'feature-activity-muted-wrong-post' = $false

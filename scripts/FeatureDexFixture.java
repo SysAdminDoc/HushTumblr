@@ -205,6 +205,7 @@ public final class FeatureDexFixture {
         if (owner.equals(ACTIVITY_NOTIFICATION) && methods.stream().anyMatch(m -> m.getName().equals("hushNotificationType"))) interfaces.add(HUSH_ACTIVITY);
         if (!owner.startsWith(BASE) && methods.stream().anyMatch(m -> m.getName().equals("hushFromMutual"))) interfaces.add(BASE + "notifications/HushMutualActivity;");
         if (!owner.startsWith(BASE) && methods.stream().anyMatch(m -> m.getName().equals("hushPostMuted"))) interfaces.add(BASE + "notifications/HushMutedActivity;");
+        if (!owner.startsWith(BASE) && methods.stream().anyMatch(m -> m.getName().equals("hushSubtype"))) interfaces.add(BASE + "notifications/HushGenericActivity;");
         if (owner.equals(IMAGE_BLOCK) && methods.stream().anyMatch(m -> m.getName().equals("hushAltText"))) interfaces.add(IMAGE_DESCRIPTION);
         if (owner.equals(IMAGE_BLOCK) && methods.stream().anyMatch(m -> m.getName().equals("hushPhotoSizes"))) interfaces.add(BASE + "ui/HushPhotoBlock;");
         if (owner.equals(PHOTO_FILE) && methods.stream().anyMatch(m -> m.getName().equals("hushPhotoUrl"))) interfaces.add(BASE + "ui/HushPhotoFile;");
@@ -2226,15 +2227,37 @@ public final class FeatureDexFixture {
             }
             classes.put(item, methods);
         }
-        List<Instruction> sends = new ArrayList<>(List.of(member(Opcode.IGET_OBJECT, 0, 3, asks, "service", service),
-                member(Opcode.IGET_OBJECT, 1, 3, asks, "blog", STRING), member(Opcode.IGET_OBJECT, 2, 3, asks, "options", map),
-                invoke(Opcode.INVOKE_INTERFACE, ref(service, "activityNotifications", OBJECT, STRING, map, OBJECT), 0, 1, 2, 3), object,
-                new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0)));
-        if (hooked && !variant.equals("mutual-missing-request")) sends.addAll(variant.equals("mutual-late-request") ? 5 : 3, List.of(
+        String generic = "Lcom/tumblr/rumblr/model/activity/GenericActivityNotification;", bool = "Ljava/lang/Boolean;";
+        Map<String, ImmutableMethodReference> names = new LinkedHashMap<>();
+        names.put("id", ref(generic, "id", STRING));
+        names.put("subtype", ref(generic, "subtype", STRING));
+        model(classes, generic, names);
+        if (hooked) {
+            List<Method> methods = new ArrayList<>(classes.get(generic));
+            methods.add(method(generic, "hushSubtype", STRING, false, 2, List.of(
+                    invoke(Opcode.INVOKE_VIRTUAL, names.get(variant.equals("generic-wrong-field") ? "id" : "subtype"), 1),
+                    object, new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0))));
+            classes.put(generic, methods);
+        }
+        // v6 is the request itself, v7 what it continues. The service, the blog, the options and the format line up before the call.
+        List<Instruction> sends = new ArrayList<>(List.of(member(Opcode.IGET_OBJECT, 0, 6, asks, "service", service),
+                member(Opcode.IGET_OBJECT, 1, 6, asks, "blog", STRING), member(Opcode.IGET_OBJECT, 2, 6, asks, "options", map),
+                member(Opcode.IGET_OBJECT, 3, 6, asks, "rows", bool), member(Opcode.IGET_OBJECT, 4, 6, asks, "groups", bool),
+                new ImmutableInstruction12x(Opcode.MOVE_OBJECT, 5, 7)));
+        List<Instruction> question = !hooked || variant.equals("mutual-missing-request") ? List.of() : List.of(
                 invoke(Opcode.INVOKE_STATIC, ref(ACTIVITY_FILTER, "request", map, map), 2),
-                new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, variant.equals("mutual-lost-request") ? 1 : 2)));
+                new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, variant.equals("mutual-lost-request") ? 1 : 2));
+        if (!variant.equals("mutual-late-request")) sends.addAll(question);
+        if (hooked && !variant.equals("mutual-missing-rows")) sends.addAll(List.of(
+                invoke(Opcode.INVOKE_STATIC, ref(ACTIVITY_FILTER, "genericRows", bool, bool), 3), new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 3)));
+        if (hooked) sends.addAll(List.of(invoke(Opcode.INVOKE_STATIC, ref(ACTIVITY_FILTER, "genericGroups", bool, bool), 4),
+                new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, variant.equals("mutual-lost-groups") ? 3 : 4)));
+        sends.add(new ImmutableInstruction3rc(Opcode.INVOKE_INTERFACE_RANGE, 0, 6, ref(service, "activityNotifications", OBJECT, STRING, map, bool, bool, OBJECT)));
+        sends.add(object);
+        if (variant.equals("mutual-late-request")) sends.addAll(question);
+        sends.add(new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0));
         // A later page follows the link the server sent, through the same service without any options.
-        classes.put(asks, List.of(method(asks, "invokeSuspend", OBJECT, false, 5, sends, OBJECT),
+        classes.put(asks, List.of(method(asks, "invokeSuspend", OBJECT, false, 8, sends, OBJECT),
                 method(asks, "later", OBJECT, false, 4, List.of(member(Opcode.IGET_OBJECT, 0, 2, asks, "service", service),
                         invoke(Opcode.INVOKE_INTERFACE, ref(service, "activityNotifications", OBJECT, STRING, OBJECT), 0, 3, 2), object,
                         new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0)), STRING)));
@@ -2263,11 +2286,15 @@ public final class FeatureDexFixture {
         classes.put(button, List.of(method(button, "c", VOID, true, 4, draws, "I", composer, "I")));
         if (!hooked) return;
         classes.put(face, List.of(abstractMethod(face, "hushFromMutual", "Z")));
+        String genericFace = BASE + "notifications/HushGenericActivity;";
+        classes.put(genericFace, List.of(abstractMethod(genericFace, "hushSubtype", STRING)));
         String mutedFace = BASE + "notifications/HushMutedActivity;";
         classes.put(mutedFace, List.of(abstractMethod(mutedFace, "hushPostMuted", "Z"), abstractMethod(mutedFace, "hushTargetPost", STRING)));
         List<Method> filter = new ArrayList<>(classes.get(ACTIVITY_FILTER));
         filter.add(method(ACTIVITY_FILTER, "request", map, true, 2, List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0),
                 new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 1)), map));
+        for (String format : List.of("genericRows", "genericGroups")) filter.add(method(ACTIVITY_FILTER, format, bool, true, 2, List.of(readiness(),
+                new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 1)), bool));
         filter.add(method(ACTIVITY_FILTER, "showsEmpty", "Z", true, 3, List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0),
                 new ImmutableInstruction11x(Opcode.RETURN, 1)), "Z", STRING));
         filter.add(method(ACTIVITY_FILTER, "nextPage", STRING, true, 2, List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0),
@@ -2448,6 +2475,7 @@ public final class FeatureDexFixture {
         if (FAMILIES.containsKey("filterActivityNotifications")) for (String variant : List.of("good", "missing-hook", "wrong-list", "push-hook",
                 "missing-bridge", "wrong-getter", "wrong-null-target", "mutual-missing-item", "mutual-wrong-flag", "mutual-missing-request",
                 "mutual-late-request", "mutual-lost-request", "mutual-missing-label", "mutual-lost-label",
+                "mutual-missing-rows", "mutual-lost-groups", "generic-wrong-field",
                 "muted-missing-item", "muted-wrong-flag", "muted-wrong-post",
                 "paging-missing-empty", "paging-lost-empty", "paging-missing-link", "paging-late-link")) {
             reset(); enable("filterActivityNotifications");

@@ -301,7 +301,7 @@ public class DexDiff {
             "once-call", "once-call <method reference>");
 
     private static final Map<String, Integer> MUTATION_COLUMNS = Map.ofEntries(
-            Map.entry("answers", 4), Map.entry("settings", 3), Map.entry("firebaseCertificate", 1), Map.entry("activityNotifications", 7), Map.entry("mutualActivity", 4), Map.entry("activityPaging", 3),
+            Map.entry("answers", 4), Map.entry("settings", 3), Map.entry("firebaseCertificate", 1), Map.entry("activityNotifications", 7), Map.entry("mutualActivity", 6), Map.entry("activityPaging", 3),
             Map.entry("settingsRow", 3), Map.entry("featureSwitch", 4), Map.entry("timelineList", 7), Map.entry("timelinePaging", 5),
             Map.entry("timelineCarousel", 3), Map.entry("paidPostBridge", 7), Map.entry("postJsonPresence", 3), Map.entry("imageDescriptions", 10), Map.entry("reviewPrompt", 3),
             Map.entry("crashReports", 3), Map.entry("krakenEvents", 6), Map.entry("blogNotificationReminder", 2), Map.entry("giftMessagePopup", 3), Map.entry("postLine", 6), Map.entry("videoLinkPress", 6), Map.entry("feedVideoTap", 4), Map.entry("fullScreenVideoFit", 2), Map.entry("imageSizes", 4), Map.entry("longPostRows", 6), Map.entry("exploreHeaderAd", 4), Map.entry("shareLinkTag", 5), Map.entry("longTrailRows", 4), Map.entry("longPostExpand", 17), Map.entry("fontChoice", 6),
@@ -5384,7 +5384,8 @@ public class DexDiff {
         }
 
         /**
-         * The one call that asks for the activity list's first page taking its options from the hook,
+         * The one call that asks for the activity list's first page taking its options from the hook, then
+         * whether it wants generic rows and generic groups from the two after it,
          * and the filter button above the list handing over its text right after reading it.
          */
         void mutualActivity(Contract c) {
@@ -5395,11 +5396,17 @@ public class DexDiff {
             if (asks != null) {
                 List<Instruction> was = instructions(asks);
                 List<Integer> sends = sends(asks, c.strings.get(2));
-                int send = sends.get(0), options = arguments(was.get(send)).get(2);
+                int send = sends.get(0), options = arguments(was.get(send)).get(2), rows = arguments(was.get(send)).get(3), groups = arguments(was.get(send)).get(4);
                 boolean spent = sends.size() == 1;
-                for (int at = send + 1; at < was.size(); at++) spent &= !usesRegister(was.get(at), options);
+                for (int at = send + 1; at < was.size(); at++) for (int taken : List.of(options, rows, groups)) spent &= !usesRegister(was.get(at), taken);
                 if (!spent) fail("the activity request is sent more than once or still needs its options in " + asks);
-                else asked = hookAt(asks, actual(asks), send, c.strings.get(0), List.of(options), options, List.of(options));
+                else {
+                    Method now = actual(asks);
+                    // The last one comes out first, so the ones before it still count from the clean code.
+                    boolean grouped = hookAt(asks, now, send, c.strings.get(5), List.of(groups), groups, List.of(groups));
+                    boolean plain = hookAt(asks, now, send, c.strings.get(4), List.of(rows), rows, List.of(rows));
+                    asked = hookAt(asks, now, send, c.strings.get(0), List.of(options), options, List.of(options)) && plain && grouped;
+                }
             }
             List<Method> drawn = new ArrayList<>();
             for (Method m : tumblrMethods()) if (clean.texts.get(m.toString()).stream().anyMatch(t -> t.startsWith(c.strings.get(3)))) drawn.add(m);

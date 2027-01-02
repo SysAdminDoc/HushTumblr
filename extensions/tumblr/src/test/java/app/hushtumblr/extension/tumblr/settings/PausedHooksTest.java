@@ -470,7 +470,8 @@ public class PausedHooksTest {
                     Collections.singletonList((HushActivityNotification) () -> type)).isEmpty()));
         }
         probes.put(Settings.ACTIVITY_FROM_MUTUALS, Arrays.asList(ActivityNotificationsTest::hidesAStranger,
-                ActivityNotificationsTest::asksForSingleItems, () -> !ActivityNotifications.label("All Activity").equals("All Activity")));
+                ActivityNotificationsTest::asksForSingleItems, () -> !ActivityNotifications.label("All Activity").equals("All Activity"),
+                () -> ActivityNotifications.genericRows(true) == null, () -> ActivityNotifications.genericGroups(true) == null));
         probes.put(Settings.HIDE_MUTED_ACTIVITY, Collections.singletonList(ActivityNotificationsTest::hidesAMutedPost));
         probes.put(Settings.KEEP_ACTIVITY_PLACE, Arrays.asList(ActivityPlaceTest::isNotLoadedAgain, ActivityPlaceTest::isNotScrolledUp));
         probes.put(Settings.SHOW_POST_TIMESTAMPS, Collections.singletonList(() -> PostTimestamps.show(false)));

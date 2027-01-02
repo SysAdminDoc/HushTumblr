@@ -95,6 +95,51 @@ public class ActivityNotificationsTest {
         }
     }
 
+    @Test public void aGenericRowIsHiddenByTheKindItNamesAndAnUnknownOneStaysAndIsNamed() {
+        String[][] groups = {
+                {"like", "like_rollup"}, {"reblog", "reblog_naked", "reblog_naked_rollup"},
+                {"reply", "reply_to_comment"}, {"follower", "follower_rollup"},
+                {"note_mention", "user_mention"}, {"ask", "ask_answer"}, {"boop", "boop_rollup"}
+        };
+        for (int selected = 0; selected < groups.length; selected++) {
+            reset();
+            switches().get(selected).save(true);
+            List<Object> page = new ArrayList<>();
+            List<Object> expected = new ArrayList<>();
+            for (int group = 0; group < groups.length; group++) {
+                for (String subtype : groups[group]) {
+                    Object row = new Generic(subtype);
+                    page.add(row);
+                    if (group != selected) expected.add(row);
+                }
+            }
+            assertEquals("switch " + selected, expected, ActivityNotifications.filter(page));
+        }
+        reset();
+        Settings.HIDE_NOTIFICATION_LIKES.save(true);
+        List<?> others = Arrays.asList(new Generic("something_new"), new Generic(null), new Generic("Not a name"), new Generic(""));
+        assertSame(others, ActivityNotifications.filter(others));
+        String report = HookStatus.report().get(0);
+        assertTrue(report, report.contains("kept something_new row 1"));
+        assertFalse(report, report.contains("Not a name"));
+    }
+
+    @Test public void theRequestLeavesTumblrsGenericFormatOutWhileOneFilterIsOn() {
+        assertEquals(true, ActivityNotifications.genericRows(true));
+        assertEquals(true, ActivityNotifications.genericGroups(true));
+        assertNull(ActivityNotifications.genericRows(null));
+        for (BooleanSetting setting : switches()) {
+            reset();
+            setting.save(true);
+            assertNull(setting.key, ActivityNotifications.genericRows(true));
+            assertNull(setting.key, ActivityNotifications.genericGroups(true));
+            SettingsContextRule.beforeThePauseIsDecided(() -> assertEquals(true, ActivityNotifications.genericRows(true)));
+            PatchFamilyForTests.inBuild(EnumSet.noneOf(PatchFamily.class));
+            assertEquals(setting.key, true, ActivityNotifications.genericRows(true));
+            PatchFamilyForTests.inBuild(EnumSet.allOf(PatchFamily.class));
+        }
+    }
+
     @Test public void independentSwitchesCanHideAWholePageWithoutMutatingAnImmutableList() {
         Settings.HIDE_NOTIFICATION_LIKES.save(true);
         Settings.HIDE_NOTIFICATION_REBLOGS.save(true);
@@ -327,6 +372,13 @@ public class ActivityNotificationsTest {
         Item(String type, boolean mutual) { this.type = type; this.mutual = mutual; }
         @Override public String hushNotificationType() { return type; }
         @Override public boolean hushFromMutual() { return mutual; }
+    }
+
+    private static class Generic implements HushActivityNotification, HushGenericActivity {
+        private final String subtype;
+        Generic(String subtype) { this.subtype = subtype; }
+        @Override public String hushNotificationType() { return "Generic"; }
+        @Override public String hushSubtype() { return subtype; }
     }
 
     private static Object from(String type, boolean mutual) { return new Item(type, mutual); }
