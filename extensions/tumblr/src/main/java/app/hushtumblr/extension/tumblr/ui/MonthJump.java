@@ -57,6 +57,10 @@ import app.hushtumblr.extension.tumblr.settings.Settings;
  * {@link MonthJumpPages} sends that one request with Tumblr's own {@code before} on it. Tumblr answers
  * with the posts older than that moment and a link to the page after them, so the tab scrolls on from
  * there by itself. The next pull down is a plain reload, and so is opening the blog again.
+ *
+ * <p>The Likes tab goes by when each post was liked. Tumblr sorts your own likes either way there, so a
+ * month picked while the oldest are on top starts at the month's first like instead of its last. The
+ * Posts tab has no such sort, so the same dialog offers a blog's posts from its first one on.
  */
 public final class MonthJump {
     static final String STEP = "month jump";
@@ -73,29 +77,50 @@ public final class MonthJump {
     private static final Set<String> STARTS = new HashSet<>(Arrays.asList(
             "before", "before_id", "after", "after_id", "offset", "page", "page_number", BlogPages.MARKER));
 
-    /** The Posts tab shown last. Held weakly, like the menu being built. Both belong to the main thread. */
-    private static WeakReference<HushBlogTab> tab = new WeakReference<>(null);
+    /** The Posts tab and the Likes tab shown last. Held weakly, like the menu being built. All belong to the main thread. */
+    private static WeakReference<HushBlogTab> posts = new WeakReference<>(null), likes = new WeakReference<>(null);
     private static WeakReference<HushBlogSheet> sheet = new WeakReference<>(null);
     private static Jump last;
-    /** The month the tab's next request is for, taken by the request itself on its own thread. */
+    /** What the tab's next request is for, taken by the request itself on its own thread. */
     private static final AtomicReference<Jump> NEXT = new AtomicReference<>();
 
     private MonthJump() {
     }
 
-    /** One picked month of one blog. */
+    /** A month of a blog's posts, a month of its likes, or all its posts from the first one on. */
+    enum Kind { POSTS, LIKES, OLDEST }
+
+    /** One pick for one blog. */
     static final class Jump {
+        final Kind kind;
         final String blog;
         final int year, month;
-        /** The month after's first second, here. Tumblr sends the posts older than it. */
-        final long before;
         final long until = SystemClock.uptimeMillis() + WAIT;
+        /** Whether the Likes tab has the oldest on top. The request says, so it's read from there. */
+        boolean rising;
 
-        Jump(String blog, int year, int month) {
+        Jump(Kind kind, String blog, int year, int month) {
+            this.kind = kind;
             this.blog = blog;
             this.year = year;
             this.month = month;
-            before = new GregorianCalendar(year, month + 1, 1).getTimeInMillis() / 1000L;
+        }
+
+        /** The first second, here, of the month [later] months on. */
+        long monthStart(int later) {
+            return new GregorianCalendar(year, month + later, 1).getTimeInMillis() / 1000L;
+        }
+
+        /** The encoded [query] of the tab's own request, asking for this. Tumblr leaves out the moment it's given. */
+        String ask(String query) {
+            if (kind == Kind.OLDEST) return asking(query, "sort", "asc");
+            rising = kind == Kind.LIKES && says(query, "sort_order", "asc");
+            return rising ? asking(query, "after", String.valueOf(monthStart(0) - 1)) : asking(query, "before", String.valueOf(monthStart(1)));
+        }
+
+        /** Tumblr's answer [body] as the tab gets it, {@link #NOTHING} or null, as {@link #monthPage} has it. */
+        String page(String body) throws JSONException {
+            return kind == Kind.OLDEST ? oldestPage(body) : monthPage(body, kind == Kind.LIKES, rising, monthStart(rising ? 0 : 1));
         }
 
         /** The month as this language writes it. */
@@ -114,7 +139,8 @@ public final class MonthJump {
 
     /** Called as any tab of a blog's page comes to the front. */
     public static void resumed(Object fragment) {
-        if (fragment instanceof HushBlogTab) tab = new WeakReference<>((HushBlogTab) fragment);
+        if (fragment instanceof HushLikesTab) likes = new WeakReference<>((HushBlogTab) fragment);
+        else if (fragment instanceof HushBlogTab) posts = new WeakReference<>((HushBlogTab) fragment);
     }
 
     /** Called first thing as the menu in a blog's header builds its view. */
@@ -209,17 +235,23 @@ public final class MonthJump {
     /** Asks which month of the blog on screen to go to. */
     static void offer() {
         try {
-            HushBlogTab posts = tab.get();
-            View shown = posts == null ? null : posts.hushView();
-            String blog = shown == null ? null : posts.hushBlog();
-            if (blog == null || blog.isEmpty() || !onScreen(shown)) {
-                Utils.showToastShort(L10n.t("Open the blog's Posts tab first."));
+            HushBlogTab tab = front(posts.get());
+            if (tab == null) tab = front(likes.get());
+            String blog = tab == null ? null : tab.hushBlog();
+            if (blog == null || blog.isEmpty()) {
+                Utils.showToastShort(L10n.t("Open the blog's Posts or Likes tab first."));
                 return;
             }
-            pick(posts, shown.getContext(), blog);
+            pick(tab, tab.hushView().getContext(), blog);
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.JUMP_TO_MONTH, STEP, failure);
         }
+    }
+
+    /** [tab] when it's the one being looked at, or null. */
+    private static HushBlogTab front(HushBlogTab tab) {
+        View view = tab == null ? null : tab.hushView();
+        return view != null && onScreen(view) ? tab : null;
     }
 
     /** Whether the tab [view] is the one being looked at, not a neighbor waiting off to the side or a page under this one. */
@@ -231,7 +263,7 @@ public final class MonthJump {
         return middle >= 0 && middle <= view.getRootView().getWidth();
     }
 
-    private static void pick(HushBlogTab posts, Context screen, String blog) {
+    private static void pick(HushBlogTab tab, Context screen, String blog) {
         Context context = HushTumblrPreferenceFragment.themed(screen);
         Calendar now = Calendar.getInstance();
         int thisYear = now.get(Calendar.YEAR), thisMonth = now.get(Calendar.MONTH);
@@ -250,12 +282,15 @@ public final class MonthJump {
         both.addView(yearFirst ? year : month);
         both.addView(yearFirst ? month : year);
         both.setPadding(0, dp(context, 8), 0, 0);
-        AlertDialog dialog = new AlertDialog.Builder(context)
+        AlertDialog.Builder builder = new AlertDialog.Builder(context)
                 .setTitle(L10n.t("Jump to a month"))
                 .setView(both)
                 .setNegativeButton(L10n.t("Cancel"), null)
-                .setPositiveButton(L10n.t("Jump"), (shown, which) -> jump(posts, blog, year.getValue(), month.getValue()))
-                .create();
+                .setPositiveButton(L10n.t("Jump"), (shown, which) -> jump(tab, blog, year.getValue(), month.getValue()));
+        // Tumblr has its own sort at the top of your likes.
+        if (!(tab instanceof HushLikesTab))
+            builder.setNeutralButton(L10n.t("Oldest first"), (shown, which) -> oldestFirst(tab, blog));
+        AlertDialog dialog = builder.create();
         dialog.show();
         ScreenColors.dialog(dialog);
     }
@@ -280,17 +315,25 @@ public final class MonthJump {
     }
 
     /** Has the tab load again, its next request meant for the picked month. */
-    static void jump(HushBlogTab posts, String blog, int year, int month) {
-        Jump jump = new Jump(blog, year, month);
+    static void jump(HushBlogTab tab, String blog, int year, int month) {
+        last = new Jump(tab instanceof HushLikesTab ? Kind.LIKES : Kind.POSTS, blog, year, month);
+        reload(tab, last);
+    }
+
+    /** Has the Posts tab load again from the blog's first post on. */
+    static void oldestFirst(HushBlogTab tab, String blog) {
+        reload(tab, new Jump(Kind.OLDEST, blog, FIRST_YEAR, 0));
+    }
+
+    private static void reload(HushBlogTab tab, Jump jump) {
         try {
-            last = jump;
-            toTop(posts.hushView());
+            toTop(tab.hushView());
             NEXT.set(jump);
-            posts.hushReload();
+            tab.hushReload();
         } catch (Throwable failure) {
             NEXT.compareAndSet(jump, null);
             HookStatus.threw(FamilyNames.JUMP_TO_MONTH, STEP, failure);
-            missed(L10n.t("Couldn't get that month. Try again."));
+            offline(jump);
         }
     }
 
@@ -305,7 +348,7 @@ public final class MonthJump {
         }
     }
 
-    /** The picked month, when this is the blog's own request for its newest posts. It's handed out once. */
+    /** The pick, when this is its blog's own request for the top of that list. It's handed out once. */
     static Jump take(String method, String host, String path, String query) {
         Jump jump = NEXT.get();
         if (jump == null) return null;
@@ -313,11 +356,12 @@ public final class MonthJump {
             NEXT.compareAndSet(jump, null);
             return null;
         }
-        if (!BlogPages.blogPage(method, host, path) || !BlogPages.pageOf(path, jump.blog) || !fromTheTop(query)) return null;
+        if (!BlogPages.blogList(method, host, path, jump.kind == Kind.LIKES ? "/likes" : "/posts")
+                || !BlogPages.pageOf(path, jump.blog) || !fromTheTop(query)) return null;
         return NEXT.compareAndSet(jump, null) ? jump : null;
     }
 
-    /** Whether the encoded [query] starts at a blog's newest post. Tumblr sends some of its parameters empty. */
+    /** Whether the encoded [query] starts at the top of a list. Tumblr sends some of its parameters empty. */
     private static boolean fromTheTop(String query) {
         if (query == null) return true;
         for (String pair : query.split("&", -1)) {
@@ -327,65 +371,102 @@ public final class MonthJump {
         return true;
     }
 
-    /** The encoded [query] asking for the posts older than [before], in Unix seconds. */
-    static String olderThan(String query, long before) {
+    /** Whether the encoded [query] gives [name] the [value]. */
+    static boolean says(String query, String name, String value) {
+        return query != null && Arrays.asList(query.split("&", -1)).contains(name + "=" + value);
+    }
+
+    /** The encoded [query] with [name] at [value], and nothing else that says where its list starts. */
+    static String asking(String query, String name, String value) {
         StringBuilder asked = new StringBuilder();
         if (query != null) for (String pair : query.split("&", -1)) {
             int is = pair.indexOf('=');
-            if (pair.isEmpty() || STARTS.contains(is < 0 ? pair : pair.substring(0, is))) continue;
+            String its = is < 0 ? pair : pair.substring(0, is);
+            if (its.isEmpty() || its.equals(name) || STARTS.contains(its)) continue;
             asked.append(pair).append('&');
         }
-        return asked.append("before=").append(before).toString();
+        return asked.append(name).append('=').append(value).toString();
+    }
+
+    /** Whether the list's entry [row] is a post. Tumblr puts cards between them. */
+    private static boolean isPost(JSONObject row) {
+        return row != null && "post".equals(row.optString("object_type", "post"));
     }
 
     /**
-     * Tumblr's answer [body] from the month on: without the post pinned to the blog's top, and without
-     * any from [before] or later. {@link #NOTHING} when that leaves nothing because there was nothing,
-     * and null when every post was newer, which means Tumblr didn't go by the month.
+     * Tumblr's answer [body] from the month on, without any post on the wrong side of [edge], in Unix
+     * seconds: posts go on from just before it, and with [rising] from it on. [liked] posts go by when
+     * the blog liked them. The post pinned to a blog's top goes too. {@link #NOTHING} when that leaves
+     * nothing because there was nothing, and null when no post was on the right side, which means
+     * Tumblr didn't go by the month.
      */
-    static String monthPage(String body, long before) throws JSONException {
+    static String monthPage(String body, boolean liked, boolean rising, long edge) throws JSONException {
         JSONObject root = new JSONObject(body);
         JSONObject response = root.optJSONObject("response");
-        JSONArray rows = response == null ? null : response.optJSONArray("posts");
+        String list = liked ? "liked_posts" : "posts";
+        JSONArray rows = response == null ? null : response.optJSONArray(list);
         if (rows == null) return null;
         JSONArray kept = new JSONArray();
-        boolean older = false, newer = false;
+        boolean right = false, wrong = false;
         for (int k = 0; k < rows.length(); k++) {
             JSONObject row = rows.optJSONObject(k);
-            if (row != null && "post".equals(row.optString("object_type", "post"))) {
-                if (!older && row.optBoolean("is_pinned")) continue;
-                long made = row.optLong("timestamp");
-                if (made >= before) {
-                    newer = true;
+            if (isPost(row)) {
+                if (!liked && !right && row.optBoolean("is_pinned")) continue;
+                long at = row.optLong(liked ? "liked_timestamp" : "timestamp");
+                if (at > 0 && rising == at < edge) {
+                    wrong = true;
                     continue;
                 }
-                older |= made > 0;
+                right |= at > 0;
             }
             kept.put(rows.get(k));
         }
-        if (!older) return newer || kept.length() > 0 ? null : NOTHING;
+        if (!right) return wrong || kept.length() > 0 ? null : NOTHING;
         if (kept.length() == rows.length()) return body;
-        response.put("posts", kept);
+        response.put(list, kept);
         return root.toString();
+    }
+
+    /** Tumblr's answer [body] when its posts do go from older to newer, or null. A pinned post may still be on top. */
+    static String oldestPage(String body) throws JSONException {
+        JSONObject response = new JSONObject(body).optJSONObject("response");
+        JSONArray rows = response == null ? null : response.optJSONArray("posts");
+        if (rows == null) return null;
+        long last = 0;
+        for (int k = 0; k < rows.length(); k++) {
+            JSONObject row = rows.optJSONObject(k);
+            if (!isPost(row) || row.optBoolean("is_pinned")) continue;
+            long made = row.optLong("timestamp");
+            if (made < last) return null;
+            last = made;
+        }
+        return last == 0 ? null : body;
     }
 
     static void arrived(Jump jump) {
         HookStatus.counted(FamilyNames.JUMP_TO_MONTH, ARRIVED);
-        Utils.showToastLong(L10n.f("Posts from %1$s and older. Pull down for the newest ones.", jump.name()));
+        Utils.showToastLong(jump.kind == Kind.OLDEST ? L10n.t("Oldest posts first. Pull down for the newest ones.")
+                : jump.kind == Kind.POSTS ? L10n.f("Posts from %1$s and older. Pull down for the newest ones.", jump.name())
+                : jump.rising ? L10n.f("Likes from %1$s and newer. Pull down for the oldest ones.", jump.name())
+                : L10n.f("Likes from %1$s and older. Pull down for the newest ones.", jump.name()));
     }
 
-    /** The blog has nothing from that month or before it. */
+    /** The blog has nothing from that month or past it. */
     static void nothingThen(Jump jump) {
-        missed(L10n.f("Nothing from %1$s or earlier, so here are the newest posts.", jump.name()));
+        if (jump.kind == Kind.POSTS) missed(L10n.f("Nothing from %1$s or earlier, so here are the newest posts.", jump.name()));
+        else failed(jump);
     }
 
-    static void failed() {
-        missed(L10n.t("Couldn't get that month, so here are the newest posts."));
+    /** Tumblr's answer wasn't what was asked for, so the tab gets its usual list. */
+    static void failed(Jump jump) {
+        missed(jump.kind == Kind.OLDEST ? L10n.t("Couldn't sort the posts, so here are the newest ones.")
+                : jump.kind == Kind.LIKES ? L10n.f("Couldn't find likes from %1$s, so here's the usual list.", jump.name())
+                : L10n.t("Couldn't get that month, so here are the newest posts."));
     }
 
     /** No answer at all, so the tab keeps what it had. */
-    static void offline() {
-        missed(L10n.t("Couldn't get that month. Try again."));
+    static void offline(Jump jump) {
+        missed(jump.kind == Kind.OLDEST ? L10n.t("Couldn't get the oldest posts. Try again.") : L10n.t("Couldn't get that month. Try again."));
     }
 
     private static void missed(String words) {
@@ -394,7 +475,7 @@ public final class MonthJump {
     }
 
     static void resetForTests() {
-        tab = new WeakReference<>(null);
+        posts = likes = new WeakReference<>(null);
         sheet = new WeakReference<>(null);
         last = null;
         NEXT.set(null);

@@ -196,7 +196,7 @@ public class BlogViewerTest {
     }
 
     @Test public void theViewersFirstPageHoldsThePostsAfterTheOneOpenedInTheBlogsOrder() throws JSONException {
-        JSONObject timeline = timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "400"));
+        JSONObject timeline = timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "400", false));
         assertEquals("the reblog and the older post, not the pinned post above", List.of("300", "200"), ids(timeline));
         JSONObject next = timeline.getJSONObject("_links").getJSONObject("next");
         assertEquals("/v2/blog/staff.tumblr.com/posts?npf=true&page_number=abc&hush_blog_viewer=next", next.getString("href"));
@@ -205,22 +205,29 @@ public class BlogViewerTest {
     }
 
     @Test public void thePinnedPostGoesOnIntoTheWholePage() throws JSONException {
-        assertEquals(List.of("400", "300", "200"), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "100"))));
+        assertEquals(List.of("400", "300", "200"), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "100", false))));
     }
 
     @Test public void theBlogsLaterPagesKeepEveryPost() throws JSONException {
-        assertEquals(List.of("100", "400", "300", "200"), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "next"))));
+        assertEquals(List.of("100", "400", "300", "200"), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "next", false))));
     }
 
     @Test public void aPostThatMovedOffItsPageGoesOnIntoThePostsOlderThanIt() throws JSONException {
-        assertEquals(List.of("100", "300", "200"), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "350"))));
-        assertEquals(List.of(), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "50"))));
-        assertEquals(List.of("100", "400", "300", "200"), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "1000"))));
+        assertEquals(List.of("100", "300", "200"), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "350", false))));
+        assertEquals(List.of(), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "50", false))));
+        assertEquals(List.of("100", "400", "300", "200"), ids(timeline(BlogPages.asViewerPage(BlogViewerForTests.PAGE, "1000", false))));
+    }
+
+    @Test public void withTheOldestPostsFirstItGoesOnIntoTheNewerOnes() throws JSONException {
+        String rising = "{\"response\":{\"posts\":[{\"object_type\":\"post\",\"id\":200},{\"object_type\":\"post\",\"id\":300},"
+                + "{\"object_type\":\"post\",\"id\":400}]}}";
+        assertEquals(List.of("300", "400"), ids(timeline(BlogPages.asViewerPage(rising, "200", true))));
+        assertEquals("a post that's gone from its page", List.of("300", "400"), ids(timeline(BlogPages.asViewerPage(rising, "250", true))));
     }
 
     @Test public void theBlogsLastPageHasNoNextLink() throws JSONException {
         String last = "{\"response\":{\"posts\":[{\"object_type\":\"post\",\"id_string\":\"5\"}],\"_links\":{}}}";
-        JSONObject timeline = timeline(BlogPages.asViewerPage(last, "next"));
+        JSONObject timeline = timeline(BlogPages.asViewerPage(last, "next", false));
         assertEquals(List.of("5"), ids(timeline));
         assertFalse(timeline.has("_links"));
     }
@@ -228,7 +235,7 @@ public class BlogViewerTest {
     @Test public void anythingOnThePageThatIsntAPostIsLeftOut() throws JSONException {
         String mixed = "{\"response\":{\"posts\":[{\"object_type\":\"blog_card\",\"id_string\":\"9\"},{\"display_type\":1},"
                 + "{\"object_type\":\"post\",\"id\":7}]}}";
-        assertEquals(List.of("7"), ids(timeline(BlogPages.asViewerPage(mixed, "next"))));
+        assertEquals(List.of("7"), ids(timeline(BlogPages.asViewerPage(mixed, "next", false))));
     }
 
     @Test public void onlyTumblrsBlogPagesAreNoted() {

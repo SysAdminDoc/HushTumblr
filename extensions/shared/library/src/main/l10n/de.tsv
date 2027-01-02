@@ -943,12 +943,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	Eckige Avatare
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Zeigt Profilbilder als Quadrate mit abgerundeten Ecken statt als Kreise, wie in älteren Tumblr-Versionen. Die Avatarform deines eigenen Blogs bleibt, wie du sie eingestellt hast.
 Jump to a month	Zu einem Monat springen
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Fügt dem Menü oben in einem Blog eine Auswahl hinzu, die dich zu den Posts aus einem beliebigen Monat und Jahr bringt.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	Fügt dem Menü oben in einem Blog eine Auswahl hinzu, die dich zu den Beiträgen oder Likes aus einem beliebigen Monat und Jahr bringt oder die ältesten Beiträge zuerst zeigt.
 Jump	Springen
 Month	Monat
 Year	Jahr
-Open the blog's Posts tab first.	Öffne zuerst den Tab Posts des Blogs.
-Posts from %1$s and older. Pull down for the newest ones.	Posts aus %1$s und älter. Zieh nach unten, um die neuesten zu sehen.
-Nothing from %1$s or earlier, so here are the newest posts.	Nichts aus %1$s oder früher, daher hier die neuesten Posts.
-Couldn't get that month, so here are the newest posts.	Dieser Monat konnte nicht geladen werden, daher hier die neuesten Posts.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	Öffne zuerst den Tab „Einträge“ oder „Favoriten“ des Blogs.
+Oldest first	Älteste zuerst
+Posts from %1$s and older. Pull down for the newest ones.	Beiträge aus %1$s und ältere. Zieh nach unten, um die neuesten zu sehen.
+Nothing from %1$s or earlier, so here are the newest posts.	Nichts aus %1$s oder früher, daher hier die neuesten Beiträge.
+Couldn't get that month, so here are the newest posts.	Dieser Monat konnte nicht geladen werden, daher hier die neuesten Beiträge.
 Couldn't get that month. Try again.	Dieser Monat konnte nicht geladen werden. Versuch es noch einmal.
+Likes from %1$s and older. Pull down for the newest ones.	Likes aus %1$s und ältere. Zieh nach unten, um die neuesten zu sehen.
+Likes from %1$s and newer. Pull down for the oldest ones.	Likes aus %1$s und neuere. Zieh nach unten, um die ältesten zu sehen.
+Couldn't find likes from %1$s, so here's the usual list.	Keine Likes aus %1$s gefunden, daher hier die normale Liste.
+Oldest posts first. Pull down for the newest ones.	Älteste Beiträge zuerst. Zieh nach unten, um die neuesten zu sehen.
+Couldn't sort the posts, so here are the newest ones.	Die Beiträge konnten nicht sortiert werden, daher hier die neuesten.
+Couldn't get the oldest posts. Try again.	Die ältesten Beiträge konnten nicht geladen werden. Versuch es noch einmal.

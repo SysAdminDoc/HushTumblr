@@ -941,12 +941,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	Avatars carrés
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Affiche les photos de profil en carrés aux coins arrondis plutôt qu'en cercles, comme dans les anciennes versions de Tumblr. La forme de l'avatar de votre propre blog reste celle que vous avez choisie.
 Jump to a month	Aller à un mois
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Ajoute au menu de l'en-tête d'un blog un choix qui vous mène à ses billets de n'importe quel mois et année.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	Ajoute au menu de l'en-tête d'un blog un choix qui vous mène à ses billets ou coups de cœur de n'importe quel mois et année, ou qui affiche d'abord ses billets les plus anciens.
 Jump	Aller
 Month	Mois
 Year	Année
-Open the blog's Posts tab first.	Ouvrez d'abord l'onglet Billets du blog.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	Ouvrez d'abord l'onglet Billets ou Coups de cœur du blog.
+Oldest first	Plus anciens d'abord
 Posts from %1$s and older. Pull down for the newest ones.	Billets de %1$s et plus anciens. Tirez vers le bas pour voir les plus récents.
 Nothing from %1$s or earlier, so here are the newest posts.	Rien de %1$s ni avant, voici donc les billets les plus récents.
 Couldn't get that month, so here are the newest posts.	Impossible de charger ce mois, voici donc les billets les plus récents.
 Couldn't get that month. Try again.	Impossible de charger ce mois. Réessayez.
+Likes from %1$s and older. Pull down for the newest ones.	Coups de cœur de %1$s et plus anciens. Tirez vers le bas pour voir les plus récents.
+Likes from %1$s and newer. Pull down for the oldest ones.	Coups de cœur de %1$s et plus récents. Tirez vers le bas pour voir les plus anciens.
+Couldn't find likes from %1$s, so here's the usual list.	Aucun coup de cœur trouvé pour %1$s, voici donc la liste habituelle.
+Oldest posts first. Pull down for the newest ones.	Les billets les plus anciens d'abord. Tirez vers le bas pour voir les plus récents.
+Couldn't sort the posts, so here are the newest ones.	Impossible de trier les billets, voici donc les plus récents.
+Couldn't get the oldest posts. Try again.	Impossible de charger les billets les plus anciens. Réessayez.

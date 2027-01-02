@@ -943,12 +943,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	Avatar persegi
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Menampilkan foto profil sebagai persegi bersudut bulat, bukan lingkaran, seperti di versi Tumblr lama. Bentuk avatar blogmu sendiri tetap seperti yang kamu atur.
 Jump to a month	Lompat ke bulan
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Menambahkan pilihan di menu header blog yang membawa Anda ke postingannya dari bulan dan tahun mana pun.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	Menambahkan pilihan di menu header blog yang membawa Anda ke postingan atau suka blog itu dari bulan dan tahun mana pun, atau menampilkan postingan terlamanya dulu.
 Jump	Lompat
 Month	Bulan
 Year	Tahun
-Open the blog's Posts tab first.	Buka tab Postingan blog itu dulu.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	Buka tab Postingan atau Suka blog itu dulu.
+Oldest first	Terlama dulu
 Posts from %1$s and older. Pull down for the newest ones.	Postingan dari %1$s dan sebelumnya. Tarik ke bawah untuk melihat yang terbaru.
 Nothing from %1$s or earlier, so here are the newest posts.	Tidak ada apa pun dari %1$s atau sebelumnya, jadi ini postingan terbaru.
 Couldn't get that month, so here are the newest posts.	Bulan itu tidak bisa dimuat, jadi ini postingan terbaru.
 Couldn't get that month. Try again.	Bulan itu tidak bisa dimuat. Coba lagi.
+Likes from %1$s and older. Pull down for the newest ones.	Suka dari %1$s dan sebelumnya. Tarik ke bawah untuk melihat yang terbaru.
+Likes from %1$s and newer. Pull down for the oldest ones.	Suka dari %1$s dan sesudahnya. Tarik ke bawah untuk melihat yang terlama.
+Couldn't find likes from %1$s, so here's the usual list.	Tidak ada suka dari %1$s yang ditemukan, jadi ini daftar biasanya.
+Oldest posts first. Pull down for the newest ones.	Postingan terlama dulu. Tarik ke bawah untuk melihat yang terbaru.
+Couldn't sort the posts, so here are the newest ones.	Postingan tidak bisa diurutkan, jadi ini yang terbaru.
+Couldn't get the oldest posts. Try again.	Postingan terlama tidak bisa dimuat. Coba lagi.

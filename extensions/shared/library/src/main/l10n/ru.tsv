@@ -960,12 +960,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	Квадратные аватары
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Показывает фото профиля квадратами со скруглёнными углами вместо кругов, как в старых версиях Tumblr. Форма аватара вашего блога остаётся такой, какую вы выбрали.
 Jump to a month	Перейти к месяцу
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Добавляет в меню шапки блога пункт, который открывает его записи за любой месяц и год.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	Добавляет в меню шапки блога пункт, который открывает его посты или лайки за любой месяц и год либо показывает посты начиная с самых старых.
 Jump	Перейти
 Month	Месяц
 Year	Год
-Open the blog's Posts tab first.	Сначала откройте вкладку «Записи» этого блога.
-Posts from %1$s and older. Pull down for the newest ones.	Записи за %1$s и более ранние. Потяните вниз, чтобы увидеть самые новые.
-Nothing from %1$s or earlier, so here are the newest posts.	За %1$s и раньше ничего нет, поэтому показаны самые новые записи.
-Couldn't get that month, so here are the newest posts.	Не удалось загрузить этот месяц, поэтому показаны самые новые записи.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	Сначала откройте вкладку «Посты» или «Нравится» этого блога.
+Oldest first	Сначала старые
+Posts from %1$s and older. Pull down for the newest ones.	Посты за %1$s и более ранние. Потяните вниз, чтобы увидеть самые новые.
+Nothing from %1$s or earlier, so here are the newest posts.	За %1$s и раньше ничего нет, поэтому показаны самые новые посты.
+Couldn't get that month, so here are the newest posts.	Не удалось загрузить этот месяц, поэтому показаны самые новые посты.
 Couldn't get that month. Try again.	Не удалось загрузить этот месяц. Попробуйте ещё раз.
+Likes from %1$s and older. Pull down for the newest ones.	Лайки за %1$s и более ранние. Потяните вниз, чтобы увидеть самые новые.
+Likes from %1$s and newer. Pull down for the oldest ones.	Лайки за %1$s и более поздние. Потяните вниз, чтобы увидеть самые старые.
+Couldn't find likes from %1$s, so here's the usual list.	Не удалось найти лайки за %1$s, поэтому показан обычный список.
+Oldest posts first. Pull down for the newest ones.	Сначала самые старые посты. Потяните вниз, чтобы увидеть самые новые.
+Couldn't sort the posts, so here are the newest ones.	Не удалось отсортировать посты, поэтому показаны самые новые.
+Couldn't get the oldest posts. Try again.	Не удалось загрузить самые старые посты. Попробуйте ещё раз.

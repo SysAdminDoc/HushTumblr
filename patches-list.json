@@ -2397,7 +2397,7 @@
     },
     {
       "name": "Jump to a month",
-      "description": "Adds a choice to the menu in a blog's header that takes you to its posts from any month and year. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one.",
+      "description": "Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one.",
       "category": "Navigation",
       "use": true,
       "dependencies": [

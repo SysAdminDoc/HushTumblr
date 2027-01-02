@@ -7,7 +7,7 @@ package app.hushtumblr.extension.tumblr.ui;
 
 import android.view.View;
 
-/** The patch adds this to a blog's Posts tab, yours and everyone else's, for {@link MonthJump}. */
+/** The patch adds this to a blog's Posts tab, and {@link HushLikesTab} to its Likes, for {@link MonthJump}. */
 public interface HushBlogTab {
     /** The name of the blog the tab shows. */
     String hushBlog();

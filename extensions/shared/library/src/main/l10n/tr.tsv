@@ -943,12 +943,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	Kare avatarlar
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Profil resimlerini daire yerine köşeleri yuvarlatılmış kare olarak gösterir, eski Tumblr sürümlerindeki gibi. Kendi blogunun avatar şekli ayarladığın gibi kalır.
 Jump to a month	Bir aya git
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Bir blogun başlığındaki menüye, seni istediğin ay ve yılın gönderilerine götüren bir seçenek ekler.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	Bir blogun başlığındaki menüye, seni istediğin ay ve yılın gönderilerine veya beğenilerine götüren ya da gönderileri en eskiden başlatan bir seçenek ekler.
 Jump	Git
 Month	Ay
 Year	Yıl
-Open the blog's Posts tab first.	Önce blogun Gönderiler sekmesini aç.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	Önce blogun Gönderiler veya Beğenilenler sekmesini aç.
+Oldest first	Önce en eski
 Posts from %1$s and older. Pull down for the newest ones.	%1$s ve daha eski gönderiler. En yeniler için aşağı çek.
 Nothing from %1$s or earlier, so here are the newest posts.	%1$s veya öncesinden bir şey yok, bu yüzden en yeni gönderiler burada.
 Couldn't get that month, so here are the newest posts.	O ay alınamadı, bu yüzden en yeni gönderiler burada.
 Couldn't get that month. Try again.	O ay alınamadı. Yeniden dene.
+Likes from %1$s and older. Pull down for the newest ones.	%1$s ve daha eski beğeniler. En yeniler için aşağı çek.
+Likes from %1$s and newer. Pull down for the oldest ones.	%1$s ve daha yeni beğeniler. En eskiler için aşağı çek.
+Couldn't find likes from %1$s, so here's the usual list.	%1$s için beğeni bulunamadı, bu yüzden her zamanki liste burada.
+Oldest posts first. Pull down for the newest ones.	Önce en eski gönderiler. En yeniler için aşağı çek.
+Couldn't sort the posts, so here are the newest ones.	Gönderiler sıralanamadı, bu yüzden en yeniler burada.
+Couldn't get the oldest posts. Try again.	En eski gönderiler alınamadı. Yeniden dene.

@@ -943,12 +943,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	Avatares cuadrados
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Muestra las fotos de perfil como cuadrados con esquinas redondeadas en lugar de círculos, como en las versiones anteriores de Tumblr. La forma del avatar de tu propio blog se queda como la configuraste.
 Jump to a month	Ir a un mes
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Añade una opción al menú de la cabecera de un blog que te lleva a sus publicaciones de cualquier mes y año.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	Añade una opción al menú de la cabecera de un blog que te lleva a sus publicaciones o Me gusta de cualquier mes y año, o que muestra primero sus publicaciones más antiguas.
 Jump	Ir
 Month	Mes
 Year	Año
-Open the blog's Posts tab first.	Abre primero la pestaña Publicaciones del blog.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	Abre primero la pestaña Publicaciones o Me gusta del blog.
+Oldest first	Más antiguas primero
 Posts from %1$s and older. Pull down for the newest ones.	Publicaciones de %1$s y anteriores. Desliza hacia abajo para ver las más recientes.
 Nothing from %1$s or earlier, so here are the newest posts.	No hay nada de %1$s ni anterior, así que aquí están las publicaciones más recientes.
 Couldn't get that month, so here are the newest posts.	No se pudo obtener ese mes, así que aquí están las publicaciones más recientes.
 Couldn't get that month. Try again.	No se pudo obtener ese mes. Inténtalo de nuevo.
+Likes from %1$s and older. Pull down for the newest ones.	Me gusta de %1$s y anteriores. Desliza hacia abajo para ver los más recientes.
+Likes from %1$s and newer. Pull down for the oldest ones.	Me gusta de %1$s y posteriores. Desliza hacia abajo para ver los más antiguos.
+Couldn't find likes from %1$s, so here's the usual list.	No se encontraron Me gusta de %1$s, así que aquí está la lista normal.
+Oldest posts first. Pull down for the newest ones.	Las publicaciones más antiguas primero. Desliza hacia abajo para ver las más recientes.
+Couldn't sort the posts, so here are the newest ones.	No se pudieron ordenar las publicaciones, así que aquí están las más recientes.
+Couldn't get the oldest posts. Try again.	No se pudieron obtener las publicaciones más antiguas. Inténtalo de nuevo.

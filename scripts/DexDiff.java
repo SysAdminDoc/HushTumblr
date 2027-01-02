@@ -309,7 +309,7 @@ public class DexDiff {
             Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6), Map.entry("exactReblog", 4),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
-            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 9), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("pictureReminder", 4), Map.entry("textScale", 4), Map.entry("recentsPreview", 2),
+            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 10), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("pictureReminder", 4), Map.entry("textScale", 4), Map.entry("recentsPreview", 2),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 13),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
@@ -5988,7 +5988,8 @@ public class DexDiff {
         /**
          * D#40: the Posts tab ([tab]) answers the extension with the name getter that reads [argument],
          * its fragment's view and its own reload with USER_REFRESH, and the class under it hands itself
-         * to the first hook as it resumes. The two menus that say [text] hand themselves over first
+         * to the first hook as it resumes. The Likes tab ([likes]), on the same class, answers with the
+         * same two methods under its own name. The two menus that say [text] hand themselves over first
          * thing, pass their view through the extension on the way out and close through the call their
          * own choices make. Your own blog's older header hands its options menu over first thing, and
          * OkHttp's client builder hands itself to the month's pages first thing in build().
@@ -5996,6 +5997,7 @@ public class DexDiff {
         void monthJump(Contract c) {
             String resumed = c.strings.get(0), opening = c.strings.get(1), choice = c.strings.get(2), menu = c.strings.get(3), pages = c.strings.get(4);
             String tab = c.strings.get(5), header = c.strings.get(6), text = c.strings.get(7), argument = c.strings.get(8);
+            String likes = c.strings.get(9), likesFace = resumed.substring(0, resumed.lastIndexOf('/') + 1) + "HushLikesTab;";
             String base = resumed.substring(0, resumed.lastIndexOf('/') + 1), tabFace = base + "HushBlogTab;", sheetFace = base + "HushBlogSheet;";
             String string = "Ljava/lang/String;", view = "Landroid/view/View;", reason = "month jump changed";
             ClassDef posts = clean.classes.get(tab);
@@ -6014,7 +6016,13 @@ public class DexDiff {
             found &= name != null && reload != null && implementsBridge(tab, tabFace)
                     && handsBack(tab, "hushBlog", string, name.toString())
                     && handsBack(tab, "hushView", view, "Landroidx/fragment/app/Fragment;->getView()" + view)
-                    && reloads(tab, reload);
+                    && reloads(tab, tab, reload);
+            ClassDef liked = clean.classes.get(likes);
+            found &= posts != null && liked != null && posts.getSuperclass().equals(liked.getSuperclass()) && name != null && reload != null
+                    && implementsBridge(likes, likesFace)
+                    && handsBack(likes, "hushBlog", string, likes + "->" + name.getName() + "()" + string)
+                    && handsBack(likes, "hushView", view, "Landroidx/fragment/app/Fragment;->getView()" + view)
+                    && reloads(likes, likes, reload);
             List<ClassDef> menus = new ArrayList<>();
             for (ClassDef cd : clean.classes.values()) for (Method m : cd.getMethods())
                 if (clean.texts.getOrDefault(m.toString(), Set.of()).contains(text)) { menus.add(cd); break; }
@@ -6063,14 +6071,14 @@ public class DexDiff {
             return good;
         }
 
-        /** [type]'s added hushReload calls [reload] on itself with its reason for a pull down. */
-        boolean reloads(String type, Method reload) {
+        /** [type]'s added hushReload calls [reload], by the name [owner] has for it, on itself with its reason for a pull down. */
+        boolean reloads(String type, String owner, Method reload) {
             Method m = added(type, "hushReload", "V", 3);
             if (m == null) return false;
             List<Instruction> b = instructions(m);
             String mode = reload.getParameterTypes().get(0).toString();
             boolean good = b.get(0).getOpcode() == Opcode.SGET_OBJECT && names(field(b.get(0)), mode + "->USER_REFRESH")
-                    && callIs(b.get(1), Opcode.INVOKE_VIRTUAL, reload.toString(), parameter(m, -1), firstRegister(b.get(0)))
+                    && callIs(b.get(1), Opcode.INVOKE_VIRTUAL, owner + "->" + reload.getName() + "(" + mode + ")V", parameter(m, -1), firstRegister(b.get(0)))
                     && b.get(2).getOpcode() == Opcode.RETURN_VOID;
             if (!good) fail(m + " doesn't reload through " + reload);
             return good;

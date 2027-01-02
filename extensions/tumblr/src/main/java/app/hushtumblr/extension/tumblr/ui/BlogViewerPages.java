@@ -173,7 +173,7 @@ public final class BlogViewerPages implements Interceptor {
             return answer(response, BlogPages.emptyViewerPage());
         }
         try {
-            return answer(response, BlogPages.asViewerPage(body, after));
+            return answer(response, BlogPages.asViewerPage(body, after, MonthJump.says(url.encodedQuery(), "sort", "asc")));
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.FULL_SCREEN_STAYS_ON_BLOG, BlogViewer.STEP, failure);
             return answer(response, BlogPages.emptyViewerPage());

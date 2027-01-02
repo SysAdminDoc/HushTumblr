@@ -940,12 +940,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	Avatares quadrados
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Mostra as fotos de perfil como quadrados de cantos arredondados em vez de círculos, como nas versões antigas do Tumblr. O formato do avatar do seu blog continua como você definiu.
 Jump to a month	Ir para um mês
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Adiciona ao menu do cabeçalho de um blog uma opção que leva você aos posts de qualquer mês e ano.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	Adiciona ao menu do cabeçalho de um blog uma opção que leva você aos posts ou às curtidas de qualquer mês e ano, ou que mostra primeiro os posts mais antigos.
 Jump	Ir
 Month	Mês
 Year	Ano
-Open the blog's Posts tab first.	Abra primeiro a aba Posts do blog.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	Abra primeiro a aba Posts ou Curtidas do blog.
+Oldest first	Mais antigos primeiro
 Posts from %1$s and older. Pull down for the newest ones.	Posts de %1$s e anteriores. Puxe para baixo para ver os mais recentes.
 Nothing from %1$s or earlier, so here are the newest posts.	Nada de %1$s ou antes, então aqui estão os posts mais recentes.
 Couldn't get that month, so here are the newest posts.	Não foi possível carregar esse mês, então aqui estão os posts mais recentes.
 Couldn't get that month. Try again.	Não foi possível carregar esse mês. Tente de novo.
+Likes from %1$s and older. Pull down for the newest ones.	Curtidas de %1$s e anteriores. Puxe para baixo para ver as mais recentes.
+Likes from %1$s and newer. Pull down for the oldest ones.	Curtidas de %1$s e posteriores. Puxe para baixo para ver as mais antigas.
+Couldn't find likes from %1$s, so here's the usual list.	Nenhuma curtida de %1$s foi encontrada, então aqui está a lista de sempre.
+Oldest posts first. Pull down for the newest ones.	Posts mais antigos primeiro. Puxe para baixo para ver os mais recentes.
+Couldn't sort the posts, so here are the newest ones.	Não foi possível ordenar os posts, então aqui estão os mais recentes.
+Couldn't get the oldest posts. Try again.	Não foi possível carregar os posts mais antigos. Tente de novo.

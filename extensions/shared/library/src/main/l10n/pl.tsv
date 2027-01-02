@@ -958,12 +958,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	Kwadratowe awatary
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Pokazuje zdjęcia profilowe jako kwadraty z zaokrąglonymi rogami zamiast kół, jak w starszych wersjach Tumblra. Ustawienie kształtu awatara Twojego bloga się nie zmienia.
 Jump to a month	Przejdź do miesiąca
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Dodaje do menu w nagłówku bloga opcję, która przenosi do jego wpisów z dowolnego miesiąca i roku.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	Dodaje do menu w nagłówku bloga opcję, która przenosi do jego postów lub polubień z dowolnego miesiąca i roku albo pokazuje posty od najstarszych.
 Jump	Przejdź
 Month	Miesiąc
 Year	Rok
-Open the blog's Posts tab first.	Najpierw otwórz kartę Wpisy tego bloga.
-Posts from %1$s and older. Pull down for the newest ones.	Wpisy z: %1$s i starsze. Pociągnij w dół, aby zobaczyć najnowsze.
-Nothing from %1$s or earlier, so here are the newest posts.	Brak wpisów z: %1$s i starszych, więc oto najnowsze.
-Couldn't get that month, so here are the newest posts.	Nie udało się wczytać tego miesiąca, więc oto najnowsze wpisy.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	Najpierw otwórz kartę Posty lub Ulubione tego bloga.
+Oldest first	Najpierw najstarsze
+Posts from %1$s and older. Pull down for the newest ones.	Posty z: %1$s i starsze. Pociągnij w dół, aby zobaczyć najnowsze.
+Nothing from %1$s or earlier, so here are the newest posts.	Brak postów z: %1$s i starszych, więc oto najnowsze.
+Couldn't get that month, so here are the newest posts.	Nie udało się wczytać tego miesiąca, więc oto najnowsze posty.
 Couldn't get that month. Try again.	Nie udało się wczytać tego miesiąca. Spróbuj ponownie.
+Likes from %1$s and older. Pull down for the newest ones.	Polubienia z: %1$s i starsze. Pociągnij w dół, aby zobaczyć najnowsze.
+Likes from %1$s and newer. Pull down for the oldest ones.	Polubienia z: %1$s i nowsze. Pociągnij w dół, aby zobaczyć najstarsze.
+Couldn't find likes from %1$s, so here's the usual list.	Nie znaleziono polubień z: %1$s, więc oto zwykła lista.
+Oldest posts first. Pull down for the newest ones.	Najpierw najstarsze posty. Pociągnij w dół, aby zobaczyć najnowsze.
+Couldn't sort the posts, so here are the newest ones.	Nie udało się posortować postów, więc oto najnowsze.
+Couldn't get the oldest posts. Try again.	Nie udało się wczytać najstarszych postów. Spróbuj ponownie.

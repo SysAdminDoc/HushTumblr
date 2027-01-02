@@ -1045,7 +1045,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     SettingsIcons.INTERFACE);
             patchToggle(ui, context, build, PatchFamily.JUMP_TO_MONTH, Settings.JUMP_TO_MONTH,
                     L10n.t("Jump to a month"),
-                    L10n.t("Adds a choice to the menu in a blog's header that takes you to its posts from any month and year."),
+                    L10n.t("Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first."),
                     SettingsIcons.INTERFACE);
             patchToggle(ui, context, build, PatchFamily.TAP_TO_PLAY_FEED_VIDEOS, Settings.TAP_TO_PLAY_FEED_VIDEOS,
                     L10n.t("Tap to play feed videos"),

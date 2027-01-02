@@ -31,7 +31,7 @@ import java.io.File
 /** D#40: a blog's old posts were only reachable by scrolling through everything newer. */
 @Category(FixtureTests::class)
 class JumpToMonthFixtureTest {
-    private val kept = setOf(BLOG_POSTS_TAB, BLOG_TAB, OWN_BLOG_OLD_HEADER, BOTTOM_SHEET, FRAGMENT)
+    private val kept = setOf(BLOG_POSTS_TAB, BLOG_LIKES_TAB, BLOG_TAB, OWN_BLOG_OLD_HEADER, BOTTOM_SHEET, FRAGMENT)
 
     private fun buildsTheViewer(method: Method): Boolean = method.instructionList().any { step ->
         step.opcode == Opcode.INVOKE_DIRECT_RANGE && step.methodRef()?.let {
@@ -97,18 +97,21 @@ class JumpToMonthFixtureTest {
         }
     }
 
-    @Test fun `the Posts tab says its blog's name and reloads as pulling down does`() {
+    @Test fun `the Posts and Likes tabs say their blog's name and reload as pulling down does`() {
         for (build in Fixtures.declaredBuilds()) {
             val context = context(build)
             val plan = context.resolveMonthJump()
             jumpToMonthPatch.execute(context)
-            val tab = context.mutableClassDefBy(BLOG_POSTS_TAB)
-            assertEquals(build.name, 1, tab.interfaces.count { it == HUSH_BLOG_TAB })
-            fun steps(name: String) = tab.methods.single { it.name == name }.instructionList()
-            assertEquals(build.name, plan.blogName, steps("hushBlog").first().methodRef().toString())
-            assertEquals(build.name, "$FRAGMENT->getView()Landroid/view/View;", steps("hushView").first().methodRef().toString())
-            assertEquals(build.name, "USER_REFRESH", steps("hushReload")[0].fieldRef()!!.name)
-            assertEquals(build.name, plan.reload, steps("hushReload")[1].methodRef().toString())
+            for ((type, face) in listOf(BLOG_POSTS_TAB to HUSH_BLOG_TAB, BLOG_LIKES_TAB to HUSH_LIKES_TAB)) {
+                val name = "${build.name}: $type"
+                val tab = context.mutableClassDefBy(type)
+                assertEquals(name, listOf(face), tab.interfaces.filter { it == HUSH_BLOG_TAB || it == HUSH_LIKES_TAB })
+                fun steps(method: String) = tab.methods.single { it.name == method }.instructionList()
+                assertEquals(name, "$type->${plan.blogName}", steps("hushBlog").first().methodRef().toString())
+                assertEquals(name, "$FRAGMENT->getView()Landroid/view/View;", steps("hushView").first().methodRef().toString())
+                assertEquals(name, "USER_REFRESH", steps("hushReload")[0].fieldRef()!!.name)
+                assertEquals(name, "$type->${plan.reload}", steps("hushReload")[1].methodRef().toString())
+            }
         }
     }
 

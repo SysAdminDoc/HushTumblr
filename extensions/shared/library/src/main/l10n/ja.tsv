@@ -941,12 +941,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	プロフィール画像を四角で表示
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	プロフィール画像を円ではなく角の丸い四角で表示します。以前のTumblrと同じ形です。自分のブログで設定したプロフィール画像の形はそのまま変わりません.
 Jump to a month	月を選んで移動
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	ブログのヘッダーのメニューに、好きな年月の投稿へ移動する項目を追加します.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	ブログのヘッダーのメニューに、好きな年月の投稿や「スキ!」へ移動したり、投稿を古い順に表示したりする項目を追加します.
 Jump	移動
 Month	月
 Year	年
-Open the blog's Posts tab first.	先にブログの投稿タブを開いてください.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	先にブログの「投稿」か「スキ!」のタブを開いてください.
+Oldest first	古い順
 Posts from %1$s and older. Pull down for the newest ones.	%1$s以前の投稿です。下に引っ張ると最新の投稿に戻ります.
 Nothing from %1$s or earlier, so here are the newest posts.	%1$s以前の投稿がないため、最新の投稿を表示しています.
 Couldn't get that month, so here are the newest posts.	その月を読み込めなかったため、最新の投稿を表示しています.
 Couldn't get that month. Try again.	その月を読み込めませんでした。もう一度お試しください.
+Likes from %1$s and older. Pull down for the newest ones.	%1$s以前の「スキ!」です。下に引っ張ると最新のものに戻ります.
+Likes from %1$s and newer. Pull down for the oldest ones.	%1$s以降の「スキ!」です。下に引っ張ると最も古いものに戻ります.
+Couldn't find likes from %1$s, so here's the usual list.	%1$sの「スキ!」が見つからなかったため、いつものリストを表示しています.
+Oldest posts first. Pull down for the newest ones.	投稿を古い順に表示しています。下に引っ張ると最新の投稿に戻ります.
+Couldn't sort the posts, so here are the newest ones.	投稿を並べ替えられなかったため、最新の投稿を表示しています.
+Couldn't get the oldest posts. Try again.	古い投稿を読み込めませんでした。もう一度お試しください.

@@ -96,11 +96,16 @@ final class BlogPages {
 
     /** Whether [method] on [host] at [path] loads a page of a blog's posts. */
     static boolean blogPage(String method, String host, String path) {
+        return blogList(method, host, path, "/posts");
+    }
+
+    /** Whether [method] on [host] at [path] loads a page of a blog's [list], like {@code /posts}. */
+    static boolean blogList(String method, String host, String path, String list) {
         if (!"GET".equals(method) || host == null || !(host.equals("tumblr.com") || host.endsWith(".tumblr.com"))) return false;
         if (path == null || !path.startsWith("/v2/blog/")) return false;
         String rest = path.substring("/v2/blog/".length());
         int slash = rest.indexOf('/');
-        return slash > 0 && rest.substring(slash).equals("/posts");
+        return slash > 0 && rest.substring(slash).equals(list);
     }
 
     /** Notes the page each post on the blog page [body] was on. [page] is the request's path and query. */
@@ -171,9 +176,10 @@ final class BlogPages {
     /**
      * The blog page [body] as the viewer's answer: its posts after the post [after] in the page's
      * order (all of them when [after] is {@link #NEXT}), and the link to the blog's next page,
-     * marked. When the post is no longer on the page, the posts older than it are kept.
+     * marked. When the post is no longer on the page, the posts older than it are kept, or the newer
+     * ones with [rising], which is a blog listed oldest first ({@link MonthJump}).
      */
-    static String asViewerPage(String body, String after) throws JSONException {
+    static String asViewerPage(String body, String after, boolean rising) throws JSONException {
         JSONObject root = new JSONObject(body);
         JSONObject response = root.optJSONObject("response");
         JSONArray posts = response == null ? null : response.optJSONArray("posts");
@@ -187,7 +193,7 @@ final class BlogPages {
             JSONObject post = posts.optJSONObject(k);
             String id = idOf(post);
             if (id == null) continue;
-            if (past || !found && older(id, after)) kept.put(post);
+            if (past || !found && (rising ? older(after, id) : older(id, after))) kept.put(post);
             else if (found && after.equals(id)) past = true;
         }
         JSONObject timeline = new JSONObject().put("elements", kept);

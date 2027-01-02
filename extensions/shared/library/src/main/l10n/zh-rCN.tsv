@@ -941,12 +941,20 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 Square avatars	方形头像
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	将头像显示为圆角方形而不是圆形，像旧版 Tumblr 那样。你为自己博客设置的头像形状保持不变.
 Jump to a month	跳转到月份
-Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	在博客页眉的菜单中添加一个选项，可跳转到任意年月的帖子.
+Adds a choice to the menu in a blog's header that takes you to its posts or likes from any month and year, or shows its posts oldest first.	在博客页眉的菜单中添加一个选项，可跳转到任意年月的帖子或喜欢，或从最早的帖子开始显示.
 Jump	跳转
 Month	月
 Year	年
-Open the blog's Posts tab first.	请先打开该博客的帖子标签页.
+# context: the dialog and messages behind Jump to a month. It opens from a blog's Posts or Likes tab; use Tumblr's own names for those two tabs. Oldest first is a button there, and "Pull down" means pulling the list down to load it again.
+Open the blog's Posts or Likes tab first.	请先打开该博客的“帖子”或“喜欢”标签页.
+Oldest first	从旧到新
 Posts from %1$s and older. Pull down for the newest ones.	%1$s及更早的帖子。下拉可查看最新帖子.
 Nothing from %1$s or earlier, so here are the newest posts.	没有%1$s或更早的帖子，因此显示最新帖子.
 Couldn't get that month, so here are the newest posts.	无法获取该月份，因此显示最新帖子.
 Couldn't get that month. Try again.	无法获取该月份。请重试.
+Likes from %1$s and older. Pull down for the newest ones.	%1$s及更早的喜欢。下拉可查看最新的喜欢.
+Likes from %1$s and newer. Pull down for the oldest ones.	%1$s及更晚的喜欢。下拉可查看最早的喜欢.
+Couldn't find likes from %1$s, so here's the usual list.	找不到%1$s的喜欢，因此显示平常的列表.
+Oldest posts first. Pull down for the newest ones.	从最早的帖子开始显示。下拉可查看最新帖子.
+Couldn't sort the posts, so here are the newest ones.	无法对帖子排序，因此显示最新帖子.
+Couldn't get the oldest posts. Try again.	无法获取最早的帖子。请重试.

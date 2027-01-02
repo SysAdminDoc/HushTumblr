@@ -23,7 +23,7 @@ import okhttp3.Response;
  * The network side of Jump to a month ({@link MonthJump} has the why). It sits first among every OkHttp
  * client's interceptors, ahead of the ones that sign and send Tumblr's requests and of
  * {@link BlogViewerPages}, which notes the page a post was on by the address this one sends. It changes
- * one request per picked month, and every other request goes on as the app wrote it.
+ * one request per pick, and every other request goes on as the app wrote it.
  */
 public final class MonthJumpPages implements Interceptor {
     private static final MonthJumpPages INSTANCE = new MonthJumpPages();
@@ -53,7 +53,7 @@ public final class MonthJumpPages implements Interceptor {
             HttpUrl url = request.url();
             jump = MonthJump.take(request.method(), url.host(), url.encodedPath(), url.encodedQuery());
             if (jump != null) asked = request.newBuilder()
-                    .url(url.newBuilder().encodedQuery(MonthJump.olderThan(url.encodedQuery(), jump.before)).build()).build();
+                    .url(url.newBuilder().encodedQuery(jump.ask(url.encodedQuery())).build()).build();
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.JUMP_TO_MONTH, MonthJump.STEP, failure);
         }
@@ -66,22 +66,22 @@ public final class MonthJumpPages implements Interceptor {
                 return BlogViewerPages.answer(response, page);
             }
             response.close();
-            if (page == null) MonthJump.failed();
+            if (page == null) MonthJump.failed(jump);
             else MonthJump.nothingThen(jump);
         } catch (IOException noAnswer) {
             // Leaving the blog cancels its request. Nobody's waiting for that one.
-            if (!chain.call().isCanceled()) MonthJump.offline();
+            if (!chain.call().isCanceled()) MonthJump.offline(jump);
             throw noAnswer;
         }
         return chain.proceed(request);
     }
 
-    /** The month's page in [response], or null when it can't be read as one. */
+    /** What was asked for in [response], or null when it can't be read as that. */
     private static String page(Response response, MonthJump.Jump jump) throws IOException {
         String body = ReplyText.read(response);
         if (body == null) return null;
         try {
-            return MonthJump.monthPage(body, jump.before);
+            return jump.page(body);
         } catch (JSONException failure) {
             HookStatus.threw(FamilyNames.JUMP_TO_MONTH, MonthJump.STEP, failure);
             return null;
