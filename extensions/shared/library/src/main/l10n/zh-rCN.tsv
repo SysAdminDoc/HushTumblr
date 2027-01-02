@@ -221,6 +221,10 @@ Tumblr and the ad companies inside it see an empty advertising ID with ad tracki
 Links you share or copy leave out the share tag Tumblr adds to them. They still open the same post.	你分享或复制的链接不会带上 Tumblr 添加的分享标记，但仍会打开同一个帖子.
 # context: summary under the Strip photo location switch on the Privacy page.
 JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.	你发布的 JPEG 照片上传时不带拍摄地点、写在照片里的姓名和说明、相机序列号和小预览图。照片方向和 HDR 保持不变，手机里的原图也不会改动。头像、页头图和私信图片照旧上传.
+# context: a switch on the Privacy page; recent searches are the list Tumblr shows under its search box.
+Don't save recent searches	不保存最近搜索
+# context: summary under the Don't save recent searches switch.
+What you search for isn't added to the list under the search box. Searches already there stay until you remove them.	你搜索的内容不会加入搜索框下方的列表。已有的搜索会保留，直到你自己移除.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	请使用你 Tumblr 帐户的电子邮件地址和 Tumblr 密码登录。Google 登录可能无法使用，因为这个修补后的应用是用不同的密钥签名的。推送通知尚未经过测试.
 # context: the Feed page and its Hide ads switch.
 Feed	信息流

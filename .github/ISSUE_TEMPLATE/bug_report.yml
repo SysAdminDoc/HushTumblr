@@ -76,6 +76,7 @@ body:
         - Mark posts you already reblogged
         - Disable analytics
         - Disable update prompts
+        - Don't save recent searches
         - Download all photos
         - Fill in Y/N
         - Filter activity notifications

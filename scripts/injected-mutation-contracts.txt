@@ -34,6 +34,7 @@ family|disableAnalytics|Disable analytics|analyticsFlags,liveRampStartup,crashRe
 family|hideAdvertisingId|Hide advertising ID|advertisingId
 family|sanitizeSharingLinks|Sanitize sharing links|shareLinkTag
 family|stripPhotoLocation|Strip photo location|photoUploads
+family|dontSaveRecentSearches|Don't save recent searches|recentSearches
 family|removeAdTrackingPermissions|Remove ad tracking permissions|
 family|spoofSignature|Spoof signature for Google sign-in|
 family|fixPushNotifications|Fix push notifications|firebaseCertificate
@@ -261,6 +262,7 @@ mutation|exploreHeaderAd|exploreHeaderAd|Lapp/hushtumblr/extension/tumblr/timeli
 mutation|shareLinkTag|shareLinkTag|Lapp/hushtumblr/extension/tumblr/privacy/ShareLinks;->dropShareTag()Z|source|share|Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;|Ljava/net/MalformedURLException;
 # The photo interceptor OkHttp's client builder hands itself to first thing in build().
 mutation|photoUploads|photoUploads|Lapp/hushtumblr/extension/tumblr/privacy/PhotoMetadata;->install(Lokhttp3/OkHttpClient$Builder;)V
+mutation|recentSearches|recentSearches|Lapp/hushtumblr/extension/tumblr/privacy/RecentSearches;->skip()Z|recent_searches|Lcom/tumblr/ui/activity/SearchActivity;
 # The trail hook, the reblog trail entry, the trail item its constructor takes and the entry's ask layout.
 mutation|longTrailRows|longTrailRows|Lapp/hushtumblr/extension/tumblr/timeline/LongPosts;->trail(Ljava/lang/Integer;Ljava/lang/Object;Ljava/util/List;Ljava/util/List;)Ljava/lang/Integer;|Lf5i;|Lcom/tumblr/rumblr/model/post/ReblogTrail;|Lcom/tumblr/rumblr/model/post/blocks/BlockAskLayout;
 # Unfold long text's five hooks (the author's cut, whether a post was opened, the blog description,

@@ -93,6 +93,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.HIDE_ADVERTISING_ID, "Hide advertising ID");
         ROW_TITLES.put(PatchFamily.SANITIZE_SHARING_LINKS, "Sanitize sharing links");
         ROW_TITLES.put(PatchFamily.STRIP_PHOTO_LOCATION, "Strip photo location");
+        ROW_TITLES.put(PatchFamily.DONT_SAVE_RECENT_SEARCHES, "Don't save recent searches");
         ROW_TITLES.put(PatchFamily.REMOVE_AD_TRACKING_PERMISSIONS, "Remove ad tracking permissions");
         ROW_TITLES.put(PatchFamily.SPOOF_SIGNATURE, "Spoof signature for Google sign-in");
         ROW_TITLES.put(PatchFamily.HIDE_AD_FREE_BANNER, "Hide the ad-free banner");

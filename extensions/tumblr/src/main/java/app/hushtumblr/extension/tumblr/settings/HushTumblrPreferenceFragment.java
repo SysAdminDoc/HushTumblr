@@ -1135,6 +1135,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                         + "taken, the names and captions written into them, the camera's serial numbers or the small "
                         + "preview. They keep their rotation and HDR, and the copy on your phone stays as it is. "
                         + "Avatars, headers and message pictures go up as before."), SettingsIcons.BLOCK);
+            patchToggle(privacy, context, build, PatchFamily.DONT_SAVE_RECENT_SEARCHES,
+                    Settings.DONT_SAVE_RECENT_SEARCHES, L10n.t("Don't save recent searches"),
+                    L10n.t("What you search for isn't added to the list under the search box. Searches already "
+                        + "there stay until you remove them."), SettingsIcons.SEARCH);
             if (build.contains(PatchFamily.REMOVE_AD_TRACKING_PERMISSIONS)) {
                 privacy.addPreference(info(context, L10n.t("Remove ad tracking permissions"),
                         L10n.t("Tumblr can no longer use Google's ad ID permission or Android's ad services. "

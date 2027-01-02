@@ -58,6 +58,8 @@ public enum PatchFamily {
     SANITIZE_SHARING_LINKS(FamilyNames.SANITIZE_SHARING_LINKS, "sanitizeSharingLinks", null,
             Settings.SANITIZE_SHARING_LINKS),
     STRIP_PHOTO_LOCATION(FamilyNames.STRIP_PHOTO_LOCATION, "stripPhotoLocation", null, Settings.STRIP_PHOTO_LOCATION),
+    DONT_SAVE_RECENT_SEARCHES(FamilyNames.DONT_SAVE_RECENT_SEARCHES, "dontSaveRecentSearches", null,
+            Settings.DONT_SAVE_RECENT_SEARCHES),
     /** Manifest permissions removed when patching: no switch, so Pause can't reach it. */
     REMOVE_AD_TRACKING_PERMISSIONS(FamilyNames.REMOVE_AD_TRACKING_PERMISSIONS, "removeAdTrackingPermissions",
             "Tumblr's access to the ad ID and Android's ad services is removed"),
@@ -261,7 +263,8 @@ public enum PatchFamily {
 
     /** The families the Privacy page holds. The page and its home row both read this. */
     static final Set<PatchFamily> PRIVACY_PAGE = Collections.unmodifiableSet(EnumSet.of(DISABLE_ANALYTICS,
-            HIDE_ADVERTISING_ID, SANITIZE_SHARING_LINKS, STRIP_PHOTO_LOCATION, REMOVE_AD_TRACKING_PERMISSIONS, SPOOF_SIGNATURE));
+            HIDE_ADVERTISING_ID, SANITIZE_SHARING_LINKS, STRIP_PHOTO_LOCATION, DONT_SAVE_RECENT_SEARCHES,
+            REMOVE_AD_TRACKING_PERMISSIONS, SPOOF_SIGNATURE));
 
     /** Each independent hook, its owning family and the flag set only after it was inserted. */
     public enum Capability {
@@ -298,6 +301,7 @@ public enum PatchFamily {
         ADVERTISING_ID(HIDE_ADVERTISING_ID, "advertisingId", "Hide advertising ID"),
         SHARE_LINK_TAG(SANITIZE_SHARING_LINKS, "shareLinkTag", "Sanitize sharing links"),
         PHOTO_UPLOADS(STRIP_PHOTO_LOCATION, "photoUploads", "Strip photo location"),
+        RECENT_SEARCHES(DONT_SAVE_RECENT_SEARCHES, "recentSearches", "Don't save recent searches"),
         ANALYTICS_FLAGS(DISABLE_ANALYTICS, "analyticsFlags", "Disable analytics"),
         LIVERAMP_STARTUP(DISABLE_ANALYTICS, "liveRampStartup", "LiveRamp at launch"),
         CRASH_REPORTS(DISABLE_ANALYTICS, "crashReports", "Crashlytics at launch"),

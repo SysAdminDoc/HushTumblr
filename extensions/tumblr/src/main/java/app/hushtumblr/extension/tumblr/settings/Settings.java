@@ -199,6 +199,13 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_strip_photo_location", FALSE);
 
     /**
+     * Searches stay out of the recent ones Tumblr lists under its search box
+     * ({@link app.hushtumblr.extension.tumblr.privacy.RecentSearches}).
+     */
+    public static final BooleanSetting DONT_SAVE_RECENT_SEARCHES =
+            new BooleanSetting("hushtumblr_dont_save_recent_searches", FALSE);
+
+    /**
      * Firebase gets Tumblr's own certificate fingerprint when it signs this install up for push
      * notifications ({@link app.hushtumblr.extension.tumblr.notifications.PushNotifications}). On to
      * start: a patched build can get no push notifications at all without it.

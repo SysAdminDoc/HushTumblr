@@ -309,7 +309,7 @@ public class DexDiff {
             Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6), Map.entry("exactReblog", 4),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
-            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 9), Map.entry("photoUploads", 1), Map.entry("textScale", 4),
+            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 9), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
@@ -5352,6 +5352,24 @@ public class DexDiff {
         }
 
         /**
+         * The static method that puts one search on the list kept under [key], asking the hook first. The
+         * search screen calls it; the one that takes a search off looks the same and isn't called there.
+         */
+        void recentSearches(Contract c) {
+            String key = c.strings.get(1);
+            ClassDef screen = clean.classes.get(c.strings.get(2));
+            Set<String> asked = new HashSet<>(), stores = new HashSet<>();
+            if (screen != null) for (Method m : screen.getMethods()) for (Instruction i : instructions(m))
+                if (called(i) != null) asked.add(called(i).toString());
+            for (Method m : clean.holding(key)) stores.add(m.getDefiningClass());
+            List<Method> adds = new ArrayList<>();
+            for (String store : stores) for (Method m : clean.classes.get(store).getMethods())
+                if (isStatic(m) && descriptor(m).equals("(Ljava/lang/String;)V") && asked.contains(m.toString())) adds.add(m);
+            Method old = unique(adds, "the method that saves a recent search");
+            capability(c.callee, old != null && guardFirst(old, c.strings.get(0), List.of(), 1, RETURN_NOTHING));
+        }
+
+        /**
          * Each SDK launch entry the build has, target and hook in pairs, asks its hook first thing.
          * A boolean hook takes the provider and the entry returns that true at once; a context hook
          * takes the context parameter back and the entry returns at once on null. A provider entry
@@ -9893,6 +9911,7 @@ public class DexDiff {
                     case "blogViewer": blogViewer(c); break;
                     case "monthJump": monthJump(c); break;
                     case "photoUploads": photoUploads(c); break;
+                    case "recentSearches": recentSearches(c); break;
                     case "readableText": readableText(c); break;
                     case "readableCounts": readableCounts(c); break;
                     case "readableTabs": readableTabs(c); break;
