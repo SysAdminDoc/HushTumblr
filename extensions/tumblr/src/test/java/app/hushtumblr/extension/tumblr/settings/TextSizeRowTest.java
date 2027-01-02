@@ -68,7 +68,7 @@ public class TextSizeRowTest {
     }
 
     /** Opens the row's list and answers it, showing. */
-    private static AlertDialog open(Preference row) throws Exception {
+    static AlertDialog open(Preference row) throws Exception {
         row.getOnPreferenceClickListener().onPreferenceClick(row);
         settle();
         AlertDialog list = ShadowAlertDialog.getLatestAlertDialog();
@@ -172,7 +172,7 @@ public class TextSizeRowTest {
         }
     }
 
-    private static void settle() throws Exception {
+    static void settle() throws Exception {
         for (int round = 0; round < 3; round++) {
             Utils.awaitBackgroundTasksForTests();
             ShadowLooper.idleMainLooper();

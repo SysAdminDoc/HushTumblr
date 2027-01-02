@@ -276,6 +276,10 @@ Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick
 %1$s. Your phone's font size already makes text as large as it goes.	%1$s。スマートフォンのフォントサイズにより、文字はすでに最大の大きさです.
 Size	サイズ
 Couldn't save the size. Try again.	サイズを保存できませんでした。もう一度お試しください.
+Line spacing	行間
+Adds room between the lines of text in posts, which can make long ones easier to read. Pick how much below.	投稿の文章の行と行の間を広げ、長い投稿を読みやすくします。広さは下で選べます.
+Spacing	間隔
+Couldn't save the spacing. Try again.	間隔を保存できませんでした。もう一度お試しください.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
 More images per post	1つの投稿に追加できる画像を増やす
 Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.	投稿に追加できる画像を、10枚からTumblrのウェブサイトと同じ30枚までに増やします.
@@ -312,6 +316,7 @@ Takes the Search Tumblr text off Explore's search bar and leaves the icon.	「�
 Dark Follow button on blogs	ブログのフォローボタンをダークにする
 Turns the white Follow button at the top of a blog dark.	ブログの上部にある白いフォローボタンをダークにします.
 Text size percentage	文字サイズの割合
+Line spacing percentage	行間の割合
 App font	アプリのフォント
 Replaces Tumblr's own font with your phone's font, or a font file you choose below. Fonts a post's author picked stay as they are.	Tumblr独自のフォントを、端末のフォントまたは下で選んだフォントファイルに置き換えます。投稿者が選んだフォントはそのままです.
 Choose a font file	フォントファイルを選択

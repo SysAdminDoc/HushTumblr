@@ -2474,6 +2474,45 @@
       "options": []
     },
     {
+      "name": "Line spacing",
+      "description": "Adds room between the lines of text in posts: 125% or 150% of Tumblr's own spacing. Starts off. Turn it on and pick how much in Tumblr settings > HushTumblr > Interface.",
+      "category": "Appearance",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushTumblr settings"
+      ],
+      "compatiblePackages": {
+        "com.tumblr": [
+          "47.7.0.108"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Tumblr",
+          "packageName": "com.tumblr",
+          "description": null,
+          "appIconColor": 6453,
+          "signatures": [
+            "39ac9c821ad2d605e4849f066e8aad3cca27d5e13eb03ad8755be234a2985dfd"
+          ],
+          "targets": [
+            {
+              "version": "47.7.0.108",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 1470700108,
+                "ARMEABI_V7A": 1470700108,
+                "X86": 1470700108,
+                "X86_64": 1470700108
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Mark posts you already reblogged",
       "description": "Lights the reblog button on any reblog of a post you already reblogged from this phone, and can take those posts off your dashboard. The list stays on your phone. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
       "category": "Feed",

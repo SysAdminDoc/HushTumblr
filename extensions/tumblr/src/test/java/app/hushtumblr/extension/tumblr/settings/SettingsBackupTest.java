@@ -263,6 +263,7 @@ public class SettingsBackupTest {
                 Settings.HIDE_NAME_BADGES,
                 Settings.APP_FONT,
                 Settings.TEXT_SIZE,
+                Settings.LINE_SPACING,
                 Settings.MORE_IMAGES_PER_POST,
                 Settings.FIX_HARD_TO_READ_TEXT,
                 Settings.PLAIN_POST_TEXT,
@@ -702,6 +703,34 @@ public class SettingsBackupTest {
             SettingsBackup.apply(snapshot);
             assertEquals("art-blog\ncurator", TextSettings.REBLOG_ALLOWED_BLOGS.persistedValue());
             SettingsBackup.discardUndo();
+        }
+    }
+
+    /**
+     * The line spacing goes out and comes back, reads in the preview as a percentage, and only one
+     * its row offers imports.
+     */
+    @Test
+    public void theLineSpacingGoesOutAndComesBackAndOnlyItsSpacingsImport() throws Exception {
+        Locale before = Locale.getDefault();
+        Locale.setDefault(Locale.US);
+        try {
+            TextSettings.LINE_SPACING_PERCENT.save("150");
+            String file = SettingsBackup.create();
+            TextSettings.LINE_SPACING_PERCENT.resetToDefault();
+            SettingsBackup.Snapshot snapshot = SettingsBackup.parse(file);
+            String preview = SettingsBackupPreference.previewMessage(snapshot);
+            assertTrue(preview, preview.contains("Line spacing percentage (125% to 150%)"));
+            assertEquals(1, SettingsBackup.apply(snapshot));
+            assertEquals("150", TextSettings.LINE_SPACING_PERCENT.persistedValue());
+            SettingsBackup.discardUndo();
+
+            JSONObject bad = new JSONObject(file);
+            bad.getJSONObject("text").put(TextSettings.LINE_SPACING_PERCENT.key, "100");
+            assertEquals(Collections.singletonList(TextSettings.LINE_SPACING_PERCENT), SettingsBackup.parse(bad.toString()).skipped);
+        } finally {
+            Locale.setDefault(before);
+            TextSettings.LINE_SPACING_PERCENT.resetToDefault();
         }
     }
 

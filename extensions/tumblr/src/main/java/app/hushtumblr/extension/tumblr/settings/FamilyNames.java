@@ -79,6 +79,7 @@ public final class FamilyNames {
     public static final String HIDE_WATCH_IT_ROWS = "Hide Watch it rows";
     public static final String HIDE_MORE_POSTS_LIKE_THIS = "Hide More posts like this";
     public static final String TEXT_SIZE = "Text size";
+    public static final String LINE_SPACING = "Line spacing";
     public static final String MORE_IMAGES_PER_POST = "More images per post";
     public static final String FIX_HARD_TO_READ_TEXT = "Fix hard-to-read text";
     public static final String PLAIN_POST_TEXT = "Plain post text";

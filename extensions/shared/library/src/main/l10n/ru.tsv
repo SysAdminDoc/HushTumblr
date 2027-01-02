@@ -289,6 +289,10 @@ Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick
 %1$s. Your phone's font size already makes text as large as it goes.	%1$s. При размере шрифта вашего телефона текст уже максимально крупный.
 Size	Размер
 Couldn't save the size. Try again.	Не удалось сохранить размер. Попробуйте ещё раз.
+Line spacing	Межстрочный интервал
+Adds room between the lines of text in posts, which can make long ones easier to read. Pick how much below.	Увеличивает расстояние между строками текста в постах, чтобы длинные было легче читать. Интервал выбирается ниже.
+Spacing	Интервал
+Couldn't save the spacing. Try again.	Не удалось сохранить интервал. Попробуйте ещё раз.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
 More images per post	Больше изображений в посте
 Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.	Позволяет добавлять в пост до 30 изображений вместо 10, как на сайте Tumblr.
@@ -325,6 +329,7 @@ Takes the Search Tumblr text off Explore's search bar and leaves the icon.	Уб�
 Dark Follow button on blogs	Тёмная кнопка «Читать» в блогах
 Turns the white Follow button at the top of a blog dark.	Делает белую кнопку «Читать» вверху блога тёмной.
 Text size percentage	Размер текста в процентах
+Line spacing percentage	Межстрочный интервал в процентах
 App font	Шрифт приложения
 Replaces Tumblr's own font with your phone's font, or a font file you choose below. Fonts a post's author picked stay as they are.	Заменяет собственный шрифт Tumblr на шрифт телефона или на файл шрифта, выбранный ниже. Шрифты, выбранные автором поста, не меняются.
 Choose a font file	Выбрать файл шрифта

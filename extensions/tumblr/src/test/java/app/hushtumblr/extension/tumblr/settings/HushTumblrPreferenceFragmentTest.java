@@ -110,6 +110,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.HIDE_NAME_BADGES, "Hide badges beside names");
         ROW_TITLES.put(PatchFamily.APP_FONT, "App font");
         ROW_TITLES.put(PatchFamily.TEXT_SIZE, "Text size");
+        ROW_TITLES.put(PatchFamily.LINE_SPACING, "Line spacing");
         ROW_TITLES.put(PatchFamily.MORE_IMAGES_PER_POST, "More images per post");
         ROW_TITLES.put(PatchFamily.UNFOLD_LONG_TEXT, "Unfold long text");
         ROW_TITLES.put(PatchFamily.SELECT_POST_TEXT, "Select post text");
@@ -273,6 +274,7 @@ public class HushTumblrPreferenceFragmentTest {
         editors.put(HushTumblrPreferenceFragment.PHONE_FONT_ROW, PatchFamily.APP_FONT);
         editors.put(HushTumblrPreferenceFragment.LONG_POST_SIZE_ROW, PatchFamily.COLLAPSE_LONG_POSTS);
         editors.put(HushTumblrPreferenceFragment.TEXT_SIZE_ROW, PatchFamily.TEXT_SIZE);
+        editors.put(HushTumblrPreferenceFragment.LINE_SPACING_ROW, PatchFamily.LINE_SPACING);
         editors.put(HushTumblrPreferenceFragment.START_TAB_ROW, PatchFamily.START_TAB);
         editors.put(HushTumblrPreferenceFragment.CLEAR_SEEN_POSTS, PatchFamily.DIM_SEEN_POSTS);
         editors.put(HushTumblrPreferenceFragment.CLEAR_REBLOGGED_POSTS, PatchFamily.MARK_REBLOGGED_POSTS);

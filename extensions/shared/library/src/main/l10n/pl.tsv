@@ -287,6 +287,10 @@ Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick
 %1$s. Your phone's font size already makes text as large as it goes.	%1$s. Przy rozmiarze czcionki Twojego telefonu tekst jest już największy, jak się da.
 Size	Rozmiar
 Couldn't save the size. Try again.	Nie udało się zapisać rozmiaru. Spróbuj ponownie.
+Line spacing	Odstępy między wierszami
+Adds room between the lines of text in posts, which can make long ones easier to read. Pick how much below.	Zwiększa odstępy między wierszami tekstu w postach, żeby długie łatwiej się czytało. Wybierz odstęp poniżej.
+Spacing	Odstęp
+Couldn't save the spacing. Try again.	Nie udało się zapisać odstępu. Spróbuj ponownie.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
 More images per post	Więcej obrazów w poście
 Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.	Pozwala dodać do posta do 30 obrazów, jak na stronie Tumblra, zamiast 10.
@@ -323,6 +327,7 @@ Takes the Search Tumblr text off Explore's search bar and leaves the icon.	Usuwa
 Dark Follow button on blogs	Ciemny przycisk Obserwuj na blogach
 Turns the white Follow button at the top of a blog dark.	Zmienia biały przycisk Obserwuj u góry bloga na ciemny.
 Text size percentage	Procent rozmiaru tekstu
+Line spacing percentage	Procent odstępów między wierszami
 App font	Czcionka aplikacji
 Replaces Tumblr's own font with your phone's font, or a font file you choose below. Fonts a post's author picked stay as they are.	Zastępuje czcionkę Tumblra czcionką telefonu lub plikiem czcionki wybranym poniżej. Czcionki wybrane przez autora posta się nie zmieniają.
 Choose a font file	Wybierz plik czcionki

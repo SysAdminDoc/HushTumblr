@@ -53,7 +53,7 @@ private const val FONTS = "Lcom/tumblr/font/"
 
 /** The constants the extension tells apart, by the names their enums give them. */
 private const val PLAIN_FONT = "FAVORIT"
-private const val CODE_STYLE = "CODE"
+internal const val CODE_STYLE = "CODE"
 
 /**
  * Where Tumblr gets a paragraph's font: the hook goes at [at], after the paragraph's [style]
@@ -143,8 +143,8 @@ internal fun BytecodePatchContext.resolvePostText(): PostTextPlan {
             val font = landed!!.registerA
             requireShape(PATCH, steps[make].namedRegisters().getOrNull(1) == font && style != font && style < 16 && font < 16 &&
                 !method.isJumpTarget(make), "${owner.type}->${method.name} doesn't make its typeface of the style's font")
-            requireNames(asked.methodRef()!!.definingClass, CODE_STYLE)
-            requireNames(type, PLAIN_FONT)
+            requireNames(PATCH, asked.methodRef()!!.definingClass, CODE_STYLE)
+            requireNames(PATCH, type, PLAIN_FONT)
             PostFontSite(mutableOf(method), make, style, font, type)
         }
     }
@@ -153,8 +153,8 @@ internal fun BytecodePatchContext.resolvePostText(): PostTextPlan {
     return PostTextPlan(mutableOf(formatter), lists.single(), fonts)
 }
 
-/** Refuses unless the enum [type] still gives a constant the name [constant], which the extension looks for. */
-private fun BytecodePatchContext.requireNames(type: String, constant: String) {
+/** Refuses [patch] unless the enum [type] still gives a constant the name [constant], which the extension looks for. */
+internal fun BytecodePatchContext.requireNames(patch: String, type: String, constant: String) {
     val names = classDefByOrNull(type)?.methods?.singleOrNull { it.name == "<clinit>" && it.isStatic() }?.strings().orEmpty()
-    requireShape(PATCH, constant in names, "$type has no $constant")
+    requireShape(patch, constant in names, "$type has no $constant")
 }

@@ -1017,6 +1017,16 @@ public final class FeatureDexFixture {
      * style's register and "uncast" leaves the cast out.
      */
     private static void postText(Map<String, List<Method>> classes, String variant) {
+        postText(classes, variant, "clean");
+    }
+
+    /**
+     * The same, with Line spacing's postLineSpacing as [lines] says. Both methods ask the style for a
+     * line height before its font, and unless clean it goes through its hook with the style at once.
+     * In the one that measures, "missing" leaves the hook out, "late" calls it once the font is asked
+     * for, "wrong-style" hands the drawer over as the style and "lost" drops the answer elsewhere.
+     */
+    private static void postText(Map<String, List<Method>> classes, String variant, String lines) {
         String drawer = "Lzim;", style = "Lkzm;", font = "Lcom/tumblr/font/a;", maker = "Lsq9;", face = "Landroid/graphics/Typeface;",
                 spannable = "Landroid/text/SpannableStringBuilder;", helper = BASE + "ui/PlainPostText;";
         boolean hooked = !variant.equals("clean");
@@ -1033,8 +1043,14 @@ public final class FeatureDexFixture {
         for (String name : List.of("e", "j")) {
             // v0 holds the font, then this in v1, the context in v2 and the style in v3.
             boolean edited = hooked && (name.equals("e") || !variant.equals("missing-font")), odd = name.equals("j");
-            List<Instruction> body = new ArrayList<>(List.of(invoke(Opcode.INVOKE_VIRTUAL, ref(style, "font", font), 3),
-                    new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0)));
+            String spaced = odd || lines.equals("clean") ? lines : "good";
+            List<Instruction> through2 = List.of(invoke(Opcode.INVOKE_STATIC, ref(BASE + "ui/LineSpacing;", "of", "F", OBJECT, "F"), spaced.equals("wrong-style") ? 1 : 3, 0),
+                    new ImmutableInstruction11x(Opcode.MOVE_RESULT, spaced.equals("lost") ? 1 : 0));
+            List<Instruction> body = new ArrayList<>(List.of(new ImmutableInstruction11n(Opcode.CONST_4, 0, 0),
+                    invoke(Opcode.INVOKE_VIRTUAL, ref(style, "k", "F", "I"), 3, 0), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0)));
+            if (Set.of("good", "wrong-style", "lost", "uncontrolled").contains(spaced)) body.addAll(through2);
+            body.addAll(List.of(invoke(Opcode.INVOKE_VIRTUAL, ref(style, "font", font), 3), new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0)));
+            if (spaced.equals("late")) body.addAll(through2);
             if (edited) {
                 body.add(invoke(Opcode.INVOKE_STATIC, ref(helper, "font", OBJECT, OBJECT, OBJECT), odd && variant.equals("wrong-style") ? 0 : 3, 0));
                 body.add(new ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, odd && variant.equals("lost-font") ? 3 : 0));
@@ -1046,6 +1062,9 @@ public final class FeatureDexFixture {
         }
         drawing.add(paragraphText(drawer, "clean"));
         classes.put(drawer, drawing);
+        if (!lines.equals("clean")) classes.put(BASE + "ui/LineSpacing;", List.of(method(BASE + "ui/LineSpacing;", "of", "F", true, 3,
+                lines.equals("uncontrolled") ? List.of(new ImmutableInstruction11x(Opcode.RETURN, 2))
+                        : List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0), new ImmutableInstruction11x(Opcode.RETURN, 2)), OBJECT, "F")));
         if (hooked) classes.put(helper, List.of(
                 method(helper, "font", OBJECT, true, 3, variant.equals("uncontrolled") ? List.of(new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 2))
                         : List.of(readiness(), new ImmutableInstruction11x(Opcode.MOVE_RESULT, 0), new ImmutableInstruction11x(Opcode.RETURN_OBJECT, 2)), OBJECT, OBJECT),
@@ -1513,6 +1532,24 @@ public final class FeatureDexFixture {
                     : variant.equals("uncast") ? "answer isn't cast back to" : variant.equals("uncontrolled") ? "no compiled family control"
                     : "doesn't take what its rule hands it");
         }
+        for (String variant : List.of("good", "missing", "late", "wrong-style", "lost", "uncontrolled")) {
+            reset(); enable("lineSpacing");
+            Map<String, List<Method>> classes = new LinkedHashMap<>(settings);
+            postText(classes, "clean", variant);
+            smallCase(root, "feature-small-line-spacing-" + variant, classes, "lineSpacing", switch (variant) {
+                case "good" -> "";
+                case "missing" -> "has 0 calls";
+                case "late" -> "is not where its rule puts it";
+                case "uncontrolled" -> "no compiled family control";
+                default -> "doesn't take what its rule hands it";
+            });
+        }
+        // Both post text patches edit the same two methods.
+        reset(); enable("plainPostText"); enable("lineSpacing");
+        Map<String, List<Method>> plainAndSpaced = new LinkedHashMap<>(settings);
+        postText(plainAndSpaced, "good", "good");
+        write(root, "feature-small-post-text-both", plainAndSpaced, true, "plainPostText", "lineSpacing");
+        SMALL_CASES.add("feature-small-post-text-both|true|");
         for (String variant : List.of("good", "missing", "late", "wrong-block", "lost", "uncontrolled")) {
             reset(); enable("fillReaderName");
             Map<String, List<Method>> classes = new LinkedHashMap<>(settings);

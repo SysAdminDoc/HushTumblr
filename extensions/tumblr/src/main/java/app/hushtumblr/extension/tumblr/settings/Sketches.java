@@ -25,6 +25,7 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 import app.hushtumblr.extension.shared.settings.BooleanSetting;
+import app.hushtumblr.extension.tumblr.ui.LineSpacing;
 import app.hushtumblr.extension.tumblr.settings.PicturePair.Palette;
 import app.hushtumblr.extension.tumblr.settings.PicturePair.Phone;
 import app.hushtumblr.extension.tumblr.settings.PicturePair.Post;
@@ -139,6 +140,10 @@ final class Sketches {
                 () -> HushTumblrPreferenceFragment.textSizeShown(TextSettings.TEXT_SIZES.get(0)),
                 () -> HushTumblrPreferenceFragment.textSizeShown(
                         TextSettings.TEXT_SIZES.get(TextSettings.TEXT_SIZES.size() - 1))));
+        toggle(Settings.LINE_SPACING, Sketches::widerLines);
+        BY_KEY.put(HushTumblrPreferenceFragment.LINE_SPACING_ROW, new Sketch(Sketches::lineSpacingRange,
+                () -> LineSpacing.label(TextSettings.LINE_SPACINGS.get(0)),
+                () -> LineSpacing.label(TextSettings.LINE_SPACINGS.get(TextSettings.LINE_SPACINGS.size() - 1))));
         toggle(Settings.FIX_HARD_TO_READ_TEXT, Sketches::fixHardToReadText);
         toggle(Settings.PLAIN_POST_TEXT, Sketches::plainPostText);
         toggle(Settings.FILL_READER_NAME, Sketches::fillReaderName);
@@ -705,6 +710,16 @@ final class Sketches {
     /** The smallest size the row offers, then the largest, both in the accent. */
     private static void textSizeRange(Phone p, boolean on) {
         textPost(p, on ? 3.8f : 1.8f, on ? 6.6f : 3.4f, p.accent);
+    }
+
+    /** The same lines of text further apart, in the accent. */
+    private static void widerLines(Phone p, boolean on) {
+        textPost(p, 2.2f, on ? 6.5f : 4, on ? p.accent : p.line);
+    }
+
+    /** The narrowest spacing the row offers, then the widest, both in the accent. */
+    private static void lineSpacingRange(Phone p, boolean on) {
+        textPost(p, 2.2f, on ? 7 : 5.3f, p.accent);
     }
 
     /** The dashboard with text posts in lines [thick] tall, [gap] apart, in [color]. */

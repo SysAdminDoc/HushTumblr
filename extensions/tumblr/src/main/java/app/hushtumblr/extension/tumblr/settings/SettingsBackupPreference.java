@@ -64,6 +64,7 @@ import app.hushtumblr.extension.shared.settings.preference.ImmediateAction;
 import app.hushtumblr.extension.shared.settings.preference.LogBufferManager;
 import app.hushtumblr.extension.tumblr.timeline.PostRules;
 import app.hushtumblr.extension.tumblr.ui.BottomBarTabs;
+import app.hushtumblr.extension.tumblr.ui.LineSpacing;
 
 /**
  * Export settings, Import settings and Undo import.
@@ -511,6 +512,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
         if (setting == TextSettings.LONG_POST_SIZE) return L10n.t("Collapsed post length");
         if (setting == TextSettings.START_TAB_CHOICE) return L10n.t("Start tab");
         if (setting == TextSettings.TEXT_SIZE_PERCENT) return L10n.t("Text size percentage");
+        if (setting == TextSettings.LINE_SPACING_PERCENT) return L10n.t("Line spacing percentage");
         return setting == TextSettings.TAB_ORDER ? L10n.t("Tab order") : L10n.t("Words to hide");
     }
 
@@ -521,6 +523,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
     static String textShown(StringSetting setting, String value) {
         if (setting == TextSettings.LONG_POST_SIZE) return HushTumblrPreferenceFragment.longPostSizeShown(value);
         if (setting == TextSettings.TEXT_SIZE_PERCENT) return HushTumblrPreferenceFragment.textSizeShown(value);
+        if (setting == TextSettings.LINE_SPACING_PERCENT) return LineSpacing.label(value);
         if (setting == TextSettings.START_TAB_CHOICE) return HushTumblrPreferenceFragment.startTabShown(value);
         if (setting == TextSettings.TAB_ORDER) {
             if (BottomBarTabs.parse(value).isEmpty()) return L10n.t("Tumblr's order");
@@ -579,6 +582,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_hide_watch_it_rows": return L10n.t("Hide Watch it rows");
             case "hushtumblr_hide_more_posts_like_this": return L10n.t("Hide More posts like this");
             case "hushtumblr_text_size": return L10n.t("Text size");
+            case "hushtumblr_line_spacing": return L10n.t("Line spacing");
             case "hushtumblr_more_images_per_post": return L10n.t("More images per post");
             case "hushtumblr_fix_hard_to_read_text": return L10n.t("Fix hard-to-read text");
             case "hushtumblr_plain_post_text": return L10n.t("Plain post text");

@@ -121,6 +121,7 @@ public final class SettingsBackup {
             Settings.HIDE_NAME_BADGES,
             Settings.APP_FONT,
             Settings.TEXT_SIZE,
+            Settings.LINE_SPACING,
             Settings.MORE_IMAGES_PER_POST,
             Settings.FIX_HARD_TO_READ_TEXT,
             Settings.PLAIN_POST_TEXT,
@@ -250,7 +251,8 @@ public final class SettingsBackup {
             TextSettings.TAB_ORDER,
             TextSettings.START_TAB_CHOICE,
             TextSettings.LONG_POST_SIZE,
-            TextSettings.TEXT_SIZE_PERCENT));
+            TextSettings.TEXT_SIZE_PERCENT,
+            TextSettings.LINE_SPACING_PERCENT));
 
     /**
      * Bounds for the parser, well past anything this class writes, so a file built to be
@@ -659,6 +661,7 @@ public final class SettingsBackup {
     private static String asRead(StringSetting setting, String value) {
         if (setting == TextSettings.LONG_POST_SIZE && textValue(setting, value) == null) return setting.defaultValue;
         if (setting == TextSettings.TEXT_SIZE_PERCENT && textValue(setting, value) == null) return setting.defaultValue;
+        if (setting == TextSettings.LINE_SPACING_PERCENT && textValue(setting, value) == null) return setting.defaultValue;
         if (setting == TextSettings.START_TAB_CHOICE && textValue(setting, value) == null) return setting.defaultValue;
         if (setting == TextSettings.REBLOG_ALLOWED_BLOGS) {
             return String.join("\n", PostRules.blogList(value));
@@ -703,6 +706,7 @@ public final class SettingsBackup {
         if (setting == TextSettings.READER_NAME) return ReaderName.clean(text);
         if (setting == TextSettings.LONG_POST_SIZE) return TextSettings.LONG_POST_SIZES.contains(text) ? text : null;
         if (setting == TextSettings.TEXT_SIZE_PERCENT) return TextSettings.TEXT_SIZES.contains(text) ? text : null;
+        if (setting == TextSettings.LINE_SPACING_PERCENT) return TextSettings.LINE_SPACINGS.contains(text) ? text : null;
         if (setting == TextSettings.START_TAB_CHOICE) return TextSettings.START_TABS.contains(text) ? text : null;
         if (setting == TextSettings.TAB_ORDER) {
             return text.isEmpty() || text.equals(BottomBarTabs.join(BottomBarTabs.parse(text))) ? text : null;

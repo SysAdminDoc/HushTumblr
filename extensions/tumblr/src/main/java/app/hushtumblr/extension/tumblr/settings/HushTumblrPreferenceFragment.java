@@ -110,6 +110,7 @@ import app.hushtumblr.extension.tumblr.timeline.PostRules;
 import app.hushtumblr.extension.tumblr.timeline.RebloggedPosts;
 import app.hushtumblr.extension.tumblr.ui.AppFont;
 import app.hushtumblr.extension.tumblr.ui.BottomBarTabs;
+import app.hushtumblr.extension.tumblr.ui.LineSpacing;
 import app.hushtumblr.extension.tumblr.ui.TextSize;
 import app.hushtumblr.extension.shared.settings.Setting;
 import app.hushtumblr.extension.shared.settings.StringSetting;
@@ -162,6 +163,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
     static final String CLEAR_REBLOGGED_POSTS = "action_clear_reblogged_posts";
     /** The Text size row's key. What it picked is {@link TextSettings#TEXT_SIZE_PERCENT}. */
     static final String TEXT_SIZE_ROW = "action_text_size";
+    /** The Line spacing row's key. What it picked is {@link TextSettings#LINE_SPACING_PERCENT}. */
+    static final String LINE_SPACING_ROW = "action_line_spacing";
     /** The Choose a font file row's key. What it chose is {@link TextSettings#APP_FONT_FILE}. */
     static final String FONT_FILE_ROW = "action_font_file";
     static final String PHONE_FONT_ROW = "action_phone_font";
@@ -614,6 +617,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         if (size != null) size.setSummary(longPostSizeSummary(TextSettings.LONG_POST_SIZE.savedValue()));
         Preference textSize = findPreference(TEXT_SIZE_ROW);
         if (textSize != null) textSize.setSummary(textSizeSummary(TextSettings.TEXT_SIZE_PERCENT.savedValue()));
+        Preference lineSpacing = findPreference(LINE_SPACING_ROW);
+        if (lineSpacing != null) lineSpacing.setSummary(LineSpacing.label(TextSettings.LINE_SPACING_PERCENT.savedValue()));
         Preference saveFolder = findPreference(SAVE_FOLDER_ROW);
         if (saveFolder != null) saveFolder.setSummary(SaveFolderController.summary(getContext()));
         Preference autoExport = findPreference(AUTO_EXPORT_ROW);
@@ -1077,6 +1082,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick how big below."),
                     SettingsIcons.INTERFACE);
             if (build.contains(PatchFamily.TEXT_SIZE)) ui.addPreference(mark(textSizeRow(context), SettingsIcons.INTERFACE));
+            patchToggle(ui, context, build, PatchFamily.LINE_SPACING, Settings.LINE_SPACING, L10n.t("Line spacing"),
+                    L10n.t("Adds room between the lines of text in posts, which can make long ones easier to read. Pick how much below."),
+                    SettingsIcons.INTERFACE);
+            if (build.contains(PatchFamily.LINE_SPACING)) ui.addPreference(mark(lineSpacingRow(context), SettingsIcons.INTERFACE));
             patchToggle(ui, context, build, PatchFamily.MORE_IMAGES_PER_POST, Settings.MORE_IMAGES_PER_POST,
                     L10n.t("More images per post"),
                     L10n.t("Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10."),
@@ -1703,6 +1712,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         if (rowKey == null) return null;
         if (FONT_FILE_ROW.equals(rowKey) || PHONE_FONT_ROW.equals(rowKey)) return TextSettings.APP_FONT_FILE.key;
         if (TEXT_SIZE_ROW.equals(rowKey)) return TextSettings.TEXT_SIZE_PERCENT.key;
+        if (LINE_SPACING_ROW.equals(rowKey)) return TextSettings.LINE_SPACING_PERCENT.key;
         return app.hushtumblr.extension.shared.settings.Setting.getSettingFromPath(rowKey) == null ? null : rowKey;
     }
 
@@ -1940,37 +1950,70 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         CharSequence[] labels = new CharSequence[sizes.size()];
         for (int i = 0; i < labels.length; i++) labels[i] = textSizeShown(sizes.get(i));
         int marked = choiceOf(sizes, TextSettings.TEXT_SIZE_PERCENT.savedValue(), TextSettings.TEXT_SIZE_PERCENT.defaultValue);
-        return showChoices(context, L10n.t("Text size"), labels, marked, which -> saveTextSize(sizes.get(which)));
+        return showChoices(context, L10n.t("Text size"), labels, marked, which -> savePercent(TEXT_SIZE_ROW,
+                TextSettings.TEXT_SIZE_PERCENT, Settings.TEXT_SIZE, sizes.get(which), L10n.t("Couldn't save the size. Try again.")));
     }
 
-    /** Saves [size] as the text size. With the switch on, the restart it waits for is said under the row. */
-    private void saveTextSize(String size) {
-        rowResult(TEXT_SIZE_ROW, null);
+    /**
+     * The row that picks how much room Line spacing puts between the lines of a post. It works like
+     * the text size's row: a list with the saved one marked, and a restart while the switch is on.
+     */
+    private Preference lineSpacingRow(Context context) {
+        Row row = new Row(context);
+        row.setKey(LINE_SPACING_ROW);
+        row.setTitle(L10n.t("Spacing"));
+        row.setPersistent(false);
+        row.setSummary(LineSpacing.label(TextSettings.LINE_SPACING_PERCENT.savedValue()));
+        row.holdsValue = true;
+        row.setOnPreferenceClickListener(p -> {
+            showLineSpacings(context);
+            return true;
+        });
+        return row;
+    }
+
+    /** The spacings as a list, smallest first, with the saved one marked. A pick saves it at once. */
+    @Nullable
+    private AlertDialog showLineSpacings(Context context) {
+        List<String> spacings = TextSettings.LINE_SPACINGS;
+        CharSequence[] labels = new CharSequence[spacings.size()];
+        for (int i = 0; i < labels.length; i++) labels[i] = LineSpacing.label(spacings.get(i));
+        int marked = choiceOf(spacings, TextSettings.LINE_SPACING_PERCENT.savedValue(), TextSettings.LINE_SPACING_PERCENT.defaultValue);
+        return showChoices(context, L10n.t("Line spacing"), labels, marked, which -> savePercent(LINE_SPACING_ROW,
+                TextSettings.LINE_SPACING_PERCENT, Settings.LINE_SPACING, spacings.get(which), L10n.t("Couldn't save the spacing. Try again.")));
+    }
+
+    /**
+     * Saves [percent] as [setting], the choice [row] holds. With its switch [whileOn] on, the restart
+     * it waits for is said under the row. [failed] is what the row says when it can't be saved.
+     */
+    private void savePercent(String row, StringSetting setting, BooleanSetting whileOn, String percent, String failed) {
+        rowResult(row, null);
         boolean[] saved = new boolean[1];
         if (!submitEdit(() -> {
             try {
                 synchronized (app.hushtumblr.extension.shared.settings.Setting.class) {
-                    String before = TextSettings.TEXT_SIZE_PERCENT.persistedValue();
-                    saved[0] = SettingsBackup.saveText(TextSettings.TEXT_SIZE_PERCENT, size);
-                    if (saved[0] && Settings.TEXT_SIZE.savedValue()) {
-                        recordRestartPendingChanges(Collections.singletonMap(TextSettings.TEXT_SIZE_PERCENT, before));
+                    String before = setting.persistedValue();
+                    saved[0] = SettingsBackup.saveText(setting, percent);
+                    if (saved[0] && whileOn.savedValue()) {
+                        recordRestartPendingChanges(Collections.singletonMap(setting, before));
                     }
                 }
             } catch (SettingsBackup.Rejected | RuntimeException failure) {
-                Logger.printInfo(() -> "Could not save the text size: " + failure.getClass().getSimpleName());
+                Logger.printInfo(() -> "Could not save " + setting.key + ": " + failure.getClass().getSimpleName());
             }
         }, () -> {
             if (!saved[0]) {
-                rowResult(TEXT_SIZE_ROW, L10n.t("Couldn't save the size. Try again."));
+                rowResult(row, failed);
                 return;
             }
             if (!isAdded()) return;
-            if (restartPending.contains(TextSettings.TEXT_SIZE_PERCENT.key)) {
-                restartOwed(TEXT_SIZE_ROW, String.valueOf(restartMessage(getContext())));
+            if (restartPending.contains(setting.key)) {
+                restartOwed(row, String.valueOf(restartMessage(getContext())));
             }
             onRestartPendingChanged();
         })) {
-            rowResult(TEXT_SIZE_ROW, L10n.t("Couldn't start that. Try again in a moment."));
+            rowResult(row, L10n.t("Couldn't start that. Try again in a moment."));
         }
     }
 
@@ -2155,7 +2198,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
 
     /**
      * The setting Reset to defaults puts back for [row], or null for one it leaves alone: a switch,
-     * or the Start tab, Collapsed post length and Text size choices. Pause and the diagnostic switches stay.
+     * or the Start tab, Collapsed post length, Text size and Line spacing choices. Pause and the
+     * diagnostic switches stay.
      */
     @Nullable
     static Setting<?> resetSetting(Preference row) {
@@ -2163,6 +2207,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         if (START_TAB_ROW.equals(row.getKey())) return TextSettings.START_TAB_CHOICE;
         if (SAVE_FOLDER_ROW.equals(row.getKey())) return TextSettings.SAVE_FOLDER;
         if (TEXT_SIZE_ROW.equals(row.getKey())) return TextSettings.TEXT_SIZE_PERCENT;
+        if (LINE_SPACING_ROW.equals(row.getKey())) return TextSettings.LINE_SPACING_PERCENT;
         if (!(row instanceof TwoStatePreference) || !row.hasKey()) return null;
         Setting<?> setting = Setting.getSettingFromPath(row.getKey());
         if (!(setting instanceof BooleanSetting) || setting == BaseSettings.PAUSED

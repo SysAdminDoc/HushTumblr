@@ -276,6 +276,10 @@ Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick
 %1$s. Your phone's font size already makes text as large as it goes.	%1$s. Avec la taille de police de votre téléphone, le texte est déjà aussi grand que possible.
 Size	Taille
 Couldn't save the size. Try again.	Impossible d'enregistrer la taille. Réessayez.
+Line spacing	Interligne
+Adds room between the lines of text in posts, which can make long ones easier to read. Pick how much below.	Espace davantage les lignes de texte des billets, pour lire plus facilement les plus longs. Choisissez l'écart ci-dessous.
+Spacing	Espacement
+Couldn't save the spacing. Try again.	Impossible d'enregistrer l'espacement. Réessayez.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
 More images per post	Plus d'images par billet
 Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.	Vous permet d'ajouter jusqu'à 30 images à un billet, comme sur le site de Tumblr, au lieu de 10.
@@ -312,6 +316,7 @@ Takes the Search Tumblr text off Explore's search bar and leaves the icon.	Retir
 Dark Follow button on blogs	Bouton S'abonner sombre sur les blogs
 Turns the white Follow button at the top of a blog dark.	Rend sombre le bouton S'abonner blanc en haut d'un blog.
 Text size percentage	Pourcentage de la taille du texte
+Line spacing percentage	Pourcentage de l'interligne
 App font	Police de l'appli
 Replaces Tumblr's own font with your phone's font, or a font file you choose below. Fonts a post's author picked stay as they are.	Remplace la police de Tumblr par celle de votre téléphone, ou par un fichier de police que vous choisissez ci-dessous. Les polices choisies par l'auteur d'un billet ne changent pas.
 Choose a font file	Choisir un fichier de police

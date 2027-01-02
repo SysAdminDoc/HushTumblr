@@ -104,6 +104,7 @@ import app.hushtumblr.extension.tumblr.ui.BlazeButtons;
 import app.hushtumblr.extension.tumblr.ui.BlogHeaderImages;
 import app.hushtumblr.extension.tumblr.ui.BlogTags;
 import app.hushtumblr.extension.tumblr.ui.BlogViewerForTests;
+import app.hushtumblr.extension.tumblr.ui.LineSpacing;
 import app.hushtumblr.extension.tumblr.ui.HushTagBlog;
 import app.hushtumblr.extension.tumblr.ui.BottomBarForTests;
 import app.hushtumblr.extension.tumblr.ui.BottomBarTabsForTests;
@@ -491,6 +492,8 @@ public class PausedHooksTest {
         probes.put(Settings.JUMP_TO_MONTH, Collections.singletonList(() -> MonthJumpTest.offers(context)));
         // A Tumblr screen starts with its text at the picked size.
         probes.put(Settings.TEXT_SIZE, Collections.singletonList(TextSizeForTests::aStartScales));
+        // A paragraph's lines get more room.
+        probes.put(Settings.LINE_SPACING, Collections.singletonList(() -> LineSpacing.of(null, 1.25f) != 1.25f));
         // The post editor's image limit is the website's 30.
         probes.put(Settings.MORE_IMAGES_PER_POST, Collections.singletonList(() -> MoreImages.imageBlocks(10) != 10));
         // An author's Keep reading cut and Tumblr's height cut both come off.

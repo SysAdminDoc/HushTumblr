@@ -276,6 +276,10 @@ Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick
 %1$s. Your phone's font size already makes text as large as it goes.	%1$s. 휴대전화의 글꼴 크기 때문에 글자가 이미 가장 커요.
 Size	크기
 Couldn't save the size. Try again.	크기를 저장하지 못했어요. 다시 시도해 주세요.
+Line spacing	줄 간격
+Adds room between the lines of text in posts, which can make long ones easier to read. Pick how much below.	포스트 글의 줄 사이를 넓혀서 긴 포스트를 읽기 쉽게 해요. 얼마나 넓힐지는 아래에서 고르세요.
+Spacing	간격
+Couldn't save the spacing. Try again.	간격을 저장하지 못했어요. 다시 시도해 주세요.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
 More images per post	포스트당 이미지 더 많이 추가
 Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.	포스트에 추가할 수 있는 이미지를 10장에서 Tumblr 웹사이트처럼 최대 30장까지 늘려요.
@@ -312,6 +316,7 @@ Takes the Search Tumblr text off Explore's search bar and leaves the icon.	‘�
 Dark Follow button on blogs	블로그의 팔로우 버튼 어둡게
 Turns the white Follow button at the top of a blog dark.	블로그 상단의 흰색 팔로우 버튼을 어둡게 바꿔요.
 Text size percentage	텍스트 크기 비율
+Line spacing percentage	줄 간격 비율
 App font	앱 글꼴
 Replaces Tumblr's own font with your phone's font, or a font file you choose below. Fonts a post's author picked stay as they are.	Tumblr 자체 글꼴을 기기 글꼴이나 아래에서 고른 글꼴 파일로 바꿔요. 포스트 작성자가 고른 글꼴은 그대로예요.
 Choose a font file	글꼴 파일 선택

@@ -313,7 +313,7 @@ public class DexDiff {
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 13),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
-            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("quickTags", 5), Map.entry("postTextSelection", 3),
+            Map.entry("readableTabs", 2), Map.entry("plainPostText", 3), Map.entry("postLineSpacing", 2), Map.entry("quickTags", 5), Map.entry("postTextSelection", 3),
             Map.entry("nameBadges", 3), Map.entry("filteredCoverTags", 4), Map.entry("footerLayout", 4),
             Map.entry("avatarShapes", 4));
 
@@ -6278,6 +6278,48 @@ public class DexDiff {
         }
 
         /**
+         * Line spacing. The class with [plainPostText]'s formatter asks a paragraph's style for its
+         * line height in two methods, one to draw and one to measure, with a call of a length that
+         * answers a float. Each answer goes through the hook with the style right after it lands, back
+         * in the same register.
+         */
+        void postLineSpacing(Contract c) {
+            String hook = c.strings.get(0), failure = c.strings.get(1);
+            List<Method> formatters = new ArrayList<>();
+            for (Method m : tumblrMethods()) if (clean.texts.getOrDefault(m.toString(), Set.of()).stream().anyMatch(t -> t.startsWith(failure))) formatters.add(m);
+            Method formatter = unique(formatters, "the method that puts formats on post text");
+            if (formatter == null) { capability(c.callee, false); return; }
+            Set<String> askers = new HashSet<>();
+            int asks = 0;
+            boolean found = true;
+            for (Method m : clean.classes.get(formatter.getDefiningClass()).getMethods()) {
+                if (m.getImplementation() == null) continue;
+                List<Instruction> was = instructions(m);
+                for (int k = 0; k < was.size(); k++) {
+                    MethodReference ask = called(was.get(k));
+                    if (was.get(k).getOpcode() != Opcode.INVOKE_VIRTUAL || ask == null || !descriptor(ask).equals("(I)F")
+                            || ask.getDefiningClass().startsWith("Landroid/")) continue;
+                    asks++;
+                    askers.add(m.toString());
+                    Instruction landed = get(was, k + 1);
+                    int height = landed != null && landed.getOpcode() == Opcode.MOVE_RESULT ? firstRegister(landed) : -1;
+                    int style = arguments(was.get(k)).get(0);
+                    if (height < 0 || height == style || height > 15 || style > 15) {
+                        fail(hook + ": a paragraph's line height isn't kept beside its style in " + m);
+                        found = false;
+                    } else {
+                        found &= hookAt(m, actual(m), k + 2, hook, List.of(style, height), height, List.of(style, height));
+                    }
+                }
+            }
+            if (asks != 2 || askers.size() != 2) {
+                fail("post text asks for " + asks + " line heights in " + askers.size() + " methods, expected 2 in 2");
+                found = false;
+            }
+            capability(c.callee, found);
+        }
+
+        /**
          * Fill in Y/N. The class with [plainPostText]'s formatter makes a paragraph's text in its one
          * instance method that takes a TextBlock and answers a Spannable: it gets the platform's
          * Spannable factory once and has it make the text. The factory goes through the hook with
@@ -9981,6 +10023,7 @@ public class DexDiff {
                     case "readableCounts": readableCounts(c); break;
                     case "readableTabs": readableTabs(c); break;
                     case "plainPostText": plainPostText(c); break;
+                    case "postLineSpacing": postLineSpacing(c); break;
                     case "readerName": readerName(c); break;
                     case "quickTags": quickTags(c); break;
                     case "darkControls": darkControls(c); break;

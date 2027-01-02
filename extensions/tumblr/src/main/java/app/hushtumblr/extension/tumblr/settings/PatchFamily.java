@@ -82,6 +82,7 @@ public enum PatchFamily {
     HIDE_NAME_BADGES(FamilyNames.HIDE_NAME_BADGES, "hideNameBadges", null, Settings.HIDE_NAME_BADGES),
     APP_FONT(FamilyNames.APP_FONT, "appFont", null, Settings.APP_FONT),
     TEXT_SIZE(FamilyNames.TEXT_SIZE, "textSize", null, Settings.TEXT_SIZE),
+    LINE_SPACING(FamilyNames.LINE_SPACING, "lineSpacing", null, Settings.LINE_SPACING),
     MORE_IMAGES_PER_POST(FamilyNames.MORE_IMAGES_PER_POST, "moreImagesPerPost", null, Settings.MORE_IMAGES_PER_POST),
     FIX_HARD_TO_READ_TEXT(FamilyNames.FIX_HARD_TO_READ_TEXT, "fixHardToReadText", null, Settings.FIX_HARD_TO_READ_TEXT),
     PLAIN_POST_TEXT(FamilyNames.PLAIN_POST_TEXT, "plainPostText", null, Settings.PLAIN_POST_TEXT),
@@ -256,7 +257,7 @@ public enum PatchFamily {
             TURN_OFF_SCREENSHOT_SHARING, SKIP_REVIEW_PROMPTS, HIDE_BLOG_NOTIFICATION_REMINDERS,
             HIDE_GIFT_MESSAGE_POPUPS, HIDE_BLAZE_PROMPTS, HIDE_COMMUNITIES_TAB, HIDE_TUMBLR_TV, LINE_BETWEEN_POSTS, APP_FONT, PAUSE_ANIMATED_AVATARS,
             SQUARE_AVATARS, HIDE_NAME_BADGES, FIT_FULL_SCREEN_VIDEOS, FULL_SCREEN_STAYS_ON_BLOG, TAP_TO_PLAY_FEED_VIDEOS, HIDE_MORE_POSTS_LIKE_THIS, TEXT_SIZE,
-            MORE_IMAGES_PER_POST, JUMP_TO_MONTH,
+            LINE_SPACING, MORE_IMAGES_PER_POST, JUMP_TO_MONTH,
             FIX_HARD_TO_READ_TEXT, PLAIN_POST_TEXT, FILL_READER_NAME, DARK_SEARCH_BAR_AND_FOLLOW));
 
     /** The families the Posts page holds. The page and its home row both read this. */
@@ -329,6 +330,7 @@ public enum PatchFamily {
         NAME_BADGES(HIDE_NAME_BADGES, "nameBadges", "Hide badges beside names"),
         FONT_CHOICE(APP_FONT, "fontChoice", "App font"),
         FONT_SCALE(TEXT_SIZE, "fontScale", "Text size"),
+        POST_LINE_SPACING(LINE_SPACING, "postLineSpacing", "Line spacing"),
         IMAGE_LIMIT(MORE_IMAGES_PER_POST, "imageLimit", "More images per post"),
         READABLE_TEXT(FIX_HARD_TO_READ_TEXT, "readableText", "Fix hard-to-read text"),
         READABLE_COUNTS(FIX_HARD_TO_READ_TEXT, "readableCounts", "counts under a post"),

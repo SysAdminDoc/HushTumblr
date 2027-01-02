@@ -107,4 +107,12 @@ public final class TextSettings {
     /** The sizes its row offers, smallest first. 100% is the switch off. */
     public static final List<String> TEXT_SIZES = Collections.unmodifiableList(Arrays.asList(
             "85", "90", "110", "115", "120", "130"));
+
+    /**
+     * How far apart {@link Settings#LINE_SPACING} sets the lines of a post's text, as a percentage of
+     * Tumblr's own spacing: one of {@link #LINE_SPACINGS}. A change waits for a restart while the switch is on.
+     */
+    public static final StringSetting LINE_SPACING_PERCENT = new StringSetting("hushtumblr_line_spacing_percent", "125", true);
+    /** The spacings its row offers, smallest first. 100% is the switch off. */
+    public static final List<String> LINE_SPACINGS = Collections.unmodifiableList(Arrays.asList("125", "150"));
 }

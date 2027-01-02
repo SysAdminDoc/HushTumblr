@@ -276,6 +276,10 @@ Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick
 %1$s. Your phone's font size already makes text as large as it goes.	%1$s。按照手机的字体大小，文字已经是最大的了.
 Size	大小
 Couldn't save the size. Try again.	无法保存大小。请重试.
+Line spacing	行距
+Adds room between the lines of text in posts, which can make long ones easier to read. Pick how much below.	加大帖子正文的行间距离，让长帖子更容易阅读。在下方选择行距.
+Spacing	间距
+Couldn't save the spacing. Try again.	无法保存间距。请重试.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
 More images per post	每个帖子可添加更多图片
 Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.	每个帖子最多可添加 30 张图片（与 Tumblr 网站一致），而不是 10 张.
@@ -312,6 +316,7 @@ Takes the Search Tumblr text off Explore's search bar and leaves the icon.	移�
 Dark Follow button on blogs	博客页的深色“关注”按钮
 Turns the white Follow button at the top of a blog dark.	将博客顶部的白色“关注”按钮变为深色.
 Text size percentage	文字大小百分比
+Line spacing percentage	行距百分比
 App font	应用字体
 Replaces Tumblr's own font with your phone's font, or a font file you choose below. Fonts a post's author picked stay as they are.	用手机的字体或你在下方选择的字体文件替换 Tumblr 自带的字体。帖子作者选择的字体保持不变.
 Choose a font file	选择字体文件

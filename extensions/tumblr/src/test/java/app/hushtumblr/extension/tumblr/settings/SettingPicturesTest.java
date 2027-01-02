@@ -112,7 +112,7 @@ public class SettingPicturesTest {
                 Settings.HIDE_SIDE_MENU, Settings.PLAIN_POST_TEXT, Settings.FILL_READER_NAME, Settings.QUICK_TAGS, Settings.UNFOLD_LONG_TEXT, Settings.HIDE_FOR_YOU_TAB, Settings.HIDE_DASHBOARD_TAB_ROW,
                 Settings.ONE_NOTES_COUNT, Settings.PAUSE_ANIMATED_AVATARS, Settings.START_TAB, Settings.DIM_SEEN_POSTS,
                 Settings.HIDE_NAME_BADGES, Settings.SHOW_FILTERED_POST_TAGS, Settings.MARK_REBLOGGED_POSTS,
-                Settings.FOOTER_BUTTONS_RIGHT, Settings.SQUARE_AVATARS}) {
+                Settings.FOOTER_BUTTONS_RIGHT, Settings.SQUARE_AVATARS, Settings.LINE_SPACING}) {
             assertTrue(setting.key + " has no picture", SettingPictures.has(setting.key));
             AlertDialog sheet = DescriptionInfo.show(activity(), "Title", DESCRIPTION, setting.key);
             assertTrue(setting.key + ": no picture in its sheet", DescriptionInfo.picture(sheet) instanceof PicturePair);
@@ -204,7 +204,8 @@ public class SettingPicturesTest {
      */
     @Test public void aPicturedRowOfChoicesKeepsItsMarkAndOpensThePicture() {
         openSettings();
-        for (String key : new String[] {HushTumblrPreferenceFragment.TEXT_SIZE_ROW, HushTumblrPreferenceFragment.LONG_POST_SIZE_ROW}) {
+        for (String key : new String[] {HushTumblrPreferenceFragment.TEXT_SIZE_ROW, HushTumblrPreferenceFragment.LINE_SPACING_ROW,
+                HushTumblrPreferenceFragment.LONG_POST_SIZE_ROW}) {
             Preference row = page.findPreference(key);
             assertNotNull(key, row);
             assertTrue(page.navigation.open(row));

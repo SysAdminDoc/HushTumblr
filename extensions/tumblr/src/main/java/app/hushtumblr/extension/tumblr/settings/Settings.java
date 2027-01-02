@@ -318,6 +318,12 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting APP_FONT = new BooleanSetting("hushtumblr_app_font", FALSE, true);
     /** Text size (#23): the size itself is {@link TextSettings#TEXT_SIZE_PERCENT}. Read as each screen opens. */
     public static final BooleanSetting TEXT_SIZE = new BooleanSetting("hushtumblr_text_size", FALSE, true);
+    /**
+     * More room between the lines of a post's text ({@link app.hushtumblr.extension.tumblr.ui.LineSpacing}):
+     * how much is {@link TextSettings#LINE_SPACING_PERCENT}. Tumblr works a post's height out ahead
+     * of drawing it, so it restarts. Off to start.
+     */
+    public static final BooleanSetting LINE_SPACING = new BooleanSetting("hushtumblr_line_spacing", FALSE, true);
     /** More images per post (#21): Tumblr builds the editor's image limit once a process. */
     public static final BooleanSetting MORE_IMAGES_PER_POST = new BooleanSetting("hushtumblr_more_images_per_post", FALSE, true);
     /** Fix hard-to-read text (#24): on to start. Read as each tag row and each blog search screen is built. */

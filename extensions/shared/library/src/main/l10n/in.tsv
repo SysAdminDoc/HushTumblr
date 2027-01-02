@@ -278,6 +278,10 @@ Makes Tumblr's text bigger or smaller than your phone's font size makes it. Pick
 %1$s. Your phone's font size already makes text as large as it goes.	%1$s. Ukuran font ponselmu sudah membuat teks sebesar mungkin.
 Size	Ukuran
 Couldn't save the size. Try again.	Tidak dapat menyimpan ukuran. Coba lagi.
+Line spacing	Jarak baris
+Adds room between the lines of text in posts, which can make long ones easier to read. Pick how much below.	Memberi ruang lebih di antara baris teks postingan, sehingga yang panjang lebih mudah dibaca. Pilih jaraknya di bawah.
+Spacing	Jarak
+Couldn't save the spacing. Try again.	Tidak dapat menyimpan jarak. Coba lagi.
 # context: the More images per post switch on the Interface page (the post editor's image limit), and the name the settings backup preview gives the Text size row's percentage.
 More images per post	Lebih banyak gambar per postingan
 Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10.	Memungkinkanmu menambahkan hingga 30 gambar ke postingan, seperti di situs web Tumblr, bukan 10.
@@ -314,6 +318,7 @@ Takes the Search Tumblr text off Explore's search bar and leaves the icon.	Mengh
 Dark Follow button on blogs	Tombol Ikuti gelap di blog
 Turns the white Follow button at the top of a blog dark.	Membuat tombol Ikuti putih di bagian atas blog menjadi gelap.
 Text size percentage	Persentase ukuran teks
+Line spacing percentage	Persentase jarak baris
 App font	Font aplikasi
 Replaces Tumblr's own font with your phone's font, or a font file you choose below. Fonts a post's author picked stay as they are.	Mengganti font bawaan Tumblr dengan font ponselmu atau file font yang kamu pilih di bawah. Font yang dipilih penulis postingan tetap seperti aslinya.
 Choose a font file	Pilih file font

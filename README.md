@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 95 patches.
+There are 96 patches.
 
 | Patch | What it does |
 |---|---|
@@ -78,6 +78,7 @@ There are 95 patches.
 | `Line between posts` | Draws a thin line in the gap between posts, so it's easier to see where one ends and the next begins. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `App font` | Replaces Tumblr's own font with your phone's font, or a font file you choose in settings. Fonts a post's author picked stay as they are. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Text size` | Makes Tumblr's text bigger or smaller than your phone's font size, from 85% to 130%. Starts off. Turn it on and pick a size in Tumblr settings > HushTumblr > Interface. |
+| `Line spacing` | Adds room between the lines of text in posts: 125% or 150% of Tumblr's own spacing. Starts off. Turn it on and pick how much in Tumblr settings > HushTumblr > Interface. |
 | `More images per post` | Lets you add up to 30 images to a post, as Tumblr's website does, instead of 10. A post with more than 20 goes up in two saves, since Tumblr takes 20 new images at a time. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one. |
 | `Hide hashtags` | Takes the tags off the bottom of posts in your dashboard, other feeds and Tumblr TV, and keeps the source link. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Hide liked posts` | Takes the posts you've already liked out of your dashboard as each page loads. Your likes and the rest of Tumblr still show them. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |

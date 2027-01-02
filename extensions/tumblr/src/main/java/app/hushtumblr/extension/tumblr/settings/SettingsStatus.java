@@ -146,6 +146,8 @@ public final class SettingsStatus {
     public static boolean hideMorePostsLikeThis() { return false; }
     public static boolean textSize() { return false; }
     public static boolean fontScale() { return false; }
+    public static boolean lineSpacing() { return false; }
+    public static boolean postLineSpacing() { return false; }
     public static boolean moreImagesPerPost() { return false; }
     public static boolean imageLimit() { return false; }
     public static boolean fixHardToReadText() { return false; }
