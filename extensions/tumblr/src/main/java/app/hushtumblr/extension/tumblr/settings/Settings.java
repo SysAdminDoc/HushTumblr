@@ -81,6 +81,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting FIT_FULL_SCREEN_VIDEOS = new BooleanSetting("hushtumblr_fit_full_screen_videos", FALSE);
     /** Full screen stays on the blog (#28). Read as each post opens full screen, so it needs no restart. */
     public static final BooleanSetting FULL_SCREEN_STAYS_ON_BLOG = new BooleanSetting("hushtumblr_full_screen_stays_on_blog", FALSE);
+    /** Jump to a month (D#40). Read as a blog's menu opens, so it needs no restart. */
+    public static final BooleanSetting JUMP_TO_MONTH = new BooleanSetting("hushtumblr_jump_to_month", FALSE);
     public static final BooleanSetting TAP_TO_PLAY_FEED_VIDEOS = new BooleanSetting("hushtumblr_tap_to_play_feed_videos", FALSE);
     public static final BooleanSetting SHARPER_IMAGES = new BooleanSetting("hushtumblr_sharper_images", FALSE);
     /**

@@ -142,7 +142,7 @@ public final class AltTextCaptions {
      * that color is near white for the navy page, and a caption in it can't be read on the white
      * card. A build without the attribute gets the primary text color, as before.
      */
-    private static ColorStateList captionColor(Context context, TextView caption) {
+    static ColorStateList captionColor(Context context, TextView caption) {
         Integer forTests = postTextAttributeForTests;
         int postText;
         if (forTests != null) {

@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 91 patches.
+There are 92 patches.
 
 | Patch | What it does |
 |---|---|
@@ -61,6 +61,7 @@ There are 91 patches.
 | `Fill in Y/N` | Shows Y/N, y/n and (Y/N) in post text as a name you set, for reader-insert fics. What you copy, reblog or edit keeps Y/N. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Fix push notifications` | Lets the patched app sign up for push notifications. Firebase can refuse a patched Tumblr whose request doesn't name Tumblr's original signature, so this sends its fingerprint. On by default. Turn it off in Tumblr settings > HushTumblr > Notifications. |
 | `Full screen stays on the blog` | When you open a blog's post full screen, swiping goes on through that blog's posts instead of related posts from elsewhere. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one. |
+| `Jump to a month` | Adds a choice to the menu in a blog's header that takes you to its posts from any month and year. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. Tumblr can see this one. |
 | `Hide Blaze prompts` | Hides the prompts to pay for Blaze, Tumblr's way to promote a post. That covers the Blaze buttons on your blog and dashboard, the nudge after you post, the Blaze banners, and the Blaze buttons on posts: the flame under your own posts, Blaze in a post's menu and the share sheet, and Promote in community posts. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Hide Featured posts` | Takes the staff-picked posts Tumblr shows under a Featured header out of your dashboard and other feeds. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Hide More posts like this` | Takes the "More posts like this" grid out from under a post you open, along with its heading. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
@@ -148,7 +149,7 @@ These three have no switch:
 
 ## Privacy
 
-HushTumblr collects nothing and has no server. The release check is off until you turn it on. Then it asks `api.github.com` for the latest release at most once a day, and when you tap **Check now**. Links to `github.com`, `gitlab.com`, `www.gnu.org`, `ko-fi.com` and `help.tumblr.com` open in your browser only when you tap them. **Report a problem** opens a GitHub issue form with your versions, phone model and the switches you have on filled in, and nothing is posted until you submit it there. Muted posts and word lists stay on your phone. With `More images per post` on, a post with more than 20 new images goes to Tumblr in two saves, because Tumblr takes 20 at a time. Each one goes through Tumblr's own connection to the address the post was already going to. With `Full screen stays on the blog` on, the full-screen viewer asks Tumblr for the blog's own pages of posts, the same ones the blog shows you, through Tumblr's own connection. Which post sits on which page is kept in memory only, and it's gone when Tumblr closes. With `Strip photo location` on, the photos in a post are cleaned in memory as they're sent, and nothing else is sent anywhere.
+HushTumblr collects nothing and has no server. The release check is off until you turn it on. Then it asks `api.github.com` for the latest release at most once a day, and when you tap **Check now**. Links to `github.com`, `gitlab.com`, `www.gnu.org`, `ko-fi.com` and `help.tumblr.com` open in your browser only when you tap them. **Report a problem** opens a GitHub issue form with your versions, phone model and the switches you have on filled in, and nothing is posted until you submit it there. Muted posts and word lists stay on your phone. With `More images per post` on, a post with more than 20 new images goes to Tumblr in two saves, because Tumblr takes 20 at a time. Each one goes through Tumblr's own connection to the address the post was already going to. With `Full screen stays on the blog` on, the full-screen viewer asks Tumblr for the blog's own pages of posts, the same ones the blog shows you, through Tumblr's own connection. Which post sits on which page is kept in memory only, and it's gone when Tumblr closes. With `Jump to a month` on, picking a month asks Tumblr for that blog's posts from before the next one. With `Strip photo location` on, the photos in a post are cleaned in memory as they're sent, and nothing else is sent anywhere.
 
 ## Help
 

@@ -879,3 +879,13 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 # context: the Square avatars switch on the Interface page, and its summary. Tumblr draws profile pictures (avatars) as circles; with this on they're drawn as squares with rounded corners, as older Tumblr versions did. Use the word for avatar the Pause animated avatars row uses.
 Square avatars	네모난 아바타
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	프로필 사진을 원 대신 모서리가 둥근 네모로 보여 줘요. 예전 Tumblr처럼요. 내 블로그에서 정한 아바타 모양은 그대로예요.
+Jump to a month	월로 이동
+Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	블로그 헤더의 메뉴에 원하는 연도와 달의 글로 이동하는 항목을 추가해요.
+Jump	이동
+Month	월
+Year	연도
+Open the blog's Posts tab first.	먼저 블로그의 글 탭을 열어 주세요.
+Posts from %1$s and older. Pull down for the newest ones.	%1$s 및 그 이전 글이에요. 아래로 당기면 최신 글이 나와요.
+Nothing from %1$s or earlier, so here are the newest posts.	%1$s 또는 그 이전 글이 없어서 최신 글을 보여 드려요.
+Couldn't get that month, so here are the newest posts.	그 달을 불러오지 못해서 최신 글을 보여 드려요.
+Couldn't get that month. Try again.	그 달을 불러오지 못했어요. 다시 시도해 주세요.

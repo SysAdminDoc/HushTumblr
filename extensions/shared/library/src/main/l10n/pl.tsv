@@ -890,3 +890,13 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 # context: the Square avatars switch on the Interface page, and its summary. Tumblr draws profile pictures (avatars) as circles; with this on they're drawn as squares with rounded corners, as older Tumblr versions did. Use the word for avatar the Pause animated avatars row uses.
 Square avatars	Kwadratowe awatary
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Pokazuje zdjęcia profilowe jako kwadraty z zaokrąglonymi rogami zamiast kół, jak w starszych wersjach Tumblra. Ustawienie kształtu awatara Twojego bloga się nie zmienia.
+Jump to a month	Przejdź do miesiąca
+Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Dodaje do menu w nagłówku bloga opcję, która przenosi do jego wpisów z dowolnego miesiąca i roku.
+Jump	Przejdź
+Month	Miesiąc
+Year	Rok
+Open the blog's Posts tab first.	Najpierw otwórz kartę Wpisy tego bloga.
+Posts from %1$s and older. Pull down for the newest ones.	Wpisy z: %1$s i starsze. Pociągnij w dół, aby zobaczyć najnowsze.
+Nothing from %1$s or earlier, so here are the newest posts.	Brak wpisów z: %1$s i starszych, więc oto najnowsze.
+Couldn't get that month, so here are the newest posts.	Nie udało się wczytać tego miesiąca, więc oto najnowsze wpisy.
+Couldn't get that month. Try again.	Nie udało się wczytać tego miesiąca. Spróbuj ponownie.

@@ -120,8 +120,14 @@ public final class BlogViewerPages implements Interceptor {
             if (!PatchFamily.Capability.BLOG_VIEWER.installed()) return;
             registerMemoryCallbacks(Utils.getContext());
             List<Interceptor> interceptors = builder.interceptors();
-            for (Interceptor each : interceptors) if (each instanceof BlogViewerPages) return;
-            interceptors.add(0, INSTANCE);
+            int at = 0;
+            for (int k = 0; k < interceptors.size(); k++) {
+                Interceptor each = interceptors.get(k);
+                if (each instanceof BlogViewerPages) return;
+                // Jump to a month changes the address first, so a post's page is noted by the one it was sent with.
+                if (each instanceof MonthJumpPages) at = k + 1;
+            }
+            interceptors.add(at, INSTANCE);
         } catch (Throwable failure) {
             HookStatus.threw(FamilyNames.FULL_SCREEN_STAYS_ON_BLOG, BlogViewer.STEP, failure);
         }
@@ -174,7 +180,8 @@ public final class BlogViewerPages implements Interceptor {
         }
     }
 
-    private static Response answer(Response response, String body) {
+    /** [response] holding [body] in its place. */
+    static Response answer(Response response, String body) {
         return response.newBuilder().removeHeader("Content-Length").removeHeader("Content-Encoding")
                 .body(ResponseBody.create(body, jsonType())).build();
     }

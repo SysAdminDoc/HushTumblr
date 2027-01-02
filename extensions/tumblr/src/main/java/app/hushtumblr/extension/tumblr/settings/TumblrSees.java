@@ -52,7 +52,9 @@ final class TumblrSees {
             // Posts of up to 30 images, a bigger one sent as a draft and then the post.
             Settings.MORE_IMAGES_PER_POST,
             // A blog's own page of posts asked for where the viewer asked for related posts.
-            Settings.FULL_SCREEN_STAYS_ON_BLOG);
+            Settings.FULL_SCREEN_STAYS_ON_BLOG,
+            // A blog's posts asked for from before a month, the one you picked.
+            Settings.JUMP_TO_MONTH);
 
     private TumblrSees() {
     }

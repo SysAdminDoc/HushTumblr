@@ -160,7 +160,7 @@ public final class FeatureDexFixture {
      */
     private static final Set<String> ABSENT = Set.of("exploreHeaderAd", "longTrailRows", "longPostExpand", "readableCounts",
             "forYouTab", "replyKeyboard", "adSdkStartup", "liveRampStartup", "crashReports", "krakenEvents", "postTextSelection", "nameBadges", "filteredCoverTags", "footerLayout",
-            "askPosts", "avatarShapes");
+            "askPosts", "avatarShapes", "monthJump");
     private static final List<String> SMALL_CASES = new ArrayList<>();
     private static final String WRAPPED_TAGS = "Lcom/tumblr/ui/widget/PostCardWrappedTags;";
     private static final String TAG_CHIP = "Lcom/tumblr/ui/widget/TagChip;";

@@ -17,6 +17,8 @@ public interface Interceptor {
     interface Chain {
         Request request();
 
+        Call call();
+
         Response proceed(Request request) throws IOException;
     }
 }

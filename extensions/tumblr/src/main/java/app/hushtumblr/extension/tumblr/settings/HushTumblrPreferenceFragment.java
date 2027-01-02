@@ -1023,6 +1023,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Full screen stays on the blog"),
                     L10n.t("When you open a blog's post full screen, swiping goes on through that blog's posts in order, instead of related posts from elsewhere."),
                     SettingsIcons.INTERFACE);
+            patchToggle(ui, context, build, PatchFamily.JUMP_TO_MONTH, Settings.JUMP_TO_MONTH,
+                    L10n.t("Jump to a month"),
+                    L10n.t("Adds a choice to the menu in a blog's header that takes you to its posts from any month and year."),
+                    SettingsIcons.INTERFACE);
             patchToggle(ui, context, build, PatchFamily.TAP_TO_PLAY_FEED_VIDEOS, Settings.TAP_TO_PLAY_FEED_VIDEOS,
                     L10n.t("Tap to play feed videos"),
                     L10n.t("Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen."),

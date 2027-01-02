@@ -881,3 +881,13 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 # context: the Square avatars switch on the Interface page, and its summary. Tumblr draws profile pictures (avatars) as circles; with this on they're drawn as squares with rounded corners, as older Tumblr versions did. Use the word for avatar the Pause animated avatars row uses.
 Square avatars	Kare avatarlar
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Profil resimlerini daire yerine köşeleri yuvarlatılmış kare olarak gösterir, eski Tumblr sürümlerindeki gibi. Kendi blogunun avatar şekli ayarladığın gibi kalır.
+Jump to a month	Bir aya git
+Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Bir blogun başlığındaki menüye, seni istediğin ay ve yılın gönderilerine götüren bir seçenek ekler.
+Jump	Git
+Month	Ay
+Year	Yıl
+Open the blog's Posts tab first.	Önce blogun Gönderiler sekmesini aç.
+Posts from %1$s and older. Pull down for the newest ones.	%1$s ve daha eski gönderiler. En yeniler için aşağı çek.
+Nothing from %1$s or earlier, so here are the newest posts.	%1$s veya öncesinden bir şey yok, bu yüzden en yeni gönderiler burada.
+Couldn't get that month, so here are the newest posts.	O ay alınamadı, bu yüzden en yeni gönderiler burada.
+Couldn't get that month. Try again.	O ay alınamadı. Yeniden dene.

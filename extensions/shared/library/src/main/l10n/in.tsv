@@ -881,3 +881,13 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 # context: the Square avatars switch on the Interface page, and its summary. Tumblr draws profile pictures (avatars) as circles; with this on they're drawn as squares with rounded corners, as older Tumblr versions did. Use the word for avatar the Pause animated avatars row uses.
 Square avatars	Avatar persegi
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Menampilkan foto profil sebagai persegi bersudut bulat, bukan lingkaran, seperti di versi Tumblr lama. Bentuk avatar blogmu sendiri tetap seperti yang kamu atur.
+Jump to a month	Lompat ke bulan
+Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Menambahkan pilihan di menu header blog yang membawa Anda ke postingannya dari bulan dan tahun mana pun.
+Jump	Lompat
+Month	Bulan
+Year	Tahun
+Open the blog's Posts tab first.	Buka tab Postingan blog itu dulu.
+Posts from %1$s and older. Pull down for the newest ones.	Postingan dari %1$s dan sebelumnya. Tarik ke bawah untuk melihat yang terbaru.
+Nothing from %1$s or earlier, so here are the newest posts.	Tidak ada apa pun dari %1$s atau sebelumnya, jadi ini postingan terbaru.
+Couldn't get that month, so here are the newest posts.	Bulan itu tidak bisa dimuat, jadi ini postingan terbaru.
+Couldn't get that month. Try again.	Bulan itu tidak bisa dimuat. Coba lagi.

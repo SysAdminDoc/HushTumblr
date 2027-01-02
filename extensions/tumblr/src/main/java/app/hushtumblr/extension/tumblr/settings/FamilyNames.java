@@ -37,6 +37,7 @@ public final class FamilyNames {
     public static final String QUICK_TAGS = "Quick tags";
     public static final String FIT_FULL_SCREEN_VIDEOS = "Fit full-screen videos";
     public static final String FULL_SCREEN_STAYS_ON_BLOG = "Full screen stays on the blog";
+    public static final String JUMP_TO_MONTH = "Jump to a month";
     public static final String TAP_TO_PLAY_FEED_VIDEOS = "Tap to play feed videos";
     public static final String SHARPER_IMAGES = "Sharper images";
     public static final String COLLAPSE_LONG_POSTS = "Collapse long posts";

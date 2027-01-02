@@ -159,6 +159,7 @@ public enum PatchFamily {
     FIT_FULL_SCREEN_VIDEOS(FamilyNames.FIT_FULL_SCREEN_VIDEOS, "fitFullScreenVideos", null, Settings.FIT_FULL_SCREEN_VIDEOS),
     FULL_SCREEN_STAYS_ON_BLOG(FamilyNames.FULL_SCREEN_STAYS_ON_BLOG, "fullScreenStaysOnBlog", null,
             Settings.FULL_SCREEN_STAYS_ON_BLOG),
+    JUMP_TO_MONTH(FamilyNames.JUMP_TO_MONTH, "jumpToMonth", null, Settings.JUMP_TO_MONTH),
     TAP_TO_PLAY_FEED_VIDEOS(FamilyNames.TAP_TO_PLAY_FEED_VIDEOS, "tapToPlayFeedVideos", null, Settings.TAP_TO_PLAY_FEED_VIDEOS),
     SHARPER_IMAGES(FamilyNames.SHARPER_IMAGES, "sharperImages", null, Settings.SHARPER_IMAGES, Settings.PAUSE_FEED_GIFS),
     COLLAPSE_LONG_POSTS(FamilyNames.COLLAPSE_LONG_POSTS, "collapseLongPosts", null, Settings.COLLAPSE_LONG_POSTS,
@@ -248,7 +249,7 @@ public enum PatchFamily {
             TURN_OFF_SCREENSHOT_SHARING, SKIP_REVIEW_PROMPTS, HIDE_BLOG_NOTIFICATION_REMINDERS,
             HIDE_GIFT_MESSAGE_POPUPS, HIDE_BLAZE_PROMPTS, HIDE_COMMUNITIES_TAB, HIDE_TUMBLR_TV, LINE_BETWEEN_POSTS, APP_FONT, PAUSE_ANIMATED_AVATARS,
             SQUARE_AVATARS, HIDE_NAME_BADGES, FIT_FULL_SCREEN_VIDEOS, FULL_SCREEN_STAYS_ON_BLOG, TAP_TO_PLAY_FEED_VIDEOS, HIDE_MORE_POSTS_LIKE_THIS, TEXT_SIZE,
-            MORE_IMAGES_PER_POST,
+            MORE_IMAGES_PER_POST, JUMP_TO_MONTH,
             FIX_HARD_TO_READ_TEXT, PLAIN_POST_TEXT, FILL_READER_NAME, DARK_SEARCH_BAR_AND_FOLLOW));
 
     /** The families the Posts page holds. The page and its home row both read this. */
@@ -275,6 +276,7 @@ public enum PatchFamily {
         QUICK_TAG_ROW(QUICK_TAGS, "quickTagRow", "Quick tags"),
         FULL_SCREEN_VIDEO_FIT(FIT_FULL_SCREEN_VIDEOS, "fullScreenVideoFit", "Fit full-screen videos"),
         BLOG_VIEWER(FULL_SCREEN_STAYS_ON_BLOG, "blogViewer", "Full screen stays on the blog"),
+        MONTH_JUMP(JUMP_TO_MONTH, "monthJump", "Jump to a month"),
         FEED_VIDEO_TAP(TAP_TO_PLAY_FEED_VIDEOS, "feedVideoTap", "Tap to play feed videos"),
         IMAGE_SIZES(SHARPER_IMAGES, "imageSizes", "Sharper images"),
         LONG_POST_ROWS(COLLAPSE_LONG_POSTS, "longPostRows", "Collapse long posts"),

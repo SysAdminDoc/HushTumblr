@@ -118,6 +118,7 @@ import app.hushtumblr.extension.tumblr.ui.AppFontForTests;
 import app.hushtumblr.extension.tumblr.ui.PostLines;
 import app.hushtumblr.extension.tumblr.ui.StoreButtons;
 import app.hushtumblr.extension.tumblr.ui.SideMenu;
+import app.hushtumblr.extension.tumblr.ui.MonthJumpTest;
 import app.hushtumblr.extension.tumblr.ui.MoreImages;
 import app.hushtumblr.extension.tumblr.ui.DarkControls;
 import app.hushtumblr.extension.tumblr.ui.DashboardTabRow;
@@ -475,6 +476,8 @@ public class PausedHooksTest {
         probes.put(Settings.FIT_FULL_SCREEN_VIDEOS, Collections.singletonList(() -> !VideoFit.fillsHeight(true)));
         // A post opened full screen from a blog's posts goes on into that blog's page.
         probes.put(Settings.FULL_SCREEN_STAYS_ON_BLOG, Collections.singletonList(BlogViewerForTests::keptOnTheBlog));
+        // The menu in a blog's header ends in the month choice.
+        probes.put(Settings.JUMP_TO_MONTH, Collections.singletonList(() -> MonthJumpTest.offers(context)));
         // A Tumblr screen starts with its text at the picked size.
         probes.put(Settings.TEXT_SIZE, Collections.singletonList(TextSizeForTests::aStartScales));
         // The post editor's image limit is the website's 30.

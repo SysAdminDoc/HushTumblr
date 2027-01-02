@@ -173,6 +173,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.QUICK_TAGS, "Quick tags");
         ROW_TITLES.put(PatchFamily.FIT_FULL_SCREEN_VIDEOS, "Fit full-screen videos");
         ROW_TITLES.put(PatchFamily.FULL_SCREEN_STAYS_ON_BLOG, "Full screen stays on the blog");
+        ROW_TITLES.put(PatchFamily.JUMP_TO_MONTH, "Jump to a month");
         ROW_TITLES.put(PatchFamily.TAP_TO_PLAY_FEED_VIDEOS, "Tap to play feed videos");
         ROW_TITLES.put(PatchFamily.SHARPER_IMAGES, "Sharper images");
         ROW_TITLES.put(PatchFamily.COLLAPSE_LONG_POSTS, "Collapse long posts");

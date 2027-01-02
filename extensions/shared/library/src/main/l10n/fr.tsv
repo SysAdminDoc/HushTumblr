@@ -879,3 +879,13 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 # context: the Square avatars switch on the Interface page, and its summary. Tumblr draws profile pictures (avatars) as circles; with this on they're drawn as squares with rounded corners, as older Tumblr versions did. Use the word for avatar the Pause animated avatars row uses.
 Square avatars	Avatars carrés
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	Affiche les photos de profil en carrés aux coins arrondis plutôt qu'en cercles, comme dans les anciennes versions de Tumblr. La forme de l'avatar de votre propre blog reste celle que vous avez choisie.
+Jump to a month	Aller à un mois
+Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	Ajoute au menu de l'en-tête d'un blog un choix qui vous mène à ses billets de n'importe quel mois et année.
+Jump	Aller
+Month	Mois
+Year	Année
+Open the blog's Posts tab first.	Ouvrez d'abord l'onglet Billets du blog.
+Posts from %1$s and older. Pull down for the newest ones.	Billets de %1$s et plus anciens. Tirez vers le bas pour voir les plus récents.
+Nothing from %1$s or earlier, so here are the newest posts.	Rien de %1$s ni avant, voici donc les billets les plus récents.
+Couldn't get that month, so here are the newest posts.	Impossible de charger ce mois, voici donc les billets les plus récents.
+Couldn't get that month. Try again.	Impossible de charger ce mois. Réessayez.

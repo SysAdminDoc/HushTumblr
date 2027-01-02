@@ -309,7 +309,7 @@ public class DexDiff {
             Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6), Map.entry("exactReblog", 4),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
-            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("photoUploads", 1), Map.entry("textScale", 4),
+            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 9), Map.entry("photoUploads", 1), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
@@ -5920,6 +5920,107 @@ public class DexDiff {
         }
 
         /**
+         * D#40: the Posts tab ([tab]) answers the extension with the name getter that reads [argument],
+         * its fragment's view and its own reload with USER_REFRESH, and the class under it hands itself
+         * to the first hook as it resumes. The two menus that say [text] hand themselves over first
+         * thing, pass their view through the extension on the way out and close through the call their
+         * own choices make. Your own blog's older header hands its options menu over first thing, and
+         * OkHttp's client builder hands itself to the month's pages first thing in build().
+         */
+        void monthJump(Contract c) {
+            String resumed = c.strings.get(0), opening = c.strings.get(1), choice = c.strings.get(2), menu = c.strings.get(3), pages = c.strings.get(4);
+            String tab = c.strings.get(5), header = c.strings.get(6), text = c.strings.get(7), argument = c.strings.get(8);
+            String base = resumed.substring(0, resumed.lastIndexOf('/') + 1), tabFace = base + "HushBlogTab;", sheetFace = base + "HushBlogSheet;";
+            String string = "Ljava/lang/String;", view = "Landroid/view/View;", reason = "month jump changed";
+            ClassDef posts = clean.classes.get(tab);
+            Method resume = posts == null ? null : nativeMethod(posts.getSuperclass() + "->onResume()V", reason);
+            boolean found = resume != null && !isStatic(resume)
+                    && hookAt(resume, actual(resume), 0, resumed, List.of(parameter(resume, -1)), -1, List.of());
+            List<Method> names = new ArrayList<>(), reloads = new ArrayList<>();
+            if (posts != null) for (Method m : posts.getMethods()) {
+                if (m.getImplementation() == null || isStatic(m)) continue;
+                if (descriptor(m).equals("()" + string) && clean.texts.getOrDefault(m.toString(), Set.of()).contains(argument)) names.add(m);
+                if (m.getParameterTypes().size() != 1 || !m.getReturnType().equals("V")) continue;
+                String mode = m.getParameterTypes().get(0).toString(), fresh = mode + "->USER_REFRESH";
+                if (instructions(m).stream().anyMatch(i -> i.getOpcode() == Opcode.SGET_OBJECT && names(field(i), fresh))) reloads.add(m);
+            }
+            Method name = unique(names, "the name of a Posts tab's blog"), reload = unique(reloads, "a Posts tab's reload");
+            found &= name != null && reload != null && implementsBridge(tab, tabFace)
+                    && handsBack(tab, "hushBlog", string, name.toString())
+                    && handsBack(tab, "hushView", view, "Landroidx/fragment/app/Fragment;->getView()" + view)
+                    && reloads(tab, reload);
+            List<ClassDef> menus = new ArrayList<>();
+            for (ClassDef cd : clean.classes.values()) for (Method m : cd.getMethods())
+                if (clean.texts.getOrDefault(m.toString(), Set.of()).contains(text)) { menus.add(cd); break; }
+            if (menus.size() != 2) { fail(reason + ": " + menus.size() + " menus say " + text); found = false; }
+            for (ClassDef cd : menus) {
+                Method builder = nativeMethod(cd.getType() + "->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)" + view, reason);
+                if (builder == null || isStatic(builder)) { found = false; continue; }
+                List<Instruction> was = instructions(builder);
+                int out = firstIndex(was, 0, i -> i.getOpcode() == Opcode.RETURN_OBJECT);
+                if (out != was.size() - 1) { fail(reason + ": " + builder + " has more than one way out"); found = false; continue; }
+                int content = firstRegister(was.get(out));
+                Method m = actual(builder);
+                found &= hookAt(builder, m, 0, opening, List.of(parameter(builder, -1)), -1, List.of());
+                found &= hookAt(builder, m, out, choice, List.of(content), content, List.of(content));
+                Set<String> closes = new HashSet<>();
+                for (Method own : cd.getMethods()) for (Instruction i : instructions(own)) if (i.getOpcode() == Opcode.INVOKE_VIRTUAL
+                        && called(i) != null && called(i).getDefiningClass().equals(cd.getSuperclass()) && descriptor(called(i)).equals("()V")) closes.add(called(i).toString());
+                found &= closes.size() == 1 && implementsBridge(cd.getType(), sheetFace) && closesItself(cd.getType(), closes.iterator().next());
+            }
+            Method older = nativeMethod(header + "->onCreateOptionsMenu(Landroid/view/Menu;Landroid/view/MenuInflater;)V", reason);
+            found &= older != null && !isStatic(older) && hookAt(older, actual(older), 0, menu, List.of(parameter(older, 0)), -1, List.of());
+            String builder = pages.substring(pages.indexOf('(') + 1, pages.indexOf(')'));
+            Method client = nativeMethod(builder + "->build()Lokhttp3/OkHttpClient;", reason);
+            found &= client != null && !isStatic(client)
+                    && hookAt(client, actual(client), 0, pages, List.of(parameter(client, -1)), -1, List.of());
+            capability(c.callee, found);
+        }
+
+        /** The method [name] a patch added to [type], public and its own, with [size] steps, or null. */
+        Method added(String type, String name, String result, int size) {
+            String key = type + "->" + name + "()" + result;
+            Method m = clean.methods.containsKey(key) ? null : actual(key);
+            if (m != null && !isStatic(m) && AccessFlags.PUBLIC.isSet(m.getAccessFlags()) && instructions(m).size() == size) return m;
+            fail(key + " isn't the patch's own");
+            return null;
+        }
+
+        /** [type]'s added [name] calls [getter] on itself and hands back the object it answers. */
+        boolean handsBack(String type, String name, String result, String getter) {
+            Method m = added(type, name, result, 3);
+            if (m == null) return false;
+            List<Instruction> b = instructions(m);
+            boolean good = callIs(b.get(0), Opcode.INVOKE_VIRTUAL, getter, parameter(m, -1))
+                    && b.get(1).getOpcode() == Opcode.MOVE_RESULT_OBJECT && movesTo(b.get(2), firstRegister(b.get(1)), Opcode.RETURN_OBJECT);
+            if (!good) fail(m + " doesn't hand back " + getter);
+            return good;
+        }
+
+        /** [type]'s added hushReload calls [reload] on itself with its reason for a pull down. */
+        boolean reloads(String type, Method reload) {
+            Method m = added(type, "hushReload", "V", 3);
+            if (m == null) return false;
+            List<Instruction> b = instructions(m);
+            String mode = reload.getParameterTypes().get(0).toString();
+            boolean good = b.get(0).getOpcode() == Opcode.SGET_OBJECT && names(field(b.get(0)), mode + "->USER_REFRESH")
+                    && callIs(b.get(1), Opcode.INVOKE_VIRTUAL, reload.toString(), parameter(m, -1), firstRegister(b.get(0)))
+                    && b.get(2).getOpcode() == Opcode.RETURN_VOID;
+            if (!good) fail(m + " doesn't reload through " + reload);
+            return good;
+        }
+
+        /** [type]'s added hushClose calls [close] on itself. */
+        boolean closesItself(String type, String close) {
+            Method m = added(type, "hushClose", "V", 2);
+            if (m == null) return false;
+            List<Instruction> b = instructions(m);
+            boolean good = callIs(b.get(0), Opcode.INVOKE_VIRTUAL, close, parameter(m, -1)) && b.get(1).getOpcode() == Opcode.RETURN_VOID;
+            if (!good) fail(m + " doesn't close through " + close);
+            return good;
+        }
+
+        /**
          * The one read of the id [id] in [old], looked up through [owner]'s [name] and kept in a
          * field, with only a null check and a cast of the same register between. The hook takes
          * what was found right after it's kept.
@@ -9790,6 +9891,7 @@ public class DexDiff {
                     case "fullScreenVideoFit": fullScreenVideoFit(c); break;
                     case "imageLimit": imageLimit(c); break;
                     case "blogViewer": blogViewer(c); break;
+                    case "monthJump": monthJump(c); break;
                     case "photoUploads": photoUploads(c); break;
                     case "readableText": readableText(c); break;
                     case "readableCounts": readableCounts(c); break;

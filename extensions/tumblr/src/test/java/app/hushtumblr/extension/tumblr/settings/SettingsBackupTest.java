@@ -342,6 +342,7 @@ public class SettingsBackupTest {
                 Settings.QUICK_TAGS_ASKER,
                 Settings.FIT_FULL_SCREEN_VIDEOS,
                 Settings.FULL_SCREEN_STAYS_ON_BLOG,
+                Settings.JUMP_TO_MONTH,
                 Settings.TAP_TO_PLAY_FEED_VIDEOS,
                 Settings.SHARPER_IMAGES,
                 Settings.PAUSE_FEED_GIFS,

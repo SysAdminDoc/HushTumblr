@@ -146,6 +146,7 @@ public class TumblrSeesTest {
         expected.add(Settings.REVEAL_ALLOWED_MATURE_CONTENT.key);
         expected.add(Settings.MORE_IMAGES_PER_POST.key);
         expected.add(Settings.FULL_SCREEN_STAYS_ON_BLOG.key);
+        expected.add(Settings.JUMP_TO_MONTH.key);
         assertEquals(expected, TumblrSees.KEYS);
         assertFalse(TumblrSees.KEYS.contains(Settings.HIDE_ADS.key));
         assertEquals(LINE, TumblrSees.line());

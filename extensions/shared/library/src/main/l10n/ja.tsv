@@ -879,3 +879,13 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 # context: the Square avatars switch on the Interface page, and its summary. Tumblr draws profile pictures (avatars) as circles; with this on they're drawn as squares with rounded corners, as older Tumblr versions did. Use the word for avatar the Pause animated avatars row uses.
 Square avatars	プロフィール画像を四角で表示
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	プロフィール画像を円ではなく角の丸い四角で表示します。以前のTumblrと同じ形です。自分のブログで設定したプロフィール画像の形はそのまま変わりません.
+Jump to a month	月を選んで移動
+Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	ブログのヘッダーのメニューに、好きな年月の投稿へ移動する項目を追加します.
+Jump	移動
+Month	月
+Year	年
+Open the blog's Posts tab first.	先にブログの投稿タブを開いてください.
+Posts from %1$s and older. Pull down for the newest ones.	%1$s以前の投稿です。下に引っ張ると最新の投稿に戻ります.
+Nothing from %1$s or earlier, so here are the newest posts.	%1$s以前の投稿がないため、最新の投稿を表示しています.
+Couldn't get that month, so here are the newest posts.	その月を読み込めなかったため、最新の投稿を表示しています.
+Couldn't get that month. Try again.	その月を読み込めませんでした。もう一度お試しください.

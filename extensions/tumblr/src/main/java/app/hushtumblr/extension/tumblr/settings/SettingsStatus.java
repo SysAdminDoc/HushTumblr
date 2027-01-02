@@ -47,6 +47,8 @@ public final class SettingsStatus {
     public static boolean fullScreenVideoFit() { return false; }
     public static boolean fullScreenStaysOnBlog() { return false; }
     public static boolean blogViewer() { return false; }
+    public static boolean jumpToMonth() { return false; }
+    public static boolean monthJump() { return false; }
     public static boolean tapToPlayFeedVideos() { return false; }
     public static boolean feedVideoTap() { return false; }
     public static boolean sharperImages() { return false; }

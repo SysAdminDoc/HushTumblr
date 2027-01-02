@@ -879,3 +879,13 @@ Takes answered asks, and reblogs of them, out of your dashboard. Blogs, tags, se
 # context: the Square avatars switch on the Interface page, and its summary. Tumblr draws profile pictures (avatars) as circles; with this on they're drawn as squares with rounded corners, as older Tumblr versions did. Use the word for avatar the Pause animated avatars row uses.
 Square avatars	方形头像
 Draws profile pictures as rounded squares instead of circles, the way older Tumblr versions did. Your blog's own avatar shape stays as you set it.	将头像显示为圆角方形而不是圆形，像旧版 Tumblr 那样。你为自己博客设置的头像形状保持不变.
+Jump to a month	跳转到月份
+Adds a choice to the menu in a blog's header that takes you to its posts from any month and year.	在博客页眉的菜单中添加一个选项，可跳转到任意年月的帖子.
+Jump	跳转
+Month	月
+Year	年
+Open the blog's Posts tab first.	请先打开该博客的帖子标签页.
+Posts from %1$s and older. Pull down for the newest ones.	%1$s及更早的帖子。下拉可查看最新帖子.
+Nothing from %1$s or earlier, so here are the newest posts.	没有%1$s或更早的帖子，因此显示最新帖子.
+Couldn't get that month, so here are the newest posts.	无法获取该月份，因此显示最新帖子.
+Couldn't get that month. Try again.	无法获取该月份。请重试.
