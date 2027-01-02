@@ -44,6 +44,7 @@ family|visibleAltText|Visible image descriptions|photoAltTextCaptions,galleryAlt
 family|shareVideoLinks|Share video links|videoLinkPress
 family|saveAllPhotos|Download all photos|photoMenu
 family|quickTags|Quick tags|quickTagRow
+family|remindImageDescriptions|Remind me about image descriptions|pictureReminder
 family|fitFullScreenVideos|Fit full-screen videos|fullScreenVideoFit
 family|fullScreenStaysOnBlog|Full screen stays on the blog|blogViewer
 family|jumpToMonth|Jump to a month|monthJump
@@ -263,6 +264,8 @@ mutation|exploreHeaderAd|exploreHeaderAd|Lapp/hushtumblr/extension/tumblr/timeli
 mutation|shareLinkTag|shareLinkTag|Lapp/hushtumblr/extension/tumblr/privacy/ShareLinks;->dropShareTag()Z|source|share|Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;|Ljava/net/MalformedURLException;
 # The photo interceptor OkHttp's client builder hands itself to first thing in build().
 mutation|photoUploads|photoUploads|Lapp/hushtumblr/extension/tumblr/privacy/PhotoMetadata;->install(Lokhttp3/OkHttpClient$Builder;)V
+# The reminder's hook, what the editor logs as it sends a post, the hint in a description's box and the editor's picture.
+mutation|pictureReminder|pictureReminder|Lapp/hushtumblr/extension/tumblr/ui/PictureReminder;->holds(Landroid/app/Activity;Ljava/lang/Enum;Ljava/util/List;Ljava/lang/String;Ljava/lang/Runnable;)Z|Posted/S/Q/Drafted a post|alt_text_hint_2|Lcom/tumblr/posts/postform/blocks/ImageBlock;
 mutation|recentSearches|recentSearches|Lapp/hushtumblr/extension/tumblr/privacy/RecentSearches;->skip()Z|recent_searches|Lcom/tumblr/ui/activity/SearchActivity;
 # The trail hook, the reblog trail entry, the trail item its constructor takes and the entry's ask layout.
 mutation|longTrailRows|longTrailRows|Lapp/hushtumblr/extension/tumblr/timeline/LongPosts;->trail(Ljava/lang/Integer;Ljava/lang/Object;Ljava/util/List;Ljava/util/List;)Ljava/lang/Integer;|Lf5i;|Lcom/tumblr/rumblr/model/post/ReblogTrail;|Lcom/tumblr/rumblr/model/post/blocks/BlockAskLayout;

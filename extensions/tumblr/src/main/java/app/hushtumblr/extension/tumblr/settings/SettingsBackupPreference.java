@@ -633,6 +633,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_save_all_photos": return L10n.t("Download all photos");
             case "hushtumblr_save_names_by_post": return L10n.t("Name photos after the blog and post");
             case "hushtumblr_quick_tags": return L10n.t("Quick tags");
+            case "hushtumblr_remind_image_descriptions": return L10n.t("Remind me about image descriptions");
             case "hushtumblr_tag_the_asker": return L10n.t("Tag the asker");
             case "hushtumblr_offer_post_tags": return L10n.t("Offer the post's tags");
             case "hushtumblr_fit_full_screen_videos": return L10n.t("Fit full-screen videos");

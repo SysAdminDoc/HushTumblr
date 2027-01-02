@@ -159,6 +159,8 @@ public enum PatchFamily {
             Settings.SAVE_ALL_PHOTOS, Settings.SAVE_NAMES_BY_POST),
     QUICK_TAGS(FamilyNames.QUICK_TAGS, "quickTags", null, Settings.QUICK_TAGS, Settings.QUICK_TAGS_ASKER,
             Settings.QUICK_TAGS_REBLOG),
+    REMIND_IMAGE_DESCRIPTIONS(FamilyNames.REMIND_IMAGE_DESCRIPTIONS, "remindImageDescriptions", null,
+            Settings.REMIND_IMAGE_DESCRIPTIONS),
     FIT_FULL_SCREEN_VIDEOS(FamilyNames.FIT_FULL_SCREEN_VIDEOS, "fitFullScreenVideos", null, Settings.FIT_FULL_SCREEN_VIDEOS),
     FULL_SCREEN_STAYS_ON_BLOG(FamilyNames.FULL_SCREEN_STAYS_ON_BLOG, "fullScreenStaysOnBlog", null,
             Settings.FULL_SCREEN_STAYS_ON_BLOG),
@@ -258,7 +260,8 @@ public enum PatchFamily {
     /** The families the Posts page holds. The page and its home row both read this. */
     static final Set<PatchFamily> POSTS_PAGE = Collections.unmodifiableSet(EnumSet.of(HIDE_SAVE_BUTTON,
             FOOTER_BUTTONS_RIGHT, HIDE_SHARE_BUTTON, HIDE_COMMENT_BUTTON, HIDE_REBLOG_BUTTON, HIDE_LIKE_BUTTON, HIDE_NOTE_COUNTS, HIDE_FOLLOW_BUTTON,
-            HIDE_HASHTAGS, TAG_BLOG_SEARCH, SHOW_POST_TIMESTAMPS, VISIBLE_ALT_TEXT, SHARE_VIDEO_LINKS, SAVE_ALL_PHOTOS, QUICK_TAGS, SHARPER_IMAGES,
+            HIDE_HASHTAGS, TAG_BLOG_SEARCH, SHOW_POST_TIMESTAMPS, VISIBLE_ALT_TEXT, SHARE_VIDEO_LINKS, SAVE_ALL_PHOTOS, QUICK_TAGS,
+            REMIND_IMAGE_DESCRIPTIONS, SHARPER_IMAGES,
             COLLAPSE_LONG_POSTS, UNFOLD_LONG_TEXT, SELECT_POST_TEXT, NO_REPLY_KEYBOARD, REMEMBER_COMMENT_SORT, OPEN_EXACT_REBLOG,
             REVEAL_ALLOWED_MATURE_CONTENT, SHOW_MUTUAL_MARKERS));
 
@@ -278,6 +281,7 @@ public enum PatchFamily {
         VIDEO_LINK_PRESS(SHARE_VIDEO_LINKS, "videoLinkPress", "Share video links"),
         PHOTO_MENU(SAVE_ALL_PHOTOS, "photoMenu", "Download all photos"),
         QUICK_TAG_ROW(QUICK_TAGS, "quickTagRow", "Quick tags"),
+        PICTURE_REMINDER(REMIND_IMAGE_DESCRIPTIONS, "pictureReminder", "Remind me about image descriptions"),
         FULL_SCREEN_VIDEO_FIT(FIT_FULL_SCREEN_VIDEOS, "fullScreenVideoFit", "Fit full-screen videos"),
         BLOG_VIEWER(FULL_SCREEN_STAYS_ON_BLOG, "blogViewer", "Full screen stays on the blog"),
         MONTH_JUMP(JUMP_TO_MONTH, "monthJump", "Jump to a month"),

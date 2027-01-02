@@ -125,7 +125,8 @@ public final class AltTextCaptions {
         return Math.round(value * view.getResources().getDisplayMetrics().density);
     }
 
-    private static String description(String raw) {
+    /** The description worth showing in [raw], or null when it's blank or only says there's a picture. */
+    static String description(String raw) {
         if (raw == null) return null;
         String text = raw.trim();
         if (text.isEmpty() || text.codePoints().allMatch(code -> Character.isWhitespace(code) || Character.isSpaceChar(code))) return null;

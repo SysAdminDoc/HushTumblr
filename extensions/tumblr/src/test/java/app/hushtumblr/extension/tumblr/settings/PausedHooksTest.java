@@ -124,6 +124,7 @@ import app.hushtumblr.extension.tumblr.ui.MoreImages;
 import app.hushtumblr.extension.tumblr.ui.DarkControls;
 import app.hushtumblr.extension.tumblr.ui.DashboardTabRow;
 import app.hushtumblr.extension.tumblr.ui.DashboardTabs;
+import app.hushtumblr.extension.tumblr.ui.PictureReminderForTests;
 import app.hushtumblr.extension.tumblr.ui.QuickTagsForTests;
 import app.hushtumblr.extension.tumblr.ui.ReadableText;
 import app.hushtumblr.extension.tumblr.ui.ReadableTextTest;
@@ -477,6 +478,8 @@ public class PausedHooksTest {
         probes.put(Settings.QUICK_TAGS_ASKER, Collections.singletonList(() -> withSwitch(Settings.QUICK_TAGS, QuickTagsForTests::theAskerIsOffered)));
         // A reblog's tag screen lists the tags of the post it's of.
         probes.put(Settings.QUICK_TAGS_REBLOG, Collections.singletonList(() -> withSwitch(Settings.QUICK_TAGS, QuickTagsForTests::thePostsTagsAreOffered)));
+        // Posting a picture with no description asks first.
+        probes.put(Settings.REMIND_IMAGE_DESCRIPTIONS, Collections.singletonList(PictureReminderForTests::thePostIsHeld));
         // A tall video opened full screen is fitted whole instead of filling the screen's height.
         probes.put(Settings.FIT_FULL_SCREEN_VIDEOS, Collections.singletonList(() -> !VideoFit.fillsHeight(true)));
         // A post opened full screen from a blog's posts goes on into that blog's page.

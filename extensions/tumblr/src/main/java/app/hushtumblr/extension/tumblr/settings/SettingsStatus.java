@@ -44,6 +44,8 @@ public final class SettingsStatus {
     public static boolean photoMenu() { return false; }
     public static boolean quickTags() { return false; }
     public static boolean quickTagRow() { return false; }
+    public static boolean remindImageDescriptions() { return false; }
+    public static boolean pictureReminder() { return false; }
     public static boolean fullScreenVideoFit() { return false; }
     public static boolean fullScreenStaysOnBlog() { return false; }
     public static boolean blogViewer() { return false; }

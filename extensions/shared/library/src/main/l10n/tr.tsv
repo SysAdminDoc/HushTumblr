@@ -627,6 +627,17 @@ When you open a blog's post full screen, swiping goes on through that blog's pos
 # context: the Tap to play feed videos switch on the Interface page, and its summary. A stopped video is one not playing right now
 Tap to play feed videos	Akıştaki videoları dokunarak oynat
 Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.	Akışınızda durmuş bir videoya dokunarak olduğu yerde oynatın. Oynarken yeniden dokunursanız tam ekran açılır.
+# context: a switch on the Posts page that asks before a picture goes out with no description
+Remind me about image descriptions	Görsel açıklamalarını hatırlat
+# context: the Remind me about image descriptions switch
+When a picture in your post has no description, a bar asks before it's posted, queued or scheduled. Drafts and private posts go through.	Gönderindeki bir resmin açıklaması yoksa paylaşılmadan, kuyruğa eklenmeden ya da zamanlanmadan önce bir çubuk sana sorar. Taslaklar ve özel gönderiler sorulmadan geçer.
+# context: what the bar over the post editor says. %1$d is how many pictures the writer hasn't described
+%1$d picture has no description.	%1$d resmin açıklaması yok.
+%1$d pictures have no description.	%1$d resmin açıklaması yok.
+# context: the bar's button that sends the post without a description. Keep it short
+Post anyway	Yine de paylaş
+# context: the bar's button that goes to the picture so you can describe it. Keep it short
+Add	Ekle
 # context: the Sharper images switch on the Posts page, and its summary
 Sharper images	Daha net resimler
 Loads images in posts at a higher resolution. Uses more data.	Gönderilerdeki resimleri daha yüksek çözünürlükte yükler. Daha fazla veri kullanır.

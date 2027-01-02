@@ -309,7 +309,7 @@ public class DexDiff {
             Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6), Map.entry("exactReblog", 4),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
-            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 9), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("textScale", 4),
+            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 9), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("pictureReminder", 4), Map.entry("textScale", 4),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
@@ -5370,6 +5370,54 @@ public class DexDiff {
         }
 
         /**
+         * The editor's one method that sends a post, asking the hook first with what it reads off the draft:
+         * the post menu's choice, the post's own parts, the name of the method a picture answers its
+         * description with, and the editor's own Runnable that runs the method again.
+         */
+        void pictureReminder(Contract c) {
+            String hook = c.strings.get(0), hint = c.strings.get(2), picture = c.strings.get(3), string = "Ljava/lang/String;";
+            List<Method> sends = new ArrayList<>();
+            for (Method m : clean.holding(c.strings.get(1))) if (!isStatic(m) && descriptor(m).equals("(Z)V")) sends.add(m);
+            Method old = unique(sends, "the method that sends the editor's post");
+            Set<String> described = new HashSet<>();
+            for (Method m : tumblrMethods()) {
+                List<Instruction> body = instructions(m);
+                if (body.stream().noneMatch(i -> field(i) != null && field(i).getName().equals(hint))) continue;
+                for (Instruction i : body) if (called(i) != null && called(i).getDefiningClass().equals(picture)
+                        && descriptor(called(i)).equals("()" + string)) described.add(called(i).getName());
+            }
+            Method m = old == null ? null : actual(old);
+            if (m == null || calls(m, hook, 1).size() != 1) { capability(c.callee, false); return; }
+            List<Instruction> body = instructions(m);
+            String editor = old.getDefiningClass(), again = String.valueOf(reference(get(body, 0)));
+            int self = parameter(m, -1), send = firstRegister(get(body, 0)), draft = firstRegister(get(body, 2)),
+                    choice = firstRegister(get(body, 4)), parts = firstRegister(get(body, 8)), name = firstRegister(get(body, 9));
+            FieldReference kept = field(get(body, 2));
+            MethodReference choose = called(get(body, 3)), owner = called(get(body, 5)), list = called(get(body, 7));
+            ClassDef sender = clean.classes.get(again), listed = list == null ? null : clean.classes.get(list.getReturnType());
+            boolean shaped = kept != null && choose != null && owner != null && listed != null
+                    && new HashSet<>(List.of(send, draft, choice, name)).size() == 4 && parts == draft
+                    && send < self && draft < self && choice < self && name < self
+                    && sender != null && sender.getInterfaces().contains("Ljava/lang/Runnable;")
+                    && movesTo(get(body, 0), send, Opcode.NEW_INSTANCE)
+                    && callIs(get(body, 1), Opcode.INVOKE_DIRECT, again + "-><init>(" + editor + "Z)V", send, self, self + 1)
+                    && kept.getDefiningClass().equals(editor) && fieldIs(get(body, 2), Opcode.IGET_OBJECT, kept.toString(), draft, self)
+                    && callIs(get(body, 3), Opcode.INVOKE_VIRTUAL, choose.toString(), draft) && choose.getParameterTypes().isEmpty()
+                    && instructions(old).stream().anyMatch(i -> names(field(i), choose.getReturnType() + "->SAVE_AS_DRAFT"))
+                    && movesTo(get(body, 4), choice, Opcode.MOVE_RESULT_OBJECT)
+                    && callIs(get(body, 5), Opcode.INVOKE_VIRTUAL, owner.toString(), draft) && owner.getParameterTypes().isEmpty()
+                    && movesTo(get(body, 6), draft, Opcode.MOVE_RESULT_OBJECT)
+                    && callIs(get(body, 7), Opcode.INVOKE_VIRTUAL, list.toString(), draft) && list.getParameterTypes().isEmpty()
+                    && list.getDefiningClass().equals(owner.getReturnType()) && "Ljava/util/ArrayList;".equals(listed.getSuperclass())
+                    && movesTo(get(body, 8), parts, Opcode.MOVE_RESULT_OBJECT)
+                    && movesTo(get(body, 9), name, Opcode.CONST_STRING) && described.equals(Set.of(String.valueOf(literal(get(body, 9)))))
+                    && guard(m, 10, hook, List.of(self, choice, parts, name, send), 1, RETURN_NOTHING) == 14;
+            if (!shaped) fail("the editor's send method doesn't ask about its own pictures first");
+            else { remove(m, 0, 14); vouch(m, 10, List.of(choice, parts, name, send)); }
+            capability(c.callee, shaped);
+        }
+
+        /**
          * Each SDK launch entry the build has, target and hook in pairs, asks its hook first thing.
          * A boolean hook takes the provider and the entry returns that true at once; a context hook
          * takes the context parameter back and the entry returns at once on null. A provider entry
@@ -9923,6 +9971,7 @@ public class DexDiff {
                     case "monthJump": monthJump(c); break;
                     case "photoUploads": photoUploads(c); break;
                     case "recentSearches": recentSearches(c); break;
+                    case "pictureReminder": pictureReminder(c); break;
                     case "readableText": readableText(c); break;
                     case "readableCounts": readableCounts(c); break;
                     case "readableTabs": readableTabs(c); break;

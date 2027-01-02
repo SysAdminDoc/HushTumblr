@@ -625,6 +625,17 @@ When you open a blog's post full screen, swiping goes on through that blog's pos
 # context: the Tap to play feed videos switch on the Interface page, and its summary. A stopped video is one not playing right now
 Tap to play feed videos	点按播放信息流视频
 Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.	点按信息流中未播放的视频，即可原地播放。播放时再次点按会全屏打开.
+# context: a switch on the Posts page that asks before a picture goes out with no description
+Remind me about image descriptions	提醒我添加图片描述
+# context: the Remind me about image descriptions switch
+When a picture in your post has no description, a bar asks before it's posted, queued or scheduled. Drafts and private posts go through.	当帖子里有图片没有描述时，在发布、加入队列或定时发布之前会先弹出提示栏询问。草稿和私密帖子不会询问.
+# context: what the bar over the post editor says. %1$d is how many pictures the writer hasn't described
+%1$d picture has no description.	%1$d 张图片没有描述.
+%1$d pictures have no description.	%1$d 张图片没有描述.
+# context: the bar's button that sends the post without a description. Keep it short
+Post anyway	仍然发布
+# context: the bar's button that goes to the picture so you can describe it. Keep it short
+Add	添加
 # context: the Sharper images switch on the Posts page, and its summary
 Sharper images	更清晰的图片
 Loads images in posts at a higher resolution. Uses more data.	以更高分辨率加载帖子中的图片。会消耗更多流量.

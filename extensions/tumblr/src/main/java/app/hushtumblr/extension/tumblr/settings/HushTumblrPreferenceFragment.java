@@ -852,6 +852,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("When you reblog a post, its tags get a row of their own on the tag screen. Tap one to add it."),
                     SettingsIcons.POSTS);
             if (build.contains(PatchFamily.QUICK_TAGS)) posts.addPreference(mark(wordListEditor.tagSetsRow(context), SettingsIcons.POSTS));
+            patchToggle(posts, context, build, PatchFamily.REMIND_IMAGE_DESCRIPTIONS, Settings.REMIND_IMAGE_DESCRIPTIONS,
+                    L10n.t("Remind me about image descriptions"),
+                    L10n.t("When a picture in your post has no description, a bar asks before it's posted, queued or scheduled. "
+                        + "Drafts and private posts go through."), SettingsIcons.POSTS);
             patchToggle(posts, context, build, PatchFamily.SHARPER_IMAGES, Settings.SHARPER_IMAGES,
                     L10n.t("Sharper images"),
                     L10n.t("Loads images in posts at a higher resolution. Uses more data."), SettingsIcons.SEARCH);

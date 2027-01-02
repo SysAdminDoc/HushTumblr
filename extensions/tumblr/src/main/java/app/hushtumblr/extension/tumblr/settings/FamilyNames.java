@@ -35,6 +35,7 @@ public final class FamilyNames {
     public static final String SHARE_VIDEO_LINKS = "Share video links";
     public static final String SAVE_ALL_PHOTOS = "Download all photos";
     public static final String QUICK_TAGS = "Quick tags";
+    public static final String REMIND_IMAGE_DESCRIPTIONS = "Remind me about image descriptions";
     public static final String FIT_FULL_SCREEN_VIDEOS = "Fit full-screen videos";
     public static final String FULL_SCREEN_STAYS_ON_BLOG = "Full screen stays on the blog";
     public static final String JUMP_TO_MONTH = "Jump to a month";

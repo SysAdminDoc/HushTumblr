@@ -627,6 +627,17 @@ When you open a blog's post full screen, swiping goes on through that blog's pos
 # context: the Tap to play feed videos switch on the Interface page, and its summary. A stopped video is one not playing right now
 Tap to play feed videos	Tocar para reproducir videos del feed
 Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.	Toca un video detenido en tu feed para reproducirlo ahí mismo. Tócalo de nuevo mientras se reproduce para abrirlo a pantalla completa.
+# context: a switch on the Posts page that asks before a picture goes out with no description
+Remind me about image descriptions	Recordarme las descripciones de las imágenes
+# context: the Remind me about image descriptions switch
+When a picture in your post has no description, a bar asks before it's posted, queued or scheduled. Drafts and private posts go through.	Si una imagen de tu publicación no tiene descripción, una barra te pregunta antes de publicarla, ponerla en cola o programarla. Los borradores y las publicaciones privadas pasan sin preguntar.
+# context: what the bar over the post editor says. %1$d is how many pictures the writer hasn't described
+%1$d picture has no description.	%1$d imagen no tiene descripción.
+%1$d pictures have no description.	%1$d imágenes no tienen descripción.
+# context: the bar's button that sends the post without a description. Keep it short
+Post anyway	Publicar igualmente
+# context: the bar's button that goes to the picture so you can describe it. Keep it short
+Add	Añadir
 # context: the Sharper images switch on the Posts page, and its summary
 Sharper images	Imágenes más nítidas
 Loads images in posts at a higher resolution. Uses more data.	Carga las imágenes de las publicaciones en mayor resolución. Usa más datos.

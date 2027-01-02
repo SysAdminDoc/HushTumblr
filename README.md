@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 93 patches.
+There are 94 patches.
 
 | Patch | What it does |
 |---|---|
@@ -130,6 +130,7 @@ There are 93 patches.
 | `Share video links` | Long-press a video in a post to share or copy its direct link, or save the video to your phone. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Download all photos` | Adds a choice to the menu you get when you long-press a photo, to save every photo in the post at once. Can also save photos and videos to a folder you pick. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Quick tags` | Adds a row of your own tag sets to the screen where you tag a post or reblog, so one tap puts a whole set on it. It can also offer the asker's blog name when you answer an ask, and a post's own tags when you reblog it. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
+| `Remind me about image descriptions` | Asks before you post, queue or schedule a picture that has no description, and takes you to the picture so you can add one. Posting anyway is one tap. Drafts and private posts go through. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Sharper images` | Loads images in posts at a higher resolution when Tumblr has a larger copy, up to twice the width Tumblr shows them at, even on a slow connection. GIFs go up too, but never past the pixel count of a 1280 by 960 one. Uses more data. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one. |
 | `Show post timestamps` | Shows when posts were made using Tumblr's own timestamp layout. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. |
 | `Show mutual markers` | Marks blogs that follow your primary blog when you follow them. With a lot of followers, only some of them are checked. Starts off. Turn it on in Tumblr settings > HushTumblr > Posts. Tumblr can see this one. |

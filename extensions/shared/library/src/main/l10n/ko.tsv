@@ -625,6 +625,17 @@ When you open a blog's post full screen, swiping goes on through that blog's pos
 # context: the Tap to play feed videos switch on the Interface page, and its summary. A stopped video is one not playing right now
 Tap to play feed videos	탭해서 피드 동영상 재생
 Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.	피드에서 멈춰 있는 동영상을 탭하면 그 자리에서 재생돼요. 재생 중에 다시 탭하면 전체 화면으로 열려요.
+# context: a switch on the Posts page that asks before a picture goes out with no description
+Remind me about image descriptions	이미지 설명 알림
+# context: the Remind me about image descriptions switch
+When a picture in your post has no description, a bar asks before it's posted, queued or scheduled. Drafts and private posts go through.	포스트의 이미지에 설명이 없으면 게시하거나 대기열에 넣거나 예약하기 전에 막대가 먼저 물어봐요. 임시 저장과 비공개 포스트는 묻지 않아요.
+# context: what the bar over the post editor says. %1$d is how many pictures the writer hasn't described
+%1$d picture has no description.	이미지 %1$d개에 설명이 없어요.
+%1$d pictures have no description.	이미지 %1$d개에 설명이 없어요.
+# context: the bar's button that sends the post without a description. Keep it short
+Post anyway	그래도 게시
+# context: the bar's button that goes to the picture so you can describe it. Keep it short
+Add	추가
 # context: the Sharper images switch on the Posts page, and its summary
 Sharper images	더 선명한 이미지
 Loads images in posts at a higher resolution. Uses more data.	포스트의 이미지를 더 높은 해상도로 불러와요. 데이터를 더 많이 사용해요.

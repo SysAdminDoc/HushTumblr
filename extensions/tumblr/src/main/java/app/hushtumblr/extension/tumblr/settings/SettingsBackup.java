@@ -200,6 +200,7 @@ public final class SettingsBackup {
             Settings.QUICK_TAGS,
             Settings.QUICK_TAGS_ASKER,
             Settings.QUICK_TAGS_REBLOG,
+            Settings.REMIND_IMAGE_DESCRIPTIONS,
             Settings.FIT_FULL_SCREEN_VIDEOS,
             Settings.FULL_SCREEN_STAYS_ON_BLOG,
             Settings.JUMP_TO_MONTH,

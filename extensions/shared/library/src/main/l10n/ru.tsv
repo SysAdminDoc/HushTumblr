@@ -638,6 +638,19 @@ When you open a blog's post full screen, swiping goes on through that blog's pos
 # context: the Tap to play feed videos switch on the Interface page, and its summary. A stopped video is one not playing right now
 Tap to play feed videos	Видео в ленте по нажатию
 Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.	Нажмите на остановленное видео в ленте, чтобы воспроизвести его прямо там. Нажмите ещё раз во время воспроизведения, чтобы открыть его на весь экран.
+# context: a switch on the Posts page that asks before a picture goes out with no description
+Remind me about image descriptions	Напоминать об описаниях изображений
+# context: the Remind me about image descriptions switch
+When a picture in your post has no description, a bar asks before it's posted, queued or scheduled. Drafts and private posts go through.	Если у изображения в вашем посте нет описания, панель спросит об этом до публикации, добавления в очередь или планирования. Черновики и личные посты проходят без вопросов.
+# context: what the bar over the post editor says. %1$d is how many pictures the writer hasn't described
+%1$d picture has no description.	У %1$d изображения нет описания.
+%1$d pictures have no description.	У %1$d изображения нет описания.
+%1$d pictures have no description.|few	У %1$d изображений нет описания.
+%1$d pictures have no description.|many	У %1$d изображений нет описания.
+# context: the bar's button that sends the post without a description. Keep it short
+Post anyway	Всё равно опубликовать
+# context: the bar's button that goes to the picture so you can describe it. Keep it short
+Add	Добавить
 # context: the Sharper images switch on the Posts page, and its summary
 Sharper images	Более чёткие изображения
 Loads images in posts at a higher resolution. Uses more data.	Загружает изображения в постах в более высоком разрешении. Расходует больше трафика.

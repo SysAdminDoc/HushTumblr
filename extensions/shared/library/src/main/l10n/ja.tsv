@@ -625,6 +625,17 @@ When you open a blog's post full screen, swiping goes on through that blog's pos
 # context: the Tap to play feed videos switch on the Interface page, and its summary. A stopped video is one not playing right now
 Tap to play feed videos	フィードの動画をタップで再生
 Tap a stopped video in your feed to play it right there. Tap it again while it plays to open it full screen.	フィードで止まっている動画をタップすると、その場で再生します。再生中にもう一度タップすると、全画面で開きます.
+# context: a switch on the Posts page that asks before a picture goes out with no description
+Remind me about image descriptions	画像の説明がないときに知らせる
+# context: the Remind me about image descriptions switch
+When a picture in your post has no description, a bar asks before it's posted, queued or scheduled. Drafts and private posts go through.	投稿の画像に説明がないと、投稿、予約投稿、キューへの追加の前にバーで確認します。下書きと非公開の投稿はそのまま進みます.
+# context: what the bar over the post editor says. %1$d is how many pictures the writer hasn't described
+%1$d picture has no description.	%1$d枚の画像に説明がありません.
+%1$d pictures have no description.	%1$d枚の画像に説明がありません.
+# context: the bar's button that sends the post without a description. Keep it short
+Post anyway	このまま投稿
+# context: the bar's button that goes to the picture so you can describe it. Keep it short
+Add	追加
 # context: the Sharper images switch on the Posts page, and its summary
 Sharper images	画像をより鮮明に表示
 Loads images in posts at a higher resolution. Uses more data.	投稿の画像をより高い解像度で読み込みます。データ使用量が増えます.

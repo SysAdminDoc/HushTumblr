@@ -172,6 +172,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.SHARE_VIDEO_LINKS, "Share video links");
         ROW_TITLES.put(PatchFamily.SAVE_ALL_PHOTOS, "Download all photos");
         ROW_TITLES.put(PatchFamily.QUICK_TAGS, "Quick tags");
+        ROW_TITLES.put(PatchFamily.REMIND_IMAGE_DESCRIPTIONS, "Remind me about image descriptions");
         ROW_TITLES.put(PatchFamily.FIT_FULL_SCREEN_VIDEOS, "Fit full-screen videos");
         ROW_TITLES.put(PatchFamily.FULL_SCREEN_STAYS_ON_BLOG, "Full screen stays on the blog");
         ROW_TITLES.put(PatchFamily.JUMP_TO_MONTH, "Jump to a month");
