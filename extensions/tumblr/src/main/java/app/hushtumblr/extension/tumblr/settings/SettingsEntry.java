@@ -169,7 +169,11 @@ public final class SettingsEntry {
             // Before the settings are ready, reading the marker would load them with no context.
             if (Utils.settingsReady()) ReopenSettingsAfterRestart.reopenIfPending(SettingsEntry::reopenOn);
             // A tag hidden from a post changes a setting the copy carries, settings screen or not.
-            if (Utils.settingsReady()) AutoExport.watch();
+            // A change the last run ended too soon to copy goes into the copy now.
+            if (Utils.settingsReady()) {
+                AutoExport.watch();
+                AutoExport.catchUp();
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "Settings entry: could not watch activities", ex);
         }

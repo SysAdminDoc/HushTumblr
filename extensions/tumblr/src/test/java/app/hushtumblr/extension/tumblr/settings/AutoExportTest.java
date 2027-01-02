@@ -29,6 +29,7 @@ import java.util.EnumSet;
 
 import app.hushtumblr.extension.shared.SettingsContextRule;
 import app.hushtumblr.extension.shared.Utils;
+import app.hushtumblr.extension.shared.settings.Setting;
 import app.hushtumblr.extension.tumblr.ui.FakeFolder;
 import app.hushtumblr.extension.tumblr.ui.SaveFolder;
 
@@ -53,6 +54,7 @@ public class AutoExportTest {
         TextSettings.AUTO_EXPORT_FOLDER.resetToDefault();
         Settings.HIDE_ADS.resetToDefault();
         Settings.HIDE_REBLOGS.resetToDefault();
+        Setting.preferences.preferences.edit().remove(AutoExport.WRITTEN_KEY).commit();
         AutoExport.resetForTests();
         PatchFamily.inBuildForTests = null;
     }
@@ -80,6 +82,44 @@ public class AutoExportTest {
         assertEquals("the copy is replaced, not added to", Collections.singleton(AutoExport.FILE_NAME), FakeFolder.names());
         assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.FILE_NAME));
         assertEquals(AutoExport.Outcome.SAVED, AutoExport.lastOutcome());
+    }
+
+    /** The restart button ends Tumblr inside the quiet seconds, so the next start has to copy that change. */
+    @Test
+    public void aStartCopiesTheChangeARestartCutOffAndNothingElse() throws Exception {
+        FakeFolder.allow(RuntimeEnvironment.getApplication());
+        TextSettings.AUTO_EXPORT_FOLDER.save(SaveFolder.saved(FakeFolder.PICKED, "Tumblr"));
+        AutoExport.watch();
+        Settings.HIDE_ADS.save(false);
+        settle(Duration.ofSeconds(4));
+        String before = FakeFolder.read(AutoExport.FILE_NAME);
+
+        Settings.HIDE_REBLOGS.save(true);
+        AutoExport.resetForTests(); // The process ended: what it had queued is gone.
+        settle(Duration.ofSeconds(4));
+        assertEquals("the change never reached the copy", before, FakeFolder.read(AutoExport.FILE_NAME));
+        AutoExport.catchUp();
+        settle(Duration.ofSeconds(4));
+        assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.FILE_NAME));
+        assertFalse("the file carries no trace of the hash", FakeFolder.read(AutoExport.FILE_NAME).contains(AutoExport.WRITTEN_KEY));
+
+        // Same settings: the file isn't touched, which one put there by hand shows.
+        FakeFolder.put(AutoExport.FILE_NAME);
+        AutoExport.catchUp();
+        settle(Duration.ofSeconds(4));
+        assertEquals("a start with nothing new wrote anyway", "\u0001", FakeFolder.read(AutoExport.FILE_NAME));
+
+        // A write that failed is tried again by the next start, though no setting changed since.
+        FakeFolder.refuse(RuntimeEnvironment.getApplication());
+        Settings.HIDE_REBLOGS.save(false);
+        settle(Duration.ofSeconds(4));
+        assertEquals(AutoExport.Outcome.NO_ACCESS, AutoExport.lastOutcome());
+        FakeFolder.allow(RuntimeEnvironment.getApplication());
+        AutoExport.resetForTests();
+        AutoExport.catchUp();
+        settle(Duration.ofSeconds(4));
+        assertEquals(AutoExport.Outcome.SAVED, AutoExport.lastOutcome());
+        assertEquals(SettingsBackup.create(), FakeFolder.read(AutoExport.FILE_NAME));
     }
 
     /** A folder Android closed, or one that won't take the file, shows on the row and stops nothing else. */

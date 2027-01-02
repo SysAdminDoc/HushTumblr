@@ -20,6 +20,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import app.hushtumblr.extension.shared.Logger;
@@ -38,6 +40,10 @@ import app.hushtumblr.extension.tumblr.ui.SaveFolder;
  * A run of taps makes one write. Changes made outside the settings screen count too (a tag hidden
  * from a post), so the store is watched from Tumblr's start.
  *
+ * <p>Tumblr can end before those {@link #QUIET_MS} are up, and the restart button does just that. So
+ * each good write leaves a hash of itself ({@link #WRITTEN_KEY}), and each start writes the copy
+ * again when the settings no longer match it ({@link #catchUp()}).
+ *
  * <p>A folder that's gone, or one Android closed to Tumblr, ends that write and nothing else. The
  * row says what the last write found ({@link #lastOutcome()}).
  */
@@ -49,6 +55,12 @@ public final class AutoExport {
 
     /** How long the settings stay unchanged before the copy is written. */
     static final long QUIET_MS = 3_000L;
+
+    /**
+     * Where the store keeps the hash of the last good copy and its folder. Gone while a write is under
+     * way, so one that Android cuts short is made again. No settings file carries it.
+     */
+    static final String WRITTEN_KEY = "hushtumblr_auto_export_written";
 
     /** What the last write found. */
     enum Outcome { NONE, SAVED, NO_ACCESS, FAILED }
@@ -100,11 +112,71 @@ public final class AutoExport {
     }
 
     private static void writeSoon() {
-        if (TextSettings.AUTO_EXPORT_FOLDER.persistedValue().isEmpty()) return;
+        Context app = exportingContext();
+        if (app != null && !Utils.runOnBackgroundThread(() -> finish(write(app)))) finish(Outcome.FAILED);
+    }
+
+    /** Tumblr's context while a folder is picked, or null. */
+    @Nullable
+    private static Context exportingContext() {
+        if (TextSettings.AUTO_EXPORT_FOLDER.persistedValue().isEmpty()) return null;
         Context context = Utils.getContext();
-        if (context == null) return;
-        Context app = context.getApplicationContext() != null ? context.getApplicationContext() : context;
-        if (!Utils.runOnBackgroundThread(() -> finish(write(app)))) finish(Outcome.FAILED);
+        if (context == null) return null;
+        return context.getApplicationContext() != null ? context.getApplicationContext() : context;
+    }
+
+    /**
+     * Called as Tumblr starts: once the start is over, writes the copy if the settings aren't the
+     * ones in it. That's a change the last run ended too soon to copy, or a write that failed.
+     */
+    static void catchUp() {
+        Utils.runOnMainThreadDelayed(() -> {
+            Context app = exportingContext();
+            if (app == null) return;
+            Utils.runOnBackgroundThread(() -> {
+                if (owed()) finish(write(app));
+            });
+        }, QUIET_MS);
+    }
+
+    /** Whether the folder's copy isn't what Export settings would write now. */
+    private static synchronized boolean owed() {
+        try {
+            String folder = TextSettings.AUTO_EXPORT_FOLDER.persistedValue();
+            return !hash(folder, contents()).equals(Setting.preferences.preferences.getString(WRITTEN_KEY, null));
+        } catch (RuntimeException | JSONException | SettingsBackup.Rejected failure) {
+            // The write says what's wrong, on the row.
+            return true;
+        }
+    }
+
+    private static byte[] contents() throws JSONException, SettingsBackup.Rejected {
+        return SettingsBackup.create().getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** SHA-256 over the [folder] the copy is in and its [bytes], as hex. */
+    private static String hash(String folder, byte[] bytes) {
+        MessageDigest digest;
+        try {
+            digest = MessageDigest.getInstance("SHA-256");
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException(impossible);
+        }
+        digest.update(folder.getBytes(StandardCharsets.UTF_8));
+        digest.update((byte) 0);
+        StringBuilder hex = new StringBuilder(64);
+        for (byte each : digest.digest(bytes)) {
+            hex.append(Character.forDigit((each >> 4) & 0xF, 16)).append(Character.forDigit(each & 0xF, 16));
+        }
+        return hex.toString();
+    }
+
+    /** Keeps [hash], or forgets the last one with null. Committed, since a restart doesn't wait for a write still queued. */
+    private static void written(@Nullable String hash) {
+        SharedPreferences.Editor editor = Setting.preferences.preferences.edit();
+        if (hash == null) editor.remove(WRITTEN_KEY);
+        else editor.putString(WRITTEN_KEY, hash);
+        editor.commit();
     }
 
     private static void finish(Outcome outcome) {
@@ -123,11 +195,15 @@ public final class AutoExport {
      * logs its class alone, as a provider's message can name the folder.
      */
     static synchronized Outcome write(Context context) {
-        Uri folder = SaveFolder.address(TextSettings.AUTO_EXPORT_FOLDER.persistedValue());
+        String picked = TextSettings.AUTO_EXPORT_FOLDER.persistedValue();
+        Uri folder = SaveFolder.address(picked);
         if (folder == null) return Outcome.NONE;
         try {
             if (!SaveFolder.allowed(context, folder)) return Outcome.NO_ACCESS;
-            replace(context.getContentResolver(), folder, SettingsBackup.create().getBytes(StandardCharsets.UTF_8));
+            byte[] bytes = contents();
+            written(null);
+            replace(context.getContentResolver(), folder, bytes);
+            written(hash(picked, bytes));
             return Outcome.SAVED;
         } catch (IOException | RuntimeException | JSONException | SettingsBackup.Rejected failure) {
             Logger.printInfo(() -> "Auto-export failed: " + failure.getClass().getSimpleName());
