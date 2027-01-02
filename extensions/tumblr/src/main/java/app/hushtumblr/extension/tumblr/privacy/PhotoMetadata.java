@@ -7,9 +7,14 @@ package app.hushtumblr.extension.tumblr.privacy;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
@@ -35,11 +40,13 @@ import okhttp3.Response;
  * another app keep them.
  *
  * <p>This sits first among every OkHttp client's interceptors. For a post save it blanks, in each
- * JPEG part, the GPS directory and the tags that name the camera or its owner: their entries leave
- * their directories and their values are zeroed, so the file keeps its length, every other offset
- * in it still points where it did, and the picture itself isn't touched. Orientation stays. The
- * file on the phone is never opened, only the bytes on their way out. PNG, GIF and video parts go
- * as Tumblr wrote them.
+ * JPEG part, the GPS directory, the tags that name the camera or a person or hold words somebody
+ * wrote, and the small preview: their entries leave their directories and their values are zeroed,
+ * so the file keeps its length, every other offset in it still points where it did, and the picture
+ * itself isn't touched. Orientation stays. Photoshop's segment, where IPTC keeps a city and a
+ * byline, and the file's comments go blank whole, as nothing in them draws the picture. In XMP only
+ * the values that tell go ({@link XmpText}), since HDR keeps its own there. The file on the phone is
+ * never opened, only the bytes on their way out. PNG, GIF and video parts go as Tumblr wrote them.
  */
 public final class PhotoMetadata implements Interceptor {
     private static final PhotoMetadata INSTANCE = new PhotoMetadata();
@@ -50,15 +57,26 @@ public final class PhotoMetadata implements Interceptor {
     private static final int GPS_IFD = 0x8825;
     private static final int EXIF_IFD = 0x8769;
     private static final int ORIENTATION = 0x0112;
-    /** MakerNote, BodySerialNumber, LensSerialNumber, CameraOwnerName and the DNG CameraSerialNumber. */
-    private static final int[] IDENTIFYING = {0x927C, 0xA431, 0xA435, 0xA430, 0xC62F};
+    /**
+     * MakerNote, BodySerialNumber, LensSerialNumber, CameraOwnerName and the DNG CameraSerialNumber.
+     * Then what holds words or names: ImageDescription, Artist, HostComputer, Copyright, UserComment,
+     * ImageUniqueID, Windows' title, comment, author, keywords and subject, and the IPTC and XMP
+     * blocks a TIFF directory can carry.
+     */
+    private static final int[] IDENTIFYING = {0x927C, 0xA431, 0xA435, 0xA430, 0xC62F,
+            0x010E, 0x013B, 0x013C, 0x8298, 0x9286, 0xA420, 0x9C9B, 0x9C9C, 0x9C9D, 0x9C9E, 0x9C9F, 0x83BB, 0x02BC};
+    /** In the preview's own directory: where its strips or its JPEG start, and how long they are. */
+    private static final int STRIP_OFFSETS = 0x0111, STRIP_LENGTHS = 0x0117, PREVIEW_OFFSET = 0x0201, PREVIEW_LENGTH = 0x0202;
 
     private static final byte[] EXIF_HEADER = {'E', 'x', 'i', 'f', 0, 0};
     /** The longest name an APP1 segment opens with before its NUL: XMP's namespace and its extension's. */
     private static final int MOST_APP1_NAME = 64;
-    /** What an XMP packet says when it carries a location or a serial number. */
-    private static final byte[][] XMP_TELLS = {
-            "GPS".getBytes(StandardCharsets.US_ASCII), "SerialNumber".getBytes(StandardCharsets.US_ASCII)};
+    /**
+     * What a segment of extended XMP opens with. After it come the packet's MD5 in 32 hex digits, its
+     * whole length and where this piece goes in it, four bytes each, and the piece.
+     */
+    private static final byte[] XMP_EXTENSION = "http://ns.adobe.com/xmp/extension/\0".getBytes(StandardCharsets.US_ASCII);
+    private static final int MD5_DIGITS = 32, EXTENSION_HEADER = MD5_DIGITS + 8;
 
     private PhotoMetadata() {
     }
@@ -145,14 +163,17 @@ public final class PhotoMetadata implements Interceptor {
     }
 
     /**
-     * [jpeg] with its location, serial numbers, owner's name and maker note blanked, at the same
-     * length. Anything that isn't a JPEG comes back as it is. An EXIF block too broken to walk
-     * keeps only its orientation, and an XMP packet that names a location or a serial number goes
-     * blank.
+     * [jpeg] with its location, serial numbers, maker note, small preview and the names and words
+     * written into it blanked, at the same length. Anything that isn't a JPEG comes back as it is.
+     * An EXIF block too broken to walk keeps only its orientation, and an XMP packet too broken to
+     * read goes blank.
      */
     public static byte[] strip(byte[] jpeg) {
         if (jpeg == null || jpeg.length < 4 || (jpeg[0] & 0xFF) != 0xFF || (jpeg[1] & 0xFF) != 0xD8) return jpeg;
         byte[] out = jpeg.clone();
+        // The pieces of each extended XMP packet by its MD5, each from its header to its end.
+        Map<String, List<int[]>> extensions = new LinkedHashMap<>();
+        List<int[]> packets = new ArrayList<>();
         int at = 2;
         while (at + 4 <= out.length) {
             if ((out[at] & 0xFF) != 0xFF) break;
@@ -174,15 +195,83 @@ public final class PhotoMetadata implements Interceptor {
                 if (startsWith(out, start, end, EXIF_HEADER)) {
                     int tiff = start + EXIF_HEADER.length;
                     if (!new Tiff(out, tiff, end).clean()) keepOnlyOrientation(out, tiff, end, orientation(jpeg, tiff, end));
+                } else if (startsWith(out, start, end, XMP_EXTENSION) && end - start >= XMP_EXTENSION.length + EXTENSION_HEADER) {
+                    int header = start + XMP_EXTENSION.length;
+                    extensions.computeIfAbsent(new String(out, header, MD5_DIGITS, StandardCharsets.ISO_8859_1), md5 -> new ArrayList<>())
+                            .add(new int[]{header, end});
                 } else {
-                    // Any other APP1 segment is XMP (or its extension) behind its namespace's name.
+                    // Any other APP1 segment is XMP behind its namespace's name.
                     int named = nul(out, start, Math.min(end, start + MOST_APP1_NAME));
-                    if (named >= 0 && tells(out, named + 1, end)) Arrays.fill(out, named + 1, end, (byte) ' ');
+                    if (named >= 0) {
+                        if (!XmpText.clean(out, named + 1, end)) Arrays.fill(out, named + 1, end, (byte) ' ');
+                        packets.add(new int[]{named + 1, end});
+                    }
                 }
+            } else if (marker == 0xED) {
+                // Photoshop's resources, its IPTC block and its own preview among them. A long block runs on
+                // into the next segment with no name of its own, so what follows a name is zeroed in each.
+                int named = nul(out, start, Math.min(end, start + MOST_APP1_NAME));
+                Arrays.fill(out, named < 0 ? start : named + 1, end, (byte) 0);
+            } else if (marker == 0xFE) {
+                Arrays.fill(out, start, end, (byte) ' ');
             }
             at = end;
         }
+        for (Map.Entry<String, List<int[]>> extension : extensions.entrySet()) {
+            cleanExtension(out, extension.getKey(), extension.getValue(), packets);
+        }
         return out;
+    }
+
+    /**
+     * Blanks what tells in the extended XMP packet whose [pieces] are spread over segments of [b]. A
+     * reader takes the pieces together only when their MD5 is the one the segments and the main
+     * packet name, so a packet that changed gets its new one written in all of them. Pieces that
+     * don't make a whole packet go blank.
+     */
+    private static void cleanExtension(byte[] b, String md5, List<int[]> pieces, List<int[]> packets) {
+        long length = u32(b, pieces.get(0)[0] + MD5_DIGITS);
+        long held = 0;
+        for (int[] piece : pieces) held += piece[1] - piece[0] - EXTENSION_HEADER;
+        byte[] whole = held == length ? new byte[(int) length] : null;
+        for (int[] piece : pieces) {
+            long offset = u32(b, piece[0] + MD5_DIGITS + 4);
+            int from = piece[0] + EXTENSION_HEADER;
+            if (whole == null || offset + piece[1] - from > length) whole = null;
+            else System.arraycopy(b, from, whole, (int) offset, piece[1] - from);
+        }
+        byte[] before = whole == null ? null : whole.clone();
+        if (whole == null || !XmpText.clean(whole, 0, whole.length)) {
+            for (int[] piece : pieces) Arrays.fill(b, piece[0] + EXTENSION_HEADER, piece[1], (byte) ' ');
+            return;
+        }
+        if (Arrays.equals(before, whole)) return;
+        byte[] name = md5(whole).getBytes(StandardCharsets.US_ASCII);
+        for (int[] piece : pieces) {
+            int from = piece[0] + EXTENSION_HEADER;
+            System.arraycopy(whole, (int) u32(b, piece[0] + MD5_DIGITS + 4), b, from, piece[1] - from);
+            System.arraycopy(name, 0, b, piece[0], name.length);
+        }
+        byte[] old = md5.getBytes(StandardCharsets.ISO_8859_1);
+        for (int[] packet : packets) {
+            for (int k = packet[0]; k + old.length <= packet[1]; k++) {
+                if (startsWith(b, k, packet[1], old)) System.arraycopy(name, 0, b, k, name.length);
+            }
+        }
+    }
+
+    private static String md5(byte[] bytes) {
+        try {
+            StringBuilder hex = new StringBuilder(MD5_DIGITS);
+            for (byte each : MessageDigest.getInstance("MD5").digest(bytes)) hex.append(String.format(Locale.ROOT, "%02X", each & 0xFF));
+            return hex.toString();
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException(impossible);
+        }
+    }
+
+    private static long u32(byte[] b, int at) {
+        return (b[at] & 0xFFL) << 24 | (b[at + 1] & 0xFF) << 16 | (b[at + 2] & 0xFF) << 8 | b[at + 3] & 0xFF;
     }
 
     private static boolean startsWith(byte[] b, int from, int end, byte[] prefix) {
@@ -195,15 +284,6 @@ public final class PhotoMetadata implements Interceptor {
     private static int nul(byte[] b, int from, int end) {
         for (int k = from; k < end; k++) if (b[k] == 0) return k;
         return -1;
-    }
-
-    private static boolean tells(byte[] b, int from, int end) {
-        for (byte[] tell : XMP_TELLS) {
-            for (int k = from; k + tell.length <= end; k++) {
-                if (startsWith(b, k, end, tell)) return true;
-            }
-        }
-        return false;
     }
 
     /** IFD0's orientation in the untouched [jpeg], or 0 when it can't be read. */
@@ -252,7 +332,15 @@ public final class PhotoMetadata implements Interceptor {
         boolean clean() {
             try {
                 header();
-                directory(u32(4), 0);
+                long first = u32(4);
+                // The directory after the first is the small preview's. Nothing follows it.
+                long link = first + 2 + 12L * u16(first);
+                long preview = u32(link);
+                if (preview != 0) {
+                    zeroPreview(preview);
+                    put32(link, 0);
+                }
+                directory(first, 0);
                 return true;
             } catch (RuntimeException broken) {
                 return false;
@@ -299,6 +387,35 @@ public final class PhotoMetadata implements Interceptor {
             System.arraycopy(b, at(next), b, at(entries + 12L * kept), 4);
             Arrays.fill(b, at(entries + 12L * kept + 4), at(next + 4), (byte) 0);
             put16(ifd, kept);
+        }
+
+        /** Zeroes the small preview the directory at [ifd] describes, and then the directory. */
+        private void zeroPreview(long ifd) {
+            int count = u16(ifd);
+            check(ifd + 2, 12L * count + 4);
+            long[] offsets = {}, lengths = {};
+            for (int k = 0; k < count; k++) {
+                long entry = ifd + 2 + 12L * k;
+                int tag = u16(entry);
+                if (tag == STRIP_OFFSETS || tag == PREVIEW_OFFSET) offsets = numbers(entry);
+                else if (tag == STRIP_LENGTHS || tag == PREVIEW_LENGTH) lengths = numbers(entry);
+            }
+            for (int k = 0; k < offsets.length && k < lengths.length; k++) {
+                check(offsets[k], lengths[k]);
+                Arrays.fill(b, at(offsets[k]), at(offsets[k] + lengths[k]), (byte) 0);
+            }
+            zeroDirectory(ifd);
+        }
+
+        /** The entry's values, each a SHORT or a LONG. */
+        private long[] numbers(long entry) {
+            long size = unit(u16(entry + 2)), count = u32(entry + 4);
+            if (size != 2 && size != 4) throw new IllegalStateException("not a number");
+            long from = size * count <= 4 ? entry + 8 : u32(entry + 8);
+            check(from, size * count);
+            long[] values = new long[(int) count];
+            for (int k = 0; k < values.length; k++) values[k] = size == 2 ? u16(from + 2L * k) : u32(from + 4L * k);
+            return values;
         }
 
         /** Zeroes the directory at [ifd], each value it points to, and nothing past it. */
@@ -358,6 +475,11 @@ public final class PhotoMetadata implements Interceptor {
             if (offset + 2 > size) throw new IllegalStateException("out of the block");
             b[at] = (byte) (little ? value : value >> 8);
             b[at + 1] = (byte) (little ? value >> 8 : value);
+        }
+
+        private void put32(long offset, int value) {
+            put16(offset, little ? value : value >>> 16);
+            put16(offset + 2, little ? value >>> 16 : value);
         }
     }
 }

@@ -484,7 +484,7 @@ public final class L10nTranslations {
         keys[309] = "Installed patches and switches";
         keys[310] = "Interface";
         keys[311] = "It supports Tumblr %1$s.";
-        keys[312] = "JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.";
+        keys[312] = "JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.";
         keys[313] = "Jump to a section";
         keys[314] = "Keep Blaze posts";
         keys[315] = "Keep reblogs in communities";
@@ -1529,8 +1529,8 @@ public final class L10nTranslations {
                 + "Oberfl\u00e4che\037"
                 // It supports Tumblr %1$s.
                 + "Es unterst\u00fctzt Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "JPEG-Fotos, die du postest, werden ohne Aufnahmeort, Seriennummern der Kamera und Herstellernotizen hochgeladen. Die Drehung bleibt erhalten, und die Datei auf deinem Handy bleibt, wie sie ist.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "JPEG-Fotos, die du postest, werden ohne Aufnahmeort, eingetragene Namen und Bildtexte, Seriennummern der Kamera und die kleine Vorschau hochgeladen. Drehung und HDR bleiben erhalten, und die Datei auf deinem Handy bleibt, wie sie ist. Profilbilder, Header und Bilder in Nachrichten werden wie bisher hochgeladen.\037"
                 // Jump to a section
                 + "Zu einem Abschnitt springen\037"
                 // Keep Blaze posts
@@ -2990,8 +2990,8 @@ public final class L10nTranslations {
                 + "Interfaz\037"
                 // It supports Tumblr %1$s.
                 + "Es compatible con Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "Las fotos JPEG que publicas se suben sin el lugar donde se tomaron, sin los n\u00fameros de serie de la c\u00e1mara y sin las notas del fabricante. Conservan su orientaci\u00f3n, y la copia de tu tel\u00e9fono queda como est\u00e1.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Las fotos JPEG que publicas se suben sin el lugar donde se tomaron, sin los nombres y descripciones escritos en ellas, sin los n\u00fameros de serie de la c\u00e1mara y sin la vista previa peque\u00f1a. Conservan su orientaci\u00f3n y el HDR, y la copia de tu tel\u00e9fono queda como est\u00e1. Los avatares, los encabezados y las fotos de los mensajes se suben como antes.\037"
                 // Jump to a section
                 + "Ir a una secci\u00f3n\037"
                 // Keep Blaze posts
@@ -4451,8 +4451,8 @@ public final class L10nTranslations {
                 + "Interface\037"
                 // It supports Tumblr %1$s.
                 + "Il est pr\u00e9vu pour Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "Les photos JPEG que vous publiez sont envoy\u00e9es sans le lieu de prise de vue, sans les num\u00e9ros de s\u00e9rie de l'appareil et sans les notes du fabricant. Elles gardent leur orientation, et la copie sur votre t\u00e9l\u00e9phone reste telle quelle.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Les photos JPEG que vous publiez sont envoy\u00e9es sans le lieu de prise de vue, sans les noms et l\u00e9gendes qui y sont \u00e9crits, sans les num\u00e9ros de s\u00e9rie de l'appareil et sans le petit aper\u00e7u. Elles gardent leur orientation et le HDR, et la copie sur votre t\u00e9l\u00e9phone reste telle quelle. Les avatars, les en-t\u00eates et les images des messages sont envoy\u00e9s comme avant.\037"
                 // Jump to a section
                 + "Aller \u00e0 une section\037"
                 // Keep Blaze posts
@@ -5912,8 +5912,8 @@ public final class L10nTranslations {
                 + "Antarmuka\037"
                 // It supports Tumblr %1$s.
                 + "Rilis ini mendukung Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "Foto JPEG yang Anda posting diunggah tanpa lokasi pengambilannya, nomor seri kamera, atau catatan produsennya. Rotasinya tetap, dan salinan di ponsel Anda tidak berubah.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Foto JPEG yang Anda posting diunggah tanpa lokasi pengambilannya, nama dan keterangan yang tertulis di dalamnya, nomor seri kamera, atau pratinjau kecilnya. Rotasi dan HDR-nya tetap, dan salinan di ponsel Anda tidak berubah. Avatar, header, dan gambar di pesan diunggah seperti biasa.\037"
                 // Jump to a section
                 + "Lompat ke bagian\037"
                 // Keep Blaze posts
@@ -7373,8 +7373,8 @@ public final class L10nTranslations {
                 + "\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30fc\u30b9\037"
                 // It supports Tumblr %1$s.
                 + "Tumblr %1$s\u306b\u5bfe\u5fdc\u3057\u3066\u3044\u307e\u3059.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "\u6295\u7a3f\u3059\u308bJPEG\u5199\u771f\u304b\u3089\u3001\u64ae\u5f71\u5834\u6240\u3001\u30ab\u30e1\u30e9\u306e\u30b7\u30ea\u30a2\u30eb\u756a\u53f7\u3001\u30e1\u30fc\u30ab\u30fc\u30ce\u30fc\u30c8\u3092\u53d6\u308a\u9664\u3044\u3066\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9\u3057\u307e\u3059\u3002\u5411\u304d\u306f\u305d\u306e\u307e\u307e\u3067\u3001\u7aef\u672b\u5185\u306e\u5199\u771f\u306f\u5909\u308f\u308a\u307e\u305b\u3093.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "\u6295\u7a3f\u3059\u308bJPEG\u5199\u771f\u304b\u3089\u3001\u64ae\u5f71\u5834\u6240\u3001\u66f8\u304d\u8fbc\u307e\u308c\u305f\u540d\u524d\u3084\u8aac\u660e\u6587\u3001\u30ab\u30e1\u30e9\u306e\u30b7\u30ea\u30a2\u30eb\u756a\u53f7\u3001\u5c0f\u3055\u306a\u30d7\u30ec\u30d3\u30e5\u30fc\u3092\u53d6\u308a\u9664\u3044\u3066\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9\u3057\u307e\u3059\u3002\u5411\u304d\u3068HDR\u306f\u305d\u306e\u307e\u307e\u3067\u3001\u7aef\u672b\u5185\u306e\u5199\u771f\u306f\u5909\u308f\u308a\u307e\u305b\u3093\u3002\u30a2\u30a4\u30b3\u30f3\u3001\u30d8\u30c3\u30c0\u30fc\u3001\u30e1\u30c3\u30bb\u30fc\u30b8\u306e\u753b\u50cf\u306f\u3053\u308c\u307e\u3067\u3069\u304a\u308a\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9\u3055\u308c\u307e\u3059.\037"
                 // Jump to a section
                 + "\u30bb\u30af\u30b7\u30e7\u30f3\u306b\u79fb\u52d5\037"
                 // Keep Blaze posts
@@ -8834,8 +8834,8 @@ public final class L10nTranslations {
                 + "\uc778\ud130\ud398\uc774\uc2a4\037"
                 // It supports Tumblr %1$s.
                 + "\uc9c0\uc6d0\ud558\ub294 \ubc84\uc804: Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "\uc62c\ub9ac\ub294 JPEG \uc0ac\uc9c4\uc5d0\uc11c \ucd2c\uc601 \uc704\uce58, \uce74\uba54\ub77c \uc77c\ub828\ubc88\ud638, \uc81c\uc870\uc0ac \uba54\ubaa8\ub97c \ube7c\uace0 \uc5c5\ub85c\ub4dc\ud574\uc694. \uc0ac\uc9c4 \ubc29\ud5a5\uc740 \uadf8\ub300\ub85c\uc774\uace0, \ud734\ub300\uc804\ud654\uc5d0 \uc788\ub294 \uc0ac\uc9c4\uc740 \ubc14\ub00c\uc9c0 \uc54a\uc544\uc694.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "\uc62c\ub9ac\ub294 JPEG \uc0ac\uc9c4\uc5d0\uc11c \ucd2c\uc601 \uc704\uce58, \uc0ac\uc9c4\uc5d0 \uc801\ud78c \uc774\ub984\uacfc \uc124\uba85, \uce74\uba54\ub77c \uc77c\ub828\ubc88\ud638, \uc791\uc740 \ubbf8\ub9ac\ubcf4\uae30\ub97c \ube7c\uace0 \uc5c5\ub85c\ub4dc\ud574\uc694. \uc0ac\uc9c4 \ubc29\ud5a5\uacfc HDR\uc740 \uadf8\ub300\ub85c\uc774\uace0, \ud734\ub300\uc804\ud654\uc5d0 \uc788\ub294 \uc0ac\uc9c4\uc740 \ubc14\ub00c\uc9c0 \uc54a\uc544\uc694. \ud504\ub85c\ud544 \uc0ac\uc9c4, \ud5e4\ub354, \uba54\uc2dc\uc9c0 \uc0ac\uc9c4\uc740 \uc804\uacfc \uac19\uc774 \uc62c\ub77c\uac00\uc694.\037"
                 // Jump to a section
                 + "\uc139\uc158\uc73c\ub85c \uc774\ub3d9\037"
                 // Keep Blaze posts
@@ -10295,8 +10295,8 @@ public final class L10nTranslations {
                 + "Interfejs\037"
                 // It supports Tumblr %1$s.
                 + "Obs\u0142uguje Tumblra %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "Publikowane zdj\u0119cia JPEG trafiaj\u0105 na Tumblr bez miejsca wykonania, numer\u00f3w seryjnych aparatu i notatek producenta. Zachowuj\u0105 obr\u00f3t, a kopia na telefonie zostaje bez zmian.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Publikowane zdj\u0119cia JPEG trafiaj\u0105 na Tumblr bez miejsca wykonania, zapisanych w nich nazwisk i podpis\u00f3w, numer\u00f3w seryjnych aparatu i ma\u0142ego podgl\u0105du. Zachowuj\u0105 obr\u00f3t i HDR, a kopia na telefonie zostaje bez zmian. Awatary, nag\u0142\u00f3wki i zdj\u0119cia w wiadomo\u015bciach s\u0105 wysy\u0142ane tak jak dot\u0105d.\037"
                 // Jump to a section
                 + "Przejd\u017a do sekcji\037"
                 // Keep Blaze posts
@@ -11756,8 +11756,8 @@ public final class L10nTranslations {
                 + "Interface\037"
                 // It supports Tumblr %1$s.
                 + "Compat\u00edvel com o Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "As fotos JPEG que voc\u00ea posta sobem sem o local onde foram tiradas, os n\u00fameros de s\u00e9rie da c\u00e2mera e as notas do fabricante. Elas mant\u00eam a rota\u00e7\u00e3o, e a c\u00f3pia no seu celular fica como est\u00e1.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "As fotos JPEG que voc\u00ea posta sobem sem o local onde foram tiradas, os nomes e legendas escritos nelas, os n\u00fameros de s\u00e9rie da c\u00e2mera e a miniatura. Elas mant\u00eam a rota\u00e7\u00e3o e o HDR, e a c\u00f3pia no seu celular fica como est\u00e1. Avatares, cabe\u00e7alhos e fotos de mensagens sobem como antes.\037"
                 // Jump to a section
                 + "Ir para uma se\u00e7\u00e3o\037"
                 // Keep Blaze posts
@@ -13217,8 +13217,8 @@ public final class L10nTranslations {
                 + "\u0418\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441\037"
                 // It supports Tumblr %1$s.
                 + "\u041e\u043d \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "JPEG-\u0444\u043e\u0442\u043e, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u043f\u0443\u0431\u043b\u0438\u043a\u0443\u0435\u0442\u0435, \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044e\u0442\u0441\u044f \u0431\u0435\u0437 \u043c\u0435\u0441\u0442\u0430 \u0441\u044a\u0451\u043c\u043a\u0438, \u0441\u0435\u0440\u0438\u0439\u043d\u044b\u0445 \u043d\u043e\u043c\u0435\u0440\u043e\u0432 \u043a\u0430\u043c\u0435\u0440\u044b \u0438 \u0437\u0430\u043c\u0435\u0442\u043e\u043a \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f. \u041f\u043e\u0432\u043e\u0440\u043e\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f, \u0430 \u043a\u043e\u043f\u0438\u044f \u043d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435 \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u0431\u0435\u0437 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "JPEG-\u0444\u043e\u0442\u043e, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u043f\u0443\u0431\u043b\u0438\u043a\u0443\u0435\u0442\u0435, \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044e\u0442\u0441\u044f \u0431\u0435\u0437 \u043c\u0435\u0441\u0442\u0430 \u0441\u044a\u0451\u043c\u043a\u0438, \u0437\u0430\u043f\u0438\u0441\u0430\u043d\u043d\u044b\u0445 \u0432 \u043d\u0438\u0445 \u0438\u043c\u0451\u043d \u0438 \u043f\u043e\u0434\u043f\u0438\u0441\u0435\u0439, \u0441\u0435\u0440\u0438\u0439\u043d\u044b\u0445 \u043d\u043e\u043c\u0435\u0440\u043e\u0432 \u043a\u0430\u043c\u0435\u0440\u044b \u0438 \u043c\u0430\u043b\u0435\u043d\u044c\u043a\u043e\u0433\u043e \u043f\u0440\u0435\u0432\u044c\u044e. \u041f\u043e\u0432\u043e\u0440\u043e\u0442 \u0438 HDR \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044e\u0442\u0441\u044f, \u0430 \u043a\u043e\u043f\u0438\u044f \u043d\u0430 \u0442\u0435\u043b\u0435\u0444\u043e\u043d\u0435 \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u0431\u0435\u0437 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439. \u0410\u0432\u0430\u0442\u0430\u0440\u044b, \u0448\u0430\u043f\u043a\u0438 \u0438 \u043a\u0430\u0440\u0442\u0438\u043d\u043a\u0438 \u0432 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f\u0445 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044e\u0442\u0441\u044f \u043a\u0430\u043a \u0440\u0430\u043d\u044c\u0448\u0435.\037"
                 // Jump to a section
                 + "\u041f\u0435\u0440\u0435\u0439\u0442\u0438 \u043a \u0440\u0430\u0437\u0434\u0435\u043b\u0443\037"
                 // Keep Blaze posts
@@ -13754,11 +13754,11 @@ public final class L10nTranslations {
                 // Tapping a tag under a post searches that blog's posts for the tag, in the dashboard, other feeds and a post opened by itself.
                 + "\u041d\u0430\u0436\u0430\u0442\u0438\u0435 \u043d\u0430 \u0442\u0435\u0433 \u043f\u043e\u0434 \u043f\u043e\u0441\u0442\u043e\u043c \u0438\u0449\u0435\u0442 \u044d\u0442\u043e\u0442 \u0442\u0435\u0433 \u0441\u0440\u0435\u0434\u0438 \u043f\u043e\u0441\u0442\u043e\u0432 \u0442\u043e\u0433\u043e \u0436\u0435 \u0431\u043b\u043e\u0433\u0430 \u0432 \u043b\u0435\u043d\u0442\u0435, \u0432 \u0434\u0440\u0443\u0433\u0438\u0445 \u043b\u0435\u043d\u0442\u0430\u0445 \u0438 \u0432 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e \u043e\u0442\u043a\u0440\u044b\u0442\u043e\u043c \u043f\u043e\u0441\u0442\u0435.\037"
                 // Tapping the blog a post was reblogged from, in its header, opens that reblog instead of the blog's newest posts.
-                + "\u041d\u0430\u0436\u0430\u0442\u0438\u0435 \u043d\u0430 \u0431\u043b\u043e\u0433, \u0438\u0437 \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u0440\u0435\u0431\u043b\u043e\u0433\u043d\u0443\u043b\u0438 \u043f\u043e\u0441\u0442, \u0432 \u0435\u0433\u043e \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u0435 \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u044d\u0442\u043e\u0442 \u0440\u0435\u0431\u043b\u043e\u0433, \u0430 \u043d\u0435 \u043d\u043e\u0432\u044b\u0435 \u043f\u043e\u0441\u0442\u044b \u0431\u043b\u043e\u0433\u0430.\037"
+                + "\u041d\u0430\u0436\u0430\u0442\u0438\u0435 \u043d\u0430 \u0431\u043b\u043e\u0433, \u0438\u0437 \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u0440\u0435\u0431\u043b\u043e\u0433\u043d\u0443\u043b\u0438 \u043f\u043e\u0441\u0442, \u0432 \u0435\u0433\u043e \u0437\u0430\u0433\u043e\u043b\u043e\u0432\u043a\u0435 \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u044d\u0442\u043e\u0442 \u0440\u0435\u0431\u043b\u043e\u0433, \u0430 \u043d\u0435 \u043d\u043e\u0432\u044b\u0435 \u043f\u043e\u0441\u0442\u044b \u0431\u043b\u043e\u0433\u0430.\037",
                 // Tells Android this is the original Tumblr, so Google sign-in can work with Morphe MicroG or the XSpoofSignatures module. Stock Google Play services ignores it. This was set when you patched. Patch again without it to take it out.
-                + "\u0421\u043e\u043e\u0431\u0449\u0430\u0435\u0442 Android, \u0447\u0442\u043e \u044d\u0442\u043e \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 Tumblr, \u0447\u0442\u043e\u0431\u044b \u0432\u0445\u043e\u0434 \u0447\u0435\u0440\u0435\u0437 Google \u043c\u043e\u0433 \u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c \u0441 Morphe MicroG \u0438\u043b\u0438 \u043c\u043e\u0434\u0443\u043b\u0435\u043c XSpoofSignatures. \u041e\u0431\u044b\u0447\u043d\u044b\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u044b Google Play \u044d\u0442\u043e \u0438\u0433\u043d\u043e\u0440\u0438\u0440\u0443\u044e\u0442. \u042d\u0442\u043e \u0437\u0430\u0434\u0430\u043d\u043e \u043f\u0440\u0438 \u043f\u0430\u0442\u0447\u0438\u043d\u0433\u0435. \u0427\u0442\u043e\u0431\u044b \u0443\u0431\u0440\u0430\u0442\u044c \u044d\u0442\u043e, \u043f\u0440\u043e\u043f\u0430\u0442\u0447\u0438\u0442\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0437\u0430\u043d\u043e\u0432\u043e \u0431\u0435\u0437 \u044d\u0442\u043e\u0433\u043e \u043f\u0430\u0442\u0447\u0430.\037",
+                "\u0421\u043e\u043e\u0431\u0449\u0430\u0435\u0442 Android, \u0447\u0442\u043e \u044d\u0442\u043e \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b\u044c\u043d\u044b\u0439 Tumblr, \u0447\u0442\u043e\u0431\u044b \u0432\u0445\u043e\u0434 \u0447\u0435\u0440\u0435\u0437 Google \u043c\u043e\u0433 \u0440\u0430\u0431\u043e\u0442\u0430\u0442\u044c \u0441 Morphe MicroG \u0438\u043b\u0438 \u043c\u043e\u0434\u0443\u043b\u0435\u043c XSpoofSignatures. \u041e\u0431\u044b\u0447\u043d\u044b\u0435 \u0441\u0435\u0440\u0432\u0438\u0441\u044b Google Play \u044d\u0442\u043e \u0438\u0433\u043d\u043e\u0440\u0438\u0440\u0443\u044e\u0442. \u042d\u0442\u043e \u0437\u0430\u0434\u0430\u043d\u043e \u043f\u0440\u0438 \u043f\u0430\u0442\u0447\u0438\u043d\u0433\u0435. \u0427\u0442\u043e\u0431\u044b \u0443\u0431\u0440\u0430\u0442\u044c \u044d\u0442\u043e, \u043f\u0440\u043e\u043f\u0430\u0442\u0447\u0438\u0442\u0435 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0437\u0430\u043d\u043e\u0432\u043e \u0431\u0435\u0437 \u044d\u0442\u043e\u0433\u043e \u043f\u0430\u0442\u0447\u0430.\037"
                 // Text posts only from blogs you follow
-                "\u0422\u0435\u043a\u0441\u0442\u043e\u0432\u044b\u0435 \u043f\u043e\u0441\u0442\u044b \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0442 \u0431\u043b\u043e\u0433\u043e\u0432, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u0447\u0438\u0442\u0430\u0435\u0442\u0435\037"
+                + "\u0422\u0435\u043a\u0441\u0442\u043e\u0432\u044b\u0435 \u043f\u043e\u0441\u0442\u044b \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0442 \u0431\u043b\u043e\u0433\u043e\u0432, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0432\u044b \u0447\u0438\u0442\u0430\u0435\u0442\u0435\037"
                 // Text size
                 + "\u0420\u0430\u0437\u043c\u0435\u0440 \u0442\u0435\u043a\u0441\u0442\u0430\037"
                 // Text size percentage
@@ -14678,8 +14678,8 @@ public final class L10nTranslations {
                 + "Aray\u00fcz\037"
                 // It supports Tumblr %1$s.
                 + "Tumblr %1$s s\u00fcr\u00fcmlerini destekler.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "Payla\u015ft\u0131\u011f\u0131n JPEG foto\u011fraflar, \u00e7ekildikleri yer, kameran\u0131n seri numaralar\u0131 ve \u00fcretici notlar\u0131 olmadan y\u00fcklenir. D\u00f6nd\u00fcrmeleri korunur, telefonundaki kopya da oldu\u011fu gibi kal\u0131r.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "Payla\u015ft\u0131\u011f\u0131n JPEG foto\u011fraflar, \u00e7ekildikleri yer, i\u00e7lerine yaz\u0131lm\u0131\u015f adlar ve a\u00e7\u0131klamalar, kameran\u0131n seri numaralar\u0131 ve k\u00fc\u00e7\u00fck \u00f6nizleme olmadan y\u00fcklenir. D\u00f6nd\u00fcrmeleri ve HDR'leri korunur, telefonundaki kopya da oldu\u011fu gibi kal\u0131r. Avatarlar, ba\u015fl\u0131k resimleri ve mesajlardaki resimler eskisi gibi y\u00fcklenir.\037"
                 // Jump to a section
                 + "Bir b\u00f6l\u00fcme git\037"
                 // Keep Blaze posts
@@ -16139,8 +16139,8 @@ public final class L10nTranslations {
                 + "\u754c\u9762\037"
                 // It supports Tumblr %1$s.
                 + "\u5b83\u652f\u6301 Tumblr %1$s.\037"
-                // JPEG photos you post go up without where they were taken, the camera's serial numbers or its maker notes. They keep their rotation, and the copy on your phone stays as it is.
-                + "\u4f60\u53d1\u5e03\u7684 JPEG \u7167\u7247\u4e0a\u4f20\u65f6\u4e0d\u5e26\u62cd\u6444\u5730\u70b9\u3001\u76f8\u673a\u5e8f\u5217\u53f7\u548c\u5382\u5546\u5907\u6ce8\u3002\u7167\u7247\u65b9\u5411\u4fdd\u6301\u4e0d\u53d8\uff0c\u624b\u673a\u91cc\u7684\u539f\u56fe\u4e5f\u4e0d\u4f1a\u6539\u52a8.\037"
+                // JPEG photos you post go up without where they were taken, the names and captions written into them, the camera's serial numbers or the small preview. They keep their rotation and HDR, and the copy on your phone stays as it is. Avatars, headers and message pictures go up as before.
+                + "\u4f60\u53d1\u5e03\u7684 JPEG \u7167\u7247\u4e0a\u4f20\u65f6\u4e0d\u5e26\u62cd\u6444\u5730\u70b9\u3001\u5199\u5728\u7167\u7247\u91cc\u7684\u59d3\u540d\u548c\u8bf4\u660e\u3001\u76f8\u673a\u5e8f\u5217\u53f7\u548c\u5c0f\u9884\u89c8\u56fe\u3002\u7167\u7247\u65b9\u5411\u548c HDR \u4fdd\u6301\u4e0d\u53d8\uff0c\u624b\u673a\u91cc\u7684\u539f\u56fe\u4e5f\u4e0d\u4f1a\u6539\u52a8\u3002\u5934\u50cf\u3001\u9875\u5934\u56fe\u548c\u79c1\u4fe1\u56fe\u7247\u7167\u65e7\u4e0a\u4f20.\037"
                 // Jump to a section
                 + "\u8df3\u8f6c\u5230\u6307\u5b9a\u90e8\u5206\037"
                 // Keep Blaze posts

@@ -1127,8 +1127,9 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                         + "Tumblr adds to them. They still open the same post."), SettingsIcons.LINKS);
             patchToggle(privacy, context, build, PatchFamily.STRIP_PHOTO_LOCATION, Settings.STRIP_PHOTO_LOCATION,
                     L10n.t("Strip photo location"), L10n.t("JPEG photos you post go up without where they were "
-                        + "taken, the camera's serial numbers or its maker notes. They keep their rotation, and the "
-                        + "copy on your phone stays as it is."), SettingsIcons.BLOCK);
+                        + "taken, the names and captions written into them, the camera's serial numbers or the small "
+                        + "preview. They keep their rotation and HDR, and the copy on your phone stays as it is. "
+                        + "Avatars, headers and message pictures go up as before."), SettingsIcons.BLOCK);
             if (build.contains(PatchFamily.REMOVE_AD_TRACKING_PERMISSIONS)) {
                 privacy.addPreference(info(context, L10n.t("Remove ad tracking permissions"),
                         L10n.t("Tumblr can no longer use Google's ad ID permission or Android's ad services. "

@@ -22,14 +22,21 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.EnumSet;
+import java.util.Locale;
+
+import javax.xml.parsers.DocumentBuilderFactory;
 
 import app.hushtumblr.extension.shared.SettingsContextRule;
 import app.hushtumblr.extension.shared.settings.HushTumblrPause;
@@ -85,6 +92,90 @@ public class PhotoMetadataTest {
 
         byte[] png = {(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10, 0, 0, 0, 0};
         assertSame("a PNG isn't a JPEG to strip", png, PhotoMetadata.strip(png));
+    }
+
+    /** Every place a photo keeps a city, a name, a caption or its small preview as text, beside the values HDR needs. */
+    @Test public void blanksWordsNamesAndThePreviewButKeepsWhatHdrReads() throws Exception {
+        String[] told = {"Ada Artist", "Cy Copyright", "Di Description", "Uma Comment", "UNIQUE-ID-77", "PREVIEW-JPEG-BYTES",
+                "Iptcville", "Iptc Quarter", "Iptcland", "Ivy Byline", "Xmpville", "Xmp Creator", "Xmp Quarter", "12,34.5N",
+                "Tagged Person", "Extended Creator", "left by the camera app"};
+        String depth = "QUGPSSerialNumberQUFB";
+        String container = "<Container:Directory><rdf:Seq><rdf:li rdf:parseType=\"Resource\"><Container:Item Item:Semantic=\"GainMap\""
+                + " Item:Mime=\"image/jpeg\" Item:Length=\"4242\"/></rdf:li></rdf:Seq></Container:Directory>";
+        String extended = "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">"
+                + "<rdf:Description xmlns:GDepth=\"http://ns.google.com/photos/1.0/depthmap/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\""
+                + " GDepth:Data=\"" + depth + "\"><dc:creator><rdf:Seq><rdf:li>Extended Creator</rdf:li></rdf:Seq></dc:creator>"
+                + "</rdf:Description></rdf:RDF></x:xmpmeta>";
+        String main = "<?xpacket begin=\"\uFEFF\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?><x:xmpmeta xmlns:x=\"adobe:ns:meta/\">"
+                + "<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"><rdf:Description rdf:about=\"\""
+                + " xmlns:photoshop=\"http://ns.adobe.com/photoshop/1.0/\" xmlns:hdrgm=\"http://ns.adobe.com/hdr-gain-map/1.0/\""
+                + " xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:exif=\"http://ns.adobe.com/exif/1.0/\""
+                + " xmlns:Iptc4xmpExt=\"http://iptc.org/std/Iptc4xmpExt/2008-02-29/\" xmlns:xmpNote=\"http://ns.adobe.com/xmp/note/\""
+                + " xmlns:mwg-rs=\"http://www.metadataworkinggroup.com/schemas/regions/\""
+                + " xmlns:Container=\"http://ns.google.com/photos/1.0/container/\" xmlns:Item=\"http://ns.google.com/photos/1.0/container/item/\""
+                + " photoshop:City=\"Xmpville\" exif:GPSLatitude='12,34.5N' hdrgm:Version=\"1.0\" xmpNote:HasExtendedXMP=\"" + md5(extended) + "\">"
+                + "<dc:creator><rdf:Seq><rdf:li>Xmp Creator</rdf:li></rdf:Seq></dc:creator>"
+                + "<Iptc4xmpExt:LocationShown><rdf:Bag><rdf:li Iptc4xmpExt:Sublocation=\"Xmp Quarter\"/></rdf:Bag></Iptc4xmpExt:LocationShown>"
+                + "<mwg-rs:Name>Tagged Person</mwg-rs:Name><hdrgm:GainMapMax>2.3</hdrgm:GainMapMax>" + container
+                + "</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end=\"w\"?>";
+        byte[] long1 = extended.getBytes(StandardCharsets.UTF_8);
+        int cut = extended.indexOf("Extended") + 4; // The name runs over two segments.
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.write(new byte[]{(byte) 0xFF, (byte) 0xD8});
+        segment(out, 0xE1, "Exif\0\0".getBytes(StandardCharsets.US_ASCII), wordyTiff());
+        segment(out, 0xE1, "http://ns.adobe.com/xap/1.0/\0".getBytes(StandardCharsets.US_ASCII), main.getBytes(StandardCharsets.UTF_8));
+        for (int[] piece : new int[][]{{0, cut}, {cut, long1.length}}) {
+            segment(out, 0xE1, "http://ns.adobe.com/xmp/extension/\0".getBytes(StandardCharsets.US_ASCII), md5(extended).getBytes(StandardCharsets.US_ASCII),
+                    ByteBuffer.allocate(8).putInt(long1.length).putInt(piece[0]).array(), Arrays.copyOfRange(long1, piece[0], piece[1]));
+        }
+        segment(out, 0xED, "Photoshop 3.0\0" .getBytes(StandardCharsets.US_ASCII), iptc("Iptcville", 90, "Iptc Quarter", 92, "Iptcland", 101, "Ivy Byline", 80));
+        segment(out, 0xFE, "left by the camera app".getBytes(StandardCharsets.US_ASCII));
+        out.write(new byte[]{(byte) 0xFF, (byte) 0xDA, 0, 2});
+        out.write(SCAN);
+        byte[] photo = out.toByteArray();
+        for (String each : told) assertTrue("the fixture has no " + each, contains(photo, each.equals("Extended Creator") ? "Creator" : each));
+        assertTrue("the fixture's preview isn't readable", new ExifInterface(new ByteArrayInputStream(photo)).hasThumbnail());
+
+        byte[] stripped = PhotoMetadata.strip(photo);
+
+        assertEquals("the photo changed length", photo.length, stripped.length);
+        for (String each : told) assertFalse(each + " is still in the bytes", contains(stripped, each));
+        assertTrue("the picture itself changed", contains(stripped, new String(SCAN, StandardCharsets.US_ASCII)));
+        ExifInterface after = new ExifInterface(new ByteArrayInputStream(stripped));
+        assertFalse(after.hasThumbnail());
+        assertEquals(ExifInterface.ORIENTATION_ROTATE_90,
+                after.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_UNDEFINED));
+
+        String text = new String(stripped, StandardCharsets.UTF_8);
+        Document packet = parse(text.substring(text.indexOf("<x:xmpmeta"), text.indexOf("</x:xmpmeta>") + 12));
+        Element described = (Element) packet.getElementsByTagNameNS("*", "Description").item(0);
+        assertEquals("1.0", described.getAttribute("hdrgm:Version"));
+        assertEquals("", described.getAttribute("photoshop:City").trim());
+        assertEquals("2.3", packet.getElementsByTagNameNS("*", "GainMapMax").item(0).getTextContent());
+        assertTrue("the gain map's entry changed", text.contains(container));
+        // The long packet's two pieces still add up to the MD5 both packets name.
+        String header = "http://ns.adobe.com/xmp/extension/\0";
+        String raw = new String(stripped, StandardCharsets.ISO_8859_1);
+        int first = raw.indexOf(header) + header.length(), second = raw.indexOf(header, first) + header.length();
+        String joined = raw.substring(first + 40, first + 40 + cut) + raw.substring(second + 40, second + 40 + long1.length - cut);
+        parse(joined);
+        assertTrue("the depth map's data changed", joined.contains(depth));
+        assertEquals(md5(joined), raw.substring(first, first + 32));
+        assertEquals(md5(joined), raw.substring(second, second + 32));
+        assertEquals(md5(joined), described.getAttribute("xmpNote:HasExtendedXMP"));
+    }
+
+    /** A packet that doesn't parse can't be trusted to name everything in it, so it goes blank. */
+    @Test public void blanksAPacketItCantRead() throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.write(new byte[]{(byte) 0xFF, (byte) 0xD8});
+        segment(out, 0xE1, "http://ns.adobe.com/xap/1.0/\0".getBytes(StandardCharsets.US_ASCII),
+                "<x:xmpmeta><a b=\"c\">Somewhere Specific<".getBytes(StandardCharsets.US_ASCII));
+        out.write(new byte[]{(byte) 0xFF, (byte) 0xDA, 0, 2});
+        out.write(SCAN);
+        byte[] stripped = PhotoMetadata.strip(out.toByteArray());
+        assertFalse(contains(stripped, "Somewhere Specific"));
+        assertTrue(contains(stripped, "http://ns.adobe.com/xap/1.0/") && contains(stripped, new String(SCAN, StandardCharsets.US_ASCII)));
     }
 
     @Test public void startsOffAndFollowsTheSwitchPauseAndAMissingHook() {
@@ -157,6 +248,74 @@ public class PhotoMetadataTest {
         out.write(0xFF);
         out.write(0xD9);
         return out.toByteArray();
+    }
+
+    /** A little-endian EXIF block with rotation 6, five tags of words and a preview in a directory of its own. */
+    private static byte[] wordyTiff() {
+        String[] words = {"Di Description\0", "Ada Artist\0", "Cy Copyright\0"};
+        int[] tags = {0x010E, 0x013B, 0x8298};
+        ByteBuffer tiff = ByteBuffer.allocate(400).order(ByteOrder.LITTLE_ENDIAN);
+        tiff.put(new byte[]{'I', 'I', 42, 0}).putInt(8);
+        // IFD0 at 8: five entries, then the link to the preview's directory at 300. Its words start at 100.
+        tiff.putShort((short) 5);
+        int at = 100;
+        entry(tiff, tags[0], 2, words[0].length(), at);
+        tiff.putShort((short) 0x0112).putShort((short) 3).putInt(1).putShort((short) 6).putShort((short) 0);
+        entry(tiff, tags[1], 2, words[1].length(), at + 20);
+        entry(tiff, tags[2], 2, words[2].length(), at + 40);
+        entry(tiff, 0x8769, 4, 1, 200);
+        tiff.putInt(300);
+        for (int k = 0; k < words.length; k++) ((ByteBuffer) tiff.position(at + 20 * k)).put(words[k].getBytes(StandardCharsets.US_ASCII));
+        tiff.position(200);
+        tiff.putShort((short) 2);
+        entry(tiff, 0x9286, 7, 19, 240);
+        entry(tiff, 0xA420, 2, 13, 264);
+        tiff.putInt(0);
+        ((ByteBuffer) tiff.position(240)).put("ASCII\0\0\0Uma Comment".getBytes(StandardCharsets.US_ASCII));
+        ((ByteBuffer) tiff.position(264)).put("UNIQUE-ID-77\0".getBytes(StandardCharsets.US_ASCII));
+        byte[] preview = "\u00FF\u00D8PREVIEW-JPEG-BYTES\u00FF\u00D9".getBytes(StandardCharsets.ISO_8859_1);
+        tiff.position(300);
+        tiff.putShort((short) 3);
+        tiff.putShort((short) 0x0103).putShort((short) 3).putInt(1).putShort((short) 6).putShort((short) 0);
+        entry(tiff, 0x0201, 4, 1, 350);
+        entry(tiff, 0x0202, 4, 1, preview.length);
+        tiff.putInt(0);
+        ((ByteBuffer) tiff.position(350)).put(preview);
+        return tiff.array();
+    }
+
+    /** A Photoshop IPTC resource holding each text under its dataset number. */
+    private static byte[] iptc(Object... textAndNumber) throws IOException {
+        ByteArrayOutputStream sets = new ByteArrayOutputStream();
+        for (int k = 0; k < textAndNumber.length; k += 2) {
+            byte[] text = ((String) textAndNumber[k]).getBytes(StandardCharsets.US_ASCII);
+            sets.write(new byte[]{0x1C, 2, ((Integer) textAndNumber[k + 1]).byteValue(), 0, (byte) text.length});
+            sets.write(text);
+        }
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.write("8BIM\u0004\u0004\0\0".getBytes(StandardCharsets.ISO_8859_1));
+        out.write(ByteBuffer.allocate(4).putInt(sets.size()).array());
+        out.write(sets.toByteArray());
+        return out.toByteArray();
+    }
+
+    private static void segment(ByteArrayOutputStream out, int marker, byte[]... parts) throws IOException {
+        int length = 2;
+        for (byte[] part : parts) length += part.length;
+        out.write(new byte[]{(byte) 0xFF, (byte) marker, (byte) (length >> 8), (byte) length});
+        for (byte[] part : parts) out.write(part);
+    }
+
+    private static String md5(String text) throws Exception {
+        StringBuilder hex = new StringBuilder();
+        for (byte each : MessageDigest.getInstance("MD5").digest(text.getBytes(StandardCharsets.UTF_8))) hex.append(String.format(Locale.ROOT, "%02X", each & 0xFF));
+        return hex.toString();
+    }
+
+    private static Document parse(String xml) throws Exception {
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        factory.setNamespaceAware(true);
+        return factory.newDocumentBuilder().parse(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
     }
 
     private static void entry(ByteBuffer tiff, int tag, int type, int count, int offset) {
