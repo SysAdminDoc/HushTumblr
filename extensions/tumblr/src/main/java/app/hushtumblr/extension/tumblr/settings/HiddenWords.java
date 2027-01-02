@@ -69,7 +69,7 @@ public final class HiddenWords {
             // One that was on the list before keeps its line, and only ends again.
             if (listed(added.before, added.phrase)) {
                 Long end = WordEnds.parse(added.endsBefore).get(PostRules.parseWords(added.phrase).get(0));
-                return end == null || save(now, WordEnds.with(ends, added.phrase, end));
+                return end == null || save(now, WordEnds.kept(WordEnds.with(ends, added.phrase, end), now));
             }
             String left = without(now, added.phrase);
             return save(left, WordEnds.kept(ends, left));

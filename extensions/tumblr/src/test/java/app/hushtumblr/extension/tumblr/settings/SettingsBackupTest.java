@@ -530,6 +530,27 @@ public class SettingsBackupTest {
         assertEquals("", TextSettings.HIDDEN_WORD_ENDS.persistedValue());
     }
 
+    /** Words that come with dates nobody can read never end. The phone's own dates for the same words go. */
+    @Test
+    public void damagedWordEndDatesAreLeftOutAndTheWordsKeepHiding() throws Exception {
+        assertTrue(SettingsBackup.saveWords("cat\nbird", "1800000000000 cat"));
+        JSONObject file = new JSONObject(SettingsBackup.create());
+        file.getJSONObject("text").put(TextSettings.HIDDEN_WORD_ENDS.key, "soon cat");
+        assertTrue(SettingsBackup.saveWords("cat\ndog", "1000 cat"));
+
+        SettingsBackup.Snapshot snapshot = SettingsBackup.parse(file.toString());
+        assertEquals(Collections.singletonList(TextSettings.HIDDEN_WORD_ENDS), snapshot.skipped);
+        SettingsBackup.apply(snapshot);
+        assertEquals("cat\nbird", TextSettings.HIDDEN_WORDS.persistedValue());
+        assertEquals("", TextSettings.HIDDEN_WORD_ENDS.persistedValue());
+
+        // Without the words they belong to, dates have nothing to say about the words here.
+        file.getJSONObject("text").put(TextSettings.HIDDEN_WORD_ENDS.key, "1000 cat").remove(TextSettings.HIDDEN_WORDS.key);
+        SettingsBackup.Snapshot alone = SettingsBackup.parse(file.toString());
+        assertEquals(Collections.singletonList(TextSettings.HIDDEN_WORD_ENDS), alone.skipped);
+        assertFalse(alone.texts.containsKey(TextSettings.HIDDEN_WORD_ENDS));
+    }
+
     /** A version 1 file still restores its switches, and the text settings stay as they are. */
     @Test
     public void aVersionOneFileRestoresItsSwitchesAndLeavesTheTextAlone() throws Exception {

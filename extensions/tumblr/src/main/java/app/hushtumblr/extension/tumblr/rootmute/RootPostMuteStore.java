@@ -5,6 +5,8 @@
  */
 package app.hushtumblr.extension.tumblr.rootmute;
 
+import androidx.annotation.Nullable;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -25,7 +27,9 @@ import app.hushtumblr.extension.tumblr.settings.HideUntil;
 final class RootPostMuteStore {
     static final int MAX_ROOTS = 500;
     static final int MAX_ACCOUNTS = 8;
-    static final int MAX_BYTES = 512 * 1024;
+    static final int MAX_BYTES = 256 * 1024;
+    /** Room for a date on every entry of every account. */
+    static final int MAX_ENDS_BYTES = 512 * 1024;
     static final String BACKUP_FORMAT = "hushtumblr-muted-posts";
     /** A file with no end dates stays at the first schema, which every HushTumblr with mutes reads. */
     static final int BACKUP_SCHEMA = 1, DATED_BACKUP_SCHEMA = 2;
@@ -95,58 +99,71 @@ final class RootPostMuteStore {
         return new RootPostMuteStore(next, nextEnds);
     }
 
-    /** One date for each of [entries] in order, 0 for an entry with none. */
-    private static JSONArray dates(Set<String> entries, Map<String, Long> ends) {
-        JSONArray dates = new JSONArray();
-        for (String entry : entries) {
-            Long end = ends.get(entry);
-            dates.put(end == null ? 0L : end.longValue());
-        }
+    private static JSONObject dates(Map<String, Long> ends) throws JSONException {
+        JSONObject dates = new JSONObject();
+        for (Map.Entry<String, Long> end : ends.entrySet()) dates.put(end.getKey(), end.getValue().longValue());
         return dates;
     }
 
-    /** Reads what {@link #dates} wrote back onto [entries]. */
-    private static Map<String, Long> dated(Set<String> entries, JSONArray dates) throws JSONException {
-        if (dates.length() != entries.size()) throw invalid();
+    /** The dates in [dates] for [entries]. One that can't be read is left out, so its entry keeps hiding. */
+    private static Map<String, Long> dated(Set<String> entries, @Nullable JSONObject dates) {
         LinkedHashMap<String, Long> ends = new LinkedHashMap<>();
-        int i = 0;
-        for (String entry : entries) {
-            Object date = dates.get(i++);
-            if (!(date instanceof Integer) && !(date instanceof Long)) throw invalid();
-            long end = ((Number) date).longValue();
-            if (end == HideUntil.FOREVER) continue;
-            if (!HideUntil.valid(end)) throw invalid();
-            ends.put(entry, end);
+        if (dates != null) for (String entry : entries) {
+            Object date = dates.opt(entry);
+            if ((date instanceof Integer || date instanceof Long) && HideUntil.valid(((Number) date).longValue())) {
+                ends.put(entry, ((Number) date).longValue());
+            }
         }
         return Collections.unmodifiableMap(ends);
     }
 
+    boolean sameEnds(RootPostMuteStore other) { return ends.equals(other.ends); }
+
+    /** Every end date, by account and entry, as a document of its own. */
+    String encodeEnds() throws JSONException {
+        JSONObject document = new JSONObject();
+        for (Map.Entry<String, Map<String, Long>> account : ends.entrySet()) document.put(account.getKey(), dates(account.getValue()));
+        return document.toString();
+    }
+
+    /** These lists with the dates {@link #encodeEnds} wrote. Nothing in [text] can cost an entry. */
+    RootPostMuteStore withEnds(@Nullable String text) {
+        if (text == null) return this;
+        Map<String, Map<String, Long>> read = new LinkedHashMap<>();
+        try {
+            JSONObject document = new JSONObject(text);
+            for (Map.Entry<String, Set<String>> account : accounts.entrySet()) {
+                Map<String, Long> dated = dated(account.getValue(), document.optJSONObject(account.getKey()));
+                if (!dated.isEmpty()) read.put(account.getKey(), dated);
+            }
+        } catch (JSONException damaged) { return this; }
+        return new RootPostMuteStore(accounts, read);
+    }
+
+    /**
+     * The lists without their end dates, which {@link #encodeEnds} writes. A HushTumblr from before
+     * end dates refuses a whole document with anything more in it, and then nothing is muted.
+     */
     String encode() throws JSONException {
         JSONArray entries = new JSONArray();
         for (Map.Entry<String, Set<String>> account : accounts.entrySet()) {
             JSONArray roots = new JSONArray();
             for (String root : account.getValue()) roots.put(root);
-            JSONObject entry = new JSONObject().put("account", account.getKey()).put("roots", roots);
-            Map<String, Long> dated = ends(account.getKey());
-            entries.put(dated.isEmpty() ? entry : entry.put("ends", dates(account.getValue(), dated)));
+            entries.put(new JSONObject().put("account", account.getKey()).put("roots", roots));
         }
-        // Without an end date this is the document every earlier HushTumblr reads.
-        return new JSONObject().put("version", ends.isEmpty() ? 1 : 2).put("accounts", entries).toString();
+        return new JSONObject().put("version", 1).put("accounts", entries).toString();
     }
 
     static RootPostMuteStore decode(String text) throws JSONException {
         JSONObject document = new JSONObject(text);
-        int version = document.getInt("version");
-        if (document.length() != 2 || version != 1 && version != 2) throw invalid();
+        if (document.length() != 2 || document.getInt("version") != 1) throw invalid();
         JSONArray entries = document.getJSONArray("accounts");
         if (entries.length() > MAX_ACCOUNTS) throw invalid();
         LinkedHashMap<String, Set<String>> accounts = new LinkedHashMap<>();
-        Map<String, Map<String, Long>> ends = new LinkedHashMap<>();
         for (int i = 0; i < entries.length(); i++) {
             JSONObject entry = entries.getJSONObject(i);
             Object key = entry.get("account");
-            boolean dated = version == 2 && entry.has("ends");
-            if (entry.length() != (dated ? 3 : 2) || !(key instanceof String) || !validAccount((String) key) || accounts.containsKey(key)) throw invalid();
+            if (entry.length() != 2 || !(key instanceof String) || !validAccount((String) key) || accounts.containsKey(key)) throw invalid();
             JSONArray ids = entry.getJSONArray("roots");
             if (ids.length() > MAX_ROOTS) throw invalid();
             LinkedHashSet<String> roots = new LinkedHashSet<>();
@@ -155,11 +172,8 @@ final class RootPostMuteStore {
                 if (!(id instanceof String) || !validEntry((String) id) || !roots.add((String) id)) throw invalid();
             }
             accounts.put((String) key, Collections.unmodifiableSet(roots));
-            if (!dated) continue;
-            Map<String, Long> read = dated(roots, entry.getJSONArray("ends"));
-            if (!read.isEmpty()) ends.put((String) key, read);
         }
-        return new RootPostMuteStore(accounts, ends);
+        return new RootPostMuteStore(accounts, Collections.emptyMap());
     }
 
     /**
@@ -176,7 +190,7 @@ final class RootPostMuteStore {
                 .put("format", BACKUP_FORMAT)
                 .put("schema", ends.isEmpty() ? BACKUP_SCHEMA : DATED_BACKUP_SCHEMA)
                 .put("entries", array);
-        if (!ends.isEmpty()) document.put("ends", dates(entries, ends));
+        if (!ends.isEmpty()) document.put("ends", dates(ends));
         String json = document.toString();
         if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BACKUP_BYTES) throw invalid();
         return json;
@@ -186,7 +200,8 @@ final class RootPostMuteStore {
      * Validates an account-scoped JSON backup before anything touches storage: size envelope, strict
      * bounded JSON syntax (no duplicate keys, trailing data, or deep nesting), exact format and
      * schema version, bounded entry count, valid root IDs / blog rules, and no duplicates. Answers
-     * each entry with its end date, {@link HideUntil#FOREVER} for one without.
+     * each entry with its end date, {@link HideUntil#FOREVER} for one without or whose date can't
+     * be read.
      */
     static Map<String, Long> decodeAccountBackup(String text) throws JSONException {
         if (text == null || text.trim().isEmpty()) throw invalid();
@@ -201,10 +216,9 @@ final class RootPostMuteStore {
         Object format = document.opt("format");
         Object schema = document.opt("schema");
         Object rawEntries = document.opt("entries");
-        Object dates = document.opt("ends");
         boolean dated = schema instanceof Integer && (Integer) schema == DATED_BACKUP_SCHEMA;
         if (!BACKUP_FORMAT.equals(format) || !(schema instanceof Integer) || (Integer) schema != BACKUP_SCHEMA && !dated
-                || !(rawEntries instanceof JSONArray) || document.length() != (dated ? 4 : 3) || dated && !(dates instanceof JSONArray)) {
+                || !(rawEntries instanceof JSONArray) || document.length() != (dated ? 4 : 3) || dated && !document.has("ends")) {
             throw invalid();
         }
         JSONArray array = (JSONArray) rawEntries;
@@ -216,7 +230,7 @@ final class RootPostMuteStore {
                 throw invalid();
             }
         }
-        Map<String, Long> ends = dated ? dated(entries, (JSONArray) dates) : Collections.emptyMap();
+        Map<String, Long> ends = dated(entries, dated ? document.optJSONObject("ends") : null);
         LinkedHashMap<String, Long> found = new LinkedHashMap<>();
         for (String entry : entries) found.put(entry, ends.getOrDefault(entry, HideUntil.FOREVER));
         return Collections.unmodifiableMap(found);

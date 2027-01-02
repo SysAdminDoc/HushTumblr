@@ -59,12 +59,12 @@ public final class WordEnds {
         return ends.size() == (lines.isEmpty() ? 0 : lines.split("\n").length) ? write(ends) : null;
     }
 
-    /** [saved] with [word] ending at [end], or never for {@link HideUntil#FOREVER}. */
+    /** [saved] with [word] ending at [end], or never when that's no date, {@link HideUntil#FOREVER} included. */
     static String with(String saved, String word, long end) {
         Map<String, Long> ends = new LinkedHashMap<>(parse(saved));
         for (String entry : PostRules.parseWords(word)) {
-            if (end == HideUntil.FOREVER) ends.remove(entry);
-            else ends.put(entry, end);
+            if (HideUntil.valid(end)) ends.put(entry, end);
+            else ends.remove(entry);
         }
         return write(ends);
     }

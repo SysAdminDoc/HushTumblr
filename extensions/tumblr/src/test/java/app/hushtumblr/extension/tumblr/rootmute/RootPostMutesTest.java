@@ -728,6 +728,29 @@ public class RootPostMutesTest {
         assertNotNull(muting);
     }
 
+    /** The list stays the file a HushTumblr from before end dates reads, and no damage to the dates unmutes anything. */
+    @Test public void endDatesHaveTheirOwnFileAndADamagedOneLeavesEveryMute() throws Exception {
+        File dates = new File(file.getParentFile(), "hushtumblr-root-mute-ends.json");
+        account("account-a"); mute("11"); mute("22");
+        assertFalse("nobody set a date", dates.exists());
+        String list = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+        for (String root : new String[]{"11", "22"}) {
+            AtomicReference<RootPostMutes.Undo> dated = new AtomicReference<>();
+            RootPostMutes.setEnd(RootPostMutes.capture(), root, 1_900_000_000_000L, null, dated::set);
+            assertTrue(dated.get().confirmed);
+        }
+        assertEquals("the list changed shape", list, new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+
+        String saved = new String(Files.readAllBytes(dates.toPath()), StandardCharsets.UTF_8);
+        for (String damaged : new String[]{saved.replaceFirst("1900000000000", "-1"), "{broken", ""}) {
+            Files.write(dates.toPath(), damaged.getBytes(StandardCharsets.UTF_8));
+            RootPostMutes.resetForTests(); account("account-a");
+            assertEquals(damaged, java.util.Set.of("11", "22"), RootPostMutes.capture().roots);
+            assertEquals(damaged, damaged.startsWith("{\"") ? 1 : 0, RootPostMutes.capture().ends.size());
+            assertTrue(RootPostMutes.shouldHide(post("11"))); assertTrue(RootPostMutes.shouldHide(post("22")));
+        }
+    }
+
     /** A date picked right after muting belongs to that mute, so one Undo takes back both. */
     @Test public void undoAfterPickingAnEndTakesTheMuteBackToo() {
         account("account-a"); mute("22");

@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import app.hushtumblr.extension.shared.Logger;
 import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
 import app.hushtumblr.extension.tumblr.settings.FamilyNames;
@@ -559,25 +560,62 @@ public final class RootPostMutes {
         if (fileForTests == null && context == null) throw new IllegalStateException("Private storage unavailable");
         return new AtomicFile(fileForTests != null ? fileForTests : new File(context.getNoBackupFilesDir(), "hushtumblr-root-mutes.json"));
     }
+    /** The end dates, in a file of their own beside the lists. See {@link RootPostMuteStore#encode}. */
+    private static AtomicFile endsFile() throws Exception {
+        return new AtomicFile(new File(file().getBaseFile().getParentFile(), "hushtumblr-root-mute-ends.json"));
+    }
     private static RootPostMuteStore read() throws Exception {
-        AtomicFile file = file();
+        String lists = read(file(), RootPostMuteStore.MAX_BYTES);
+        if (lists == null) return new RootPostMuteStore();
+        RootPostMuteStore undated = RootPostMuteStore.decode(lists);
+        try {
+            return undated.withEnds(read(endsFile(), RootPostMuteStore.MAX_ENDS_BYTES));
+        } catch (Exception unreadable) {
+            Logger.printInfo(() -> "The end dates of muted posts can't be read, so those mutes don't end");
+            return undated;
+        }
+    }
+    /** What [file] holds, or null when there isn't one. */
+    private static String read(AtomicFile file, int most) throws Exception {
         try (FileInputStream input = file.openRead(); ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[4096];
             int count;
             while ((count = input.read(buffer)) >= 0) {
-                if (bytes.size() + count > RootPostMuteStore.MAX_BYTES) throw new IllegalStateException("Private storage unavailable");
+                if (bytes.size() + count > most) throw new IllegalStateException("Private storage unavailable");
                 bytes.write(buffer, 0, count);
             }
-            return RootPostMuteStore.decode(bytes.toString(StandardCharsets.UTF_8.name()));
+            return bytes.toString(StandardCharsets.UTF_8.name());
         } catch (FileNotFoundException absent) {
             if (file.getBaseFile().exists() || new File(file.getBaseFile().getPath() + ".bak").exists()) throw absent;
-            return new RootPostMuteStore();
+            return null;
         }
     }
     private static void write(RootPostMuteStore next) throws Exception {
-        byte[] bytes = next.encode().getBytes(StandardCharsets.UTF_8);
-        if (bytes.length > RootPostMuteStore.MAX_BYTES) throw new IllegalStateException("Private storage unavailable");
-        AtomicFile file = file();
+        byte[] lists = next.encode().getBytes(StandardCharsets.UTF_8), ends = next.encodeEnds().getBytes(StandardCharsets.UTF_8);
+        if (lists.length > RootPostMuteStore.MAX_BYTES || ends.length > RootPostMuteStore.MAX_ENDS_BYTES) {
+            throw new IllegalStateException("Private storage unavailable");
+        }
+        // The dates go first. If only they make it, an entry hides for longer than asked, never for less.
+        boolean dated = !next.sameEnds(store);
+        if (dated) write(endsFile(), ends);
+        try {
+            write(file(), lists);
+        } catch (Exception failure) {
+            if (dated) reconcile();
+            throw failure;
+        }
+    }
+    /**
+     * Reads back what a failed write left, on this worker, before the UI can retry. A readable old
+     * or new file is authoritative; an unreadable file leaves every mutation unavailable.
+     */
+    private static void reconcile() {
+        store = null;
+        Session target = session;
+        unread(target);
+        if (target != null) load(target);
+    }
+    private static void write(AtomicFile file, byte[] bytes) throws Exception {
         FileOutputStream output = file.startWrite();
         boolean finished = false;
         try {
@@ -606,12 +644,7 @@ public final class RootPostMutes {
                 // on older Android. Its result is uncertain until a fresh read reconciles it.
                 if (!finished) file.failWrite(output);
             } finally {
-                store = null;
-                Session target = session;
-                unread(target);
-                // Reconcile on this worker before the UI can retry. A readable old or new file
-                // is authoritative; an unreadable file leaves every mutation unavailable.
-                if (target != null) load(target);
+                reconcile();
             }
             throw failure;
         }

@@ -92,6 +92,11 @@ public class RootPostMuteStoreTest {
         assertTrue(dated, dated.contains("\"schema\":2"));
         assertEquals(java.util.Map.of("11", 0L, "reblogs:art-blog", 1_800_000_000_000L, "originals:x9", 0L),
                 RootPostMuteStore.decodeAccountBackup(dated));
+        // A date that can't be read costs its entry nothing but the date.
+        for (String ends : new String[]{"[0,0]", "{\"11\":-5}", "{\"11\":\"soon\"}", "{\"12\":1800000000000}", "null"}) {
+            assertEquals(ends, java.util.Map.of("11", 0L), RootPostMuteStore.decodeAccountBackup(
+                    "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[\"11\"],\"ends\":" + ends + "}"));
+        }
 
         for (String bad : new String[]{
                 null, "", "   ", "[]", "{}",
@@ -99,9 +104,6 @@ public class RootPostMuteStoreTest {
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[]}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":3,\"entries\":[\"11\"],\"ends\":[0]}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\"],\"ends\":[0]}",
-                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[\"11\"],\"ends\":[0,0]}",
-                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[\"11\"],\"ends\":[-5]}",
-                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[\"11\"],\"ends\":[\"soon\"]}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":\"1\",\"entries\":[]}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[],\"extra\":true}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\",\"11\"]}",

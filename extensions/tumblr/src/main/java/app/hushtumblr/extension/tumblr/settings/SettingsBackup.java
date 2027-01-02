@@ -326,7 +326,10 @@ public final class SettingsBackup {
         final Map<BooleanSetting, Boolean> values;
         /** In {@link #TEXT_ALLOWLIST} order, and only the text settings the file named with a usable value. */
         final Map<StringSetting, String> texts;
-        /** Text settings the file named with a value their row could never have saved. They're left out. */
+        /**
+         * Text settings the file named with a value their row could never have saved. They're left out.
+         * The end dates can be empty in {@link #texts} as well, since the words they came with have none.
+         */
         final List<StringSetting> skipped;
         /** Names the file holds that aren't settings this build knows. They're left out. */
         final int unknown;
@@ -335,7 +338,8 @@ public final class SettingsBackup {
                  List<StringSetting> skipped, int unknown) {
             if (unknown < 0 || !ALLOWLIST.containsAll(values.keySet()) || values.containsValue(null)
                     || !TEXT_ALLOWLIST.containsAll(texts.keySet()) || texts.containsValue(null)
-                    || !TEXT_ALLOWLIST.containsAll(skipped) || !Collections.disjoint(texts.keySet(), skipped)) {
+                    || !TEXT_ALLOWLIST.containsAll(skipped) || skipped.stream().anyMatch(setting -> texts.containsKey(setting)
+                    && !(setting == TextSettings.HIDDEN_WORD_ENDS && texts.get(setting).isEmpty()))) {
                 throw new IllegalArgumentException("Invalid settings snapshot");
             }
             Map<BooleanSetting, Boolean> ordered = new LinkedHashMap<>();
@@ -839,9 +843,12 @@ public final class SettingsBackup {
                 else texts.put(setting, value);
             }
         }
-        if (texts.containsKey(TextSettings.HIDDEN_WORDS) && !texts.containsKey(TextSettings.HIDDEN_WORD_ENDS)
-                && !skipped.contains(TextSettings.HIDDEN_WORD_ENDS)) {
-            // A list from before end dates never ends, whatever the list here says about its words.
+        if (!texts.containsKey(TextSettings.HIDDEN_WORDS)) {
+            // Dates are for the words beside them in the file, never for the ones here.
+            String orphans = texts.remove(TextSettings.HIDDEN_WORD_ENDS);
+            if (orphans != null && !orphans.isEmpty()) skipped.add(TextSettings.HIDDEN_WORD_ENDS);
+        } else if (!texts.containsKey(TextSettings.HIDDEN_WORD_ENDS)) {
+            // A list with no dates, or none that read, never ends, whatever the list here says about its words.
             texts.put(TextSettings.HIDDEN_WORD_ENDS, "");
         }
         if (ordered.containsKey(Settings.HIDE_ADS) && !ordered.containsKey(Settings.KEEP_BLAZE_POSTS)) {
