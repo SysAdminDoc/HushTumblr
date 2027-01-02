@@ -83,6 +83,7 @@ import app.hushtumblr.extension.tumblr.mutual.MutualMarkers;
 import app.hushtumblr.extension.tumblr.privacy.AdvertisingId;
 import app.hushtumblr.extension.tumblr.privacy.PhotoMetadata;
 import app.hushtumblr.extension.tumblr.privacy.RecentSearches;
+import app.hushtumblr.extension.tumblr.privacy.RecentsPreview;
 import app.hushtumblr.extension.tumblr.privacy.ShareLinks;
 import app.hushtumblr.extension.tumblr.rootmute.HushAccountIdentity;
 import app.hushtumblr.extension.tumblr.rootmute.MatureAccountsForTests;
@@ -270,6 +271,8 @@ public class PausedHooksTest {
         probes.put(Settings.STRIP_PHOTO_LOCATION, Collections.singletonList(PhotoMetadata::on));
         // A search stays off the recent ones.
         probes.put(Settings.DONT_SAVE_RECENT_SEARCHES, Collections.singletonList(RecentSearches::skip));
+        // Recent apps gets no picture of Tumblr.
+        probes.put(Settings.HIDE_RECENTS_PREVIEW, Collections.singletonList(RecentsPreview::hidden));
         // Tumblr's own tracking flags answer off.
         probes.put(Settings.DISABLE_ANALYTICS, Collections.singletonList(
                 () -> !FeatureSwitches.isEnabled(FeatureSwitchesTest.flag("LIVERAMP_ATS"), true)));

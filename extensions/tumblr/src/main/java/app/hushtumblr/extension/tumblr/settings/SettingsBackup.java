@@ -106,6 +106,7 @@ public final class SettingsBackup {
             Settings.SANITIZE_SHARING_LINKS,
             Settings.STRIP_PHOTO_LOCATION,
             Settings.DONT_SAVE_RECENT_SEARCHES,
+            Settings.HIDE_RECENTS_PREVIEW,
             Settings.DISABLE_ANALYTICS,
             Settings.HIDE_AD_FREE_BANNER,
             Settings.HIDE_TUMBLR_TV,

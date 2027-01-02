@@ -225,6 +225,12 @@ JPEG photos you post go up without where they were taken, the names and captions
 Don't save recent searches	最近の検索を保存しない
 # context: summary under the Don't save recent searches switch.
 What you search for isn't added to the list under the search box. Searches already there stay until you remove them.	検索した言葉が検索ボックスの下のリストに追加されなくなります。すでにある検索は、自分で消すまで残ります.
+# context: a switch on the Privacy page; the recent apps screen is Android's overview of open apps, where each one shows a picture of its last screen.
+Hide recent apps preview	最近使ったアプリのプレビューを隠す
+# context: summary under the Hide recent apps preview switch.
+Android's recent apps screen shows a plain card for Tumblr instead of your dashboard or messages. You can still take screenshots.	Androidの最近使ったアプリの画面で、Tumblrはダッシュボードやメッセージの代わりに無地のカードで表示されます。スクリーンショットは引き続き撮れます.
+# context: the same summary on a phone whose Android is older than 13, where the switch is greyed out.
+Needs Android 13 or newer, which lets an app keep its picture off the recent apps screen.	Android 13以降が必要です。それより前のAndroidでは、最近使ったアプリの画面からアプリの画像を外せません.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	Tumblrアカウントのメールアドレスと、Tumblrのパスワードを使ってください。このアプリは別の鍵で署名されているため、Googleログインは使えないことがあります。プッシュ通知の動作は未確認です.
 # context: the Feed page and its Hide ads switch.
 Feed	フィード

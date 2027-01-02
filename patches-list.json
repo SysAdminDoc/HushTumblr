@@ -1421,6 +1421,45 @@
       "options": []
     },
     {
+      "name": "Hide recent apps preview",
+      "description": "Keeps a picture of Tumblr's last screen off Android's recent apps screen, so your dashboard and messages don't show there. Screenshots still work. Needs Android 13 or newer. Starts off. Turn it on in Tumblr settings > HushTumblr > Privacy.",
+      "category": "Privacy",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushTumblr settings"
+      ],
+      "compatiblePackages": {
+        "com.tumblr": [
+          "47.7.0.108"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Tumblr",
+          "packageName": "com.tumblr",
+          "description": null,
+          "appIconColor": 6453,
+          "signatures": [
+            "39ac9c821ad2d605e4849f066e8aad3cca27d5e13eb03ad8755be234a2985dfd"
+          ],
+          "targets": [
+            {
+              "version": "47.7.0.108",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 1470700108,
+                "ARMEABI_V7A": 1470700108,
+                "X86": 1470700108,
+                "X86_64": 1470700108
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide repeated reblogs",
       "description": "Shows a post once on your dashboard when several blogs you follow reblogged it. Reblogs with something added stay unless you hide those too. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
       "category": "Filtering",

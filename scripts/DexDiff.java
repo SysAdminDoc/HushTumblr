@@ -309,7 +309,7 @@ public class DexDiff {
             Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6), Map.entry("exactReblog", 4),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
-            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 9), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("pictureReminder", 4), Map.entry("textScale", 4),
+            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 9), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("pictureReminder", 4), Map.entry("textScale", 4), Map.entry("recentsPreview", 2),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 11),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
@@ -6524,15 +6524,16 @@ public class DexDiff {
         }
 
         /**
-         * Text size changes none of Tumblr's code. The settings entry's activity callbacks, which the
-         * settings rule holds to Tumblr's application, hand the application and each screen to the
-         * extension. Each hook is in the patched APK, static and void, and the entry calls it.
+         * Text size and Hide recent apps preview change none of Tumblr's code. The settings entry's
+         * activity callbacks, which the settings rule holds to Tumblr's application, hand the application
+         * and each screen to the extension. Each hook is in the patched APK, static and void, and the
+         * entry calls it.
          */
-        void textScale(Contract c) {
+        void entryHooks(Contract c, String what) {
             String entry = c.strings.get(c.strings.size() - 1);
             ClassDef owner = patched.classes.get(entry);
             boolean found = owner != null;
-            if (owner == null) fail("text size: " + entry + " is absent");
+            if (owner == null) fail(what + ": " + entry + " is absent");
             for (String hook : c.strings.subList(0, c.strings.size() - 1)) {
                 Method m = patched.methods.get(hook);
                 // The entry or a class nested in it, like the activity callbacks it registers.
@@ -6542,7 +6543,7 @@ public class DexDiff {
                     for (Method m2 : from.getMethods())
                         if (m2.getImplementation() != null && !callSites(instructions(m2), hook).isEmpty()) called = true;
                 if (m == null || !isStatic(m) || !m.getReturnType().equals("V") || !called) {
-                    fail("text size hook missing, reshaped or never called from " + entry + ": " + hook);
+                    fail(what + " hook missing, reshaped or never called from " + entry + ": " + hook);
                     found = false;
                 }
             }
@@ -9981,7 +9982,8 @@ public class DexDiff {
                     case "darkControls": darkControls(c); break;
                     case "longText": longText(c); break;
                     case "sideMenuRows": sideMenuRows(c); break;
-                    case "textScale": textScale(c); break;
+                    case "textScale": entryHooks(c, "text size"); break;
+                    case "recentsPreview": entryHooks(c, "recent apps preview"); break;
                     case "feedVideoTap": feedVideoTap(c); break;
                     case "imageSizes": imageSizes(c); break;
                     case "longPostRows": longPostRows(c); break;

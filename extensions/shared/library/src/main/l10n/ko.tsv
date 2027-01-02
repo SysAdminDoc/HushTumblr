@@ -225,6 +225,12 @@ JPEG photos you post go up without where they were taken, the names and captions
 Don't save recent searches	최근 검색어 저장 안 함
 # context: summary under the Don't save recent searches switch.
 What you search for isn't added to the list under the search box. Searches already there stay until you remove them.	검색한 말이 검색창 아래 목록에 추가되지 않아요. 이미 있는 검색어는 직접 지울 때까지 남아요.
+# context: a switch on the Privacy page; the recent apps screen is Android's overview of open apps, where each one shows a picture of its last screen.
+Hide recent apps preview	최근 앱 미리보기 숨기기
+# context: summary under the Hide recent apps preview switch.
+Android's recent apps screen shows a plain card for Tumblr instead of your dashboard or messages. You can still take screenshots.	Android의 최근 앱 화면에서 Tumblr가 대시보드나 메시지 대신 빈 카드로 보여요. 스크린샷은 계속 찍을 수 있어요.
+# context: the same summary on a phone whose Android is older than 13, where the switch is greyed out.
+Needs Android 13 or newer, which lets an app keep its picture off the recent apps screen.	Android 13 이상이 필요해요. 그보다 낮은 버전에서는 최근 앱 화면에서 앱 이미지를 뺄 수 없어요.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	Tumblr 계정의 이메일과 Tumblr 비밀번호를 사용하세요. 패치된 앱은 다른 키로 서명돼 있어서 Google 로그인이 안 될 수 있어요. 푸시 알림은 아직 테스트하지 않았어요.
 # context: the Feed page and its Hide ads switch.
 Feed	피드

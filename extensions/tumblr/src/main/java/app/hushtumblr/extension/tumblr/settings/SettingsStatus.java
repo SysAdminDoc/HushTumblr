@@ -95,6 +95,8 @@ public final class SettingsStatus {
     public static boolean photoUploads() { return false; }
     public static boolean dontSaveRecentSearches() { return false; }
     public static boolean recentSearches() { return false; }
+    public static boolean hideRecentsPreview() { return false; }
+    public static boolean recentsPreview() { return false; }
     public static boolean removeAdTrackingPermissions() { return false; }
     public static boolean spoofSignature() { return false; }
     public static boolean analyticsFlags() { return false; }

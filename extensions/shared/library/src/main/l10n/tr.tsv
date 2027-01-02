@@ -227,6 +227,12 @@ JPEG photos you post go up without where they were taken, the names and captions
 Don't save recent searches	Son aramaları kaydetme
 # context: summary under the Don't save recent searches switch.
 What you search for isn't added to the list under the search box. Searches already there stay until you remove them.	Aradıkların arama kutusunun altındaki listeye eklenmez. Orada zaten olan aramalar sen kaldırana kadar kalır.
+# context: a switch on the Privacy page; the recent apps screen is Android's overview of open apps, where each one shows a picture of its last screen.
+Hide recent apps preview	Son uygulamalarda önizlemeyi gizle
+# context: summary under the Hide recent apps preview switch.
+Android's recent apps screen shows a plain card for Tumblr instead of your dashboard or messages. You can still take screenshots.	Android'in son uygulamalar ekranı Tumblr için panon veya mesajların yerine boş bir kart gösterir. Ekran görüntüsü almaya devam edebilirsin.
+# context: the same summary on a phone whose Android is older than 13, where the switch is greyed out.
+Needs Android 13 or newer, which lets an app keep its picture off the recent apps screen.	Android 13 veya daha yenisi gerekir. Uygulamalar görüntülerini son uygulamalar ekranından ancak bu sürümlerde uzak tutabilir.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	Tumblr hesabındaki e-postayı ve bir Tumblr parolasını kullan. Bu yamalı uygulama farklı bir anahtarla imzalandığı için Google ile giriş çalışmayabilir. Anlık bildirimler test edilmedi.
 # context: the Feed page and its Hide ads switch.
 Feed	Akış

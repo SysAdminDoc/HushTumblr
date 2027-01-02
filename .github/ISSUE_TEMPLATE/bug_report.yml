@@ -105,6 +105,7 @@ body:
         - Hide posts with these words
         - Hide reblogs
         - Hide reblogs of your posts
+        - Hide recent apps preview
         - Hide repeated reblogs
         - Hide suggested blogs
         - Hide suggested communities

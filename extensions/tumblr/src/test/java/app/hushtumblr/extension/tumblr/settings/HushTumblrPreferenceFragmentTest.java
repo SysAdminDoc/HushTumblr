@@ -94,6 +94,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.SANITIZE_SHARING_LINKS, "Sanitize sharing links");
         ROW_TITLES.put(PatchFamily.STRIP_PHOTO_LOCATION, "Strip photo location");
         ROW_TITLES.put(PatchFamily.DONT_SAVE_RECENT_SEARCHES, "Don't save recent searches");
+        ROW_TITLES.put(PatchFamily.HIDE_RECENTS_PREVIEW, "Hide recent apps preview");
         ROW_TITLES.put(PatchFamily.REMOVE_AD_TRACKING_PERMISSIONS, "Remove ad tracking permissions");
         ROW_TITLES.put(PatchFamily.SPOOF_SIGNATURE, "Spoof signature for Google sign-in");
         ROW_TITLES.put(PatchFamily.HIDE_AD_FREE_BANNER, "Hide the ad-free banner");
@@ -377,7 +378,9 @@ public class HushTumblrPreferenceFragmentTest {
                         if (covered != missing) assertTrue(summary, summary.contains(covered.label));
                     }
                 }
-                assertTrue("a build family's configuration switch was disabled", page.findPreference(missing.family.switches.get(0).key).isEnabled());
+                // Recent apps preview needs Android 13, and this runs on 11.
+                assertEquals("a build family's configuration switch was disabled", missing.family.switches.get(0).isAvailable(),
+                        page.findPreference(missing.family.switches.get(0).key).isEnabled());
             }
         }
 

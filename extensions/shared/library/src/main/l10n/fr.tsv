@@ -225,6 +225,12 @@ JPEG photos you post go up without where they were taken, the names and captions
 Don't save recent searches	Ne pas garder les recherches récentes
 # context: summary under the Don't save recent searches switch.
 What you search for isn't added to the list under the search box. Searches already there stay until you remove them.	Ce que vous recherchez n'est pas ajouté à la liste sous le champ de recherche. Les recherches déjà présentes restent jusqu'à ce que vous les supprimiez.
+# context: a switch on the Privacy page; the recent apps screen is Android's overview of open apps, where each one shows a picture of its last screen.
+Hide recent apps preview	Masquer l'aperçu dans les applis récentes
+# context: summary under the Hide recent apps preview switch.
+Android's recent apps screen shows a plain card for Tumblr instead of your dashboard or messages. You can still take screenshots.	L'écran des applis récentes d'Android affiche une carte vide pour Tumblr au lieu de votre tableau de bord ou de vos messages. Vous pouvez toujours faire des captures d'écran.
+# context: the same summary on a phone whose Android is older than 13, where the switch is greyed out.
+Needs Android 13 or newer, which lets an app keep its picture off the recent apps screen.	Nécessite Android 13 ou une version plus récente, qui permet à une appli de ne pas montrer son image dans l'écran des applis récentes.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	Utilisez l'adresse e-mail de votre compte Tumblr et un mot de passe Tumblr. La connexion Google risque de ne pas marcher, car cette appli patchée est signée avec une autre clé. Les notifications push n'ont pas été testées.
 # context: the Feed page and its Hide ads switch.
 Feed	Flux

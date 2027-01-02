@@ -227,6 +227,12 @@ JPEG photos you post go up without where they were taken, the names and captions
 Don't save recent searches	Jangan simpan pencarian terbaru
 # context: summary under the Don't save recent searches switch.
 What you search for isn't added to the list under the search box. Searches already there stay until you remove them.	Yang kamu cari tidak ditambahkan ke daftar di bawah kotak pencarian. Pencarian yang sudah ada tetap di sana sampai kamu menghapusnya.
+# context: a switch on the Privacy page; the recent apps screen is Android's overview of open apps, where each one shows a picture of its last screen.
+Hide recent apps preview	Sembunyikan pratinjau di aplikasi terbaru
+# context: summary under the Hide recent apps preview switch.
+Android's recent apps screen shows a plain card for Tumblr instead of your dashboard or messages. You can still take screenshots.	Layar aplikasi terbaru Android menampilkan kartu kosong untuk Tumblr, bukan dasbor atau pesanmu. Kamu tetap bisa mengambil tangkapan layar.
+# context: the same summary on a phone whose Android is older than 13, where the switch is greyed out.
+Needs Android 13 or newer, which lets an app keep its picture off the recent apps screen.	Perlu Android 13 atau yang lebih baru, yang memungkinkan aplikasi tidak menampilkan gambarnya di layar aplikasi terbaru.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	Gunakan email akun Tumblr Anda dan kata sandi Tumblr. Masuk dengan Google mungkin tidak berfungsi, karena aplikasi yang ditambal ini ditandatangani dengan kunci yang berbeda. Notifikasi push belum diuji.
 # context: the Feed page and its Hide ads switch.
 Feed	Feed

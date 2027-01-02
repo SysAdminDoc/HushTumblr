@@ -225,6 +225,12 @@ JPEG photos you post go up without where they were taken, the names and captions
 Don't save recent searches	不保存最近搜索
 # context: summary under the Don't save recent searches switch.
 What you search for isn't added to the list under the search box. Searches already there stay until you remove them.	你搜索的内容不会加入搜索框下方的列表。已有的搜索会保留，直到你自己移除.
+# context: a switch on the Privacy page; the recent apps screen is Android's overview of open apps, where each one shows a picture of its last screen.
+Hide recent apps preview	隐藏最近应用中的预览
+# context: summary under the Hide recent apps preview switch.
+Android's recent apps screen shows a plain card for Tumblr instead of your dashboard or messages. You can still take screenshots.	在 Android 的最近应用界面中，Tumblr 显示为空白卡片，而不是你的首页或私信。你仍然可以截屏.
+# context: the same summary on a phone whose Android is older than 13, where the switch is greyed out.
+Needs Android 13 or newer, which lets an app keep its picture off the recent apps screen.	需要 Android 13 或更高版本，这些版本允许应用不在最近应用界面中显示自己的画面.
 Use the email on your Tumblr account and a Tumblr password. Google sign-in may not work, because this patched app is signed with a different key. Push notifications haven't been tested.	请使用你 Tumblr 帐户的电子邮件地址和 Tumblr 密码登录。Google 登录可能无法使用，因为这个修补后的应用是用不同的密钥签名的。推送通知尚未经过测试.
 # context: the Feed page and its Hide ads switch.
 Feed	信息流

@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 94 patches.
+There are 95 patches.
 
 | Patch | What it does |
 |---|---|
@@ -87,6 +87,7 @@ There are 94 patches.
 | `Hide posts with these words` | Hides posts matching your word list. Choose whether to check current text, the reblog trail, tags or summaries. Allowed words can keep a matching post, but other enabled filters still apply. Another switch adds a tag to the list when you touch and hold it under a post. Both word editors let you type a made-up post and see what the word filter would do with it. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Hide reblogs` | Takes reblogs out of your dashboard and other feeds as each page loads, and keeps the posts people made themselves. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Hide reblogs of your posts` | Takes other people's reblogs of your posts out of your dashboard as each page loads. Your blog and the rest of Tumblr still show them. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
+| `Hide recent apps preview` | Keeps a picture of Tumblr's last screen off Android's recent apps screen, so your dashboard and messages don't show there. Screenshots still work. Needs Android 13 or newer. Starts off. Turn it on in Tumblr settings > HushTumblr > Privacy. |
 | `Hide repeated reblogs` | Shows a post once on your dashboard when several blogs you follow reblogged it. Reblogs with something added stay unless you hide those too. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Dim seen posts` | Dims the posts on your dashboard that you scrolled past before, so new ones stand out, or takes them out. The list of what you've seen stays on your phone. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |
 | `Mark posts you already reblogged` | Lights the reblog button on any reblog of a post you already reblogged from this phone, and can take those posts off your dashboard. The list stays on your phone. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed. |

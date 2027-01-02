@@ -54,6 +54,7 @@ import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.settings.BooleanSetting;
 import app.hushtumblr.extension.tumblr.ui.BlogViewerPages;
 import app.hushtumblr.extension.tumblr.ui.SharperImages;
+import app.hushtumblr.extension.tumblr.privacy.RecentsPreview;
 import app.hushtumblr.extension.tumblr.ui.TextSize;
 import app.hushtumblr.extension.shared.settings.preference.ReopenSettingsAfterRestart;
 
@@ -578,17 +579,20 @@ public final class SettingsEntry {
             resumed = new WeakReference<>(activity);
             Utils.setActivity(activity);
             TextSize.activity(activity);
+            RecentsPreview.screen(activity);
             if (openPending) openWhenSettled(activity);
             relabelIfStale(activity);
         }
 
         @Override
         public void onActivityPaused(Activity activity) {
+            RecentsPreview.screen(activity);
             if (resumed != null && resumed.get() == activity) resumed = null;
         }
 
         @Override public void onActivityCreated(Activity activity, Bundle state) {
             TextSize.activity(activity);
+            RecentsPreview.screen(activity);
         }
         @Override public void onActivityStarted(Activity activity) { }
         @Override public void onActivityStopped(Activity activity) { }

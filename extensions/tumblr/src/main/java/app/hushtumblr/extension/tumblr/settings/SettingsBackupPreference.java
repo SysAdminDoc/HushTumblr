@@ -549,6 +549,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_sanitize_sharing_links": return L10n.t("Sanitize sharing links");
             case "hushtumblr_strip_photo_location": return L10n.t("Strip photo location");
             case "hushtumblr_dont_save_recent_searches": return L10n.t("Don't save recent searches");
+            case "hushtumblr_hide_recents_preview": return L10n.t("Hide recent apps preview");
             case "hushtumblr_disable_analytics": return L10n.t("Disable analytics");
             case "hushtumblr_hide_ad_free_banner": return L10n.t("Hide the ad-free banner");
             case "hushtumblr_hide_tumblr_tv": return L10n.t("Hide Tumblr TV");

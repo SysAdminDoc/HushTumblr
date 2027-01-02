@@ -218,6 +218,15 @@ public class Settings extends BaseSettings {
             new BooleanSetting("hushtumblr_dont_save_recent_searches", FALSE);
 
     /**
+     * Android's recent apps screen shows a plain card for Tumblr
+     * ({@link app.hushtumblr.extension.tumblr.privacy.RecentsPreview}). Android 12 and older can't
+     * leave a screen's picture out without blocking screenshots too, so the row greys out there.
+     */
+    public static final BooleanSetting HIDE_RECENTS_PREVIEW =
+            new BooleanSetting("hushtumblr_hide_recents_preview", FALSE,
+                    () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU);
+
+    /**
      * Firebase gets Tumblr's own certificate fingerprint when it signs this install up for push
      * notifications ({@link app.hushtumblr.extension.tumblr.notifications.PushNotifications}). On to
      * start: a patched build can get no push notifications at all without it.

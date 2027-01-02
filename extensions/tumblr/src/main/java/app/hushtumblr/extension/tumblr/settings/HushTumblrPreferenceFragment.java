@@ -104,6 +104,7 @@ import app.hushtumblr.extension.shared.settings.preference.ExportDiagnosticRepor
 import app.hushtumblr.extension.shared.settings.preference.ImmediateAction;
 import app.hushtumblr.extension.shared.settings.preference.LogBufferManager;
 import app.hushtumblr.extension.shared.settings.preference.ReopenSettingsAfterRestart;
+import app.hushtumblr.extension.tumblr.privacy.RecentsPreview;
 import app.hushtumblr.extension.tumblr.rootmute.RootPostMutePreference;
 import app.hushtumblr.extension.tumblr.timeline.PostRules;
 import app.hushtumblr.extension.tumblr.timeline.RebloggedPosts;
@@ -1147,6 +1148,12 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     Settings.DONT_SAVE_RECENT_SEARCHES, L10n.t("Don't save recent searches"),
                     L10n.t("What you search for isn't added to the list under the search box. Searches already "
                         + "there stay until you remove them."), SettingsIcons.SEARCH);
+            patchToggle(privacy, context, build, PatchFamily.HIDE_RECENTS_PREVIEW, Settings.HIDE_RECENTS_PREVIEW,
+                    L10n.t("Hide recent apps preview"), RecentsPreview.supported()
+                        ? L10n.t("Android's recent apps screen shows a plain card for Tumblr instead of your dashboard "
+                            + "or messages. You can still take screenshots.")
+                        : L10n.t("Needs Android 13 or newer, which lets an app keep its picture off the recent apps "
+                            + "screen."), SettingsIcons.BLOCK);
             if (build.contains(PatchFamily.REMOVE_AD_TRACKING_PERMISSIONS)) {
                 privacy.addPreference(info(context, L10n.t("Remove ad tracking permissions"),
                         L10n.t("Tumblr can no longer use Google's ad ID permission or Android's ad services. "

@@ -55,6 +55,7 @@ public final class FamilyNames {
     public static final String SANITIZE_SHARING_LINKS = "Sanitize sharing links";
     public static final String STRIP_PHOTO_LOCATION = "Strip photo location";
     public static final String DONT_SAVE_RECENT_SEARCHES = "Don't save recent searches";
+    public static final String HIDE_RECENTS_PREVIEW = "Hide recent apps preview";
     public static final String REMOVE_AD_TRACKING_PERMISSIONS = "Remove ad tracking permissions";
     public static final String SPOOF_SIGNATURE = "Spoof signature for Google sign-in";
     public static final String HIDE_AD_FREE_BANNER = "Hide the ad-free banner";
