@@ -241,6 +241,7 @@ public final class SettingsBackup {
      */
     static final List<StringSetting> TEXT_ALLOWLIST = Collections.unmodifiableList(Arrays.asList(
             TextSettings.HIDDEN_WORDS,
+            TextSettings.HIDDEN_WORD_ENDS,
             TextSettings.ALLOWED_WORDS,
             TextSettings.REBLOG_ALLOWED_BLOGS,
             TextSettings.TAG_SETS,
@@ -567,8 +568,29 @@ public final class SettingsBackup {
     /** A worker import cannot replace the other list between validation and this saved edit. */
     static boolean saveText(StringSetting setting, String value) throws Rejected {
         synchronized (Setting.class) {
+            if (setting == TextSettings.HIDDEN_WORDS) {
+                // A word taken off and put back later starts with no end date.
+                return saveWords(value, WordEnds.kept(TextSettings.HIDDEN_WORD_ENDS.savedValue(), setting.savedValue(), value));
+            }
             checkTextBudget(setting, value);
             return setting.save(value);
+        }
+    }
+
+    /** Saves the words to hide and their end dates, both or neither. */
+    static boolean saveWords(String words, String ends) throws Rejected {
+        synchronized (Setting.class) {
+            Map<StringSetting, String> both = new LinkedHashMap<>();
+            both.put(TextSettings.HIDDEN_WORDS, words);
+            both.put(TextSettings.HIDDEN_WORD_ENDS, ends);
+            checkTextBudget(both);
+            if (ends.equals(TextSettings.HIDDEN_WORD_ENDS.savedValue())) return TextSettings.HIDDEN_WORDS.save(words);
+            try {
+                Setting.saveAll(new LinkedHashMap<>(both));
+                return true;
+            } catch (IOException failed) {
+                return false;
+            }
         }
     }
 
@@ -641,6 +663,7 @@ public final class SettingsBackup {
             return String.join("\n", PostRules.blogList(value));
         }
         if (setting == TextSettings.TAG_SETS) return TagSets.readable(value);
+        if (setting == TextSettings.HIDDEN_WORD_ENDS) return WordEnds.write(WordEnds.parse(value));
         return value;
     }
 
@@ -673,6 +696,7 @@ public final class SettingsBackup {
         if (!(value instanceof String)) return null;
         String text = (String) value;
         if (setting == TextSettings.HIDDEN_WORDS || setting == TextSettings.ALLOWED_WORDS) return text.trim();
+        if (setting == TextSettings.HIDDEN_WORD_ENDS) return WordEnds.validate(text);
         if (setting == TextSettings.REBLOG_ALLOWED_BLOGS) return PostRules.validateBlogList(text);
         if (setting == TextSettings.TAG_SETS) return TagSets.validate(text);
         if (setting == TextSettings.READER_NAME) return ReaderName.clean(text);
@@ -808,6 +832,11 @@ public final class SettingsBackup {
                 if (value == null) skipped.add(setting);
                 else texts.put(setting, value);
             }
+        }
+        if (texts.containsKey(TextSettings.HIDDEN_WORDS) && !texts.containsKey(TextSettings.HIDDEN_WORD_ENDS)
+                && !skipped.contains(TextSettings.HIDDEN_WORD_ENDS)) {
+            // A list from before end dates never ends, whatever the list here says about its words.
+            texts.put(TextSettings.HIDDEN_WORD_ENDS, "");
         }
         if (ordered.containsKey(Settings.HIDE_ADS) && !ordered.containsKey(Settings.KEEP_BLAZE_POSTS)) {
             // Every file names each switch it knows, so one with Hide ads and no Keep Blaze posts

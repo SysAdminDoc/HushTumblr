@@ -64,6 +64,7 @@ public class TagPressTest {
         Settings.TAG_PRESS_TO_HIDE.resetToDefault();
         Settings.WORDS_TAGS.resetToDefault();
         TextSettings.HIDDEN_WORDS.resetToDefault();
+        TextSettings.HIDDEN_WORD_ENDS.resetToDefault();
         PatchFamilyForTests.inBuild(null);
         PatchFamilyForTests.capabilities(null);
         PauseForTests.resume();
@@ -144,6 +145,17 @@ public class TagPressTest {
         assertEquals("Cats", TextSettings.HIDDEN_WORDS.savedValue());
         assertNull(bar());
         assertTrue(ShadowToast.getTextOfLatestToast().contains("already"));
+    }
+
+    @Test public void aTagThatEndedHidesAgainAndUndoEndsItAgain() {
+        TextSettings.HIDDEN_WORDS.save("cats\ndogs");
+        TextSettings.HIDDEN_WORD_ENDS.save("1000 cats");
+        assertTrue(hold(chip("Cats")));
+        assertEquals("cats\ndogs", TextSettings.HIDDEN_WORDS.savedValue());
+        assertEquals("", TextSettings.HIDDEN_WORD_ENDS.savedValue());
+        bar().findViewWithTag(UndoBar.UNDO).performClick();
+        settle();
+        assertEquals("1000 cats", TextSettings.HIDDEN_WORD_ENDS.savedValue());
     }
 
     @Test public void aListWithNoRoomLeftStaysAsItWas() {

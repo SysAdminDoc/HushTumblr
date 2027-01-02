@@ -382,6 +382,53 @@ public class RootPostMuteUiTest {
         assertTrue(RootPostMutes.capture().roots.isEmpty());
     }
 
+    /** The bar that says a post is muted can give it an end, and holding its row later can change or drop that. */
+    @Test public void theBarAndAHeldRowSetWhenAMuteEnds() {
+        FakeTimeline timeline = new FakeTimeline(List.of((app.hushtumblr.extension.tumblr.timeline.HushRootPost) () -> "11"));
+        new RootPostMuteAction("11", controller.get(), timeline).run();
+        ShadowLooper.idleMainLooper();
+        View content = controller.get().findViewById(android.R.id.content);
+        long before = System.currentTimeMillis();
+        content.findViewWithTag("root_mute_set_end").performClick();
+        pick("7 days");
+        long week = 7 * 24 * 60 * 60 * 1000L, end = RootPostMutes.capture().end("11");
+        assertTrue("" + (end - before), end >= before + week && end <= System.currentTimeMillis() + week);
+        assertTrue(shownText(content).contains("Ends "));
+
+        AlertDialog dialog = RootPostMuteUi.manage(controller.get());
+        layoutManager(dialog);
+        View decor = dialog.getWindow().getDecorView();
+        assertTrue(shownText(decor).contains("Ends "));
+        ListView list = find(decor, ListView.class);
+        View row = list.findViewWithTag("11");
+        int position = list.getPositionForView(row);
+        assertTrue(list.getOnItemLongClickListener().onItemLongClick(list, row, position, 0));
+        pick("Forever");
+        assertEquals(0, RootPostMutes.capture().end("11"));
+        layoutManager(dialog);
+        assertFalse(shownText(decor).contains("Ends "));
+        inlineUndo(dialog).performClick(); layoutManager(dialog);
+        assertEquals(end, RootPostMutes.capture().end("11"));
+        dialog.dismiss();
+    }
+
+    private static String shownText(View view) {
+        StringBuilder shown = new StringBuilder();
+        shownText(view, shown);
+        return shown.toString();
+    }
+
+    private static void pick(String length) {
+        ShadowLooper.idleMainLooper();
+        ListView lengths = ShadowAlertDialog.getLatestAlertDialog().getListView();
+        for (int i = 0; i < lengths.getCount(); i++) if (length.contentEquals((CharSequence) lengths.getItemAtPosition(i))) {
+            lengths.performItemClick(null, i, 0);
+            ShadowLooper.idleMainLooper();
+            return;
+        }
+        throw new AssertionError("no " + length + " in the list");
+    }
+
     @Test public void theListNamesABlogRuleAndItsRowRemovesOnlyThatRule() {
         mute("11"); mute("originals:art-blog");
         AlertDialog dialog = RootPostMuteUi.manage(controller.get());
@@ -1032,7 +1079,7 @@ public class RootPostMuteUiTest {
                 controller.get().getSystemService(android.content.Context.CLIPBOARD_SERVICE);
         assertNotNull(clipboard.getPrimaryClip());
         String exported = clipboard.getPrimaryClip().getItemAt(0).getText().toString();
-        assertEquals(java.util.Set.of("11", "reblogs:art-blog"), RootPostMuteStore.decodeAccountBackup(exported));
+        assertEquals(java.util.Map.of("11", 0L, "reblogs:art-blog", 0L), RootPostMuteStore.decodeAccountBackup(exported));
         assertFalse(exported.contains("99"));
         assertFalse("SettingsBackup stays account-free",
                 app.hushtumblr.extension.tumblr.settings.SettingsBackup.create().contains("art-blog"));
@@ -1053,7 +1100,7 @@ public class RootPostMuteUiTest {
 
         // Valid JSON merges new entries and offers one-step Undo.
         String incoming = RootPostMuteStore.encodeAccountBackup(
-                new java.util.LinkedHashSet<>(java.util.List.of("11", "44", "originals:curator")));
+                new java.util.LinkedHashSet<>(java.util.List.of("11", "44", "originals:curator")), java.util.Map.of());
         input.setText(incoming);
         importDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
         ShadowLooper.idleMainLooper();

@@ -42,12 +42,13 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 import app.hushtumblr.extension.shared.L10n;
 import app.hushtumblr.extension.shared.Utils;
+import app.hushtumblr.extension.tumblr.settings.HideUntil;
 import app.hushtumblr.extension.tumblr.settings.HushTumblrPreferenceFragment;
 import app.hushtumblr.extension.tumblr.settings.ScreenColors;
 import app.hushtumblr.extension.tumblr.settings.SpokenLine;
@@ -73,12 +74,31 @@ final class RootPostMuteUi {
     }
 
     static void changed(Context context, String message, RootPostMutes.Undo undo, Runnable afterRestore) {
-        changed(context, message, undo, afterRestore, null);
+        changed(context, message, undo, afterRestore, null, null);
+    }
+
+    /** Says [entry] is muted, and until when if it ends, with an Undo and a button to set or change the end. */
+    static void muted(Context context, String entry, RootPostMutes.Undo undo, Runnable afterRestore) {
+        RootPostMutes.Session saved = RootPostMutes.capture();
+        long end = saved == null ? HideUntil.FOREVER : saved.end(entry);
+        changed(context, end == HideUntil.FOREVER ? mutedMessage(entry) : mutedMessage(entry) + "\n" + HideUntil.shown(end),
+                undo, afterRestore, null, () -> {
+            Activity owner = activity(context);
+            if (owner == null || owner.isFinishing() || owner.isDestroyed() || !RootPostMutes.current(undo.account)) return;
+            AlertDialog lengths = HideUntil.choices(HushTumblrPreferenceFragment.themed(context), picked ->
+                    RootPostMutes.setEnd(undo.account, entry, picked, undo, dated -> {
+                        if (!RootPostMutes.current(undo.account)) return;
+                        if (dated != null && dated.confirmed) muted(context, entry, dated, afterRestore);
+                        else changed(context, L10n.t("Couldn't update muted posts. Try again."), dated == null ? undo : dated, afterRestore);
+                    })).create();
+            lengths.show();
+            ScreenColors.dialog(lengths);
+        });
     }
 
     static void recoverMute(Context context, RootPostMutes.Undo saved, String root) {
         changed(context, RootPostMuteStore.validBlogRule(root) ? L10n.t("Couldn't update this feed. The blog rule is still saved.")
-                : L10n.t("Couldn't update this feed. The post is still muted locally."), saved, null, root);
+                : L10n.t("Couldn't update this feed. The post is still muted locally."), saved, null, root, null);
     }
 
     // A list entry is a post or one half of a blog. Each kind gets its own words everywhere it shows.
@@ -110,7 +130,8 @@ final class RootPostMuteUi {
         return RootPostMuteStore.reblogRule(entry) ? L10n.f("Show reblogs from %1$s again", blog) : L10n.f("Show originals from %1$s again", blog);
     }
 
-    private static void changed(Context context, String message, RootPostMutes.Undo undo, Runnable afterRestore, String rootToUnmute) {
+    private static void changed(Context context, String message, RootPostMutes.Undo undo, Runnable afterRestore, String rootToUnmute,
+                                Runnable setEnd) {
         if (undo == null) { Utils.showToastShort(L10n.t("Couldn't update muted posts")); return; }
         Activity activity = activity(context);
         if (activity == null || activity.isFinishing() || activity.isDestroyed() || !RootPostMutes.current(undo.account)) return;
@@ -149,7 +170,7 @@ final class RootPostMuteUi {
         position.setMargins(padding, padding, padding, padding * 2);
         root.addView(bar, position);
         notice = new WeakReference<>(bar);
-        bar.offer(message, undo, rootToUnmute);
+        bar.offer(message, undo, rootToUnmute, setEnd);
     }
 
     static AlertDialog manage(Context context) {
@@ -219,7 +240,7 @@ final class RootPostMuteUi {
             status.addView(retry, retryPosition);
             LinearLayout header = new LinearLayout(context);
             header.setOrientation(LinearLayout.VERTICAL);
-            help = paragraph(context, L10n.t("Stored only on this device for this Tumblr account. Tap a row to remove it. Up to 500 posts and blog rules are kept per account."));
+            help = paragraph(context, L10n.t("Stored only on this device for this Tumblr account. Tap a row to remove it, or hold it to set an end date. Up to 500 posts and blog rules are kept per account."));
             help.setTag("root_mute_help");
             header.addView(help);
             // Says the policy only. Which other accounts have a list, or how many, never shows here.
@@ -264,8 +285,11 @@ final class RootPostMuteUi {
                 @Override public View getView(int position, View recycled, ViewGroup parent) {
                     TextView row = recycled instanceof TextView ? (TextView) recycled : new TextView(context);
                     String root = getItem(position);
-                    row.setText(rowText(root));
-                    row.setContentDescription(rowDescription(root));
+                    RootPostMutes.Session saved = RootPostMutes.capture();
+                    long end = saved == null ? HideUntil.FOREVER : saved.end(root);
+                    String ends = end == HideUntil.FOREVER ? "" : "\n" + HideUntil.shown(end);
+                    row.setText(rowText(root) + ends);
+                    row.setContentDescription(rowDescription(root) + ends);
                     row.setTextSize(16);
                     row.setTextColor(ScreenColors.DEFAULT.title);
                     ScreenColors.startSide(row);
@@ -285,10 +309,13 @@ final class RootPostMuteUi {
                             info.setClassName(Button.class.getName());
                             info.setEnabled(!busy);
                             info.setClickable(!busy);
-                            if (!busy) info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK);
+                            if (busy) return;
+                            info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK);
+                            info.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, L10n.t("Set an end date")));
                         }
                         @Override public boolean performAccessibilityAction(View host, int action, android.os.Bundle arguments) {
                             if (action == AccessibilityNodeInfo.ACTION_CLICK) { unmute(root); return true; }
+                            if (action == AccessibilityNodeInfo.ACTION_LONG_CLICK) { setEnd(root); return true; }
                             return super.performAccessibilityAction(host, action, arguments);
                         }
                     });
@@ -335,6 +362,11 @@ final class RootPostMuteUi {
             list.setOnItemClickListener((parent, view, position, id) -> {
                 if (view != null && view.getTag() instanceof String) unmute((String) view.getTag());
             });
+            list.setOnItemLongClickListener((parent, view, position, id) -> {
+                if (view == null || !(view.getTag() instanceof String)) return false;
+                setEnd((String) view.getTag());
+                return true;
+            });
             dialog.show();
             ScreenColors.dialog(dialog);
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(ignored -> {
@@ -364,6 +396,22 @@ final class RootPostMuteUi {
             setBusy(true);
             feedback.busyMessage(L10n.t("Updating muted posts"));
             RootPostMutes.remove(account, root, undo -> finished(undo, removedMessage(root)));
+        }
+
+        /** Asks how long [root] stays hidden, counted from now. A pick saves at once. */
+        void setEnd(String root) {
+            if (!ready() || busy || !roots.contains(root)) return;
+            closeChildDialog();
+            AlertDialog lengths = HideUntil.choices(dialog.getContext(), end -> {
+                if (!ready() || busy) return;
+                setBusy(true);
+                feedback.busyMessage(L10n.t("Updating muted posts"));
+                RootPostMutes.setEnd(account, root, end, null, undo -> finished(undo, rowText(root) + "\n" + HideUntil.shown(end)));
+            }).create();
+            lengths.setOnDismissListener(ignored -> { if (childDialog == lengths) childDialog = null; });
+            childDialog = lengths;
+            lengths.show();
+            ScreenColors.dialog(lengths);
         }
 
         void finished(RootPostMutes.Undo undo, String message) {
@@ -400,7 +448,7 @@ final class RootPostMuteUi {
             RootPostMutes.Session current = RootPostMutes.capture();
             if (current == null || !RootPostMutes.current(account) || current.roots.isEmpty()) return;
             try {
-                String json = RootPostMuteStore.encodeAccountBackup(current.roots);
+                String json = RootPostMuteStore.encodeAccountBackup(current.roots, current.ends);
                 ClipboardManager clipboard = (ClipboardManager) owner.getSystemService(Context.CLIPBOARD_SERVICE);
                 if (clipboard == null) {
                     feedback.clearUndo();
@@ -459,7 +507,7 @@ final class RootPostMuteUi {
             if (window != null) window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             importDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(ignored -> {
                 if (!ready() || busy) { closeChildDialog(); return; }
-                Set<String> decoded;
+                Map<String, Long> decoded;
                 try {
                     decoded = RootPostMuteStore.decodeAccountBackup(input.getText() == null ? "" : input.getText().toString());
                 } catch (JSONException invalid) {
@@ -534,7 +582,7 @@ final class RootPostMuteUi {
     private static final class UndoPanel extends LinearLayout {
         final TextView label;
         final SpokenLine line;
-        final Button undo;
+        final Button undo, end;
         final BooleanSupplier alive;
         final Consumer<Boolean> busyChanged;
         final Consumer<UndoPanel> restored, expired;
@@ -542,6 +590,7 @@ final class RootPostMuteUi {
         final Runnable expire;
         RootPostMutes.Undo token;
         String rootToUnmute;
+        Runnable setEnd;
         boolean closed, busy;
 
         UndoPanel(Context context, BooleanSupplier alive, Consumer<Boolean> busyChanged,
@@ -564,10 +613,20 @@ final class RootPostMuteUi {
             action.gravity = Gravity.END;
             addView(undo, action);
             undo.setVisibility(GONE);
+            // Under Undo rather than beside it, so neither label is cut at a large text size.
+            end = new Button(context);
+            end.setTag("root_mute_set_end");
+            end.setText(L10n.t("Set an end date"));
+            ScreenColors.DEFAULT.secondaryAction(end);
+            addView(end, action);
+            end.setVisibility(GONE);
+            end.setOnClickListener(ignored -> {
+                if (!closed && getParent() != null && !busy && setEnd != null) setEnd.run();
+            });
             // Undo never goes away under someone on it. A screen reader's or keyboard's focus there
             // holds it, and its time starts again once they move on.
             expire = () -> {
-                if (onUndo()) { scheduleExpiry(); return; }
+                if (on(undo) || on(end)) { scheduleExpiry(); return; }
                 clearUndo();
                 expired.accept(this);
             };
@@ -595,12 +654,14 @@ final class RootPostMuteUi {
         }
 
         void offer(String message, RootPostMutes.Undo value) {
-            offer(message, value, null);
+            offer(message, value, null, null);
         }
 
-        void offer(String message, RootPostMutes.Undo value, String root) {
+        void offer(String message, RootPostMutes.Undo value, String root, Runnable ends) {
             token = value;
             rootToUnmute = root;
+            setEnd = ends;
+            end.setVisibility(ends == null ? GONE : VISIBLE);
             undo.setText(root == null || RootPostMuteStore.validBlogRule(root) ? L10n.t("Undo") : L10n.t("Unmute post"));
             undo.setVisibility(VISIBLE);
             message(message);
@@ -634,14 +695,14 @@ final class RootPostMuteUi {
             else RootPostMutes.remove(chosen.account, chosenRoot, receipt -> completed.accept(receipt != null && receipt.confirmed));
         }
 
-        boolean onUndo() {
-            if (undo.getVisibility() != VISIBLE || !undo.isAttachedToWindow()) return false;
-            if (undo.isFocused() && !undo.isInTouchMode()) return true;
-            return undo.createAccessibilityNodeInfo().isAccessibilityFocused();
+        static boolean on(Button button) {
+            if (button.getVisibility() != VISIBLE || !button.isAttachedToWindow()) return false;
+            if (button.isFocused() && !button.isInTouchMode()) return true;
+            return button.createAccessibilityNodeInfo().isAccessibilityFocused();
         }
 
         void scheduleExpiry() { handler.removeCallbacks(expire); handler.postDelayed(expire, undoTimeout(getContext())); }
-        void clearUndo() { handler.removeCallbacks(expire); token = null; rootToUnmute = null; undo.setVisibility(GONE); }
+        void clearUndo() { handler.removeCallbacks(expire); token = null; rootToUnmute = null; setEnd = null; undo.setVisibility(GONE); end.setVisibility(GONE); }
         void close() { closed = true; line.cancel(); clearUndo(); undo.setEnabled(false); }
     }
 

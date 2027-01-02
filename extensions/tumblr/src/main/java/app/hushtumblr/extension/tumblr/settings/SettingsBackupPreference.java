@@ -503,6 +503,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
 
     /** A text setting's name, as its row on the settings screen gives it. */
     static String textName(StringSetting setting) {
+        if (setting == TextSettings.HIDDEN_WORD_ENDS) return L10n.t("End dates of words to hide");
         if (setting == TextSettings.ALLOWED_WORDS) return L10n.t("Allowed words");
         if (setting == TextSettings.REBLOG_ALLOWED_BLOGS) return L10n.t("Always show reblogs from these blogs");
         if (setting == TextSettings.TAG_SETS) return L10n.t("Your tag sets");
@@ -524,6 +525,10 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
         if (setting == TextSettings.TAB_ORDER) {
             if (BottomBarTabs.parse(value).isEmpty()) return L10n.t("Tumblr's order");
             return HushTumblrPreferenceFragment.tabsShown(value);
+        }
+        if (setting == TextSettings.HIDDEN_WORD_ENDS) {
+            String dated = WordEnds.shown(value, ", ");
+            return dated.isEmpty() ? L10n.t("None") : dated;
         }
         if (setting == TextSettings.REBLOG_ALLOWED_BLOGS) {
             List<String> blogs = PostRules.blogList(value);

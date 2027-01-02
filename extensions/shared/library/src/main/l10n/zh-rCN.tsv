@@ -411,6 +411,22 @@ Show tags on filtered posts	在被过滤的帖子上显示标签
 Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	在 Tumblr 因你的过滤而盖在帖子上的遮罩中列出该帖子的标签，匹配的标签排在前面。仅在隐藏被过滤的帖子关闭时生效.
 Tags on this post: %s	此帖子的标签：%s
 Words to hide	要隐藏的词语
+# context: title of the list of lengths for hiding a word or a muted post, and the four lengths under it.
+Hide for how long?	隐藏多长时间？
+24 hours	24 小时
+7 days	7 天
+30 days	30 天
+Forever	永久
+# context: button that opens that list of lengths, and the title of the list that picks the word first.
+Set an end date	设置结束日期
+# context: under a hidden word or muted post: it hides for good, or %1$s is the date and time it stops or stopped hiding.
+No end date	无结束日期
+Ends %1$s	%1$s结束
+Ended %1$s	已于%1$s结束
+# context: under the Words to hide row; %1$s is the list of words that no longer hide anything.
+Ended: %1$s	已结束：%1$s
+# context: names this setting in the list of what a settings file changes.
+End dates of words to hide	要隐藏的词语的结束日期
 One word or phrase a line	每行一个词语或短语
 Changes are saved only when you tap Save.	只有点按“保存”后，更改才会保存.
 Words saved	词语已保存
@@ -562,7 +578,7 @@ Couldn't update muted posts	无法更新已屏蔽的帖子
 Post muted locally	帖子已在本机屏蔽
 Muted posts restored	已屏蔽的帖子列表已恢复
 Muted posts aren't available for this account yet	此帐户暂时无法使用帖子屏蔽
-Stored only on this device for this Tumblr account. Tap a row to remove it. Up to 500 posts and blog rules are kept per account.	仅存储在此设备上，且只用于此 Tumblr 帐户。点按某一行即可移除。每个帐户最多保留 500 个帖子和博客规则.
+Stored only on this device for this Tumblr account. Tap a row to remove it, or hold it to set an end date. Up to 500 posts and blog rules are kept per account.	仅存储在此设备上，且只用于此 Tumblr 帐户。点按某一行即可移除，长按可设置结束日期。每个帐户最多保留 500 个帖子和博客规则.
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	此设备最多保存八个帐户的屏蔽列表。当第九个帐户屏蔽帖子时，最久没有更改的列表会被删除.
 Post	帖子
 Clear muted posts	清空已屏蔽的帖子

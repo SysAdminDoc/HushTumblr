@@ -597,7 +597,7 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
     void refreshSwitches() {
         updateUIToSettingValues();
         Preference words = findPreference(HIDDEN_WORDS_ROW);
-        if (words != null) words.setSummary(wordsSummary(TextSettings.HIDDEN_WORDS.savedValue()));
+        if (words != null) words.setSummary(WordListEditor.hiddenSummary());
         Preference allowed = findPreference(ALLOWED_WORDS_ROW);
         if (allowed != null) allowed.setSummary(wordsSummary(TextSettings.ALLOWED_WORDS.savedValue()));
         Preference reblogBlogs = findPreference(REBLOG_ALLOWED_BLOGS_ROW);

@@ -41,6 +41,7 @@ import app.hushtumblr.extension.shared.settings.HushTumblrPause;
 import app.hushtumblr.extension.shared.settings.PauseForTests;
 import app.hushtumblr.extension.tumblr.settings.FamilyNames;
 import app.hushtumblr.extension.tumblr.settings.HiddenWords;
+import app.hushtumblr.extension.tumblr.settings.HideUntil;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.PatchFamilyForTests;
 import app.hushtumblr.extension.tumblr.settings.Settings;
@@ -79,7 +80,9 @@ public class PostRulesTest {
         Settings.WORDS_TAGS.resetToDefault();
         Settings.WORDS_SUMMARY.resetToDefault();
         Settings.HIDE_FILTERED_POSTS.resetToDefault();
+        HideUntil.clockForTests = null;
         TextSettings.HIDDEN_WORDS.resetToDefault();
+        TextSettings.HIDDEN_WORD_ENDS.resetToDefault();
         TextSettings.ALLOWED_WORDS.resetToDefault();
         TextSettings.REBLOG_ALLOWED_BLOGS.resetToDefault();
         HookStatus.clear();
@@ -374,6 +377,22 @@ public class PostRulesTest {
         TimelineObject inSummary = TimelineItems.postTagged("a cat");
         TimelineObject partOfAWord = TimelineItems.postWith(new TextBlock("category concatenate"));
         assertEquals(Collections.singletonList(partOfAWord), shown(inText, inTrail, inTag, inSummary, partOfAWord));
+    }
+
+    /** A word with an end date hides up to that moment. The ones without a date never end. */
+    @Test
+    public void aWordThatEndedHidesNothingMore() {
+        long end = 1_800_000_000_000L;
+        long[] now = {end - 1};
+        HideUntil.clockForTests = () -> now[0];
+        Settings.HIDE_POSTS_WITH_WORDS.save(true);
+        TextSettings.HIDDEN_WORDS.save("Season Finale\ncat");
+        TextSettings.HIDDEN_WORD_ENDS.save(end + " season finale");
+        TimelineObject spoiler = TimelineItems.postWith(new TextBlock("that season finale!"));
+        TimelineObject cat = TimelineItems.postWith(new TextBlock("a cat"));
+        assertEquals(Collections.singletonList(TEXT), shown(spoiler, cat, TEXT));
+        now[0] = end;
+        assertEquals(Arrays.asList(spoiler, TEXT), shown(spoiler, cat, TEXT));
     }
 
     @Test

@@ -85,7 +85,8 @@ private const val MENU_CONCRETE = "Lcom/tumblr/components/bottomsheet/b\$a;"
 val muteRootPostsPatch = bytecodePatch(
     name = PATCH,
     description = "Adds a local mute action to post menus. Originals and their reblogs stay hidden for this account. " +
-        "On the dashboard the menu can also hide one blog's reblogs or its originals. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
+        "On the dashboard the menu can also hide one blog's reblogs or its originals. " +
+        "A mute can end by itself after 24 hours, 7 days or 30 days. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
     default = true,
 ) {
     category("Filtering")

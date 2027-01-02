@@ -15,10 +15,12 @@ import android.text.InputFilter;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.MotionEvent;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -26,8 +28,10 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 import app.hushtumblr.extension.shared.L10n;
 import app.hushtumblr.extension.shared.Logger;
@@ -43,6 +47,8 @@ import app.hushtumblr.extension.tumblr.ui.ReaderName;
 @SuppressWarnings("deprecation")
 final class WordListEditor {
     private static final String WORDS_DRAFT_STATE = "hushtumblr_words_draft";
+    /** Tags on the lines of end dates and the button that sets one, so a test can find them. */
+    static final String ENDS_TAG = "hushtumblr_word_ends", SET_END_TAG = "hushtumblr_set_word_end";
 
     private enum Mode { HIDDEN_WORDS, ALLOWED_WORDS, REBLOG_ALLOWED_BLOGS, TAG_SETS, READER_NAME }
 
@@ -50,6 +56,8 @@ final class WordListEditor {
     @Nullable private AlertDialog wordsDialog;
     @Nullable private EditText wordsField;
     @Nullable private String wordsDraft;
+    /** The end dates as picked in the open editor of the words to hide, saved along with the list. */
+    private String draftEnds = "";
     private int wordsSelectionStart;
     private int wordsSelectionEnd;
     /** The field had focus when the draft was kept, so a rebuilt editor gives it focus again. */
@@ -64,6 +72,7 @@ final class WordListEditor {
     void restoreState(@Nullable Bundle savedInstanceState) {
         if (savedInstanceState == null) return;
         wordsDraft = savedInstanceState.getString(WORDS_DRAFT_STATE);
+        draftEnds = savedInstanceState.getString(WORDS_DRAFT_STATE + "_ends", "");
         String savedMode = savedInstanceState.getString(WORDS_DRAFT_STATE + "_mode");
         if (Mode.REBLOG_ALLOWED_BLOGS.name().equals(savedMode)) editingMode = Mode.REBLOG_ALLOWED_BLOGS;
         else if (Mode.TAG_SETS.name().equals(savedMode)) editingMode = Mode.TAG_SETS;
@@ -83,6 +92,7 @@ final class WordListEditor {
         rememberDraft();
         if (wordsDraft != null) {
             outState.putString(WORDS_DRAFT_STATE, wordsDraft);
+            outState.putString(WORDS_DRAFT_STATE + "_ends", draftEnds);
             outState.putString(WORDS_DRAFT_STATE + "_mode", editingMode.name());
             outState.putBoolean(WORDS_DRAFT_STATE + "_allowed", editingMode == Mode.ALLOWED_WORDS);
             outState.putInt(WORDS_DRAFT_STATE + "_start", wordsSelectionStart);
@@ -122,7 +132,7 @@ final class WordListEditor {
         row.setKey(HushTumblrPreferenceFragment.HIDDEN_WORDS_ROW);
         row.setTitle(L10n.t("Words to hide"));
         row.setPersistent(false);
-        row.setSummary(summary(TextSettings.HIDDEN_WORDS.savedValue()));
+        row.setSummary(hiddenSummary());
         row.setOnPreferenceClickListener(p -> {
             showWords(context, p);
             return true;
@@ -200,6 +210,10 @@ final class WordListEditor {
         boolean editingTagSets = mode == Mode.TAG_SETS;
         boolean editingName = mode == Mode.READER_NAME;
         boolean editingAllowedWords = mode == Mode.ALLOWED_WORDS;
+        boolean editingHiddenWords = mode == Mode.HIDDEN_WORDS;
+        if (wordsDraft == null) {
+            draftEnds = WordEnds.kept(TextSettings.HIDDEN_WORD_ENDS.savedValue(), TextSettings.HIDDEN_WORDS.savedValue());
+        }
         String entries = editingBlogs ? L10n.t("One blog name a line")
                 : editingTagSets ? L10n.t("Name: tag, tag, tag") : editingName ? L10n.t("Name")
                 : L10n.t("One word or phrase a line");
@@ -265,13 +279,18 @@ final class WordListEditor {
         feedback.setPaddingRelative(0, Math.round(8 * context.getResources().getDisplayMetrics().density), 0, 0);
         SpokenLine spoken = new SpokenLine(feedback);
         editor.addView(feedback);
-        if (!editingBlogs && !editingTagSets && !editingName) editor.addView(WordPreviewSection.build(context, editingAllowedWords, field));
-        ScreenColors.startSide(label);
-        ScreenColors.startSide(field);
-        ScreenColors.startSide(feedback);
         // While a save runs. The field stays on, as a field switched off lets go of focus and the
         // caret leaves the draft. It takes no edits instead, and the buttons check this.
         boolean[] saving = {false};
+        List<Runnable> endsChanged = new ArrayList<>();
+        if (editingHiddenWords) editor.addView(endsSection(context, field, saving, endsChanged));
+        if (editingHiddenWords || editingAllowedWords) {
+            editor.addView(WordPreviewSection.build(context, editingAllowedWords, field,
+                    () -> editingAllowedWords ? TextSettings.HIDDEN_WORD_ENDS.savedValue() : draftEnds, endsChanged::add));
+        }
+        ScreenColors.startSide(label);
+        ScreenColors.startSide(field);
+        ScreenColors.startSide(feedback);
         // The line under the field says why the last Save didn't keep the words, until an edit.
         boolean[] lineSaysWhy = {false};
         InputFilter[] filters = field.getFilters();
@@ -352,6 +371,7 @@ final class WordListEditor {
             } else {
                 valueToSave = raw;
             }
+            String endsToSave = WordEnds.kept(draftEnds, valueToSave);
             rememberDraft();
             saving[0] = true;
             HushTumblrPreferenceFragment.setEditorBusy(dialog, true);
@@ -361,7 +381,8 @@ final class WordListEditor {
             if (!HushTumblrPreferenceFragment.submitEdit(() -> {
                 String error = null;
                 try {
-                    if (!SettingsBackup.saveText(setting, valueToSave)) {
+                    if (!(editingHiddenWords ? SettingsBackup.saveWords(valueToSave, endsToSave)
+                            : SettingsBackup.saveText(setting, valueToSave))) {
                         error = L10n.t("Couldn't save the words. Your earlier list is unchanged. Try again.");
                     }
                 } catch (SettingsBackup.Rejected refused) {
@@ -384,7 +405,8 @@ final class WordListEditor {
                 spoken.cancel();
                 row.setSummary(editingBlogs ? blogSummary(setting.savedValue())
                         : editingTagSets ? tagSetSummary(setting.savedValue())
-                        : editingName ? readerNameSummary(setting.savedValue()) : summary(setting.savedValue()));
+                        : editingName ? readerNameSummary(setting.savedValue())
+                        : editingHiddenWords ? hiddenSummary() : summary(setting.savedValue()));
                 clearDraft();
                 dialog.dismiss();
                 Utils.showToastShort(editingBlogs ? L10n.t("Blogs saved")
@@ -396,6 +418,80 @@ final class WordListEditor {
                 showRefusal(spoken, feedback, L10n.t("Couldn't start that. Try again in a moment."), lineSaysWhy);
             }
         });
+    }
+
+    /**
+     * Under the words to hide: the entries in the box that end, each with its date, and a button
+     * that gives one an end date. Like the box, it only changes the draft until Save.
+     */
+    private View endsSection(Context context, EditText field, boolean[] saving, List<Runnable> endsChanged) {
+        float density = context.getResources().getDisplayMetrics().density;
+        LinearLayout section = new LinearLayout(context);
+        section.setOrientation(LinearLayout.VERTICAL);
+        TextView dates = new TextView(context);
+        dates.setTag(ENDS_TAG);
+        dates.setTextSize(14);
+        dates.setTextColor(ScreenColors.DEFAULT.title);
+        dates.setPaddingRelative(0, Math.round(12 * density), 0, 0);
+        section.addView(dates);
+        Button choose = new Button(context);
+        choose.setTag(SET_END_TAG);
+        choose.setText(L10n.t("Set an end date"));
+        choose.setAllCaps(false);
+        choose.setSingleLine(false);
+        choose.setMaxLines(Integer.MAX_VALUE);
+        ScreenColors.DEFAULT.secondaryAction(choose);
+        int target = Math.round(48 * density);
+        choose.setMinHeight(target);
+        choose.setMinimumHeight(target);
+        LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        place.topMargin = Math.round(8 * density);
+        section.addView(choose, place);
+        Runnable update = () -> {
+            List<String> words = PostRules.parseWords(field.getText().toString());
+            String shown = WordEnds.shown(WordEnds.kept(draftEnds, field.getText().toString()), "\n");
+            dates.setVisibility(shown.isEmpty() ? View.GONE : View.VISIBLE);
+            if (!shown.contentEquals(dates.getText())) dates.setText(shown);
+            choose.setVisibility(words.isEmpty() ? View.GONE : View.VISIBLE);
+        };
+        field.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence text, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence text, int start, int before, int count) { }
+            @Override public void afterTextChanged(Editable text) {
+                update.run();
+            }
+        });
+        choose.setOnClickListener(ignored -> {
+            List<String> words = PostRules.parseWords(field.getText().toString());
+            if (saving[0] || wordsField != field || words.isEmpty()) return;
+            if (words.size() == 1) {
+                chooseEnd(context, field, words.get(0), endsChanged);
+                return;
+            }
+            Map<String, Long> ends = WordEnds.parse(draftEnds);
+            CharSequence[] labels = new CharSequence[words.size()];
+            for (int i = 0; i < labels.length; i++) {
+                Long end = ends.get(words.get(i));
+                labels[i] = end == null ? L10n.isolate(words.get(i)) : WordEnds.line(words.get(i), end);
+            }
+            page.show(new AlertDialog.Builder(context)
+                    .setTitle(L10n.t("Set an end date"))
+                    .setItems(labels, (dialog, which) -> chooseEnd(context, field, words.get(which), endsChanged))
+                    .setNegativeButton(L10n.t("Cancel"), null));
+        });
+        endsChanged.add(update);
+        update.run();
+        ScreenColors.startSide(section);
+        return section;
+    }
+
+    private void chooseEnd(Context context, EditText field, String word, List<Runnable> endsChanged) {
+        page.show(HideUntil.choices(context, end -> {
+            if (wordsField != field) return;
+            draftEnds = WordEnds.with(draftEnds, word, end);
+            for (Runnable changed : endsChanged) changed.run();
+        }));
     }
 
     /**
@@ -423,6 +519,17 @@ final class WordListEditor {
         wordsDraft = null;
         wordsFocused = false;
         restoreWordsEditor = false;
+    }
+
+    /** The Words to hide row's summary: the entries that hide now, then the ones that ended. */
+    static String hiddenSummary() {
+        String saved = TextSettings.HIDDEN_WORDS.savedValue(), ends = TextSettings.HIDDEN_WORD_ENDS.savedValue();
+        List<String> words = PostRules.wordList(saved), over = WordEnds.ended(words, ends, HideUntil.now());
+        if (over.isEmpty()) return summary(saved);
+        String ended = L10n.f("Ended: %1$s", shown(over));
+        List<String> left = new ArrayList<>(words);
+        left.removeAll(over);
+        return left.isEmpty() ? ended : L10n.f("Looks for: %1$s", shown(left)) + "\n" + ended;
     }
 
     /** The words row's summary: the saved entries, or how to add the first. */

@@ -36,6 +36,7 @@ import app.hushtumblr.extension.shared.settings.PauseForTests;
 import app.hushtumblr.extension.shared.settings.HushTumblrPause;
 import app.hushtumblr.extension.tumblr.notifications.ActivityNotifications;
 import app.hushtumblr.extension.tumblr.notifications.ActivityNotificationsTest;
+import app.hushtumblr.extension.tumblr.settings.HideUntil;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.PatchFamilyForTests;
 import app.hushtumblr.extension.tumblr.settings.Settings;
@@ -79,6 +80,7 @@ public class RootPostMutesTest {
         RootPostMutes.resetForTests();
         RootPostMutes.fileForTests = null;
         RootPostMutes.workerForTests = null;
+        HideUntil.clockForTests = null;
         Settings.MUTE_ROOT_POSTS.resetToDefault();
         PatchFamilyForTests.inBuild(null);
         PatchFamilyForTests.capabilities(null);
@@ -696,6 +698,49 @@ public class RootPostMutesTest {
         assertNull(RootPostMutes.capture());
     }
 
+    /** The post comes back on the next page once its date passes, and the entry stays on the list with that date. */
+    @Test public void aMuteThatEndedStopsHidingAndStaysOnTheListAcrossARestart() {
+        long[] now = {1_800_000_000_000L};
+        HideUntil.clockForTests = () -> now[0];
+        account("account-a"); RootPostMutes.Undo muting = mute("11"); mute("22");
+        long end = now[0] + 7 * 24 * 60 * 60 * 1000L;
+        AtomicReference<RootPostMutes.Undo> dated = new AtomicReference<>();
+        RootPostMutes.setEnd(RootPostMutes.capture(), "11", end, null, dated::set);
+        assertTrue(dated.get().confirmed);
+
+        RootPostMutes.resetForTests(); account("account-a");
+        Object first = new TimelineObject(new RootPayload(null, null, "11"), false);
+        Object second = new TimelineObject(new RootPayload(null, null, "22"), false);
+        Object other = new TimelineObject(new RootPayload(null, null, "33"), false);
+        List<?> page = Arrays.asList(first, second, other);
+        now[0] = end - 1;
+        assertEquals(List.of(other), TimelineFilter.filter(page));
+        now[0] = end;
+        assertEquals(Arrays.asList(first, other), TimelineFilter.filter(page));
+        assertEquals(java.util.Set.of("11", "22"), RootPostMutes.capture().roots);
+        assertEquals(end, RootPostMutes.capture().end("11"));
+        assertEquals(HideUntil.FOREVER, RootPostMutes.capture().end("22"));
+
+        // Muting it again hides it for good.
+        mute("11");
+        assertEquals(HideUntil.FOREVER, RootPostMutes.capture().end("11"));
+        assertEquals(List.of(other), TimelineFilter.filter(page));
+        assertNotNull(muting);
+    }
+
+    /** A date picked right after muting belongs to that mute, so one Undo takes back both. */
+    @Test public void undoAfterPickingAnEndTakesTheMuteBackToo() {
+        account("account-a"); mute("22");
+        RootPostMutes.Undo muting = mute("11");
+        AtomicReference<RootPostMutes.Undo> dated = new AtomicReference<>();
+        RootPostMutes.setEnd(RootPostMutes.capture(), "11", HideUntil.now() + 24 * 60 * 60 * 1000L, muting, dated::set);
+        AtomicBoolean undone = new AtomicBoolean();
+        RootPostMutes.undo(dated.get(), undone::set);
+        assertTrue(undone.get());
+        assertEquals(java.util.Set.of("22"), RootPostMutes.capture().roots);
+        assertEquals(java.util.Map.of(), RootPostMutes.capture().ends);
+    }
+
     @Test public void mergeImportMergesWithUndoRefusesLimitOverflowAndRefusesAcrossAccountSwitch() {
         account("account-a");
         mute("11");
@@ -703,7 +748,7 @@ public class RootPostMutesTest {
 
         // Merge adds new entries, skips duplicates, and one-step Undo restores exact prior set.
         AtomicReference<RootPostMutes.ImportResult> res = new AtomicReference<>();
-        RootPostMutes.mergeImport(sessionA, new java.util.LinkedHashSet<>(java.util.List.of("11", "22", "reblogs:art-blog")), res::set);
+        RootPostMutes.mergeImport(sessionA, java.util.Map.of("11", 0L, "22", 0L, "reblogs:art-blog", 0L), res::set);
         assertNotNull(res.get());
         assertFalse(res.get().failed);
         assertFalse(res.get().limitExceeded);
@@ -718,8 +763,8 @@ public class RootPostMutesTest {
         assertEquals(java.util.Set.of("11"), RootPostMutes.capture().roots);
 
         // Overflow past MAX_ROOTS refuses cleanly with zero partial writes.
-        java.util.LinkedHashSet<String> fiveHundred = new java.util.LinkedHashSet<>();
-        for (int i = 100; i < 100 + RootPostMuteStore.MAX_ROOTS; i++) fiveHundred.add(String.valueOf(i));
+        java.util.LinkedHashMap<String, Long> fiveHundred = new java.util.LinkedHashMap<>();
+        for (int i = 100; i < 100 + RootPostMuteStore.MAX_ROOTS; i++) fiveHundred.put(String.valueOf(i), 0L);
         AtomicReference<RootPostMutes.ImportResult> overflow = new AtomicReference<>();
         RootPostMutes.mergeImport(RootPostMutes.capture(), fiveHundred, overflow::set);
         assertTrue(overflow.get().limitExceeded);
@@ -731,7 +776,7 @@ public class RootPostMutesTest {
         List<Runnable> queued = new ArrayList<>();
         RootPostMutes.workerForTests = queued::add;
         AtomicReference<RootPostMutes.ImportResult> staleRes = new AtomicReference<>();
-        RootPostMutes.mergeImport(staleA, java.util.Set.of("999"), staleRes::set);
+        RootPostMutes.mergeImport(staleA, java.util.Map.of("999", 0L), staleRes::set);
         assertEquals(1, queued.size());
         RootPostMutes.workerForTests = Runnable::run;
         account("account-b");

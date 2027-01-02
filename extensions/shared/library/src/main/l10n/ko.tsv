@@ -411,6 +411,22 @@ Show tags on filtered posts	필터링된 포스트에 태그 보이기
 Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	필터 때문에 Tumblr가 포스트에 씌우는 덮개에 그 포스트의 태그를 일치한 것부터 보여줘요. 필터링된 포스트 숨기기가 꺼져 있을 때 작동해요.
 Tags on this post: %s	이 포스트의 태그: %s
 Words to hide	숨길 단어
+# context: title of the list of lengths for hiding a word or a muted post, and the four lengths under it.
+Hide for how long?	얼마 동안 숨길까요?
+24 hours	24시간
+7 days	7일
+30 days	30일
+Forever	계속
+# context: button that opens that list of lengths, and the title of the list that picks the word first.
+Set an end date	종료 날짜 설정
+# context: under a hidden word or muted post: it hides for good, or %1$s is the date and time it stops or stopped hiding.
+No end date	종료 날짜 없음
+Ends %1$s	%1$s에 끝나요
+Ended %1$s	%1$s에 끝났어요
+# context: under the Words to hide row; %1$s is the list of words that no longer hide anything.
+Ended: %1$s	끝난 단어: %1$s
+# context: names this setting in the list of what a settings file changes.
+End dates of words to hide	숨길 단어의 종료 날짜
 One word or phrase a line	한 줄에 단어나 문구 하나씩
 Changes are saved only when you tap Save.	‘저장’을 탭해야만 변경사항이 저장돼요.
 Words saved	단어 저장됨
@@ -562,7 +578,7 @@ Couldn't update muted posts	뮤트한 포스트를 업데이트하지 못했어�
 Post muted locally	이 기기에서 포스트를 뮤트했어요
 Muted posts restored	뮤트한 포스트를 복원했어요
 Muted posts aren't available for this account yet	이 계정에서는 아직 뮤트한 포스트를 사용할 수 없어요
-Stored only on this device for this Tumblr account. Tap a row to remove it. Up to 500 posts and blog rules are kept per account.	이 Tumblr 계정용으로 이 기기에만 저장돼요. 삭제하려면 행을 탭하세요. 계정마다 포스트와 블로그 규칙을 합쳐 최대 500개까지 보관해요.
+Stored only on this device for this Tumblr account. Tap a row to remove it, or hold it to set an end date. Up to 500 posts and blog rules are kept per account.	이 Tumblr 계정용으로 이 기기에만 저장돼요. 행을 탭하면 삭제되고, 길게 누르면 종료 날짜를 설정할 수 있어요. 계정마다 포스트와 블로그 규칙을 합쳐 최대 500개까지 보관해요.
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	이 기기에는 계정 8개의 뮤트 목록을 보관해요. 아홉 번째 계정에서 포스트를 뮤트하면 가장 오랫동안 바뀌지 않은 목록이 삭제돼요.
 Post	포스트
 Clear muted posts	뮤트한 포스트 지우기

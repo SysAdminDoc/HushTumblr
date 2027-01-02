@@ -23,9 +23,11 @@ import java.util.regex.Pattern;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
 import app.hushtumblr.extension.shared.settings.BooleanSetting;
 import app.hushtumblr.extension.tumblr.settings.FamilyNames;
+import app.hushtumblr.extension.tumblr.settings.HideUntil;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.Settings;
 import app.hushtumblr.extension.tumblr.settings.TextSettings;
+import app.hushtumblr.extension.tumblr.settings.WordEnds;
 
 /**
  * The post switches of the timeline filter: Hide reblogs, Hide video posts, Hide photo posts, Hide
@@ -134,7 +136,8 @@ public final class PostRules {
         boolean wordFilter = on(PatchFamily.Capability.POST_WORDS, FamilyNames.HIDE_POSTS_WITH_WORDS,
                 Settings.HIDE_POSTS_WITH_WORDS);
         List<String> words = wordFilter && (current || trail || tags || summary)
-                ? wordList(TextSettings.HIDDEN_WORDS.get()) : Collections.emptyList();
+                ? WordEnds.running(wordList(TextSettings.HIDDEN_WORDS.get()), TextSettings.HIDDEN_WORD_ENDS.get(), HideUntil.now())
+                : Collections.emptyList();
         boolean filtered = on(PatchFamily.Capability.FILTERED_POSTS, FamilyNames.HIDE_FILTERED_POSTS,
                 Settings.HIDE_FILTERED_POSTS);
         if (!reblogs && !video && !photo && !text && words.isEmpty() && !filtered) return null;

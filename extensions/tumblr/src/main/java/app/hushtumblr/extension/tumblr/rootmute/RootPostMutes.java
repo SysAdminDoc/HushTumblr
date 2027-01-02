@@ -20,15 +20,18 @@ import java.security.MessageDigest;
 import java.util.Collections;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
 import app.hushtumblr.extension.shared.Utils;
 import app.hushtumblr.extension.shared.diagnostics.HookStatus;
 import app.hushtumblr.extension.tumblr.settings.FamilyNames;
+import app.hushtumblr.extension.tumblr.settings.HideUntil;
 import app.hushtumblr.extension.tumblr.settings.PatchFamily;
 import app.hushtumblr.extension.tumblr.settings.Settings;
 import app.hushtumblr.extension.tumblr.timeline.DashboardPlace;
@@ -64,13 +67,19 @@ public final class RootPostMutes {
     static final class Session {
         final long generation;
         final String account;
+        /** Every entry on the list, ended ones too. Ask {@link #hides} whether one still hides. */
         final Set<String> roots;
+        /** When each entry with an end date stops hiding. */
+        final Map<String, Long> ends;
         final boolean loaded;
         final Object nativeAccount;
-        Session(long generation, String account, Set<String> roots, boolean loaded, Object nativeAccount) {
-            this.generation = generation; this.account = account; this.roots = roots; this.loaded = loaded;
+        Session(long generation, String account, Set<String> roots, Map<String, Long> ends, boolean loaded, Object nativeAccount) {
+            this.generation = generation; this.account = account; this.roots = roots; this.ends = ends; this.loaded = loaded;
             this.nativeAccount = nativeAccount;
         }
+        private Session(Session of) { this(of.generation, of.account, Collections.emptySet(), Collections.emptyMap(), false, of.nativeAccount); }
+        long end(String entry) { return ends.getOrDefault(entry, HideUntil.FOREVER); }
+        boolean hides(String entry) { return roots.contains(entry) && !HideUntil.ended(ends.get(entry), HideUntil.now()); }
     }
 
     /** A fresh authenticated native response. Never serialize or include it in diagnostics. */
@@ -121,10 +130,12 @@ public final class RootPostMutes {
     static final class Undo {
         final Session account;
         final Set<String> before;
+        final Map<String, Long> endsBefore;
         final long revision;
         final boolean confirmed;
-        Undo(Session account, Set<String> before, long revision, boolean confirmed) {
-            this.account = account; this.before = before; this.revision = revision; this.confirmed = confirmed;
+        Undo(Session account, Set<String> before, Map<String, Long> endsBefore, long revision, boolean confirmed) {
+            this.account = account; this.before = before; this.endsBefore = endsBefore;
+            this.revision = revision; this.confirmed = confirmed;
         }
     }
 
@@ -166,7 +177,7 @@ public final class RootPostMutes {
             for (byte value : digest) hash.append(String.format(java.util.Locale.ROOT, "%02x", value & 255));
             key = hash.toString();
         } catch (Exception unavailable) { return; }
-        pendingCommit.set(new Session(expected, key, Collections.emptySet(), false, account));
+        pendingCommit.set(new Session(expected, key, Collections.emptySet(), Collections.emptyMap(), false, account));
     }
 
     /** Native logout calls this before it clears credentials. A late old commit can't undo it. */
@@ -253,7 +264,7 @@ public final class RootPostMutes {
         if (!current(target)) return false;
         try {
             if (store == null) store = read();
-            publish(target, store.roots(target.account));
+            publish(target);
             return true;
         } catch (Exception failed) {
             // No untrusted document value reaches diagnostics. Only the fact of the failure is kept.
@@ -269,7 +280,7 @@ public final class RootPostMutes {
     private static void unread(Session target) {
         synchronized (ACCOUNT_LOCK) {
             if (!current(target)) return;
-            session = new Session(target.generation, target.account, Collections.emptySet(), false, target.nativeAccount);
+            session = new Session(target);
             unreadGeneration = target.generation;
         }
     }
@@ -297,10 +308,11 @@ public final class RootPostMutes {
         Session now = session;
         return value != null && now != null && now.generation == value.generation && now.account.equals(value.account);
     }
-    private static void publish(Session target, Set<String> roots) {
+    /** Shows [target]'s list as {@link #store} holds it. Call with FILE_LOCK held. */
+    private static void publish(Session target) {
         synchronized (ACCOUNT_LOCK) {
             if (current(target)) session = new Session(target.generation, target.account,
-                    Collections.unmodifiableSet(new LinkedHashSet<>(roots)), true, target.nativeAccount);
+                    store.roots(target.account), store.ends(target.account), true, target.nativeAccount);
         }
     }
 
@@ -340,7 +352,7 @@ public final class RootPostMutes {
     /** Whether the current account muted the post with this root id. An original's root id is its own. */
     public static boolean muted(String root) {
         Session value = capture();
-        return enabled() && value != null && RootPostMuteStore.validRoot(root) && value.roots.contains(root) && current(value);
+        return enabled() && value != null && RootPostMuteStore.validRoot(root) && value.hides(root) && current(value);
     }
 
     /**
@@ -372,7 +384,7 @@ public final class RootPostMutes {
             Session value = capture();
             if (value == null || !RootPostMuteStore.anyBlogRule(value.roots)) return items;
             List<Object> kept = new ArrayList<>(items.size());
-            for (Object item : items) if (!ruled(item, value.roots)) kept.add(item);
+            for (Object item : items) if (!ruled(item, value)) kept.add(item);
             if (kept.size() == items.size() || !current(value)) return items;
             for (int i = kept.size(); i < items.size(); i++) HookStatus.counted(FamilyNames.MUTE_ROOT_POSTS, "post removed");
             // Tumblr takes an empty page for the end of the feed, so the fragment is told to go on.
@@ -387,25 +399,49 @@ public final class RootPostMutes {
     public static boolean onDashboard(Object fragment) {
         return fragment instanceof HushDashboardTimeline && ((HushDashboardTimeline) fragment).hushDashboard();
     }
-    private static boolean ruled(Object item, Set<String> entries) {
+    private static boolean ruled(Object item, Session account) {
         try {
             String rule = RootPostMenu.blogRule(item);
-            return RootPostMuteStore.validBlogRule(rule) && entries.contains(rule);
+            return RootPostMuteStore.validBlogRule(rule) && account.hides(rule);
         } catch (Throwable unreadable) { return false; }
     }
 
-    static void mute(Session target, String root, Consumer<Undo> done) { change(target, root, false, done); }
-    static void remove(Session target, String root, Consumer<Undo> done) { change(target, root, true, done); }
-    static void clear(Session target, Consumer<Undo> done) { change(target, null, true, done); }
+    /** Mutes [root] for good. One that had ended starts over at the top of the list. */
+    static void mute(Session target, String root, Consumer<Undo> done) {
+        change(target, root, null, enabled(), (roots, ends) -> {
+            if (HideUntil.ended(ends.remove(root), HideUntil.now())) roots.remove(root);
+            if (roots.size() >= RootPostMuteStore.MAX_ROOTS && !roots.contains(root)) return false;
+            roots.add(root);
+            return true;
+        }, done);
+    }
+    static void remove(Session target, String root, Consumer<Undo> done) {
+        change(target, root, null, true, (roots, ends) -> { roots.remove(root); return true; }, done);
+    }
+    static void clear(Session target, Consumer<Undo> done) {
+        change(target, null, null, true, (roots, ends) -> { roots.clear(); return true; }, done);
+    }
+    /**
+     * Gives an entry already on the list the date [end], or none for {@link HideUntil#FOREVER}. With
+     * the [muting] that put it there, and no change since, one Undo takes back both.
+     */
+    static void setEnd(Session target, String root, long end, Undo muting, Consumer<Undo> done) {
+        change(target, root, muting, end == HideUntil.FOREVER || HideUntil.valid(end), (roots, ends) -> {
+            if (!roots.contains(root)) return false;
+            if (end == HideUntil.FOREVER) ends.remove(root); else ends.put(root, end);
+            return true;
+        }, done);
+    }
 
     /**
-     * Merges validated [incoming] entries into [target]'s private list on the worker, refusing
-     * writes across account switches or past {@link RootPostMuteStore#MAX_ROOTS} and returning a
-     * one-step {@link Undo} token whenever entries were added.
+     * Merges validated [incoming] entries, each with its end date, into [target]'s private list on
+     * the worker, refusing writes across account switches or past {@link RootPostMuteStore#MAX_ROOTS}
+     * and returning a one-step {@link Undo} token whenever entries were added. An entry on both
+     * keeps the date it has here, unless it ended here and still runs in the file.
      */
-    static void mergeImport(Session target, Set<String> incoming, Consumer<ImportResult> done) {
+    static void mergeImport(Session target, Map<String, Long> incoming, Consumer<ImportResult> done) {
         if (target == null || !current(target) || incoming == null || incoming.size() > RootPostMuteStore.MAX_ROOTS
-                || !incoming.stream().allMatch(RootPostMuteStore::validEntry)) {
+                || !incoming.keySet().stream().allMatch(RootPostMuteStore::validEntry)) {
             finish(done, new ImportResult(null, 0, 0, false, true));
             return;
         }
@@ -413,13 +449,23 @@ public final class RootPostMutes {
             ImportResult result = new ImportResult(null, 0, 0, false, true);
             synchronized (FILE_LOCK) {
                 Set<String> before = null;
+                Map<String, Long> endsBefore = null;
                 if (current(target) && (store != null || load(target))) try {
                     before = store.roots(target.account);
+                    endsBefore = store.ends(target.account);
                     LinkedHashSet<String> merged = new LinkedHashSet<>(before);
+                    LinkedHashMap<String, Long> ends = new LinkedHashMap<>(endsBefore);
+                    long now = HideUntil.now();
                     int added = 0, existing = 0;
-                    for (String entry : incoming) {
-                        if (merged.add(entry)) added++;
-                        else existing++;
+                    for (Map.Entry<String, Long> entry : incoming.entrySet()) {
+                        if (!merged.add(entry.getKey())
+                                && (!HideUntil.ended(ends.get(entry.getKey()), now) || HideUntil.ended(entry.getValue(), now))) {
+                            existing++;
+                            continue;
+                        }
+                        added++;
+                        if (entry.getValue() == HideUntil.FOREVER) ends.remove(entry.getKey());
+                        else ends.put(entry.getKey(), entry.getValue());
                     }
                     if (merged.size() > RootPostMuteStore.MAX_ROOTS) {
                         result = new ImportResult(null, 0, existing, true, false);
@@ -428,19 +474,19 @@ public final class RootPostMutes {
                     } else {
                         synchronized (ACCOUNT_LOCK) {
                             if (current(target)) {
-                                RootPostMuteStore next = store.withRoots(target.account, merged);
+                                RootPostMuteStore next = store.withRoots(target.account, merged, ends);
                                 write(next);
                                 store = next;
-                                Undo undo = new Undo(target, before, ++revision, true);
-                                publish(target, merged);
+                                Undo undo = new Undo(target, before, endsBefore, ++revision, true);
+                                publish(target);
                                 result = new ImportResult(undo, added, existing, false, false);
                             }
                         }
                     }
                 } catch (Exception unavailable) {
                     Undo recovery = null;
-                    if (before != null && (store == null || !before.equals(store.roots(target.account)))) {
-                        recovery = new Undo(target, before, ++revision, false);
+                    if (endsBefore != null && changed(target, before, endsBefore)) {
+                        recovery = new Undo(target, before, endsBefore, ++revision, false);
                     }
                     result = new ImportResult(recovery, 0, 0, false, true);
                 }
@@ -448,29 +494,39 @@ public final class RootPostMutes {
             finish(done, result);
         })) finish(done, new ImportResult(null, 0, 0, false, true));
     }
-    private static void change(Session target, String root, boolean remove, Consumer<Undo> done) {
-        if (target == null || !current(target) || !remove && !enabled() || root != null && !RootPostMuteStore.validEntry(root)) { finish(done, null); return; }
+    /** One change to a copy of an account's entries and their end dates. False leaves the list as it is. */
+    private interface Edit { boolean apply(LinkedHashSet<String> roots, LinkedHashMap<String, Long> ends); }
+
+    /** Whether the stored list isn't [roots] with [ends] anymore, or can't be read. */
+    private static boolean changed(Session target, Set<String> roots, Map<String, Long> ends) {
+        return store == null || !roots.equals(store.roots(target.account)) || !ends.equals(store.ends(target.account));
+    }
+
+    /** Runs [edit] on the worker and hands [done] the Undo for it and, when nothing came between, for [earlier]. */
+    private static void change(Session target, String root, Undo earlier, boolean allowed, Edit edit, Consumer<Undo> done) {
+        if (target == null || !current(target) || !allowed || root != null && !RootPostMuteStore.validEntry(root)) { finish(done, null); return; }
         if (!submit(() -> {
             Undo undo = null;
             synchronized (FILE_LOCK) {
                 Set<String> before = null;
+                Map<String, Long> endsBefore = null;
                 if (current(target) && (store != null || load(target))) try {
                     before = store.roots(target.account);
+                    endsBefore = store.ends(target.account);
                     LinkedHashSet<String> roots = new LinkedHashSet<>(before);
-                    if (root == null) roots.clear();
-                    else if (remove) roots.remove(root);
-                    else if (roots.size() < RootPostMuteStore.MAX_ROOTS || roots.contains(root)) roots.add(root);
-                    else { finish(done, null); return; }
-                    RootPostMuteStore next = store.withRoots(target.account, roots);
+                    LinkedHashMap<String, Long> ends = new LinkedHashMap<>(endsBefore);
+                    if (!edit.apply(roots, ends)) { finish(done, null); return; }
+                    RootPostMuteStore next = store.withRoots(target.account, roots, ends);
                     write(next);
                     store = next;
-                    undo = new Undo(target, before, ++revision, true);
-                    publish(target, roots);
+                    boolean follows = earlier != null && earlier.confirmed && earlier.revision == revision;
+                    undo = new Undo(target, follows ? earlier.before : before, follows ? earlier.endsBefore : endsBefore, ++revision, true);
+                    publish(target);
                 } catch (Exception unavailable) {
                     // A failed verification may follow a committed change. Preserve what Undo
                     // needs without presenting that token as a successful write receipt.
-                    if (before != null && (store == null || !before.equals(store.roots(target.account)))) {
-                        undo = new Undo(target, before, ++revision, false);
+                    if (endsBefore != null && changed(target, before, endsBefore)) {
+                        undo = new Undo(target, before, endsBefore, ++revision, false);
                     }
                 }
             }
@@ -484,9 +540,9 @@ public final class RootPostMutes {
             boolean restored = false;
             synchronized (FILE_LOCK) {
                 if (current(undo.account) && revision == undo.revision && (store != null || load(undo.account))) try {
-                    RootPostMuteStore next = store.withRoots(undo.account.account, undo.before);
+                    RootPostMuteStore next = store.withRoots(undo.account.account, undo.before, undo.endsBefore);
                     write(next); store = next; revision++;
-                    publish(undo.account, undo.before); restored = true;
+                    publish(undo.account); restored = true;
                 } catch (Exception unavailable) { /* The caller shows a generic failure without private values. */ }
             }
             finish(done, restored);

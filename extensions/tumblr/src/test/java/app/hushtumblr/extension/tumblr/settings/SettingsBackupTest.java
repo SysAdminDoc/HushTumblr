@@ -499,6 +499,34 @@ public class SettingsBackupTest {
         assertEquals("", TextSettings.TAB_ORDER.persistedValue());
     }
 
+    /** End dates travel with the words. A file from before them, or a word put back later, has none. */
+    @Test
+    public void wordEndDatesGoOutAndComeBackAndAnOlderFileLeavesNone() throws Exception {
+        String ends = "1800000000000 cat\n1900000000000 dog pics";
+        assertTrue(SettingsBackup.saveWords("Cat\ndog pics\nbird", ends));
+        String file = SettingsBackup.create();
+        assertEquals(ends, new JSONObject(file).getJSONObject("text").get(TextSettings.HIDDEN_WORD_ENDS.key));
+        JSONObject older = new JSONObject(file);
+        older.getJSONObject("text").remove(TextSettings.HIDDEN_WORD_ENDS.key);
+
+        // Taking a word off takes its date along, so putting it back hides it for good.
+        assertTrue(SettingsBackup.saveText(TextSettings.HIDDEN_WORDS, "dog pics\nbird"));
+        assertTrue(SettingsBackup.saveText(TextSettings.HIDDEN_WORDS, "dog pics\nbird\ncat"));
+        assertEquals("1900000000000 dog pics", TextSettings.HIDDEN_WORD_ENDS.persistedValue());
+
+        SettingsBackup.Snapshot snapshot = SettingsBackup.parse(file);
+        String preview = SettingsBackupPreference.previewMessage(snapshot);
+        assertTrue(preview, preview.contains(L10n.t("End dates of words to hide")));
+        SettingsBackup.apply(snapshot);
+        assertEquals(ends, TextSettings.HIDDEN_WORD_ENDS.persistedValue());
+
+        SettingsBackup.Snapshot undated = SettingsBackup.parse(older.toString());
+        assertEquals(Collections.emptyList(), undated.skipped);
+        SettingsBackup.apply(undated);
+        assertEquals("Cat\ndog pics\nbird", TextSettings.HIDDEN_WORDS.persistedValue());
+        assertEquals("", TextSettings.HIDDEN_WORD_ENDS.persistedValue());
+    }
+
     /** A version 1 file still restores its switches, and the text settings stay as they are. */
     @Test
     public void aVersionOneFileRestoresItsSwitchesAndLeavesTheTextAlone() throws Exception {

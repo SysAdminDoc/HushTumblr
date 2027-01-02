@@ -1305,7 +1305,7 @@
     },
     {
       "name": "Hide posts with these words",
-      "description": "Hides posts matching your word list. Choose whether to check current text, the reblog trail, tags or summaries. Allowed words can keep a matching post, but other enabled filters still apply. Another switch adds a tag to the list when you touch and hold it under a post. Both word editors let you type a made-up post and see what the word filter would do with it. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
+      "description": "Hides posts matching your word list. Choose whether to check current text, the reblog trail, tags or summaries. Allowed words can keep a matching post, but other enabled filters still apply. Another switch adds a tag to the list when you touch and hold it under a post. A word can stop hiding by itself after 24 hours, 7 days or 30 days. Both word editors let you type a made-up post and see what the word filter would do with it. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
       "category": "Filtering",
       "use": true,
       "dependencies": [
@@ -2553,7 +2553,7 @@
     },
     {
       "name": "Mute posts locally",
-      "description": "Adds a local mute action to post menus. Originals and their reblogs stay hidden for this account. On the dashboard the menu can also hide one blog's reblogs or its originals. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
+      "description": "Adds a local mute action to post menus. Originals and their reblogs stay hidden for this account. On the dashboard the menu can also hide one blog's reblogs or its originals. A mute can end by itself after 24 hours, 7 days or 30 days. Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
       "category": "Filtering",
       "use": true,
       "dependencies": [

@@ -106,7 +106,9 @@ public class SettingsDialogTest {
         Settings.HIDE_POSTS_WITH_WORDS.resetToDefault();
         for (PostRules.WordField field : PostRules.WordField.values()) WordPreviewSection.switchFor(field).resetToDefault();
         TextSettings.HIDDEN_WORDS.resetToDefault();
+        TextSettings.HIDDEN_WORD_ENDS.resetToDefault();
         TextSettings.ALLOWED_WORDS.resetToDefault();
+        HideUntil.clockForTests = null;
     }
 
     @Test
@@ -374,6 +376,46 @@ public class SettingsDialogTest {
                 <= field.getResources().getDisplayMetrics().heightPixels / 4);
         assertEquals(draft, field.getText().toString());
         assertTrue(field.isVerticalScrollBarEnabled());
+    }
+
+    /** An end is part of the draft: Cancel drops it, Save keeps it, and the row names the words that ended. */
+    @Test
+    public void aWordTakesAnEndInItsEditorAndTheRowSaysWhenItEnded() {
+        long[] now = {1_800_000_000_000L};
+        HideUntil.clockForTests = () -> now[0];
+        PatchFamily.inBuildForTests = java.util.EnumSet.allOf(PatchFamily.class);
+        TextSettings.HIDDEN_WORDS.save("finale\ncat");
+        HushTumblrPreferenceFragment page = pageOf(show(controller.get()));
+        Preference row = page.findPreference(HushTumblrPreferenceFragment.HIDDEN_WORDS_ROW);
+        for (int button : new int[]{AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_POSITIVE}) {
+            click(row);
+            AlertDialog editor = ShadowAlertDialog.getLatestAlertDialog();
+            View decor = editor.getWindow().getDecorView();
+            TextView ends = decor.findViewWithTag(WordListEditor.ENDS_TAG);
+            assertEquals(View.GONE, ends.getVisibility());
+            decor.findViewWithTag(WordListEditor.SET_END_TAG).performClick();
+            pick(0);
+            pick(1);
+            assertTrue(ends.getText().toString(), ends.isShown() && ends.getText().toString().contains("finale"));
+            assertEquals("", TextSettings.HIDDEN_WORD_ENDS.savedValue());
+            editor.getButton(button).performClick();
+            ShadowLooper.idleMainLooper();
+        }
+        long end = now[0] + 7 * 24 * 60 * 60 * 1000L;
+        assertEquals(end + " finale", TextSettings.HIDDEN_WORD_ENDS.persistedValue());
+        assertEquals("finale\ncat", TextSettings.HIDDEN_WORDS.persistedValue());
+        assertFalse(WordListEditor.hiddenSummary(), WordListEditor.hiddenSummary().contains("Ended"));
+        now[0] = end;
+        String[] lines = WordListEditor.hiddenSummary().split("\n");
+        assertEquals(2, lines.length);
+        assertTrue(lines[0], lines[0].contains("cat") && !lines[0].contains("finale"));
+        assertTrue(lines[1], lines[1].startsWith("Ended") && lines[1].contains("finale"));
+    }
+
+    private static void pick(int position) {
+        ShadowLooper.idleMainLooper();
+        ShadowAlertDialog.getLatestAlertDialog().getListView().performItemClick(null, position, 0);
+        ShadowLooper.idleMainLooper();
     }
 
     @Test

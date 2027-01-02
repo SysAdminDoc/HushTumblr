@@ -424,6 +424,22 @@ Show tags on filtered posts	Показывать теги на отфильтр�
 Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	Показывает теги поста на заглушке, которой Tumblr закрывает его из-за ваших фильтров, сначала совпавшие. Работает, пока выключено Скрывать отфильтрованные посты.
 Tags on this post: %s	Теги этого поста: %s
 Words to hide	Слова для скрытия
+# context: title of the list of lengths for hiding a word or a muted post, and the four lengths under it.
+Hide for how long?	На сколько скрыть?
+24 hours	24 часа
+7 days	7 дней
+30 days	30 дней
+Forever	Навсегда
+# context: button that opens that list of lengths, and the title of the list that picks the word first.
+Set an end date	Задать дату окончания
+# context: under a hidden word or muted post: it hides for good, or %1$s is the date and time it stops or stopped hiding.
+No end date	Без даты окончания
+Ends %1$s	До %1$s
+Ended %1$s	Срок истёк %1$s
+# context: under the Words to hide row; %1$s is the list of words that no longer hide anything.
+Ended: %1$s	Срок истёк: %1$s
+# context: names this setting in the list of what a settings file changes.
+End dates of words to hide	Даты окончания слов для скрытия
 One word or phrase a line	Одно слово или фраза в строке
 Changes are saved only when you tap Save.	Изменения сохраняются, только когда вы нажмёте «Сохранить».
 Words saved	Слова сохранены
@@ -575,7 +591,7 @@ Couldn't update muted posts	Не удалось обновить скрытые 
 Post muted locally	Пост скрыт на устройстве
 Muted posts restored	Скрытые посты восстановлены
 Muted posts aren't available for this account yet	Скрытые посты пока недоступны для этой учётной записи
-Stored only on this device for this Tumblr account. Tap a row to remove it. Up to 500 posts and blog rules are kept per account.	Хранится только на этом устройстве для этой учётной записи Tumblr. Нажмите на строку, чтобы удалить её. Для каждой учётной записи сохраняется до 500 постов и правил для блогов.
+Stored only on this device for this Tumblr account. Tap a row to remove it, or hold it to set an end date. Up to 500 posts and blog rules are kept per account.	Хранится только на этом устройстве для этой учётной записи Tumblr. Нажмите на строку, чтобы удалить её, или удерживайте, чтобы задать дату окончания. Для каждой учётной записи сохраняется до 500 постов и правил для блогов.
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	Это устройство хранит списки скрытых постов для восьми учётных записей. Когда девятая учётная запись скрывает пост, удаляется список, который дольше всех не менялся.
 Post	Пост
 Clear muted posts	Очистить скрытые посты

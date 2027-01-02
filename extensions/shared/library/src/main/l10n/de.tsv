@@ -413,6 +413,22 @@ Show tags on filtered posts	Tags auf gefilterten Beiträgen anzeigen
 Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	Listet die Tags eines Beitrags auf der Abdeckung auf, die Tumblr wegen deiner Filter darüberlegt, die passenden zuerst. Funktioniert, solange Gefilterte Beiträge ausblenden aus ist.
 Tags on this post: %s	Tags dieses Beitrags: %s
 Words to hide	Auszublendende Wörter
+# context: title of the list of lengths for hiding a word or a muted post, and the four lengths under it.
+Hide for how long?	Wie lange ausblenden?
+24 hours	24 Stunden
+7 days	7 Tage
+30 days	30 Tage
+Forever	Für immer
+# context: button that opens that list of lengths, and the title of the list that picks the word first.
+Set an end date	Enddatum festlegen
+# context: under a hidden word or muted post: it hides for good, or %1$s is the date and time it stops or stopped hiding.
+No end date	Kein Enddatum
+Ends %1$s	Endet am %1$s
+Ended %1$s	Abgelaufen am %1$s
+# context: under the Words to hide row; %1$s is the list of words that no longer hide anything.
+Ended: %1$s	Abgelaufen: %1$s
+# context: names this setting in the list of what a settings file changes.
+End dates of words to hide	Enddaten der auszublendenden Wörter
 One word or phrase a line	Ein Wort oder eine Wortgruppe pro Zeile
 Changes are saved only when you tap Save.	Änderungen werden erst gespeichert, wenn du auf Speichern tippst.
 Words saved	Wörter gespeichert
@@ -564,7 +580,7 @@ Couldn't update muted posts	Stummgeschaltete Posts konnten nicht aktualisiert we
 Post muted locally	Post lokal stummgeschaltet
 Muted posts restored	Stummgeschaltete Posts wiederhergestellt
 Muted posts aren't available for this account yet	Stummgeschaltete Posts sind für dieses Konto noch nicht verfügbar
-Stored only on this device for this Tumblr account. Tap a row to remove it. Up to 500 posts and blog rules are kept per account.	Nur auf diesem Gerät für dieses Tumblr-Konto gespeichert. Tippe auf eine Zeile, um sie zu entfernen. Pro Konto werden bis zu 500 Posts und Blog-Regeln gespeichert.
+Stored only on this device for this Tumblr account. Tap a row to remove it, or hold it to set an end date. Up to 500 posts and blog rules are kept per account.	Nur auf diesem Gerät für dieses Tumblr-Konto gespeichert. Tippe auf eine Zeile, um sie zu entfernen, oder halte sie gedrückt, um ein Enddatum festzulegen. Pro Konto werden bis zu 500 Posts und Blog-Regeln gespeichert.
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	Dieses Gerät speichert Listen stummgeschalteter Posts für acht Konten. Wenn ein neuntes Konto einen Post stummschaltet, wird die Liste gelöscht, die am längsten unverändert ist.
 Post	Post
 Clear muted posts	Stummgeschaltete Posts löschen

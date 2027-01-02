@@ -411,6 +411,22 @@ Show tags on filtered posts	Afficher les tags des billets filtrés
 Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	Affiche les tags d'un billet sur le cache que Tumblr pose dessus à cause de vos filtres, ceux qui correspondent en premier. Fonctionne tant que Masquer les billets filtrés est désactivé.
 Tags on this post: %s	Tags de ce billet : %s
 Words to hide	Mots à masquer
+# context: title of the list of lengths for hiding a word or a muted post, and the four lengths under it.
+Hide for how long?	Masquer pendant combien de temps ?
+24 hours	24 heures
+7 days	7 jours
+30 days	30 jours
+Forever	Pour toujours
+# context: button that opens that list of lengths, and the title of the list that picks the word first.
+Set an end date	Choisir une date de fin
+# context: under a hidden word or muted post: it hides for good, or %1$s is the date and time it stops or stopped hiding.
+No end date	Aucune date de fin
+Ends %1$s	Se termine le %1$s
+Ended %1$s	Terminé le %1$s
+# context: under the Words to hide row; %1$s is the list of words that no longer hide anything.
+Ended: %1$s	Terminés : %1$s
+# context: names this setting in the list of what a settings file changes.
+End dates of words to hide	Dates de fin des mots à masquer
 One word or phrase a line	Un mot ou une expression par ligne
 Changes are saved only when you tap Save.	Les modifications ne sont enregistrées que si vous appuyez sur Enregistrer.
 Words saved	Mots enregistrés
@@ -562,7 +578,7 @@ Couldn't update muted posts	Impossible de mettre à jour les billets en sourdine
 Post muted locally	Billet mis en sourdine localement
 Muted posts restored	Billets en sourdine rétablis
 Muted posts aren't available for this account yet	Les billets en sourdine ne sont pas encore disponibles pour ce compte
-Stored only on this device for this Tumblr account. Tap a row to remove it. Up to 500 posts and blog rules are kept per account.	Conservé uniquement sur cet appareil pour ce compte Tumblr. Appuyez sur une ligne pour la retirer. Jusqu'à 500 billets et règles de blog sont conservés par compte.
+Stored only on this device for this Tumblr account. Tap a row to remove it, or hold it to set an end date. Up to 500 posts and blog rules are kept per account.	Conservé uniquement sur cet appareil pour ce compte Tumblr. Appuyez sur une ligne pour la retirer, ou maintenez-la appuyée pour choisir une date de fin. Jusqu'à 500 billets et règles de blog sont conservés par compte.
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	Cet appareil conserve les listes de billets en sourdine de huit comptes. Quand un neuvième compte met un billet en sourdine, la liste restée le plus longtemps sans changement est supprimée.
 Post	Billet
 Clear muted posts	Vider la liste en sourdine

@@ -26,6 +26,7 @@ val hidePostsWithWordsPatch = bytecodePatch(
     description = "Hides posts matching your word list. Choose whether to check current text, the reblog trail," +
         " tags or summaries. Allowed words can keep a matching post, but other enabled filters still apply." +
         " Another switch adds a tag to the list when you touch and hold it under a post." +
+        " A word can stop hiding by itself after 24 hours, 7 days or 30 days." +
         " Both word editors let you type a made-up post and see what the word filter would do with it." +
         " Starts off. Turn it on in Tumblr settings > HushTumblr > Feed.",
     default = true,

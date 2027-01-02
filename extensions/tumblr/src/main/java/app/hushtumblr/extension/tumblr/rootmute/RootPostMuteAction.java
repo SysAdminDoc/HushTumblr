@@ -45,7 +45,8 @@ public final class RootPostMuteAction implements Runnable {
                     else if (!restored && saved.roots.contains(root)) RootPostMuteUi.recoverMute(target, undo, root);
                     else RootPostMuteUi.changed(target, RootPostMuteUi.mutedMessage(root), null);
                 });
-            } else RootPostMuteUi.changed(target, RootPostMuteUi.mutedMessage(root), undo, restore);
+            } else if (undo == null) RootPostMuteUi.changed(target, RootPostMuteUi.mutedMessage(root), null);
+            else RootPostMuteUi.muted(target, root, undo, restore);
         });
     }
 

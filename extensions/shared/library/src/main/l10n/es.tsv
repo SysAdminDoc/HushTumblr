@@ -413,6 +413,22 @@ Show tags on filtered posts	Mostrar etiquetas en publicaciones filtradas
 Lists a post's tags on the cover Tumblr puts over it for your filters, the ones that matched first. Works while Hide filtered posts is off.	Muestra las etiquetas de una publicación en la tapa que Tumblr le pone por tus filtros, primero las que coinciden. Funciona mientras Ocultar publicaciones filtradas está desactivado.
 Tags on this post: %s	Etiquetas de esta publicación: %s
 Words to hide	Palabras para ocultar
+# context: title of the list of lengths for hiding a word or a muted post, and the four lengths under it.
+Hide for how long?	¿Por cuánto tiempo ocultar?
+24 hours	24 horas
+7 days	7 días
+30 days	30 días
+Forever	Para siempre
+# context: button that opens that list of lengths, and the title of the list that picks the word first.
+Set an end date	Poner fecha de fin
+# context: under a hidden word or muted post: it hides for good, or %1$s is the date and time it stops or stopped hiding.
+No end date	Sin fecha de fin
+Ends %1$s	Termina el %1$s
+Ended %1$s	Terminó el %1$s
+# context: under the Words to hide row; %1$s is the list of words that no longer hide anything.
+Ended: %1$s	Ya terminaron: %1$s
+# context: names this setting in the list of what a settings file changes.
+End dates of words to hide	Fechas de fin de las palabras para ocultar
 One word or phrase a line	Una palabra o frase por línea
 Changes are saved only when you tap Save.	Los cambios solo se guardan cuando tocas Guardar.
 Words saved	Palabras guardadas
@@ -564,7 +580,7 @@ Couldn't update muted posts	No se pudieron actualizar las publicaciones silencia
 Post muted locally	Publicación silenciada localmente
 Muted posts restored	Publicaciones silenciadas restauradas
 Muted posts aren't available for this account yet	Las publicaciones silenciadas aún no están disponibles para esta cuenta
-Stored only on this device for this Tumblr account. Tap a row to remove it. Up to 500 posts and blog rules are kept per account.	Se guardan solo en este dispositivo para esta cuenta de Tumblr. Toca una fila para quitarla. Se conservan hasta 500 publicaciones y reglas de blog por cuenta.
+Stored only on this device for this Tumblr account. Tap a row to remove it, or hold it to set an end date. Up to 500 posts and blog rules are kept per account.	Se guardan solo en este dispositivo para esta cuenta de Tumblr. Toca una fila para quitarla o mantenla pulsada para poner una fecha de fin. Se conservan hasta 500 publicaciones y reglas de blog por cuenta.
 This device keeps muted post lists for eight accounts. When a ninth account mutes a post, the list that's gone longest without a change is deleted.	Este dispositivo guarda listas de publicaciones silenciadas para ocho cuentas. Cuando una novena cuenta silencia una publicación, se elimina la lista que lleva más tiempo sin cambios.
 Post	Publicación
 Clear muted posts	Vaciar publicaciones silenciadas

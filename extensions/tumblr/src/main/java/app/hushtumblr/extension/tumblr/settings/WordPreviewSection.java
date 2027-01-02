@@ -20,12 +20,16 @@ import android.widget.TextView;
 
 import java.util.EnumMap;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 import app.hushtumblr.extension.shared.L10n;
 import app.hushtumblr.extension.shared.settings.BooleanSetting;
 import app.hushtumblr.extension.shared.settings.HushTumblrPause;
+import app.hushtumblr.extension.tumblr.timeline.PostRules;
 import app.hushtumblr.extension.tumblr.timeline.PostRules.WordField;
 import app.hushtumblr.extension.tumblr.timeline.WordPreview;
 
@@ -81,9 +85,11 @@ final class WordPreviewSection {
     /**
      * The section under the editor whose list is in [list]. [editingAllowed] says which list that
      * is: Allowed words, with the words to hide as saved, or Words to hide, with the allowed words
-     * as saved.
+     * as saved. [ends] answers the end dates of the words to hide, and what it's given in
+     * [onEndsChanged] tries the example again.
      */
-    static View build(Context context, boolean editingAllowed, EditText list) {
+    static View build(Context context, boolean editingAllowed, EditText list, Supplier<String> ends,
+                      Consumer<Runnable> onEndsChanged) {
         float density = context.getResources().getDisplayMetrics().density;
         LinearLayout section = new LinearLayout(context);
         section.setOrientation(LinearLayout.VERTICAL);
@@ -140,8 +146,9 @@ final class WordPreviewSection {
                 example.put(input.getKey(), input.getValue().getText().toString());
             }
             String draft = list.getText().toString();
-            WordPreview preview = WordPreview.of(
-                    editingAllowed ? TextSettings.HIDDEN_WORDS.savedValue() : draft,
+            List<String> hidden = WordEnds.running(PostRules.parseWords(
+                    editingAllowed ? TextSettings.HIDDEN_WORDS.savedValue() : draft), ends.get(), HideUntil.now());
+            WordPreview preview = WordPreview.of(String.join("\n", hidden),
                     editingAllowed ? draft : TextSettings.ALLOWED_WORDS.savedValue(), selected, example);
             String said = describe(preview, Settings.HIDE_POSTS_WITH_WORDS.savedValue(), HushTumblrPause.isPaused());
             // The same answer again isn't set again, so TalkBack doesn't repeat it at every letter.
@@ -156,6 +163,7 @@ final class WordPreviewSection {
         };
         for (EditText input : inputs.values()) input.addTextChangedListener(changed);
         list.addTextChangedListener(changed);
+        onEndsChanged.accept(update);
         Button clear = new Button(context);
         clear.setTag(CLEAR_TAG);
         clear.setText(L10n.t("Clear the example"));

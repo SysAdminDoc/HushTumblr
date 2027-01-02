@@ -26,6 +26,11 @@ public final class TextSettings {
      * ({@link app.hushtumblr.extension.tumblr.timeline.PostRules}). Read as each page loads.
      */
     public static final StringSetting HIDDEN_WORDS = new StringSetting("hushtumblr_hidden_words", "");
+    /**
+     * When the ones of {@link #HIDDEN_WORDS} that have an end date stop hiding ({@link WordEnds}).
+     * Under a name of its own, so the list reads the same in a HushTumblr that has no end dates.
+     */
+    public static final StringSetting HIDDEN_WORD_ENDS = new StringSetting("hushtumblr_hidden_word_ends", "");
     /** Exceptions use the same whole-word policy and affect only the word filter. */
     public static final StringSetting ALLOWED_WORDS = new StringSetting("hushtumblr_allowed_words", "");
 

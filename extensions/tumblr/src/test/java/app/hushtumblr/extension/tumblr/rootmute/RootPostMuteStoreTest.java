@@ -82,14 +82,26 @@ public class RootPostMuteStoreTest {
 
     @Test public void accountBackupRoundTripsValidEntriesAndRejectsInvalidSchemaSizeOrEntries() throws Exception {
         Set<String> entries = new LinkedHashSet<>(java.util.List.of("11", "reblogs:art-blog", "originals:x9"));
-        String json = RootPostMuteStore.encodeAccountBackup(entries);
+        String json = RootPostMuteStore.encodeAccountBackup(entries, java.util.Map.of());
         assertFalse("backup must never include account keys", json.contains(account));
-        assertEquals(entries, RootPostMuteStore.decodeAccountBackup(json));
+        assertTrue("a file with no dates no longer opens in an older HushTumblr: " + json, json.contains("\"schema\":1"));
+        assertFalse(json, json.contains("ends"));
+        assertEquals(java.util.Map.of("11", 0L, "reblogs:art-blog", 0L, "originals:x9", 0L), RootPostMuteStore.decodeAccountBackup(json));
+
+        String dated = RootPostMuteStore.encodeAccountBackup(entries, java.util.Map.of("reblogs:art-blog", 1_800_000_000_000L));
+        assertTrue(dated, dated.contains("\"schema\":2"));
+        assertEquals(java.util.Map.of("11", 0L, "reblogs:art-blog", 1_800_000_000_000L, "originals:x9", 0L),
+                RootPostMuteStore.decodeAccountBackup(dated));
 
         for (String bad : new String[]{
                 null, "", "   ", "[]", "{}",
                 "{\"format\":\"other\",\"schema\":1,\"entries\":[]}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":3,\"entries\":[\"11\"],\"ends\":[0]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\"],\"ends\":[0]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[\"11\"],\"ends\":[0,0]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[\"11\"],\"ends\":[-5]}",
+                "{\"format\":\"hushtumblr-muted-posts\",\"schema\":2,\"entries\":[\"11\"],\"ends\":[\"soon\"]}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":\"1\",\"entries\":[]}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[],\"extra\":true}",
                 "{\"format\":\"hushtumblr-muted-posts\",\"schema\":1,\"entries\":[\"11\",\"11\"]}",

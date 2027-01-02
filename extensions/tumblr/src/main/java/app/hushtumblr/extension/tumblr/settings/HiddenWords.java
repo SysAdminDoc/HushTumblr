@@ -17,13 +17,15 @@ import app.hushtumblr.extension.tumblr.timeline.PostRules;
 public final class HiddenWords {
     private HiddenWords() {}
 
-    /** The list as it was before a phrase went in, and as it was saved. */
+    /** The list and its end dates as they were before a phrase went in, and as they were saved. */
     public static final class Added {
-        final String before, after, phrase;
+        final String before, after, endsBefore, endsAfter, phrase;
 
-        Added(String before, String after, String phrase) {
+        Added(String before, String after, String endsBefore, String endsAfter, String phrase) {
             this.before = before;
             this.after = after;
+            this.endsBefore = endsBefore;
+            this.endsAfter = endsAfter;
             this.phrase = phrase;
         }
     }
@@ -37,28 +39,45 @@ public final class HiddenWords {
         return PostRules.parseWords(trimmed).size() == 1 && !trimmed.matches("(?s).*" + PostRules.LIST_BREAKS + ".*") ? trimmed : null;
     }
 
-    /** Whether the saved list has [phrase], in any case. */
+    /** Whether the saved list hides [phrase] now, in any case. One that ended doesn't. */
     public static boolean has(String phrase) {
-        return PostRules.parseWords(TextSettings.HIDDEN_WORDS.savedValue()).containsAll(PostRules.parseWords(phrase));
+        return WordEnds.running(PostRules.parseWords(TextSettings.HIDDEN_WORDS.savedValue()),
+                TextSettings.HIDDEN_WORD_ENDS.savedValue(), HideUntil.now()).containsAll(PostRules.parseWords(phrase));
     }
 
-    /** Puts [phrase] on a line of its own at the end. Null when the list was already full or couldn't be saved. */
+    /**
+     * Puts [phrase] on a line of its own at the end, or takes the end date off one that ended. Null
+     * when the list was already full or couldn't be saved.
+     */
     @Nullable
     public static Added add(String phrase) {
         synchronized (Setting.class) {
             String before = TextSettings.HIDDEN_WORDS.savedValue();
+            String endsBefore = TextSettings.HIDDEN_WORD_ENDS.savedValue();
             String kept = before.trim();
-            String after = kept.isEmpty() ? phrase : kept + "\n" + phrase;
-            return save(after) ? new Added(before, after, phrase) : null;
+            String after = listed(before, phrase) ? before : kept.isEmpty() ? phrase : kept + "\n" + phrase;
+            String endsAfter = WordEnds.with(endsBefore, phrase, HideUntil.FOREVER);
+            return save(after, endsAfter) ? new Added(before, after, endsBefore, endsAfter, phrase) : null;
         }
     }
 
     /** Puts the list back, or takes out only the phrase when the list was edited since. */
     public static boolean undo(Added added) {
         synchronized (Setting.class) {
-            String now = TextSettings.HIDDEN_WORDS.savedValue();
-            return save(now.equals(added.after) ? added.before : without(now, added.phrase));
+            String now = TextSettings.HIDDEN_WORDS.savedValue(), ends = TextSettings.HIDDEN_WORD_ENDS.savedValue();
+            if (now.equals(added.after) && ends.equals(added.endsAfter)) return save(added.before, added.endsBefore);
+            // One that was on the list before keeps its line, and only ends again.
+            if (listed(added.before, added.phrase)) {
+                Long end = WordEnds.parse(added.endsBefore).get(PostRules.parseWords(added.phrase).get(0));
+                return end == null || save(now, WordEnds.with(ends, added.phrase, end));
+            }
+            String left = without(now, added.phrase);
+            return save(left, WordEnds.kept(ends, left));
         }
+    }
+
+    private static boolean listed(String list, String phrase) {
+        return PostRules.parseWords(list).containsAll(PostRules.parseWords(phrase));
     }
 
     /** [list] with every entry that reads the same as [phrase] taken out, and its other lines as they were typed. */
@@ -78,9 +97,9 @@ public final class HiddenWords {
         return String.join("\n", lines);
     }
 
-    private static boolean save(String list) {
+    private static boolean save(String list, String ends) {
         try {
-            return SettingsBackup.saveText(TextSettings.HIDDEN_WORDS, list);
+            return SettingsBackup.saveWords(list, ends);
         } catch (SettingsBackup.Rejected full) {
             return false;
         }
