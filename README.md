@@ -45,7 +45,7 @@ Long-press the Tumblr logo at the top of your dashboard or the Home tab in the b
 
 ## Patches
 
-There are 96 patches.
+There are 97 patches.
 
 | Patch | What it does |
 |---|---|
@@ -56,6 +56,7 @@ There are 96 patches.
 | `Disable update prompts` | Stops Tumblr asking Google Play for a newer version and showing Play's update prompt. Starts off. Turn it on in Tumblr settings > HushTumblr > Updates. |
 | `Don't save recent searches` | Keeps what you search for out of the recent searches Tumblr lists under its search box. Searches already there stay until you remove them. Starts off. Turn it on in Tumblr settings > HushTumblr > Privacy. |
 | `Filter activity notifications` | Hides selected likes, reblogs, replies, follows, mentions, asks and boops from the activity list as pages load, everything that isn't from your mutuals, or activity on posts you've muted. Each switch starts off. Choose them in Tumblr settings > HushTumblr > Notifications. |
+| `Keep your place in Activity` | Coming back to Activity keeps you at the row you were reading when something new has arrived, instead of loading the list over from the top. Pull down at the top to load what's new. Starts off. Turn it on in Tumblr settings > HushTumblr > Notifications. |
 | `Fit full-screen videos` | Shows tall videos whole in the full-screen player, instead of filling the screen's height and cutting off the sides. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |
 | `Fix hard-to-read text` | Fits the related tags under a trending topic at bigger text sizes, where Tumblr cuts them in half, and keeps the counts under a post on one line, a little smaller when there's no room, so their last digits don't wrap onto a second line. It also shades the box you type in when you search a blog so the words show over a bright header. The row of tabs across the top of a screen grows when their names don't fit. On by default. Turn it off in Tumblr settings > HushTumblr > Interface. |
 | `Plain post text` | Shows the text of every post in Tumblr's own font and color, or in App font's when that's on, instead of the ones its author picked. Sizes, bold, links and code stay as they are. Starts off. Turn it on in Tumblr settings > HushTumblr > Interface. |

@@ -177,6 +177,13 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_MUTED_ACTIVITY =
             new BooleanSetting("hushtumblr_hide_muted_activity", FALSE);
     /**
+     * The activity list stays at the row you were reading when you come back to it, rather than
+     * loading again from the top because something new arrived
+     * ({@link app.hushtumblr.extension.tumblr.notifications.ActivityPlace}). Off to start.
+     */
+    public static final BooleanSetting KEEP_ACTIVITY_PLACE =
+            new BooleanSetting("hushtumblr_keep_activity_place", FALSE);
+    /**
      * Ads and paid Blaze posts leave each page of posts Tumblr loads, and Tumblr's own requests to
      * its ad networks are turned off ({@link app.hushtumblr.extension.tumblr.timeline.TimelineFilter},
      * {@link app.hushtumblr.extension.tumblr.flags.FeatureSwitches}). On to start, like the patch.

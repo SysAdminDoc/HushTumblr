@@ -169,6 +169,7 @@ public class HushTumblrPreferenceFragmentTest {
         ROW_TITLES.put(PatchFamily.START_TAB, "Start on another tab");
         ROW_TITLES.put(PatchFamily.FIX_PUSH_NOTIFICATIONS, "Fix push notifications");
         ROW_TITLES.put(PatchFamily.FILTER_ACTIVITY_NOTIFICATIONS, "Hide likes");
+        ROW_TITLES.put(PatchFamily.KEEP_ACTIVITY_PLACE, "Keep your place in Activity");
         ROW_TITLES.put(PatchFamily.SHOW_POST_TIMESTAMPS, "Show post timestamps");
         ROW_TITLES.put(PatchFamily.VISIBLE_ALT_TEXT, "Visible image descriptions");
         ROW_TITLES.put(PatchFamily.SHARE_VIDEO_LINKS, "Share video links");
@@ -316,9 +317,10 @@ public class HushTumblrPreferenceFragmentTest {
                 expected.add("Interface");
                 if (!Collections.disjoint(build, PatchFamily.PRIVACY_PAGE)) expected.add("Privacy");
                 expected.addAll(EVERY_BUILD);
-                // Either notification patch needs this section, right after Links.
+                // Each notification patch needs this section, right after Links.
                 if (build.contains(PatchFamily.FIX_PUSH_NOTIFICATIONS)
-                        || build.contains(PatchFamily.FILTER_ACTIVITY_NOTIFICATIONS)) {
+                        || build.contains(PatchFamily.FILTER_ACTIVITY_NOTIFICATIONS)
+                        || build.contains(PatchFamily.KEEP_ACTIVITY_PLACE)) {
                     expected.add(expected.indexOf("Links") + 1, "Notifications");
                 }
                 if (!expected.equals(sections)) wrong.add(build + ": sections " + sections);

@@ -957,3 +957,6 @@ Couldn't find likes from %1$s, so here's the usual list.	Nenhuma curtida de %1$s
 Oldest posts first. Pull down for the newest ones.	Posts mais antigos primeiro. Puxe para baixo para ver os mais recentes.
 Couldn't sort the posts, so here are the newest ones.	Não foi possível ordenar os posts, então aqui estão os mais recentes.
 Couldn't get the oldest posts. Try again.	Não foi possível carregar os posts mais antigos. Tente de novo.
+# context: the Keep your place in Activity switch on the Notifications page, and its summary. Activity is Tumblr's own list of likes, reblogs, replies and follows on your posts; use the name Tumblr's app gives that tab. Pull down means pulling the list down to load it again.
+Keep your place in Activity	Manter seu lugar em Atividade
+Coming back to Activity keeps you where you were reading, even when something new has arrived. Pull down at the top of the list to load it.	Ao voltar para Atividade, você continua onde estava lendo, mesmo que algo novo tenha chegado. Puxe para baixo no topo da lista para carregar.

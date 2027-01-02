@@ -66,6 +66,7 @@ import app.hushtumblr.extension.tumblr.flags.FeatureSwitchesTest;
 import app.hushtumblr.extension.tumblr.notifications.PushNotificationsTest;
 import app.hushtumblr.extension.tumblr.notifications.ActivityNotifications;
 import app.hushtumblr.extension.tumblr.notifications.ActivityNotificationsTest;
+import app.hushtumblr.extension.tumblr.notifications.ActivityPlaceTest;
 import app.hushtumblr.extension.tumblr.notifications.HushActivityNotification;
 import app.hushtumblr.extension.tumblr.mature.AllowedMatureContent;
 import app.hushtumblr.extension.tumblr.mature.HushAgeVerification;
@@ -471,6 +472,7 @@ public class PausedHooksTest {
         probes.put(Settings.ACTIVITY_FROM_MUTUALS, Arrays.asList(ActivityNotificationsTest::hidesAStranger,
                 ActivityNotificationsTest::asksForSingleItems, () -> !ActivityNotifications.label("All Activity").equals("All Activity")));
         probes.put(Settings.HIDE_MUTED_ACTIVITY, Collections.singletonList(ActivityNotificationsTest::hidesAMutedPost));
+        probes.put(Settings.KEEP_ACTIVITY_PLACE, Arrays.asList(ActivityPlaceTest::isNotLoadedAgain, ActivityPlaceTest::isNotScrolledUp));
         probes.put(Settings.SHOW_POST_TIMESTAMPS, Collections.singletonList(() -> PostTimestamps.show(false)));
         probes.put(Settings.SHOW_IMAGE_DESCRIPTIONS, Arrays.asList(() -> caption(context, false), () -> caption(context, true)));
         // A long press on a video's controls opens the link menu instead of reaching Tumblr's listener.

@@ -123,6 +123,7 @@ public final class FamilyNames {
     public static final String START_TAB = "Start on another tab";
     public static final String FIX_PUSH_NOTIFICATIONS = "Fix push notifications";
     public static final String FILTER_ACTIVITY_NOTIFICATIONS = "Filter activity notifications";
+    public static final String KEEP_ACTIVITY_PLACE = "Keep your place in Activity";
 
     private FamilyNames() {
     }

@@ -309,7 +309,7 @@ public class DexDiff {
             Map.entry("noteCounts", 9), Map.entry("notesTotal", 7), Map.entry("unreadDots", 8), Map.entry("nativeTimestamps", 6), Map.entry("bottomBarTabs", 3), Map.entry("startTab", 3), Map.entry("tagPress", 3), Map.entry("photoMenu", 10), Map.entry("seenPostRows", 3), Map.entry("rebloggedPosts", 6), Map.entry("exactReblog", 4),
             Map.entry("darkBackground", 9), Map.entry("storeButtons", 5), Map.entry("blazeButtons", 8), Map.entry("accountIdentity", 10),
             Map.entry("matureContent", 12), Map.entry("rootPostMutes", 9), Map.entry("dashboardPage", 9), Map.entry("mutualMarkers", 13),
-            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 10), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("pictureReminder", 4), Map.entry("textScale", 4), Map.entry("recentsPreview", 2),
+            Map.entry("reblogSources", 5), Map.entry("imageLimit", 4), Map.entry("blogViewer", 5), Map.entry("monthJump", 10), Map.entry("photoUploads", 1), Map.entry("recentSearches", 3), Map.entry("activityPlace", 4), Map.entry("pictureReminder", 4), Map.entry("textScale", 4), Map.entry("recentsPreview", 2),
             Map.entry("readableText", 6), Map.entry("readableCounts", 7), Map.entry("darkControls", 5), Map.entry("longText", 12), Map.entry("sideMenuRows", 13),
             Map.entry("blogHeaderImages", 1), Map.entry("forYouTab", 3), Map.entry("dashboardTabRow", 4), Map.entry("replyKeyboard", 2),
             Map.entry("readerName", 2),
@@ -5294,6 +5294,96 @@ public class DexDiff {
         }
 
         /**
+         * The activity screen keeping its place. Where it comes back it compares the blog's unread count,
+         * asked by name, with its state's, and the hook is asked before that. Its one load of the list
+         * hands the hook whether it refreshes. The step that scrolls its list to the top asks with the
+         * list it just read, and on yes ends the way it always ends. The list's own state says its first
+         * row through the getter the screen's own paging check asks.
+         */
+        void activityPlace(Contract c) {
+            String put = c.strings.get(0), at = c.strings.get(1), loading = c.strings.get(2), reason = "activity place changed";
+            Method text = unique(clean.holding(c.strings.get(3)), "the activity screen's state");
+            if (text == null) { capability(c.callee, false); return; }
+            String state = text.getDefiningClass(), step = "invokeSuspend";
+            List<Method> backs = new ArrayList<>(), scrolls = new ArrayList<>();
+            Set<String> built = new HashSet<>();
+            for (Method m : tumblrMethods()) {
+                List<Instruction> was = instructions(m);
+                if (!isStatic(m) && descriptor(m).equals("()V")
+                        && was.stream().anyMatch(i -> i.getOpcode() == Opcode.INVOKE_VIRTUAL && asks(i, state, "()I"))
+                        && was.stream().anyMatch(i -> i.getOpcode() == Opcode.INVOKE_STATIC && called(i) != null && descriptor(called(i)).equals("(" + STRING_TYPE + ")I"))) backs.add(m);
+                if (!m.getName().equals(step)) continue;
+                boolean holds = false;
+                for (Field f : clean.classes.get(m.getDefiningClass()).getFields()) holds |= f.getType().equals(state);
+                if (holds && was.stream().anyMatch(i -> i.getOpcode() == Opcode.INVOKE_VIRTUAL && asks(i, state, "()Z")))
+                    for (Instruction i : was) if (i.getOpcode() == Opcode.NEW_INSTANCE) built.add(String.valueOf(reference(i)));
+            }
+            Method back = unique(backs, "where Activity comes back");
+            boolean found = back != null && guardFirst(back, put, List.of(), 1, RETURN_NOTHING);
+            List<Method> loads = new ArrayList<>();
+            if (back != null) for (Method m : clean.classes.get(back.getDefiningClass()).getMethods()) if (!isStatic(m) && !m.getName().equals("<init>")
+                    && descriptor(m).equals("(Lcom/tumblr/bloginfo/BlogInfo;Lcom/tumblr/activity/filters/model/ActivityFilterType;Ljava/util/Map;Z)V")) loads.add(m);
+            Method load = unique(loads, "where Activity loads its list");
+            found &= load != null && hookAt(load, actual(load), 0, loading, List.of(parameter(load, 3)), -1, List.of());
+            for (String type : built) if (clean.classes.containsKey(type)) for (Method m : clean.classes.get(type).getMethods())
+                if (m.getName().equals(step) && instructions(m).stream().anyMatch(FeatureCheck::scrollsList)) scrolls.add(m);
+            Method scroll = unique(scrolls, "the step that scrolls Activity to the top");
+            if (scroll == null) { capability(c.callee, false); return; }
+            List<Instruction> was = instructions(scroll);
+            int call = firstIndex(was, 0, FeatureCheck::scrollsList), end = was.size() - 1;
+            String list = called(was.get(call)).getDefiningClass();
+            int held = arguments(was.get(call)).get(0);
+            int read = firstIndex(was, 0, i -> i.getOpcode() == Opcode.IGET_OBJECT && field(i).getType().equals(list) && firstRegister(i) == held);
+            boolean ends = end > 0 && was.get(end - 1).getOpcode() == Opcode.SGET_OBJECT && movesTo(was.get(end), firstRegister(was.get(end - 1)), Opcode.RETURN_OBJECT);
+            if (read < 0 || read > call || !ends) { fail(reason + ": " + scroll + " doesn't read its list, scroll it and hand back a unit"); capability(c.callee, false); return; }
+            String unit = String.valueOf(reference(was.get(end - 1)));
+            Method m = actual(scroll);
+            int asked = read + 1;
+            calls(m, at, 1);
+            boolean stays = m != null && guard(m, asked, at, List.of(held), 2, (body, from) -> body.get(from).getOpcode() == Opcode.SGET_OBJECT
+                    && unit.equals(String.valueOf(reference(body.get(from)))) && movesTo(body.get(from + 1), firstRegister(body.get(from)), Opcode.RETURN_OBJECT)) == asked + 5;
+            if (stays) {
+                int answer = firstRegister(instructions(m).get(asked + 1));
+                stays = answer != held && deadAt(scroll, asked, answer);
+            }
+            if (!stays) fail(at + " isn't asked about the list right after " + scroll + " reads it, with Tumblr's own scroll run when it answers false");
+            else {
+                remove(m, asked, asked + 5);
+                anchor(m, asked, asked, at);
+                fallthroughOnly(scroll, asked, at);
+                vouch(m, asked, List.of(held));
+            }
+            Set<String> firsts = new HashSet<>();
+            for (ClassDef cd : clean.classes.values()) {
+                boolean draws = false;
+                for (Method own : cd.getMethods()) draws |= isStatic(own) && descriptor(own).contains(state) && descriptor(own).contains(list);
+                if (draws) for (Method own : cd.getMethods()) if (isStatic(own) && descriptor(own).equals("(" + list + ")Z"))
+                    for (Instruction i : instructions(own)) if (i.getOpcode() == Opcode.INVOKE_VIRTUAL && asks(i, list, "()I")) firsts.add(called(i).toString());
+            }
+            Method row = firsts.size() == 1 && implementsBridge(list, at.substring(0, at.lastIndexOf('/') + 1) + "HushScrollList;") ? added(list, "hushFirstRow", "I", 3) : null;
+            boolean says = row != null && callIs(instructions(row).get(0), Opcode.INVOKE_VIRTUAL, firsts.iterator().next(), parameter(row, -1))
+                    && instructions(row).get(1).getOpcode() == Opcode.MOVE_RESULT
+                    && movesTo(instructions(row).get(2), firstRegister(instructions(row).get(1)), Opcode.RETURN);
+            if (!says) fail(reason + ": " + list + " doesn't say its first row");
+            capability(c.callee, found && stays && says);
+        }
+
+        /** Whether [i] asks [owner] something of the shape [shape]. */
+        static boolean asks(Instruction i, String owner, String shape) {
+            MethodReference to = called(i);
+            return to != null && to.getDefiningClass().equals(owner) && descriptor(to).equals(shape);
+        }
+
+        /** A list's own static helper that animates it to a row: the list, the row, the offset, who waits, and Kotlin's two for defaults. */
+        static boolean scrollsList(Instruction i) {
+            if (i.getOpcode() != Opcode.INVOKE_STATIC && i.getOpcode() != Opcode.INVOKE_STATIC_RANGE) return false;
+            MethodReference to = called(i);
+            List<? extends CharSequence> takes = to.getParameterTypes();
+            return takes.size() == 6 && takes.get(0).toString().equals(to.getDefiningClass()) && takes.get(1).toString().equals("I") && takes.get(2).toString().equals("I")
+                    && takes.get(4).toString().equals("I") && takes.get(5).toString().equals("Ljava/lang/Object;") && to.getReturnType().equals("Ljava/lang/Object;");
+        }
+
+        /**
          * The one call that asks for the activity list's first page taking its options from the hook,
          * and the filter button above the list handing over its text right after reading it.
          */
@@ -10026,6 +10116,7 @@ public class DexDiff {
                     case "monthJump": monthJump(c); break;
                     case "photoUploads": photoUploads(c); break;
                     case "recentSearches": recentSearches(c); break;
+                    case "activityPlace": activityPlace(c); break;
                     case "pictureReminder": pictureReminder(c); break;
                     case "readableText": readableText(c); break;
                     case "readableCounts": readableCounts(c); break;

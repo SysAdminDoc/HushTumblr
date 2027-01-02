@@ -960,3 +960,6 @@ Couldn't find likes from %1$s, so here's the usual list.	%1$s için beğeni bulu
 Oldest posts first. Pull down for the newest ones.	Önce en eski gönderiler. En yeniler için aşağı çek.
 Couldn't sort the posts, so here are the newest ones.	Gönderiler sıralanamadı, bu yüzden en yeniler burada.
 Couldn't get the oldest posts. Try again.	En eski gönderiler alınamadı. Yeniden dene.
+# context: the Keep your place in Activity switch on the Notifications page, and its summary. Activity is Tumblr's own list of likes, reblogs, replies and follows on your posts; use the name Tumblr's app gives that tab. Pull down means pulling the list down to load it again.
+Keep your place in Activity	Etkinlik'teki yerini koru
+Coming back to Activity keeps you where you were reading, even when something new has arrived. Pull down at the top of the list to load it.	Yeni bir şey gelmiş olsa bile Etkinlik'e döndüğünde okuduğun yerde kalırsın. Yenileri yüklemek için listenin en üstünde aşağı çek.

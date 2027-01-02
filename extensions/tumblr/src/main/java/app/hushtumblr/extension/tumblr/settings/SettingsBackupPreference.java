@@ -632,6 +632,7 @@ public class SettingsBackupPreference extends Preference implements ImmediateAct
             case "hushtumblr_hide_notification_boops": return L10n.t("Hide boop notifications");
             case "hushtumblr_activity_from_mutuals": return L10n.t("Activity only from mutuals");
             case "hushtumblr_hide_muted_activity": return L10n.t("Hide activity on muted posts");
+            case "hushtumblr_keep_activity_place": return L10n.t("Keep your place in Activity");
             case "hushtumblr_words_current_text": return L10n.t("Match current post text");
             case "hushtumblr_words_reblog_trail": return L10n.t("Match reblog trail text");
             case "hushtumblr_words_tags": return L10n.t("Match current post tags");

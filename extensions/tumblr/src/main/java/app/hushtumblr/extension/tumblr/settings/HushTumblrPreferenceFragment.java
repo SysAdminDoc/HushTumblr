@@ -1194,7 +1194,8 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
         // Only with the patch: Firebase can refuse a patched Tumblr's sign-up for push notifications
         // unless it names Tumblr's own certificate (PushNotifications).
         if (build.contains(PatchFamily.FIX_PUSH_NOTIFICATIONS)
-                || build.contains(PatchFamily.FILTER_ACTIVITY_NOTIFICATIONS)) {
+                || build.contains(PatchFamily.FILTER_ACTIVITY_NOTIFICATIONS)
+                || build.contains(PatchFamily.KEEP_ACTIVITY_PLACE)) {
             PreferenceCategory notifications = category(screen, L10n.t("Notifications"));
             String activitySummary = L10n.t("Hides these from newly loaded activity pages. Push notifications keep Tumblr's settings.");
             patchToggle(notifications, context, build, PatchFamily.FILTER_ACTIVITY_NOTIFICATIONS,
@@ -1220,6 +1221,10 @@ public final class HushTumblrPreferenceFragment extends AbstractPreferenceFragme
                     L10n.t("Hides likes, reblogs, replies and reactions on posts where you've picked Tumblr's Mute notifications, "
                         + "and on your own posts you've muted locally. By itself, Tumblr's choice only stops push notifications."),
                     SettingsIcons.BELL);
+            patchToggle(notifications, context, build, PatchFamily.KEEP_ACTIVITY_PLACE, Settings.KEEP_ACTIVITY_PLACE,
+                    L10n.t("Keep your place in Activity"),
+                    L10n.t("Coming back to Activity keeps you where you were reading, even when something new has arrived. "
+                        + "Pull down at the top of the list to load it."), SettingsIcons.BELL);
             patchToggle(notifications, context, build, PatchFamily.FIX_PUSH_NOTIFICATIONS, Settings.FIX_PUSH_NOTIFICATIONS,
                     L10n.t("Fix push notifications"),
                     L10n.t("Lets a patched Tumblr sign up for push notifications when Google would turn it away."), SettingsIcons.BELL);

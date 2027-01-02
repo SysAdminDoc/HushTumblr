@@ -958,3 +958,6 @@ Couldn't find likes from %1$s, so here's the usual list.	找不到%1$s的喜欢�
 Oldest posts first. Pull down for the newest ones.	从最早的帖子开始显示。下拉可查看最新帖子.
 Couldn't sort the posts, so here are the newest ones.	无法对帖子排序，因此显示最新帖子.
 Couldn't get the oldest posts. Try again.	无法获取最早的帖子。请重试.
+# context: the Keep your place in Activity switch on the Notifications page, and its summary. Activity is Tumblr's own list of likes, reblogs, replies and follows on your posts; use the name Tumblr's app gives that tab. Pull down means pulling the list down to load it again.
+Keep your place in Activity	保留动态中的位置
+Coming back to Activity keeps you where you were reading, even when something new has arrived. Pull down at the top of the list to load it.	返回动态时停留在你刚才阅读的位置，即使有新内容。在列表顶部下拉即可加载新内容.

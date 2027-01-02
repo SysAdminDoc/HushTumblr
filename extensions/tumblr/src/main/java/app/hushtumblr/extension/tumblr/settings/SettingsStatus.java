@@ -78,6 +78,8 @@ public final class SettingsStatus {
     public static boolean activityNotificationList() { return false; }
     public static boolean mutualActivity() { return false; }
     public static boolean mutedActivity() { return false; }
+    public static boolean keepActivityPlace() { return false; }
+    public static boolean activityPlace() { return false; }
     private SettingsStatus() {
     }
 

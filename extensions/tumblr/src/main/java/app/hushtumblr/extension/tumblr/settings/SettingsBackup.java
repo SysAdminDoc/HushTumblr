@@ -180,6 +180,7 @@ public final class SettingsBackup {
             Settings.HIDE_NOTIFICATION_BOOPS,
             Settings.ACTIVITY_FROM_MUTUALS,
             Settings.HIDE_MUTED_ACTIVITY,
+            Settings.KEEP_ACTIVITY_PLACE,
             Settings.HIDE_VIDEO_POSTS,
             Settings.HIDE_PHOTO_POSTS,
             Settings.HIDE_TEXT_POSTS,

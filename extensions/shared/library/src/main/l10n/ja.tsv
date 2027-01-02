@@ -958,3 +958,6 @@ Couldn't find likes from %1$s, so here's the usual list.	%1$sの「スキ!」が
 Oldest posts first. Pull down for the newest ones.	投稿を古い順に表示しています。下に引っ張ると最新の投稿に戻ります.
 Couldn't sort the posts, so here are the newest ones.	投稿を並べ替えられなかったため、最新の投稿を表示しています.
 Couldn't get the oldest posts. Try again.	古い投稿を読み込めませんでした。もう一度お試しください.
+# context: the Keep your place in Activity switch on the Notifications page, and its summary. Activity is Tumblr's own list of likes, reblogs, replies and follows on your posts; use the name Tumblr's app gives that tab. Pull down means pulling the list down to load it again.
+Keep your place in Activity	アクティビティの位置を保持
+Coming back to Activity keeps you where you were reading, even when something new has arrived. Pull down at the top of the list to load it.	新しいものが届いていても、アクティビティに戻ると読んでいた場所のままになります。リストの一番上で下に引っ張ると読み込みます.

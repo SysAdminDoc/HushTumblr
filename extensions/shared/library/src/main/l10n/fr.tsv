@@ -958,3 +958,6 @@ Couldn't find likes from %1$s, so here's the usual list.	Aucun coup de cœur tro
 Oldest posts first. Pull down for the newest ones.	Les billets les plus anciens d'abord. Tirez vers le bas pour voir les plus récents.
 Couldn't sort the posts, so here are the newest ones.	Impossible de trier les billets, voici donc les plus récents.
 Couldn't get the oldest posts. Try again.	Impossible de charger les billets les plus anciens. Réessayez.
+# context: the Keep your place in Activity switch on the Notifications page, and its summary. Activity is Tumblr's own list of likes, reblogs, replies and follows on your posts; use the name Tumblr's app gives that tab. Pull down means pulling the list down to load it again.
+Keep your place in Activity	Garder votre place dans le Trafic
+Coming back to Activity keeps you where you were reading, even when something new has arrived. Pull down at the top of the list to load it.	Quand vous revenez au Trafic, vous restez là où vous lisiez, même si du nouveau est arrivé. Tirez vers le bas en haut de la liste pour le charger.
